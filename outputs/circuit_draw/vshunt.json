@@ -1,0 +1,1412 @@
+{
+  "name": "V-SHUNT Ultimate Preamp (LEFT) — circuit-draw",
+  "devices": [
+    {
+      "id": "J_IN",
+      "type": "pin",
+      "x": -20,
+      "y": 400,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "net": "L_IN"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "C_in",
+      "type": "cap",
+      "x": 120,
+      "y": 400,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1p"
+      },
+      "label": "C_in 1µF",
+      "labelOff": null
+    },
+    {
+      "id": "R_bias1",
+      "type": "res",
+      "x": 200,
+      "y": 440,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "R_bias1 47kΩ",
+      "labelOff": null
+    },
+    {
+      "id": "GND1",
+      "type": "gnd",
+      "x": 200,
+      "y": 520,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "0",
+        "net": "GND"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "U1a",
+      "type": "opamp",
+      "x": 380,
+      "y": 400,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "model": "opamp"
+      },
+      "label": "U1a NE5532",
+      "labelOff": null
+    },
+    {
+      "id": "R1",
+      "type": "res",
+      "x": 640,
+      "y": 400,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "R1 4.7kΩ",
+      "labelOff": {
+        "x": 0,
+        "y": 44
+      }
+    },
+    {
+      "id": "U1b",
+      "type": "opamp",
+      "x": 900,
+      "y": 400,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "model": "opamp"
+      },
+      "label": "U1b NE5532",
+      "labelOff": null
+    },
+    {
+      "id": "R_bias2",
+      "type": "res",
+      "x": 800,
+      "y": 480,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "R_bias2 4.7kΩ",
+      "labelOff": null
+    },
+    {
+      "id": "GND2",
+      "type": "gnd",
+      "x": 800,
+      "y": 560,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "0",
+        "net": "GND"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "R2",
+      "type": "res",
+      "x": 1040,
+      "y": 240,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "R2 4.7kΩ",
+      "labelOff": {
+        "x": 0,
+        "y": -34
+      }
+    },
+    {
+      "id": "Rs_b1",
+      "type": "res",
+      "x": 640,
+      "y": 160,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "Rs_b1 6.8kΩ",
+      "labelOff": null
+    },
+    {
+      "id": "VR1_A",
+      "type": "var_res",
+      "x": 720,
+      "y": 160,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "10k"
+      },
+      "label": "VR1 B50K (BASS)",
+      "labelOff": {
+        "x": 0,
+        "y": -42
+      }
+    },
+    {
+      "id": "VR1_B",
+      "type": "var_res",
+      "x": 840,
+      "y": 160,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "10k"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "Rs_b2",
+      "type": "res",
+      "x": 960,
+      "y": 160,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "Rs_b2 6.8kΩ",
+      "labelOff": null
+    },
+    {
+      "id": "Cb",
+      "type": "cap",
+      "x": 780,
+      "y": 80,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1p"
+      },
+      "label": "Cb 82nF",
+      "labelOff": null
+    },
+    {
+      "id": "Ct1",
+      "type": "cap",
+      "x": 620,
+      "y": 640,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1p"
+      },
+      "label": "Ct1 4.7nF",
+      "labelOff": {
+        "x": 0,
+        "y": 44
+      }
+    },
+    {
+      "id": "Rs_t1",
+      "type": "res",
+      "x": 720,
+      "y": 640,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "Rs_t1 6.8kΩ",
+      "labelOff": {
+        "x": 0,
+        "y": -34
+      }
+    },
+    {
+      "id": "VR2_A",
+      "type": "var_res",
+      "x": 820,
+      "y": 640,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "10k"
+      },
+      "label": "VR2 B50K (TREBLE)",
+      "labelOff": {
+        "x": 60,
+        "y": 44
+      }
+    },
+    {
+      "id": "VR2_B",
+      "type": "var_res",
+      "x": 940,
+      "y": 640,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "10k"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "Rs_t2",
+      "type": "res",
+      "x": 1040,
+      "y": 640,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "Rs_t2 6.8kΩ",
+      "labelOff": {
+        "x": 0,
+        "y": -34
+      }
+    },
+    {
+      "id": "Ct2",
+      "type": "cap",
+      "x": 1140,
+      "y": 640,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1p"
+      },
+      "label": "Ct2 4.7nF",
+      "labelOff": {
+        "x": 0,
+        "y": 44
+      }
+    },
+    {
+      "id": "C_LB",
+      "type": "cap",
+      "x": 1280,
+      "y": 140,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1p"
+      },
+      "label": "C_LB 220nF",
+      "labelOff": {
+        "x": 0,
+        "y": 44
+      }
+    },
+    {
+      "id": "R_LB",
+      "type": "res",
+      "x": 1380,
+      "y": 140,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "R_LB 68kΩ",
+      "labelOff": {
+        "x": 0,
+        "y": -34
+      }
+    },
+    {
+      "id": "C_LT",
+      "type": "cap",
+      "x": 1280,
+      "y": 220,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1p"
+      },
+      "label": "C_LT 150pF",
+      "labelOff": {
+        "x": -80,
+        "y": 44
+      }
+    },
+    {
+      "id": "R_LT",
+      "type": "res",
+      "x": 1380,
+      "y": 220,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "R_LT 120kΩ",
+      "labelOff": {
+        "x": 0,
+        "y": 44
+      }
+    },
+    {
+      "id": "SW1",
+      "type": "sw_open",
+      "x": 1560,
+      "y": 300,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "open"
+      },
+      "label": "SW1 (LOUD)",
+      "labelOff": {
+        "x": 100,
+        "y": -64
+      }
+    },
+    {
+      "id": "VR3_A",
+      "type": "var_res",
+      "x": 1320,
+      "y": 620,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "10k"
+      },
+      "label": "VR3 B50K (VOL)",
+      "labelOff": {
+        "x": 0,
+        "y": 44
+      }
+    },
+    {
+      "id": "VR3_B",
+      "type": "var_res",
+      "x": 1440,
+      "y": 620,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "10k"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "GND3",
+      "type": "gnd",
+      "x": 1480,
+      "y": 660,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "0",
+        "net": "GND"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "C_couple",
+      "type": "cap",
+      "x": 1280,
+      "y": 400,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1p"
+      },
+      "label": "C_couple 2.2µF",
+      "labelOff": null
+    },
+    {
+      "id": "Rg",
+      "type": "res",
+      "x": 1480,
+      "y": 400,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "Rg 8.2kΩ",
+      "labelOff": {
+        "x": 0,
+        "y": 44
+      }
+    },
+    {
+      "id": "U2a",
+      "type": "opamp",
+      "x": 1620,
+      "y": 400,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "model": "opamp"
+      },
+      "label": "U2a NE5532 (+5.8 dB)",
+      "labelOff": null
+    },
+    {
+      "id": "R_bias3",
+      "type": "res",
+      "x": 1520,
+      "y": 480,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "R_bias3 5.6kΩ",
+      "labelOff": null
+    },
+    {
+      "id": "GND4",
+      "type": "gnd",
+      "x": 1520,
+      "y": 560,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "0",
+        "net": "GND"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "Rf",
+      "type": "res",
+      "x": 1560,
+      "y": 320,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "Rf 16kΩ",
+      "labelOff": {
+        "x": 0,
+        "y": -34
+      }
+    },
+    {
+      "id": "R_out",
+      "type": "res",
+      "x": 1780,
+      "y": 400,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "R_out 100Ω",
+      "labelOff": {
+        "x": -60,
+        "y": 44
+      }
+    },
+    {
+      "id": "C_out",
+      "type": "cap",
+      "x": 1880,
+      "y": 400,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1p"
+      },
+      "label": "C_out 4.7µF",
+      "labelOff": {
+        "x": 0,
+        "y": 44
+      }
+    },
+    {
+      "id": "J_OUT",
+      "type": "pin",
+      "x": 1940,
+      "y": 400,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "net": "L_OUT"
+      },
+      "label": "",
+      "labelOff": null
+    }
+  ],
+  "wires": [
+    {
+      "id": "wire_1",
+      "points": [
+        {
+          "x": 0,
+          "y": 400
+        },
+        {
+          "x": 80,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "wire_2",
+      "points": [
+        {
+          "x": 160,
+          "y": 400
+        },
+        {
+          "x": 280,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "wire_3",
+      "points": [
+        {
+          "x": 200,
+          "y": 480
+        },
+        {
+          "x": 200,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "wire_4",
+      "points": [
+        {
+          "x": 280,
+          "y": 400
+        },
+        {
+          "x": 280,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "wire_5",
+      "points": [
+        {
+          "x": 460,
+          "y": 400
+        },
+        {
+          "x": 500,
+          "y": 400
+        },
+        {
+          "x": 500,
+          "y": 320
+        },
+        {
+          "x": 240,
+          "y": 320
+        },
+        {
+          "x": 240,
+          "y": 380
+        },
+        {
+          "x": 280,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "wire_6",
+      "points": [
+        {
+          "x": 460,
+          "y": 400
+        },
+        {
+          "x": 560,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "wire_7",
+      "points": [
+        {
+          "x": 560,
+          "y": 400
+        },
+        {
+          "x": 560,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "wire_8",
+      "points": [
+        {
+          "x": 560,
+          "y": 400
+        },
+        {
+          "x": 560,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "wire_9",
+      "points": [
+        {
+          "x": 560,
+          "y": 400
+        },
+        {
+          "x": 600,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "wire_11",
+      "points": [
+        {
+          "x": 680,
+          "y": 400
+        },
+        {
+          "x": 760,
+          "y": 400
+        },
+        {
+          "x": 760,
+          "y": 380
+        },
+        {
+          "x": 800,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "wire_12",
+      "points": [
+        {
+          "x": 800,
+          "y": 420
+        },
+        {
+          "x": 800,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "wire_13",
+      "points": [
+        {
+          "x": 800,
+          "y": 520
+        },
+        {
+          "x": 800,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "wire_14",
+      "points": [
+        {
+          "x": 980,
+          "y": 400
+        },
+        {
+          "x": 1180,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "wire_15",
+      "points": [
+        {
+          "x": 1180,
+          "y": 140
+        },
+        {
+          "x": 1180,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "wire_17",
+      "points": [
+        {
+          "x": 1000,
+          "y": 240
+        },
+        {
+          "x": 940,
+          "y": 240
+        },
+        {
+          "x": 940,
+          "y": 300
+        },
+        {
+          "x": 760,
+          "y": 300
+        },
+        {
+          "x": 760,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "wire_18",
+      "points": [
+        {
+          "x": 1080,
+          "y": 240
+        },
+        {
+          "x": 1180,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "wire_19",
+      "points": [
+        {
+          "x": 560,
+          "y": 160
+        },
+        {
+          "x": 600,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "wire_20",
+      "points": [
+        {
+          "x": 760,
+          "y": 160
+        },
+        {
+          "x": 800,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "wire_21",
+      "points": [
+        {
+          "x": 880,
+          "y": 160
+        },
+        {
+          "x": 920,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "wire_22",
+      "points": [
+        {
+          "x": 1000,
+          "y": 160
+        },
+        {
+          "x": 1180,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "wire_23",
+      "points": [
+        {
+          "x": 780,
+          "y": 160
+        },
+        {
+          "x": 780,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "wire_24",
+      "points": [
+        {
+          "x": 680,
+          "y": 160
+        },
+        {
+          "x": 680,
+          "y": 80
+        },
+        {
+          "x": 740,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "wire_25",
+      "points": [
+        {
+          "x": 820,
+          "y": 80
+        },
+        {
+          "x": 880,
+          "y": 80
+        },
+        {
+          "x": 880,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "wire_26",
+      "points": [
+        {
+          "x": 560,
+          "y": 640
+        },
+        {
+          "x": 580,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "wire_27",
+      "points": [
+        {
+          "x": 660,
+          "y": 640
+        },
+        {
+          "x": 680,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "wire_28",
+      "points": [
+        {
+          "x": 760,
+          "y": 640
+        },
+        {
+          "x": 780,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "wire_29",
+      "points": [
+        {
+          "x": 860,
+          "y": 640
+        },
+        {
+          "x": 900,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "wire_30",
+      "points": [
+        {
+          "x": 880,
+          "y": 640
+        },
+        {
+          "x": 880,
+          "y": 560
+        },
+        {
+          "x": 780,
+          "y": 560
+        },
+        {
+          "x": 780,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "wire_31",
+      "points": [
+        {
+          "x": 980,
+          "y": 640
+        },
+        {
+          "x": 1000,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "wire_32",
+      "points": [
+        {
+          "x": 1080,
+          "y": 640
+        },
+        {
+          "x": 1100,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "wire_33",
+      "points": [
+        {
+          "x": 1180,
+          "y": 140
+        },
+        {
+          "x": 1240,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "wire_34",
+      "points": [
+        {
+          "x": 1320,
+          "y": 140
+        },
+        {
+          "x": 1340,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "wire_35",
+      "points": [
+        {
+          "x": 1420,
+          "y": 140
+        },
+        {
+          "x": 1460,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "wire_36",
+      "points": [
+        {
+          "x": 1180,
+          "y": 220
+        },
+        {
+          "x": 1240,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "wire_37",
+      "points": [
+        {
+          "x": 1320,
+          "y": 220
+        },
+        {
+          "x": 1340,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "wire_38",
+      "points": [
+        {
+          "x": 1420,
+          "y": 220
+        },
+        {
+          "x": 1460,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "wire_39",
+      "points": [
+        {
+          "x": 1460,
+          "y": 140
+        },
+        {
+          "x": 1460,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "wire_40",
+      "points": [
+        {
+          "x": 1460,
+          "y": 300
+        },
+        {
+          "x": 1500,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "wire_41",
+      "points": [
+        {
+          "x": 1620,
+          "y": 300
+        },
+        {
+          "x": 1680,
+          "y": 300
+        },
+        {
+          "x": 1680,
+          "y": 360
+        },
+        {
+          "x": 1380,
+          "y": 360
+        },
+        {
+          "x": 1380,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "wire_42",
+      "points": [
+        {
+          "x": 1180,
+          "y": 620
+        },
+        {
+          "x": 1280,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "wire_43",
+      "points": [
+        {
+          "x": 1360,
+          "y": 620
+        },
+        {
+          "x": 1400,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "wire_44",
+      "points": [
+        {
+          "x": 1480,
+          "y": 620
+        },
+        {
+          "x": 1480,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "wire_45",
+      "points": [
+        {
+          "x": 1380,
+          "y": 620
+        },
+        {
+          "x": 1380,
+          "y": 560
+        },
+        {
+          "x": 1240,
+          "y": 560
+        },
+        {
+          "x": 1240,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "wire_46",
+      "points": [
+        {
+          "x": 1320,
+          "y": 400
+        },
+        {
+          "x": 1440,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "wire_47",
+      "points": [
+        {
+          "x": 1520,
+          "y": 400
+        },
+        {
+          "x": 1520,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "wire_48",
+      "points": [
+        {
+          "x": 1520,
+          "y": 420
+        },
+        {
+          "x": 1520,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "wire_49",
+      "points": [
+        {
+          "x": 1520,
+          "y": 520
+        },
+        {
+          "x": 1520,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "wire_50",
+      "points": [
+        {
+          "x": 1520,
+          "y": 320
+        },
+        {
+          "x": 1520,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "wire_51",
+      "points": [
+        {
+          "x": 1600,
+          "y": 320
+        },
+        {
+          "x": 1700,
+          "y": 320
+        },
+        {
+          "x": 1700,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "wire_52",
+      "points": [
+        {
+          "x": 1700,
+          "y": 400
+        },
+        {
+          "x": 1740,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "wire_53",
+      "points": [
+        {
+          "x": 1820,
+          "y": 400
+        },
+        {
+          "x": 1840,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "wire_54",
+      "points": [
+        {
+          "x": 1920,
+          "y": 400
+        },
+        {
+          "x": 1960,
+          "y": 400
+        }
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "id": "txt_10",
+      "x": 570,
+      "y": 372,
+      "text": "NODE A",
+      "fontSize": 30
+    },
+    {
+      "id": "txt_16",
+      "x": 1196,
+      "y": 470,
+      "text": "NODE B",
+      "fontSize": 30
+    },
+    {
+      "id": "txt_55",
+      "x": 560,
+      "y": 30,
+      "text": "V-SHUNT ULTIMATE PREAMP (LEFT) — circuit-draw render",
+      "fontSize": 30
+    },
+    {
+      "id": "txt_56",
+      "x": 240,
+      "y": 740,
+      "text": "STAGE 1 · UNITY BUFFER",
+      "fontSize": 26
+    },
+    {
+      "id": "txt_57",
+      "x": 760,
+      "y": 740,
+      "text": "STAGE 2 · BAXANDALL TONE ±10 dB",
+      "fontSize": 26
+    },
+    {
+      "id": "txt_58",
+      "x": 1330,
+      "y": 740,
+      "text": "STAGE 3 · SHUNT VOLUME + LOUDNESS",
+      "fontSize": 26
+    },
+    {
+      "id": "txt_59",
+      "x": 1830,
+      "y": 740,
+      "text": "STAGE 4 · GAIN +5.8 dB",
+      "fontSize": 26
+    }
+  ],
+  "annotations": [],
+  "nextId": 98,
+  "labelCounters": {
+    "U1a NE": 5532,
+    "U1b NE": 5532
+  },
+  "style": {
+    "wireWidth": 3.2,
+    "fontSize": 30,
+    "gridVisible": true,
+    "orthogonalWire": true
+  }
+}

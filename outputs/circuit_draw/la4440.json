@@ -1,0 +1,1009 @@
+{
+  "name": "LA4440 Transformer-Coupled Push-Pull Booster — circuit-draw",
+  "devices": [
+    {
+      "id": "U1_VCC",
+      "type": "pin",
+      "x": 240,
+      "y": 280,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "net": "+12V"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "VDD1",
+      "type": "vdd",
+      "x": 260,
+      "y": 200,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "+12V",
+        "net": "+12V"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "GND_IC",
+      "type": "gnd",
+      "x": 260,
+      "y": 580,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "0",
+        "net": "GND"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "U1_OUT2",
+      "type": "pin",
+      "x": 340,
+      "y": 340,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "net": "LA_OUT2"
+      },
+      "label": "",
+      "labelOff": {
+        "x": 56,
+        "y": -10
+      }
+    },
+    {
+      "id": "U1_OUT1",
+      "type": "pin",
+      "x": 340,
+      "y": 480,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "net": "LA_OUT1"
+      },
+      "label": "",
+      "labelOff": {
+        "x": 56,
+        "y": -10
+      }
+    },
+    {
+      "id": "T1",
+      "type": "xfmr",
+      "x": 520,
+      "y": 400,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "Lp": "1n",
+        "Ls": "1n",
+        "k": "0.9"
+      },
+      "label": "T1",
+      "labelOff": null
+    },
+    {
+      "id": "T1_CT",
+      "type": "pin",
+      "x": 580,
+      "y": 400,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "net": "BIAS"
+      },
+      "label": "",
+      "labelOff": {
+        "x": 0,
+        "y": -34
+      }
+    },
+    {
+      "id": "R3",
+      "type": "res",
+      "x": 720,
+      "y": 280,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "R3 1kΩ",
+      "labelOff": {
+        "x": 40,
+        "y": 6
+      }
+    },
+    {
+      "id": "VDD2",
+      "type": "vdd",
+      "x": 720,
+      "y": 180,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "+12V",
+        "net": "+12V"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "R4",
+      "type": "res",
+      "x": 720,
+      "y": 480,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "R4 130Ω",
+      "labelOff": {
+        "x": -104,
+        "y": -8
+      }
+    },
+    {
+      "id": "GND2",
+      "type": "gnd",
+      "x": 720,
+      "y": 560,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "0",
+        "net": "GND"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "C2",
+      "type": "cap",
+      "x": 800,
+      "y": 480,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1p"
+      },
+      "label": "C2 47µF",
+      "labelOff": null
+    },
+    {
+      "id": "GND3",
+      "type": "gnd",
+      "x": 800,
+      "y": 560,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "0",
+        "net": "GND"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "Q1_DRV",
+      "type": "npn",
+      "x": 880,
+      "y": 300,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "model": "npn"
+      },
+      "label": "Q1_DRV BD139",
+      "labelOff": null
+    },
+    {
+      "id": "VDD3",
+      "type": "vdd",
+      "x": 880,
+      "y": 180,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "+12V",
+        "net": "+12V"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "Q2_DRV",
+      "type": "npn",
+      "x": 880,
+      "y": 560,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "model": "npn"
+      },
+      "label": "Q2_DRV BD139",
+      "labelOff": null
+    },
+    {
+      "id": "VDD4",
+      "type": "vdd",
+      "x": 880,
+      "y": 440,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "+12V",
+        "net": "+12V"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "R1",
+      "type": "res",
+      "x": 640,
+      "y": 360,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "R1 10Ω",
+      "labelOff": null
+    },
+    {
+      "id": "R2",
+      "type": "res",
+      "x": 640,
+      "y": 520,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "R2 10Ω",
+      "labelOff": {
+        "x": -104,
+        "y": -8
+      }
+    },
+    {
+      "id": "R5",
+      "type": "res",
+      "x": 940,
+      "y": 360,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "R5 100Ω",
+      "labelOff": {
+        "x": 0,
+        "y": 44
+      }
+    },
+    {
+      "id": "Q1_PWR",
+      "type": "npn",
+      "x": 1080,
+      "y": 360,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "model": "npn"
+      },
+      "label": "Q1_PWR 2SC5200",
+      "labelOff": null
+    },
+    {
+      "id": "VDD5",
+      "type": "vdd",
+      "x": 1080,
+      "y": 240,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "+12V",
+        "net": "+12V"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "R6",
+      "type": "res",
+      "x": 940,
+      "y": 620,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "R6 100Ω",
+      "labelOff": {
+        "x": 0,
+        "y": 44
+      }
+    },
+    {
+      "id": "Q2_PWR",
+      "type": "npn",
+      "x": 1080,
+      "y": 620,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "model": "npn"
+      },
+      "label": "Q2_PWR 2SC5200",
+      "labelOff": null
+    },
+    {
+      "id": "VDD6",
+      "type": "vdd",
+      "x": 1080,
+      "y": 500,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "+12V",
+        "net": "+12V"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "R7",
+      "type": "res",
+      "x": 1160,
+      "y": 420,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "R7 0.22Ω",
+      "labelOff": {
+        "x": 0,
+        "y": 44
+      }
+    },
+    {
+      "id": "R8",
+      "type": "res",
+      "x": 1160,
+      "y": 680,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1k"
+      },
+      "label": "R8 0.22Ω",
+      "labelOff": {
+        "x": 0,
+        "y": 44
+      }
+    },
+    {
+      "id": "T2",
+      "type": "xfmr",
+      "x": 1420,
+      "y": 540,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "Lp": "1n",
+        "Ls": "1n",
+        "k": "0.9"
+      },
+      "label": "T2",
+      "labelOff": null
+    },
+    {
+      "id": "GND4",
+      "type": "gnd",
+      "x": 1340,
+      "y": 560,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "0",
+        "net": "GND"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "SPK1",
+      "type": "pin",
+      "x": 1580,
+      "y": 500,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "net": "SPK_1"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "SPK2",
+      "type": "pin",
+      "x": 1580,
+      "y": 580,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "net": "SPK_2"
+      },
+      "label": "",
+      "labelOff": {
+        "x": 0,
+        "y": 44
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "wire_3",
+      "points": [
+        {
+          "x": 260,
+          "y": 280
+        },
+        {
+          "x": 260,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "wire_4",
+      "points": [
+        {
+          "x": 360,
+          "y": 340
+        },
+        {
+          "x": 440,
+          "y": 340
+        },
+        {
+          "x": 440,
+          "y": 360
+        },
+        {
+          "x": 480,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "wire_5",
+      "points": [
+        {
+          "x": 360,
+          "y": 480
+        },
+        {
+          "x": 440,
+          "y": 480
+        },
+        {
+          "x": 440,
+          "y": 440
+        },
+        {
+          "x": 480,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "wire_7",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 720,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "wire_8",
+      "points": [
+        {
+          "x": 720,
+          "y": 220
+        },
+        {
+          "x": 720,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "wire_9",
+      "points": [
+        {
+          "x": 720,
+          "y": 320
+        },
+        {
+          "x": 720,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "wire_10",
+      "points": [
+        {
+          "x": 720,
+          "y": 400
+        },
+        {
+          "x": 720,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "wire_11",
+      "points": [
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 720,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "wire_12",
+      "points": [
+        {
+          "x": 720,
+          "y": 400
+        },
+        {
+          "x": 800,
+          "y": 400
+        },
+        {
+          "x": 800,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "wire_13",
+      "points": [
+        {
+          "x": 800,
+          "y": 520
+        },
+        {
+          "x": 800,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "wire_15",
+      "points": [
+        {
+          "x": 880,
+          "y": 220
+        },
+        {
+          "x": 880,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "wire_16",
+      "points": [
+        {
+          "x": 880,
+          "y": 480
+        },
+        {
+          "x": 880,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "wire_17",
+      "points": [
+        {
+          "x": 560,
+          "y": 360
+        },
+        {
+          "x": 600,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "wire_18",
+      "points": [
+        {
+          "x": 680,
+          "y": 360
+        },
+        {
+          "x": 760,
+          "y": 360
+        },
+        {
+          "x": 760,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "wire_19",
+      "points": [
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 580,
+          "y": 440
+        },
+        {
+          "x": 580,
+          "y": 520
+        },
+        {
+          "x": 600,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "wire_20",
+      "points": [
+        {
+          "x": 680,
+          "y": 520
+        },
+        {
+          "x": 680,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 800,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "wire_21",
+      "points": [
+        {
+          "x": 880,
+          "y": 360
+        },
+        {
+          "x": 900,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "wire_22",
+      "points": [
+        {
+          "x": 980,
+          "y": 360
+        },
+        {
+          "x": 1000,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "wire_23",
+      "points": [
+        {
+          "x": 1080,
+          "y": 280
+        },
+        {
+          "x": 1080,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "wire_24",
+      "points": [
+        {
+          "x": 880,
+          "y": 620
+        },
+        {
+          "x": 900,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "wire_25",
+      "points": [
+        {
+          "x": 980,
+          "y": 620
+        },
+        {
+          "x": 1000,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "wire_26",
+      "points": [
+        {
+          "x": 1080,
+          "y": 540
+        },
+        {
+          "x": 1080,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "wire_27",
+      "points": [
+        {
+          "x": 1080,
+          "y": 420
+        },
+        {
+          "x": 1120,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "wire_28",
+      "points": [
+        {
+          "x": 1200,
+          "y": 420
+        },
+        {
+          "x": 1300,
+          "y": 420
+        },
+        {
+          "x": 1300,
+          "y": 500
+        },
+        {
+          "x": 1380,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "wire_29",
+      "points": [
+        {
+          "x": 1080,
+          "y": 680
+        },
+        {
+          "x": 1120,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "wire_30",
+      "points": [
+        {
+          "x": 1200,
+          "y": 680
+        },
+        {
+          "x": 1300,
+          "y": 680
+        },
+        {
+          "x": 1300,
+          "y": 580
+        },
+        {
+          "x": 1380,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "wire_32",
+      "points": [
+        {
+          "x": 1460,
+          "y": 500
+        },
+        {
+          "x": 1600,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "wire_33",
+      "points": [
+        {
+          "x": 1460,
+          "y": 580
+        },
+        {
+          "x": 1600,
+          "y": 580
+        }
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "id": "txt_2",
+      "x": 214,
+      "y": 430,
+      "text": "LA4440",
+      "fontSize": 30
+    },
+    {
+      "id": "txt_14",
+      "x": 646,
+      "y": 430,
+      "text": "BIAS",
+      "fontSize": 30
+    },
+    {
+      "id": "txt_36",
+      "x": 1648,
+      "y": 615,
+      "text": "SPEAKER",
+      "fontSize": 30
+    },
+    {
+      "id": "txt_37",
+      "x": 360,
+      "y": 120,
+      "text": "LA4440 Transformer-Coupled Push-Pull Booster",
+      "fontSize": 30
+    },
+    {
+      "id": "txt_38",
+      "x": 900,
+      "y": 760,
+      "text": "+12 V supply · BD139 drivers · 2SC5200 power stage",
+      "fontSize": 30
+    }
+  ],
+  "annotations": [
+    {
+      "id": "a_1",
+      "type": "rect",
+      "x1": 160,
+      "y1": 280,
+      "x2": 360,
+      "y2": 560
+    },
+    {
+      "id": "a_6",
+      "type": "line",
+      "x1": 560,
+      "y1": 400,
+      "x2": 600,
+      "y2": 400
+    },
+    {
+      "id": "a_31",
+      "type": "line",
+      "x1": 1380,
+      "y1": 540,
+      "x2": 1340,
+      "y2": 540
+    },
+    {
+      "id": "a_34",
+      "type": "circle",
+      "x1": 1560,
+      "y1": 500,
+      "x2": 1640,
+      "y2": 580
+    },
+    {
+      "id": "a_35",
+      "type": "rect",
+      "x1": 1640,
+      "y1": 515,
+      "x2": 1700,
+      "y2": 565
+    }
+  ],
+  "nextId": 70,
+  "labelCounters": {
+    "T": 2,
+    "Q1_DRV BD": 139,
+    "Q2_DRV BD": 139,
+    "Q1_PWR 2SC": 5200,
+    "Q2_PWR 2SC": 5200
+  },
+  "style": {
+    "wireWidth": 3.2,
+    "fontSize": 30,
+    "gridVisible": true,
+    "orthogonalWire": true
+  }
+}
