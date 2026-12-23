@@ -96,3 +96,28 @@ loaded in the live preview editor, netlist-verified.
   authoritative example netlists (23↔23 V-SHUNT, 19↔19 LA4440) before saving; a
   text-box overlap detector (anchor/width estimate over all `<text>`) gates labels
   (0 collisions on both); resvg render with DejaVu substitution + white-canvas checks.
+
+## 2026-12-23 — Round 2: more circuit makers found on the internet
+
+Searches: "open source circuit diagram schematic generator netlist to SVG",
+"tscircuit npm react for electronics export SVG schematic".
+
+**Hands-on tested this round:**
+- **SKiDL 3.1.0** (pypi) → `tool_tests/REPORT_10_skidl.md`: netlist side PASS offline
+  (bundled Device sklib = 595 parts; SPICE deck via .subckt lib), schematic SVG BLOCKED
+  (needs KiCad symbol geometry; no KiCad libs in sandbox; graphviz dot absent).
+- **tscircuit** (npm: @tscircuit/core + circuit-to-svg) → `tool_tests/REPORT_11_tscircuit.md`:
+  **PASS** headless code → circuit-json → schematic SVG → PNG. Gotcha: core's published
+  package imports ~20 undeclared deps (install loop + --legacy-peer-deps).
+
+**Researched, not hands-on (documented for future rounds):**
+- **Blockpic** (github.com/filmil/blockpic, Apache-2.0, Go): Yosys netlist → gate-level SVG in
+  AMD UG474 style; Bazel + Yosys toolchain → heavy for this sandbox.
+- **mufasir-fazili.github.io** (github.com/mufasir-fazili/mufasir-fazili.github.io): SPICE →
+  journal-page-faithful SVG/PDF/PNG (true pt line/text sizes, drag-to-fix layout); browser app,
+  everything local. Candidate for a fetch-and-run test next round.
+- **Precedent rejections** (codeandcircuits.com article): CircuiTikZ (TeX Live), Typst+Zap,
+  KiCad + kicad-sch-api, MATLAB Simscape — all need toolchains unavailable here (matches our
+  own constraints). Their pipeline converged on netlistsvg (simple) + SKiDL (complex) + ngspice.
+- Already covered in REPORT_01–07/09: circuitmark, circuitgen, netlistsvg, NetlistDraw,
+  wavedrom, circuit-draw.

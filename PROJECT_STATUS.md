@@ -109,3 +109,13 @@ ISSUE_LEDGER electrical items / right-channel sheet / more tool tests
   comparison image rebuilt (68 tiles = 58 app + 10 old-chat) with per-tile ink check
   (0 empty tiles) and 161 text elements.
 - Insert dialog picks new components up automatically (`ComponentLib.all()`).
+
+### Addendum 2 — round-2 tool research (same date)
+
+- `tool_tests/REPORT_10_skidl.md` — SKiDL 3.1.0: netlist PASS offline, schematic SVG blocked
+  (no KiCad symbol geometry in sandbox).
+- `tool_tests/REPORT_11_tscircuit.md` — tscircuit headless pipeline **PASS**:
+  `tool_tests/tscircuit/test_schematic.mjs` → `divider_schematic.{svg,png}` (54-element
+  circuit-json, 4 traced components, pixel-verified render).
+- RESEARCH_LOG round 2: Blockpic, mufasir-fazili SPICE→journal-SVG, toolchain-rejection
+  precedents recorded for future rounds.

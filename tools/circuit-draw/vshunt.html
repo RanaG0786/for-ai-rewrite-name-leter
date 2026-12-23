@@ -23,6 +23,33 @@
   <h1>V-SHUNT Ultimate Preamp — LEFT CHANNEL</h1>
   <p class="sub">Three renders of the same 31-component netlist &middot; 2026-12-23</p>
 
+  <h2>Made in Circuit Draw (this app) — both circuits, netlist-verified</h2>
+  <p class="sub">Open in the editor: <a href="index.html?project=vshunt"><b>V-SHUNT</b></a> &middot;
+     <a href="index.html?project=la4440"><b>LA4440 push-pull</b></a>
+     (projects loaded via <code>?project=&lt;token&gt;</code> &rarr; <code>projects_server.py</code>)</p>
+  <div class="card"><img src="projects/vshunt.png" alt="V-SHUNT drawn in Circuit Draw"></div>
+  <div class="checks">
+    <span class="chip">netlist partition identical: 23 nets ↔ 23 clusters</span>
+    <span class="chip">checkReport: all pins connected (1 honest warning: no VDD port = no ±15V sheet)</span>
+    <span class="chip">label-collision detector: 0 overlaps (38 labels)</span>
+    <span class="chip">pots drawn as two var_res halves + wiper tap (app has no 3-pin pot)</span>
+  </div>
+  <div class="card"><img src="projects/la4440.png" alt="LA4440 push-pull drawn in Circuit Draw"></div>
+  <div class="checks">
+    <span class="chip">netlist partition identical: 19 nets ↔ 19 clusters</span>
+    <span class="chip">checkReport: all pins connected (2 style warnings: gnd symbols sit on the IC box / CT tap)</span>
+    <span class="chip">label-collision detector: 0 overlaps (32 labels)</span>
+    <span class="chip">transformer CT taps = gnd symbol on tap line; IC = rect + pin ports</span>
+  </div>
+  <div class="meta">
+    Built headlessly with the app's own <code>server/runtime.js</code> API
+    (<code>tools/circuit-draw/projects/build_projects.js</code>): every device pin's net is
+    asserted against the authoritative example netlists
+    (<code>examples/vshunt_preamp_left.py</code>, <code>examples/la4440_pushpull.py</code>)
+    before the JSON is saved — same partition-verification rigor as the schemdraw builds.
+    Files: <code>projects/{vshunt,la4440}.{json,svg,png,spice}</code>.
+  </div>
+
   <h2>rev_ultimate — the hybrid: best of old rev_2 + rev_4 (current best)</h2>
   <div class="card"><img src="ultimate.png" alt="V-SHUNT ultimate hybrid layout"></div>
   <div class="checks">
