@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>V-SHUNT Preamp (Left) — schematic</title>
+<title>V-SHUNT schematics — rev_4 fresh redraw + netlistsvg render</title>
 <style>
   body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background:#f6f7f9; color:#1a1a1a; }
   h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 26px 0 8px; }
   p.sub { margin: 0 0 16px; color:#555; font-size: 14px; }
   .card { background:#fff; border:1px solid #e2e5e9; border-radius:10px; padding:16px; max-width:1400px; overflow:auto; }
   .card img { width:100%; height:auto; display:block; }
@@ -19,29 +20,54 @@
 </style>
 </head>
 <body>
-  <h1>V-SHUNT Ultimate Preamp — LEFT CHANNEL schematic</h1>
-  <p class="sub">Rebuilt from the restored source datasheet (Part 4 text schematic) with the project's
-  schemdraw pipeline &middot; rev_3 &middot; 2026-12-23</p>
-  <div class="card">
-    <img src="vshunt_left.png" alt="V-SHUNT left channel schematic">
-  </div>
+  <h1>V-SHUNT Ultimate Preamp — LEFT CHANNEL</h1>
+  <p class="sub">Two independent renders of the same 31-component netlist &middot; 2026-12-23</p>
+
+  <h2>rev_4 — fresh hand layout (schemdraw, written this session)</h2>
+  <div class="card"><img src="my_layout.png" alt="V-SHUNT fresh hand layout"></div>
   <div class="checks">
-    <span class="chip">validate_circuit: PASS</span>
-    <span class="chip">white background injected</span>
-    <span class="chip">check_png: ok=True, corners_white</span>
-    <span class="chip">ink_ratio 0.0374 (non-blank)</span>
-    <span class="chip">all 53 labels present</span>
-    <span class="chip warn">8 open items in ISSUE_LEDGER</span>
+    <span class="chip">netlist validated: 31 comps / 23 nets</span>
+    <span class="chip">geometry proof: 23 nets ↔ 23 clusters, 0 shorts / 0 splits</span>
+    <span class="chip">content audit: all labels present</span>
+    <span class="chip">check_png ok, corners white, ink 0.042</span>
+    <span class="chip">visual inspection performed</span>
   </div>
   <div class="meta">
-    <b>Stages:</b> (1) input buffer U1a unity gain · (2) Baxandall tone U1b ±10 dB Option B — VR1 bass / VR2 treble ·
-    (3) shunt volume VR3 + switchable loudness SW1 (C_LB 220nF/R_LB 68k, C_LT 150pF/R_LT 120k) ·
-    (4) inverting gain U2a = 16k/8.2k = <b>+5.8 dB</b> → R_out 100Ω → C_out 4.7µF → L_OUT<br>
-    <b>Files:</b> <a href="vshunt_left.svg">SVG</a> · <a href="vshunt_left.png">PNG</a> ·
-    <a href="schematic.html">555 test schematic</a> ·
-    <a href="https://github.com/RanaG0786/for-ai-rewrite-name-leter/tree/arena/25f1b808-for-ai-rewrite-name-leter/outputs/rev_3">rev_3 on GitHub</a><br>
-    <b>Known issues:</b> 8 open items documented in <code>docs/ISSUE_LEDGER.md</code> (loudness RC values/topology,
-    225.75 Hz vs 282 Hz bass corner, C_out type, left-only sheet, no ±15V power sheet, headroom at +15.81 dB, unmeasured specs).
+    Main signal row on top; bass/treble tone tiers and loudness RC below with shared
+    net trunks; feedbacks above. Build script + proof: <code>outputs/rev_4/build_my_layout.py</code>
+    (it clusters every drawn wire against the netlist — catches missing wires and shorts
+    without relying on eyes).
+  </div>
+
+  <h2>Tool test #9 — netlistsvg auto-layout of the same netlist</h2>
+  <div class="card"><img src="vshunt_full.png" alt="V-SHUNT through netlistsvg"></div>
+  <div class="checks">
+    <span class="chip">verifier 3/3 PASS (149 wires, 47 junctions, 54 pins)</span>
+    <span class="chip">content audit: all refdes + values present</span>
+    <span class="chip">check_png ok, corners white, ink 0.037</span>
+    <span class="chip warn">pots/switch = generic boxes (skin gap)</span>
+    <span class="chip warn">no ERC in-tool</span>
+  </div>
+  <div class="meta">
+    Full report: <code>tool_tests/REPORT_09_netlistsvg_vshunt.md</code>. Same netlist as
+    above — geometrically proven identical (3/3), rendered by ELK auto-layout instead of
+    a hand arrangement.
+  </div>
+
+  <div class="meta" style="margin-top:24px">
+    <b>Files:</b>
+    <a href="my_layout.svg">my_layout.svg</a> ·
+    <a href="my_layout.png">my_layout.png</a> ·
+    <a href="vshunt_full.svg">vshunt_full.svg</a> ·
+    <a href="vshunt_full.png">vshunt_full.png</a> ·
+    <a href="schematic.html">555 test schematic</a><br>
+    <b>GitHub:</b>
+    <a href="https://github.com/RanaG0786/for-ai-rewrite-name-leter/tree/arena/25f1b808-for-ai-rewrite-name-leter/outputs/rev_4">outputs/rev_4</a> ·
+    <a href="https://github.com/RanaG0786/for-ai-rewrite-name-leter/blob/arena/25f1b808-for-ai-rewrite-name-leter/tool_tests/REPORT_09_netlistsvg_vshunt.md">REPORT_09</a><br>
+    <b>Known issues:</b> 8 open items in <code>docs/ISSUE_LEDGER.md</code> carried forward unresolved
+    (loudness RC values/topology, 225.75 vs 282 Hz, C_out type, left-only sheet, no ±15V power
+    sheet, headroom, unmeasured specs). rev_3 in <code>outputs/rev_3</code> is honestly labeled:
+    it re-rendered rev_2 via the old script — not a redesign.
   </div>
 </body>
 </html>

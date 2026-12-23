@@ -1,0 +1,611 @@
+{
+ "modules": {
+  "vshunt_left": {
+   "ports": {
+    "L_IN": {
+     "direction": "input",
+     "bits": [
+      1
+     ]
+    },
+    "L_OUT": {
+     "direction": "output",
+     "bits": [
+      19
+     ]
+    }
+   },
+   "cells": {
+    "C_in": {
+     "type": "c_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       1
+      ],
+      "B": [
+       2
+      ]
+     },
+     "attributes": {
+      "ref": "C_in",
+      "value": "1\u00b5F"
+     }
+    },
+    "R_bias1": {
+     "type": "r_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       2
+      ],
+      "B": [
+       3
+      ]
+     },
+     "attributes": {
+      "ref": "R_bias1",
+      "value": "47k\u03a9"
+     }
+    },
+    "U1a": {
+     "type": "op",
+     "port_directions": {
+      "+": "input",
+      "-": "input",
+      "OUT": "output"
+     },
+     "connections": {
+      "+": [
+       2
+      ],
+      "-": [
+       4
+      ],
+      "OUT": [
+       4
+      ]
+     },
+     "attributes": {
+      "ref": "U1a NE5532",
+      "value": "NE5532"
+     }
+    },
+    "R1": {
+     "type": "r_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       4
+      ],
+      "B": [
+       5
+      ]
+     },
+     "attributes": {
+      "ref": "R1",
+      "value": "4.7k\u03a9"
+     }
+    },
+    "R2": {
+     "type": "r_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       5
+      ],
+      "B": [
+       6
+      ]
+     },
+     "attributes": {
+      "ref": "R2",
+      "value": "4.7k\u03a9"
+     }
+    },
+    "U1b": {
+     "type": "op",
+     "port_directions": {
+      "+": "input",
+      "-": "input",
+      "OUT": "output"
+     },
+     "connections": {
+      "+": [
+       7
+      ],
+      "-": [
+       5
+      ],
+      "OUT": [
+       6
+      ]
+     },
+     "attributes": {
+      "ref": "U1b NE5532",
+      "value": "NE5532"
+     }
+    },
+    "R_bias2": {
+     "type": "r_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       7
+      ],
+      "B": [
+       3
+      ]
+     },
+     "attributes": {
+      "ref": "R_bias2",
+      "value": "4.7k\u03a9"
+     }
+    },
+    "VR1": {
+     "type": "generic",
+     "port_directions": {
+      "1": "input",
+      "2": "input",
+      "3": "input"
+     },
+     "connections": {
+      "1": [
+       8
+      ],
+      "2": [
+       5
+      ],
+      "3": [
+       9
+      ]
+     },
+     "attributes": {
+      "ref": "VR1 B50K",
+      "value": "B50K"
+     }
+    },
+    "VR2": {
+     "type": "generic",
+     "port_directions": {
+      "1": "input",
+      "2": "input",
+      "3": "input"
+     },
+     "connections": {
+      "1": [
+       10
+      ],
+      "2": [
+       5
+      ],
+      "3": [
+       11
+      ]
+     },
+     "attributes": {
+      "ref": "VR2 B50K",
+      "value": "B50K"
+     }
+    },
+    "VR3": {
+     "type": "generic",
+     "port_directions": {
+      "1": "input",
+      "2": "input",
+      "3": "input"
+     },
+     "connections": {
+      "1": [
+       3
+      ],
+      "2": [
+       12
+      ],
+      "3": [
+       6
+      ]
+     },
+     "attributes": {
+      "ref": "VR3 B50K",
+      "value": "B50K"
+     }
+    },
+    "C_couple": {
+     "type": "c_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       12
+      ],
+      "B": [
+       13
+      ]
+     },
+     "attributes": {
+      "ref": "C_couple",
+      "value": "2.2\u00b5F"
+     }
+    },
+    "SW1": {
+     "type": "generic",
+     "port_directions": {
+      "1": "input",
+      "2": "input"
+     },
+     "connections": {
+      "1": [
+       14
+      ],
+      "2": [
+       13
+      ]
+     },
+     "attributes": {
+      "ref": "SW1 LOUD",
+      "value": "LOUD"
+     }
+    },
+    "Rg": {
+     "type": "r_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       13
+      ],
+      "B": [
+       15
+      ]
+     },
+     "attributes": {
+      "ref": "Rg",
+      "value": "8.2k\u03a9"
+     }
+    },
+    "Rf": {
+     "type": "r_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       15
+      ],
+      "B": [
+       16
+      ]
+     },
+     "attributes": {
+      "ref": "Rf",
+      "value": "16k\u03a9"
+     }
+    },
+    "U2a": {
+     "type": "op",
+     "port_directions": {
+      "+": "input",
+      "-": "input",
+      "OUT": "output"
+     },
+     "connections": {
+      "+": [
+       17
+      ],
+      "-": [
+       15
+      ],
+      "OUT": [
+       16
+      ]
+     },
+     "attributes": {
+      "ref": "U2a NE5532",
+      "value": "NE5532"
+     }
+    },
+    "R_bias3": {
+     "type": "r_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       17
+      ],
+      "B": [
+       3
+      ]
+     },
+     "attributes": {
+      "ref": "R_bias3",
+      "value": "5.6k\u03a9"
+     }
+    },
+    "R_out": {
+     "type": "r_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       16
+      ],
+      "B": [
+       18
+      ]
+     },
+     "attributes": {
+      "ref": "R_out",
+      "value": "100\u03a9"
+     }
+    },
+    "C_out": {
+     "type": "c_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       18
+      ],
+      "B": [
+       19
+      ]
+     },
+     "attributes": {
+      "ref": "C_out",
+      "value": "4.7\u00b5F"
+     }
+    },
+    "Rs_b1": {
+     "type": "r_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       4
+      ],
+      "B": [
+       8
+      ]
+     },
+     "attributes": {
+      "ref": "Rs_b1",
+      "value": "6.8k\u03a9"
+     }
+    },
+    "Rs_b2": {
+     "type": "r_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       9
+      ],
+      "B": [
+       6
+      ]
+     },
+     "attributes": {
+      "ref": "Rs_b2",
+      "value": "6.8k\u03a9"
+     }
+    },
+    "Cb": {
+     "type": "c_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       8
+      ],
+      "B": [
+       9
+      ]
+     },
+     "attributes": {
+      "ref": "Cb",
+      "value": "82nF"
+     }
+    },
+    "Ct1": {
+     "type": "c_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       4
+      ],
+      "B": [
+       20
+      ]
+     },
+     "attributes": {
+      "ref": "Ct1",
+      "value": "4.7nF"
+     }
+    },
+    "Rs_t1": {
+     "type": "r_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       20
+      ],
+      "B": [
+       10
+      ]
+     },
+     "attributes": {
+      "ref": "Rs_t1",
+      "value": "6.8k\u03a9"
+     }
+    },
+    "Rs_t2": {
+     "type": "r_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       11
+      ],
+      "B": [
+       21
+      ]
+     },
+     "attributes": {
+      "ref": "Rs_t2",
+      "value": "6.8k\u03a9"
+     }
+    },
+    "Ct2": {
+     "type": "c_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       21
+      ],
+      "B": [
+       6
+      ]
+     },
+     "attributes": {
+      "ref": "Ct2",
+      "value": "4.7nF"
+     }
+    },
+    "C_LB": {
+     "type": "c_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       6
+      ],
+      "B": [
+       22
+      ]
+     },
+     "attributes": {
+      "ref": "C_LB",
+      "value": "220nF"
+     }
+    },
+    "R_LB": {
+     "type": "r_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       22
+      ],
+      "B": [
+       14
+      ]
+     },
+     "attributes": {
+      "ref": "R_LB",
+      "value": "68k\u03a9"
+     }
+    },
+    "C_LT": {
+     "type": "c_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       6
+      ],
+      "B": [
+       23
+      ]
+     },
+     "attributes": {
+      "ref": "C_LT",
+      "value": "150pF"
+     }
+    },
+    "R_LT": {
+     "type": "r_v",
+     "port_directions": {
+      "A": "input",
+      "B": "output"
+     },
+     "connections": {
+      "A": [
+       23
+      ],
+      "B": [
+       14
+      ]
+     },
+     "attributes": {
+      "ref": "R_LT",
+      "value": "120k\u03a9"
+     }
+    },
+    "GNDSYM": {
+     "type": "gnd",
+     "port_directions": {
+      "A": "input"
+     },
+     "connections": {
+      "A": [
+       3
+      ]
+     },
+     "attributes": {
+      "ref": "GND"
+     }
+    }
+   }
+  }
+ }
+}
