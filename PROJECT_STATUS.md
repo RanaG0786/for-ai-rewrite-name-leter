@@ -94,3 +94,18 @@ ISSUE_LEDGER electrical items / right-channel sheet / more tool tests
 - **Design notes:** pots = two `var_res` + wiper `pin_dot` (app has no 3-pin pot);
   LA4440 IC = rect annotation + 4 pin ports; transformer CT taps = gnd symbol on tap
   line; V-SHUNT unity buffer U1a has IN−/OUT on one net (fb is a plain wire) per netlist.
+
+### Addendum — component library grown50 → 58 (same date)
+
+- Added to `tools/circuit-draw/components.js`: **LED, Zener, Battery, Pot (3-pin wiper),
+  SPDT switch, Speaker, Fuse, Crystal** — new art in the app's own style (zener/LED flag
+  geometry matched to schemdraw's `Zener`/`LED` ground truth), pins on the 20px grid,
+  labelSpec entries, normalize-compatible defaultParams.
+- `netlist.js`: explicit SPICE + Spectre cases (led/zener → `D… model`, battery → `V… dc`,
+  pot → `X… pot` with A/W/B order, spdt/spk/fuse/xtal → subckt calls like the switches).
+- Gates: `npm test` **36/36 PASS** before and after; end-to-end smoke doc (10 devices
+  through normalize → netlist → SPICE) emits correct lines (`V1 net1 0 dc 9V`,
+  `XR2 net1 net6 net5 pot`, `D2 … zener`, …); component export now **58 symbols**;
+  comparison image rebuilt (68 tiles = 58 app + 10 old-chat) with per-tile ink check
+  (0 empty tiles) and 161 text elements.
+- Insert dialog picks new components up automatically (`ComponentLib.all()`).
