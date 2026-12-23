@@ -70,3 +70,29 @@ rendering, plus `skip_system_fonts=True, font_dirs=[mpl-data/fonts/ttf]`.
 Also: `matplotlib.font_manager.findSystemFonts()` no longer surfaces mpl-data
 fonts in this venv (returns [] with that filter) — build the path from
 `Path(fm.__file__).parent/"mpl-data"/"fonts"/"ttf"` directly.
+
+## 2026-12-23 — Circuit Draw used as a builder (V-SHUNT + LA4440 projects)
+
+**Task:** draw both circuits with Circuit Draw itself (the tool tested in REPORT_07),
+loaded in the live preview editor, netlist-verified.
+
+- **Headless API** (`tools/circuit-draw/server/runtime.js`): `normalize/load/netlist/save/
+  device/pin/create/renderSVG` — build a document in Node, `netlist(p)` gives
+  `buildNetGraph()/getPinNets()/checkReport()/generateSPICE()`, `renderSVG(p)` emits the
+  exact editor SVG (auto junction dots, white bg). `server/mcp-server.js` shows the higher
+  level: `check_project` = checkReport + instanceTable, `export_project` svg/spice/spectre.
+- **`?project=token` load path:** `index.html?project=X` → `fetch("project.json?token=X")`
+  → deserialize. The vendored `serve.py` is a plain static server (same file for every
+  token), so `projects_server.py` maps `/project.json?token=` → `projects/<token>.json`.
+- **Net-name semantics (from netlist.js):** ports (pin/gnd/vdd devices) name their cluster
+  from `params.net`; gnd symbols land on `"0"`; unnamed clusters get `netN`; two clusters
+  with the same name are one net for export. Consequence: a `pin` labeled `GND` splits from
+  gnd-symbol `"0"` clusters — tap pins must use `net:"0"`, or just use a gnd symbol.
+  Verification therefore compares **partitions** (name-agnostic), not net names.
+- **Symbol workarounds (no schematic-only parts):** potentiometer → two `var_res` halves
+  + a `pin_dot` wiper tap on the link wire; speaker → circle+rect annotations + 2 pins;
+  transformer CT → gnd symbol on the tap line; IC → rect annotation + pin ports.
+- **QA pipeline:** `projects/build_projects.js` asserts every pin's net against the
+  authoritative example netlists (23↔23 V-SHUNT, 19↔19 LA4440) before saving; a
+  text-box overlap detector (anchor/width estimate over all `<text>`) gates labels
+  (0 collisions on both); resvg render with DejaVu substitution + white-canvas checks.

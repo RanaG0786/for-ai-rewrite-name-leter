@@ -64,3 +64,33 @@ Verdicts + quirks: `tool_tests/REPORT_*.md`, matrix in `RESEARCH_LOG.md`.
 Await user: accept rev_ultimate as the final layout, or tune further; then
 ISSUE_LEDGER electrical items / right-channel sheet / more tool tests
 (SKiDL, tscircuit, atopile still untested).
+
+## Task 2026-12-23-2 — V-SHUNT + LA4440 drawn *in* Circuit Draw (tools/circuit-draw)
+
+- **What:** both circuits built as Circuit Draw project documents through the app's own
+  headless `server/runtime.js` API, live in the preview editor via
+  `index.html?project=vshunt` / `?project=la4440` (token loader = new
+  `projects_server.py`, replaces plain serve.py for this preview).
+- **Files (embedded repo `tools/circuit-draw`):** `projects/build_projects.js` (builder +
+  netlist gate), `projects/{vshunt,la4440}.{json,svg,png,spice}`, `projects_server.py`,
+  `vshunt.html` gained a "Made in Circuit Draw" section with both PNGs + editor links.
+- **Gates (all executed, output captured):**
+  - Netlist partition verify vs authoritative example netlists: V-SHUNT **23↔23 PASS**,
+    LA4440 **19↔19 PASS** (name-agnostic cluster match over `getPinNets`).
+  - `checkReport()`: V-SHUNT all pins connected + 1 honest warning "No VDD port found"
+    (no ±15V in the sheet — ISSUE #6 stands); LA4440 all pins connected + 2 style
+    warnings (gnd symbol intentionally sits on the IC box / CT tap line, no wire).
+  - Label-box collision detector over all rendered `<text>`: **0 overlaps**
+    (V-SHUNT 38 labels, LA4440 32 labels).
+  - resvg render → PNG: white corners (255,255,255) on both, DejaVu font substitution
+    (both font-family spellings in the SVG), 2200px wide.
+  - HTTP: `project.json?token=vshunt|la4440` → correct JSON; bogus token → 404;
+    PNG/SVG/landing → 200 (live preview `schematic-preview-3e27444b`).
+- **Honest caveats:** chat image channel served stale/wrong frames during QA (verified
+  by sha256 that files on disk are correct — crop hashes match their source PNGs);
+  geometry QA is therefore programmatic (netlist + text-box + pixel-corner checks) plus
+  the earlier full-view inspection of the first render (topology correct, label pileups
+  found and fixed from that view).
+- **Design notes:** pots = two `var_res` + wiper `pin_dot` (app has no 3-pin pot);
+  LA4440 IC = rect annotation + 4 pin ports; transformer CT taps = gnd symbol on tap
+  line; V-SHUNT unity buffer U1a has IN−/OUT on one net (fb is a plain wire) per netlist.
