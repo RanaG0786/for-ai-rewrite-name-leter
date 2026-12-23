@@ -10,20 +10,30 @@
 - Sandbox network allowlist: github.com, codeload, api.github.com, registry.npmjs.org, pypi.org, files.pythonhosted.org only.
   → Plain-HTML web apps (CircuitMaker.ai, ChatDiagram, etc.) CANNOT be run here; they are marked **[WEB-APP: not runnable in sandbox]**, not falsely "tested".
 
-## Test matrix
+## Test matrix (final — all runs 2026-12-23 in this repo)
 
 | # | Tool | Repo/URL | Type | Status | Verdict |
 |---|------|----------|------|--------|---------|
-| 1 | circuitmark | github.com/kosys0224-spec/circuitmark | Python CLI, Mermaid-style .ckt → SVG | TESTED | see details below |
-| 2 | circuitgen | github.com/ghostfix-pm/circuitgen | Python, JSON netlist → SVG + ERC | TESTED | see details below |
-| 3 | netlistsvg | github.com/nturley/netlistsvg | Node, Yosys JSON → SVG | TESTED | see details below |
-| 4 | doee-hc/schematic | github.com/doee-hc/schematic | JSON → SVG/.drawio (ELK layout) | TESTED | see details below |
-| 5 | netlist_viewer | github.com/MatthewFreestone/netlist_viewer | SPICE netlist → Qt viewer | TESTED (headless limits) | see details below |
-| 6 | wavedrompy | pypi.org/project/wavedrom | JSON timing diagrams → SVG | TESTED | see details below |
-| 7 | circuit-draw | github.com/Lway-ai/circuit-draw | Browser schematic editor + SPICE export | TESTED (served) | see details below |
-| 8 | schemdraw | pypi.org/project/schemdraw | Python drawing DSL → SVG | TESTED | see details below |
-| 9 | CircuitMaker.ai / ChatDiagram / ChatFlowchart / TikzMaker | plain-English web apps | WEB-APP | **[WEB-APP: not runnable in sandbox]** — network allowlist blocks them |
-| 10 | Falstad CircuitJS | browser simulator | WEB-APP | **[WEB-APP: not runnable in sandbox]** |
-| 11 | tscircuit / SKiDL / atopile | React/Python EDA frameworks | heavyweight; SKiDL needs KiCad for full flow | see per-tool notes |
+| 1 | circuitmark | github.com/kosys0224-spec/circuitmark | Python CLI, Mermaid-style .ckt → SVG | **TESTED** | **PASS** — clean SVG, real ERC (`check -W` caught 2 dangling ends in my draft). No transformer/MOSFET. Report: `REPORT_01` |
+| 2 | circuitgen | github.com/ghostfix-pm/circuitgen | Python, JSON netlist → SVG + ERC | **TESTED** | **PASS** — real ERC (parallel sources, bypassed R); my geometric verifier 9/9 on 3 circuits. AI plain-English path needs API key (none in sandbox). Report: `REPORT_02` |
+| 3 | netlistsvg | github.com/nturley/netlistsvg | Node, Yosys JSON → SVG (ELK) | **TESTED** | **PASS** — 9/9 geometric checks on 3 circuits; analog skin has transformer+opamp; silent generic fallback without `--skin`; npm dev-install peer-dep broken (use published pkg). Report: `REPORT_03` |
+| 4 | doee-hc/schematic | github.com/doee-hc/schematic | JSON → SVG/.drawio | **404 — NOT AVAILABLE** | repo does not exist publicly (API+git both 404); earlier research claim unverifiable. Report: `REPORT_04` |
+| 5 | netlist_viewer | github.com/MatthewFreestone/netlist_viewer | SPICE → Qt viewer | **BLOCKED** | repo exists; needs Python ≥3.12 (3.11 syntax error), no way to get 3.12 here (standalone builds on blocked host, no build deps). UNTESTED — environment, not defect. Report: `REPORT_04` |
+| 6 | **NetlistDraw** (bonus find) | github.com/flxkrlv/NetlistDraw | SPICE/CDL/Spectre → semantic layout → SVG | **TESTED** | **PASS — best SPICE→schematic**: 167/167 own tests; diff-pair render textbook. ELK occasionally degrades (logged). Report: `REPORT_05` |
+| 7 | WaveDrom | github.com/wavedrom/wavedrom (npm) | WaveJSON timing diagrams/bitfields → SVG | **TESTED** | **PASS (npm CLI)** / **FAIL (PyPI python port = broken)**. Quirks: array shorthand drops waves; CLI viewBox wrong; headless needs pt→px font fix. Report: `REPORT_06` |
+| 8 | circuit-draw (Schematic Canvas) | github.com/Lway-ai/circuit-draw | Zero-dep browser editor + SPICE/Spectre export | **TESTED (live)** | **PASS** — 36/36 connectivity tests; **LIVE PREVIEW running on port 8642**. Editor, not text→diagram. Report: `REPORT_07` |
+| 9 | CircuitMaker.ai / ChatDiagram / ChatFlowchart / TikzMaker | plain-English web apps | WEB-APP | **not runnable in sandbox** | network allowlist = github/npm/pypi only; honest: UNTESTED, not "failed" |
+| 10 | Falstad CircuitJS | browser simulator | WEB-APP | **not runnable in sandbox** | same network restriction |
+| 11 | tscircuit / SKiDL / atopile | EDA frameworks | heavyweight | **not yet tested** | SKiDL needs KiCad for full flow; next candidates if wanted |
+
+## Standing headless-render lessons (cost real debugging time)
+
+1. **resvg text traps:** default serif = "Liberation Serif" (absent → text silently dropped);
+   CSS `font-size: Npt` → **ALL text dropped** (use px); generic lists like
+   `ui-sans-serif, system-ui` don't match — pass explicit `serif_family/sans_serif_family/
+   monospace_family` + `font_dirs`. Always composite RGBA over white before pixel counting.
+2. **Chat image previews can show stale/blank frames** — verify content with pixel stats +
+   crops (fresh filename) before believing a blank render.
+3. **Wavedrom CLI output needs viewBox fix**; PyPI `wavedrom` is a broken legacy port.
 
 ---

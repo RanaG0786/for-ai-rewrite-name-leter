@@ -1,0 +1,6 @@
+{ "signal": [
+  {"name": "clk", "wave": "0101010101"},
+  {"name": "data", "wave": "x3.3.3.x", "data": ["A", "D", "B"]},
+  {"name": "sel", "wave": "00111100"},
+  {"name": "rd",  "wave": "00011000"}
+]}

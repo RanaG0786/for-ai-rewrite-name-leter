@@ -1,0 +1,5 @@
+{ "reg": [
+  {"bits": 8, "name": "OPCODE", "attr": "0x3F"},
+  {"bits": 4, "name": "FLAGS"},
+  {"bits": 4, "name": "LEN"}
+]}
