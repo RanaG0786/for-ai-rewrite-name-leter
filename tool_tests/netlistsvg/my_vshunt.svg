@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:s="https://github.com/nturley/netlistsvg" width="348" height="294">
+  <style>svg {
+    stroke: #000;
+    fill: none;
+  }
+  text {
+    fill: #000;
+    stroke: none;
+    font-size: 10px;
+    font-weight: bold;
+    font-family: "Courier New", monospace;
+  }
+  .nodelabel {
+    text-anchor: middle;
+  }
+  .inputPortLabel {
+    text-anchor: end;
+  }
+  .splitjoinBody {
+    fill: #000;
+  }
+  .symbol {
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    stroke-width: 2;
+  }
+  .detail {
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    fill: #000;
+  }</style>
+  <g s:type="voltage_source" s:width="32" s:height="52" transform="translate(97,70)" id="cell_vin">
+    <s:alias val="v"/>
+    <text x="35" y="20" s:attribute="ref" class="cell_vin">vin</text>
+    <text x="35" y="35" s:attribute="value" class="cell_vin"></text>
+    <circle cx="16" cy="26" r="16" class="symbol cell_vin"/>
+    <path d="M16,10 V42" class="detail cell_vin"/>
+    <path d="M16,0 V10 M16,42 V52" class="connect cell_vin"/>
+    <g s:x="16" s:y="0" s:pid="+" s:position="top"/>
+    <g s:x="16" s:y="52" s:pid="-" s:position="bottom"/>
+  </g>
+  <g s:type="resistor_v" s:width="10" s:height="50" transform="translate(12,82)" id="cell_rin">
+    <s:alias val="r_v"/>
+    <text x="15" y="15" s:attribute="ref" class="cell_rin">rin</text>
+    <text x="15" y="30" s:attribute="value" class="cell_rin"></text>
+    <path d="M0,10 V40 H10 V10 Z" class="symbol cell_rin"/>
+    <path d="M5,0 V10 M5,40 V50" class="connect cell_rin"/>
+    <g s:x="5" s:y="0" s:pid="A" s:position="top"/>
+    <g s:x="5" s:y="50" s:pid="B" s:position="bottom"/>
+  </g>
+  <g s:type="resistor_v" s:width="10" s:height="50" transform="translate(50,72)" id="cell_rg">
+    <s:alias val="r_v"/>
+    <text x="15" y="15" s:attribute="ref" class="cell_rg">rg</text>
+    <text x="15" y="30" s:attribute="value" class="cell_rg"></text>
+    <path d="M0,10 V40 H10 V10 Z" class="symbol cell_rg"/>
+    <path d="M5,0 V10 M5,40 V50" class="connect cell_rg"/>
+    <g s:x="5" s:y="0" s:pid="A" s:position="top"/>
+    <g s:x="5" s:y="50" s:pid="B" s:position="bottom"/>
+  </g>
+  <g s:type="opamp" s:width="60" s:height="40" transform="translate(191,142)" id="cell_u1">
+    <s:alias val="op"/>
+    <text x="40" y="35" s:attribute="ref" class="cell_u1">u1</text>
+    <path d="M10,0 V40 L50,20 Z" class="symbol cell_u1"/>
+    <path d="M0,10 H10 M0,30 H10 M50,20 H60 M30,0 V10 M30,40 V30" class="connect cell_u1"/>
+    <path d="m15,10 5,0 m-2.5,-2.5 0,5" class="detail cell_u1"/>
+    <path d="m15,30 5,0" class="detail cell_u1"/>
+    <g s:x="0" s:y="10" s:pid="+" s:position="left"/>
+    <g s:x="0" s:y="30" s:pid="-" s:position="left"/>
+    <g s:x="60" s:y="20" s:pid="OUT" s:position="right"/>
+    <g s:x="30" s:y="0" s:pid="VCC" s:position="top"/>
+    <g s:x="30" s:y="40" s:pid="VEE" s:position="bottom"/>
+  </g>
+  <g s:type="resistor_v" s:width="10" s:height="50" transform="translate(164,82)" id="cell_rf">
+    <s:alias val="r_v"/>
+    <text x="15" y="15" s:attribute="ref" class="cell_rf">rf</text>
+    <text x="15" y="30" s:attribute="value" class="cell_rf"></text>
+    <path d="M0,10 V40 H10 V10 Z" class="symbol cell_rf"/>
+    <path d="M5,0 V10 M5,40 V50" class="connect cell_rf"/>
+    <g s:x="5" s:y="0" s:pid="A" s:position="top"/>
+    <g s:x="5" s:y="50" s:pid="B" s:position="bottom"/>
+  </g>
+  <g s:type="capacitor_v" s:width="30" s:height="50" transform="translate(201,212)" id="cell_cf">
+    <s:alias val="c_v"/>
+    <text x="25" y="10" s:attribute="ref" class="cell_cf">cf</text>
+    <text x="25" y="45" s:attribute="value" class="cell_cf"></text>
+    <path d="M0,20 H30 M0,30 H30" class="symbol cell_cf"/>
+    <path d="M15,0 V20 M15,30 V50" class="connect cell_cf"/>
+    <g s:x="15" s:y="0" s:pid="A" s:position="top"/>
+    <g s:x="15" s:y="50" s:pid="B" s:position="bottom"/>
+  </g>
+  <g s:type="resistor_v" s:width="10" s:height="50" transform="translate(266,212)" id="cell_rl">
+    <s:alias val="r_v"/>
+    <text x="15" y="15" s:attribute="ref" class="cell_rl">rl</text>
+    <text x="15" y="30" s:attribute="value" class="cell_rl"></text>
+    <path d="M0,10 V40 H10 V10 Z" class="symbol cell_rl"/>
+    <path d="M5,0 V10 M5,40 V50" class="connect cell_rl"/>
+    <g s:x="5" s:y="0" s:pid="A" s:position="top"/>
+    <g s:x="5" s:y="50" s:pid="B" s:position="bottom"/>
+  </g>
+  <g s:type="gnd" s:width="20" s:height="30" transform="translate(103,197)" id="cell_gnd">
+    <s:alias val="gnd"/>
+    <text x="30" y="20" class="nodelabel cell_gnd" s:attribute="name"></text>
+    <path d="M0,0 H20 M3,5 H17 M7,10 H13 M10,0 V-15" class="cell_gnd"/>
+    <g s:x="10" s:y="-15" s:pid="A" s:position="top"/>
+  </g>
+  <g s:type="vcc" s:width="20" s:height="30" transform="translate(211,107)" id="cell_vcc">
+    <s:alias val="vcc"/>
+    <text x="10" y="-4" class="nodelabel cell_vcc" s:attribute="name"></text>
+    <path d="M0,0 H20 L10,15 Z M10,15 V30" class="cell_vcc"/>
+    <g s:x="10" s:y="30" s:pid="A" s:position="bottom"/>
+  </g>
+  <g s:type="vee" s:width="20" s:height="30" transform="translate(281,82)" id="cell_vee">
+    <s:alias val="vee"/>
+    <text x="10" y="10" class="nodelabel cell_vee" s:attribute="name"></text>
+    <path d="M0,0 H20 L10,-15 Z M10,-15 V-30" class="cell_vee"/>
+    <g s:x="10" s:y="-30" s:pid="A" s:position="top"/>
+  </g>
+  <g s:type="inputExt" s:width="30" s:height="20" transform="translate(97,70)" id="cell_vin">
+    <text x="15" y="-4" class="cell_vin" s:attribute="ref">vin</text>
+    <s:alias val="$_inputExt_"/>
+    <path d="M0,0 V20 H15 L30,10 15,0 Z" class="cell_vin"/>
+    <g s:x="30" s:y="10" s:pid="Y" s:position="right"/>
+  </g>
+  <g s:type="outputExt" s:width="30" s:height="20" transform="translate(306,262)" id="cell_vout">
+    <text x="15" y="-4" class="cell_vout" s:attribute="ref">vout</text>
+    <s:alias val="$_outputExt_"/>
+    <path d="M30,0 V20 H15 L0,10 15,0 Z" class="cell_vout"/>
+    <g s:x="0" s:y="10" s:pid="A" s:position="left"/>
+  </g>
+  <line x1="103" x2="113" y1="32" y2="32" class="net_1"/>
+  <line x1="113" x2="113" y1="32" y2="70" class="net_1"/>
+  <line x1="103" x2="113" y1="32" y2="32" class="net_1"/>
+  <line x1="113" x2="113" y1="32" y2="52" class="net_1"/>
+  <line x1="113" x2="17" y1="52" y2="52" class="net_1"/>
+  <circle cx="113" cy="52" r="2" style="fill:#000" class="net_1"/>
+  <line x1="17" x2="17" y1="52" y2="82" class="net_1"/>
+  <line x1="17" x2="17" y1="132" y2="142" class="net_2"/>
+  <line x1="17" x2="40" y1="142" y2="142" class="net_2"/>
+  <line x1="40" x2="40" y1="142" y2="172" class="net_2"/>
+  <circle cx="40" cy="142" r="2" style="fill:#000" class="net_2"/>
+  <circle cx="40" cy="172" r="2" style="fill:#000" class="net_2"/>
+  <line x1="40" x2="191" y1="172" y2="172" class="net_2"/>
+  <line x1="169" x2="169" y1="132" y2="142" class="net_2"/>
+  <line x1="169" x2="40" y1="142" y2="142" class="net_2"/>
+  <line x1="40" x2="40" y1="142" y2="172" class="net_2"/>
+  <circle cx="40" cy="172" r="2" style="fill:#000" class="net_2"/>
+  <line x1="40" x2="191" y1="172" y2="172" class="net_2"/>
+  <line x1="216" x2="216" y1="262" y2="282" class="net_2"/>
+  <line x1="216" x2="40" y1="282" y2="282" class="net_2"/>
+  <line x1="40" x2="40" y1="282" y2="172" class="net_2"/>
+  <circle cx="40" cy="172" r="2" style="fill:#000" class="net_2"/>
+  <line x1="40" x2="191" y1="172" y2="172" class="net_2"/>
+  <line x1="191" x2="40" y1="172" y2="172" class="net_2"/>
+  <line x1="40" x2="40" y1="172" y2="62" class="net_2"/>
+  <line x1="40" x2="55" y1="62" y2="62" class="net_2"/>
+  <circle cx="40" cy="172" r="2" style="fill:#000" class="net_2"/>
+  <line x1="55" x2="55" y1="62" y2="72" class="net_2"/>
+  <line x1="221" x2="221" y1="137" y2="142" class="net_6"/>
+  <line x1="291" x2="261" y1="32" y2="32" class="net_7"/>
+  <line x1="261" x2="261" y1="32" y2="192" class="net_7"/>
+  <line x1="261" x2="221" y1="192" y2="192" class="net_7"/>
+  <line x1="221" x2="221" y1="192" y2="182" class="net_7"/>
+  <line x1="291" x2="291" y1="32" y2="52" class="net_7"/>
+  <line x1="251" x2="271" y1="162" y2="162" class="net_4"/>
+  <line x1="271" x2="271" y1="162" y2="42" class="net_4"/>
+  <line x1="271" x2="301" y1="42" y2="42" class="net_4"/>
+  <line x1="301" x2="301" y1="42" y2="12" class="net_4"/>
+  <line x1="301" x2="169" y1="12" y2="12" class="net_4"/>
+  <circle cx="271" cy="162" r="2" style="fill:#000" class="net_4"/>
+  <line x1="169" x2="169" y1="12" y2="82" class="net_4"/>
+  <line x1="251" x2="271" y1="162" y2="162" class="net_4"/>
+  <line x1="271" x2="271" y1="162" y2="202" class="net_4"/>
+  <line x1="271" x2="216" y1="202" y2="202" class="net_4"/>
+  <circle cx="271" cy="202" r="2" style="fill:#000" class="net_4"/>
+  <circle cx="271" cy="162" r="2" style="fill:#000" class="net_4"/>
+  <line x1="216" x2="216" y1="202" y2="212" class="net_4"/>
+  <line x1="251" x2="271" y1="162" y2="162" class="net_4"/>
+  <circle cx="271" cy="162" r="2" style="fill:#000" class="net_4"/>
+  <line x1="271" x2="271" y1="162" y2="212" class="net_4"/>
+  <line x1="113" x2="113" y1="122" y2="152" class="net_3"/>
+  <circle cx="113" cy="152" r="2" style="fill:#000" class="net_3"/>
+  <line x1="113" x2="191" y1="152" y2="152" class="net_3"/>
+  <line x1="55" x2="55" y1="122" y2="132" class="net_3"/>
+  <line x1="55" x2="113" y1="132" y2="132" class="net_3"/>
+  <line x1="113" x2="113" y1="132" y2="152" class="net_3"/>
+  <circle cx="113" cy="132" r="2" style="fill:#000" class="net_3"/>
+  <circle cx="113" cy="152" r="2" style="fill:#000" class="net_3"/>
+  <line x1="113" x2="191" y1="152" y2="152" class="net_3"/>
+  <line x1="191" x2="113" y1="152" y2="152" class="net_3"/>
+  <circle cx="113" cy="152" r="2" style="fill:#000" class="net_3"/>
+  <line x1="113" x2="113" y1="152" y2="182" class="net_3"/>
+  <line x1="271" x2="271" y1="262" y2="272" class="net_5"/>
+  <line x1="271" x2="306" y1="272" y2="272" class="net_5"/>
+</svg>
