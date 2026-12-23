@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1206.7 667.2" width="1206.7" height="667.2">
+<title>CircuitGen routed schematic</title>
+<style><![CDATA[
+.symbol{fill:none;stroke:#000000;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mark{fill:#000000;font-family:Arial,sans-serif;font-size:16px;text-anchor:middle}
+.name{fill:#000000;font-family:Arial,sans-serif;font-size:17px;font-weight:700;text-anchor:middle}
+.value{fill:#000000;font-family:Arial,sans-serif;font-size:13px;text-anchor:middle}
+.pin{fill:#000000;font-family:Arial,sans-serif;font-size:10px}
+.wire{fill:none;stroke:#000000;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.junction{fill:#000000}
+.netlabel{fill:#000000;font-family:Arial,sans-serif;font-size:12px;font-weight:700}
+]]></style>
+<path class="wire" data-net="CTRL" d="M 563.90 363.60 L 552.86 363.60 C 549.19 363.60 548.37 352.58 544.70 352.58 C 541.03 352.58 540.21 363.60 536.54 363.60 L 400.70 363.60 L 400.70 435.60"/>
+<path class="wire" data-net="DISCH" d="M 717.50 363.60 L 880.70 363.60 L 880.70 351.60"/>
+<path class="wire" data-net="DISCH" d="M 880.70 555.60 L 880.70 425.47 M 880.70 416.50 L 880.70 363.60"/>
+<path class="wire" data-net="GND" d="M 304.70 435.60 L 304.70 297.07 M 304.70 288.10 L 304.70 243.60"/>
+<path class="wire" data-net="GND" d="M 136.70 399.60 L 304.70 399.60"/>
+<path class="wire" data-net="GND" d="M 640.70 432.00 L 640.70 471.60 L 572.06 471.60 C 568.39 471.60 567.57 460.58 563.90 460.58 C 560.23 460.58 559.41 471.60 555.74 471.60 L 304.70 471.60 L 304.70 435.60"/>
+<path class="wire" data-net="GND" d="M 1156.70 111.60 L 1156.70 432.00 L 888.86 432.00 C 885.19 432.00 884.37 420.98 880.70 420.98 C 877.03 420.98 876.21 432.00 872.54 432.00 L 640.70 432.00"/>
+<path class="wire" data-net="LED_A" d="M 976.70 159.60 L 976.70 111.60 L 1060.70 111.60"/>
+<path class="wire" data-net="OUT" d="M 717.50 339.60 L 717.50 264.67 M 717.50 255.70 L 717.50 159.60 L 880.70 159.60"/>
+<path class="wire" data-net="TIMING" d="M 563.90 315.60 L 563.90 264.67 M 563.90 255.70 L 563.90 243.60 L 400.70 243.60"/>
+<path class="wire" data-net="TIMING" d="M 563.90 387.60 L 544.70 387.60 L 544.70 357.07 M 544.70 348.10 L 544.70 333.07 M 544.70 324.10 L 544.70 315.60 L 563.90 315.60"/>
+<path class="wire" data-net="TIMING" d="M 976.70 555.60 L 976.70 591.60 L 563.90 591.60 L 563.90 465.07 M 563.90 456.10 L 563.90 387.60"/>
+<path class="wire" data-net="VCC" d="M 640.70 271.20 L 709.34 271.20 C 713.01 271.20 713.83 260.18 717.50 260.18 C 721.17 260.18 721.99 271.20 725.66 271.20 L 976.70 271.20 L 976.70 351.60"/>
+<path class="wire" data-net="VCC" d="M 563.90 339.60 L 552.86 339.60 C 549.19 339.60 548.37 328.58 544.70 328.58 C 541.03 328.58 540.21 339.60 536.54 339.60 L 520.70 339.60 L 520.70 271.20 L 555.74 271.20 C 559.41 271.20 560.23 260.18 563.90 260.18 C 567.57 260.18 568.39 271.20 572.06 271.20 L 640.70 271.20"/>
+<path class="wire" data-net="VCC" d="M 136.70 303.60 L 296.54 303.60 C 300.21 303.60 301.03 292.58 304.70 292.58 C 308.37 292.58 309.19 303.60 312.86 303.60 L 520.70 303.60"/>
+<circle class="junction" data-net="DISCH" cx="880.70" cy="363.60" r="4.2"/>
+<circle class="junction" data-net="GND" cx="304.70" cy="399.60" r="4.2"/>
+<circle class="junction" data-net="GND" cx="304.70" cy="435.60" r="4.2"/>
+<circle class="junction" data-net="GND" cx="640.70" cy="432.00" r="4.2"/>
+<circle class="junction" data-net="TIMING" cx="563.90" cy="315.60" r="4.2"/>
+<circle class="junction" data-net="TIMING" cx="563.90" cy="387.60" r="4.2"/>
+<circle class="junction" data-net="VCC" cx="520.70" cy="303.60" r="4.2"/>
+<circle class="junction" data-net="VCC" cx="640.70" cy="271.20" r="4.2"/>
+<style>.ground-mark,.power-mark{fill:none;stroke:#000000;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}</style>
+<g data-component="C1" data-type="capacitor">
+<g transform="translate(352.70 243.60) rotate(0) scale(-1 1)"><line x1="-48" y1="0" x2="-5.28" y2="0" class="symbol"/>
+<line x1="5.28" y1="0" x2="48" y2="0" class="symbol"/>
+<line x1="-5.28" y1="-21.6" x2="-5.28" y2="21.6" class="symbol"/>
+<line x1="5.28" y1="-21.6" x2="5.28" y2="21.6" class="symbol"/></g>
+<text class="name" text-anchor="middle" x="352.70" y="199.00">C1</text>
+<text class="value" text-anchor="middle" x="352.70" y="294.20">1u</text>
+</g>
+<g data-component="C2" data-type="capacitor">
+<g transform="translate(352.70 435.60) rotate(0) scale(-1 1)"><line x1="-48" y1="0" x2="-5.28" y2="0" class="symbol"/>
+<line x1="5.28" y1="0" x2="48" y2="0" class="symbol"/>
+<line x1="-5.28" y1="-21.6" x2="-5.28" y2="21.6" class="symbol"/>
+<line x1="5.28" y1="-21.6" x2="5.28" y2="21.6" class="symbol"/></g>
+<text class="name" text-anchor="middle" x="352.70" y="391.00">C2</text>
+<text class="value" text-anchor="middle" x="352.70" y="486.20">10n</text>
+</g>
+<g data-component="D1" data-type="led">
+<g transform="translate(1108.70 111.60) rotate(0)"><line x1="-48" y1="0" x2="-19.200000000000003" y2="0" class="symbol"/>
+<line x1="12.0" y1="0" x2="48" y2="0" class="symbol"/>
+<path class="symbol" d="M -19.200000000000003 -18.0 L -19.200000000000003 18.0 L 12.0 0 Z"/>
+<line x1="12.0" y1="-19.200000000000003" x2="12.0" y2="19.200000000000003" class="symbol"/>
+<path class="symbol" d="M -7.199999999999999 -24.0 l 12.0 -12.0 m -2.4000000000000004 0 l 2.4000000000000004 0 l 0 2.4000000000000004"/></g>
+<text class="name" text-anchor="middle" x="1108.70" y="67.00">D1</text>
+<text class="value" text-anchor="middle" x="1108.70" y="162.20">red</text>
+</g>
+<g data-component="R1" data-type="resistor">
+<g transform="translate(928.70 351.60) rotate(0) scale(-1 1)"><line x1="-48" y1="0" x2="-26.400000000000002" y2="0" class="symbol"/>
+<line x1="26.400000000000002" y1="0" x2="48" y2="0" class="symbol"/>
+<rect x="-26.400000000000002" y="-8.64" width="52.800000000000004" height="17.28" class="symbol"/></g>
+<text class="name" text-anchor="middle" x="928.70" y="307.00">R1</text>
+<text class="value" text-anchor="middle" x="928.70" y="402.20">10k</text>
+</g>
+<g data-component="R2" data-type="resistor">
+<g transform="translate(928.70 555.60) rotate(0)"><line x1="-48" y1="0" x2="-26.400000000000002" y2="0" class="symbol"/>
+<line x1="26.400000000000002" y1="0" x2="48" y2="0" class="symbol"/>
+<rect x="-26.400000000000002" y="-8.64" width="52.800000000000004" height="17.28" class="symbol"/></g>
+<text class="name" text-anchor="middle" x="928.70" y="511.00">R2</text>
+<text class="value" text-anchor="middle" x="928.70" y="606.20">47k</text>
+</g>
+<g data-component="R3" data-type="resistor">
+<g transform="translate(928.70 159.60) rotate(0)"><line x1="-48" y1="0" x2="-26.400000000000002" y2="0" class="symbol"/>
+<line x1="26.400000000000002" y1="0" x2="48" y2="0" class="symbol"/>
+<rect x="-26.400000000000002" y="-8.64" width="52.800000000000004" height="17.28" class="symbol"/></g>
+<text class="name" text-anchor="middle" x="928.70" y="115.00">R3</text>
+<text class="value" text-anchor="middle" x="928.70" y="210.20">330</text>
+</g>
+<g data-component="U1" data-type="ne555">
+<g transform="translate(640.70 351.60) rotate(0)"><rect x="-52.800000000000004" y="-56.400000000000006" width="105.60000000000001" height="112.80000000000001" rx="4" class="symbol"/>
+<line x1="-76.80000000000001" y1="-36.0" x2="-52.800000000000004" y2="-36.0" class="symbol"/>
+<line x1="-76.80000000000001" y1="-12.0" x2="-52.800000000000004" y2="-12.0" class="symbol"/>
+<line x1="-76.80000000000001" y1="12.0" x2="-52.800000000000004" y2="12.0" class="symbol"/>
+<line x1="-76.80000000000001" y1="36.0" x2="-52.800000000000004" y2="36.0" class="symbol"/>
+<line x1="52.800000000000004" y1="-12.0" x2="76.80000000000001" y2="-12.0" class="symbol"/>
+<line x1="52.800000000000004" y1="12.0" x2="76.80000000000001" y2="12.0" class="symbol"/>
+<line x1="0.0" y1="-80.4" x2="0.0" y2="-56.400000000000006" class="symbol"/>
+<line x1="0.0" y1="56.400000000000006" x2="0.0" y2="80.4" class="symbol"/></g>
+<text class="name" text-anchor="start" x="741.50" y="291.60">U1</text>
+<text class="value" text-anchor="start" x="741.50" y="312.00">NE555</text>
+<text class="pin" text-anchor="start" x="593.90" y="318.60">TRIG (2)</text>
+<text class="pin" text-anchor="start" x="593.90" y="342.60">RESET (4)</text>
+<text class="pin" text-anchor="start" x="593.90" y="366.60">CTRL (5)</text>
+<text class="pin" text-anchor="start" x="593.90" y="390.60">THRES (6)</text>
+<text class="pin" text-anchor="end" x="687.50" y="342.60">OUT (3)</text>
+<text class="pin" text-anchor="end" x="687.50" y="366.60">DISCH (7)</text>
+<text class="pin" text-anchor="middle" x="640.70" y="308.20">VCC (8)</text>
+<text class="pin" text-anchor="middle" x="640.70" y="401.00">GND (1)</text>
+</g>
+<g data-component="Vcc" data-type="dc_source">
+<g transform="translate(136.70 351.60) rotate(0)"><line x1="0" y1="-48" x2="0" y2="-24" class="symbol"/>
+<line x1="0" y1="24" x2="0" y2="48" class="symbol"/>
+<circle cx="0" cy="0" r="24" class="symbol"/>
+<text class="mark" x="0" y="-2.4000000000000004">+</text>
+<text class="mark" x="0" y="15.600000000000001">−</text></g>
+<text class="name" text-anchor="start" x="191.90" y="343.44">Vcc</text>
+<text class="value" text-anchor="start" x="191.90" y="369.36">9V</text>
+</g>
+</svg>

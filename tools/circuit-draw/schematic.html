@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Schematic — NE555 Astable</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background:#f6f7f9; color:#1a1a1a; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.sub { margin: 0 0 16px; color:#555; font-size: 14px; }
+  .card { background:#fff; border:1px solid #e2e5e9; border-radius:10px; padding:16px; max-width:1100px; }
+  .card img, .card object { width:100%; height:auto; display:block; }
+  .checks { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .chip { background:#e8f6ec; border:1px solid #b7e3c3; color:#146c2e; border-radius:999px; padding:4px 12px; font-size:13px; font-weight:600; }
+  .meta { margin-top:14px; font-size:13px; color:#444; line-height:1.6; }
+  code { background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  a { color:#0b57d0; }
+</style>
+</head>
+<body>
+  <h1>Test schematic: NE555 astable multivibrator (LED blinker)</h1>
+  <p class="sub">Generated with <b>circuitgen</b> from a JSON netlist &middot; 2026-12-23 &middot; branch <code>arena/25f1b808-for-ai-rewrite-name-leter</code></p>
+  <div class="card">
+    <img src="test_555_astable.jpg" alt="NE555 astable schematic">
+  </div>
+  <div class="checks">
+    <span class="chip">validate: PASS (0 errors)</span>
+    <span class="chip">ERC: PASS (0 issues)</span>
+    <span class="chip">geometric verify: 3/3 PASS</span>
+    <span class="chip">22/22 pins mapped</span>
+    <span class="chip">7 nets = 7 clusters</span>
+  </div>
+  <div class="meta">
+    <b>Circuit:</b> Vcc 9V → R1 10k (VCC→DISCH) → R2 47k (DISCH→THRES/TRIG), C1 1µF timing,
+    C2 10nF on CTRL, RESET tied to VCC, OUT → R3 330Ω → red LED → GND.<br>
+    <b>Math:</b> f = 1.44/((R1+2·R2)·C1) ≈ <b>13.85 Hz</b> · duty ≈ <b>54.8%</b> (tH 39.5 ms, tL 32.6 ms)<br>
+    <b>Files:</b> <a href="test_555_astable.svg">SVG (vector)</a> ·
+    <a href="test_555_astable.jpg">JPG</a> ·
+    <a href="https://github.com/RanaG0786/for-ai-rewrite-name-leter/tree/arena/25f1b808-for-ai-rewrite-name-leter/tool_tests/circuitgen">source on GitHub</a> ·
+    draw your own in the <a href="index.html">Schematic Canvas editor</a>
+  </div>
+</body>
+</html>
