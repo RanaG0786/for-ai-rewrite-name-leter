@@ -1,0 +1,81 @@
+{
+ "components": [
+  {
+   "id": "Vin",
+   "type": "dc_source",
+   "value": "in"
+  },
+  {
+   "id": "Rin",
+   "type": "resistor",
+   "value": "10k"
+  },
+  {
+   "id": "Rg",
+   "type": "resistor",
+   "value": "8.2k"
+  },
+  {
+   "id": "U1",
+   "type": "opamp",
+   "value": "NE5532"
+  },
+  {
+   "id": "Rf",
+   "type": "resistor",
+   "value": "16k"
+  },
+  {
+   "id": "Cf",
+   "type": "capacitor",
+   "value": "47n"
+  },
+  {
+   "id": "Rl",
+   "type": "resistor",
+   "value": "100k"
+  }
+ ],
+ "nets": [
+  {
+   "name": "IN",
+   "pins": [
+    "Vin.p",
+    "Rin.a"
+   ]
+  },
+  {
+   "name": "SUM",
+   "pins": [
+    "Rin.b",
+    "Rg.a",
+    "U1.IN-",
+    "Rf.b",
+    "Cf.b"
+   ]
+  },
+  {
+   "name": "GND",
+   "pins": [
+    "Vin.n",
+    "Rg.b",
+    "U1.IN+"
+   ]
+  },
+  {
+   "name": "OUT",
+   "pins": [
+    "U1.OUT",
+    "Rf.a",
+    "Cf.a",
+    "Rl.a"
+   ]
+  },
+  {
+   "name": "AGND",
+   "pins": [
+    "Rl.b"
+   ]
+  }
+ ]
+}

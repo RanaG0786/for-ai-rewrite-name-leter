@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1002.7 631.2" width="1002.7" height="631.2">
+<title>CircuitGen routed schematic</title>
+<style><![CDATA[
+.symbol{fill:none;stroke:#000000;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mark{fill:#000000;font-family:Arial,sans-serif;font-size:16px;text-anchor:middle}
+.name{fill:#000000;font-family:Arial,sans-serif;font-size:17px;font-weight:700;text-anchor:middle}
+.value{fill:#000000;font-family:Arial,sans-serif;font-size:13px;text-anchor:middle}
+.pin{fill:#000000;font-family:Arial,sans-serif;font-size:10px}
+.wire{fill:none;stroke:#000000;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.junction{fill:#000000}
+.netlabel{fill:#000000;font-family:Arial,sans-serif;font-size:12px;font-weight:700}
+]]></style>
+<path class="wire" data-net="GND" d="M 136.70 363.60 L 304.70 363.60 L 304.70 195.60"/>
+<path class="wire" data-net="GND" d="M 580.70 339.60 L 580.70 351.60 L 408.86 351.60 C 405.19 351.60 404.37 340.58 400.70 340.58 C 397.03 340.58 396.21 351.60 392.54 351.60 L 304.70 351.60"/>
+<path class="wire" data-net="IN" d="M 136.70 267.60 L 100.70 267.60 L 100.70 387.60 L 304.70 387.60"/>
+<path class="wire" data-net="OUT" d="M 856.70 315.60 L 856.70 237.07 M 856.70 228.10 L 856.70 111.60"/>
+<path class="wire" data-net="OUT" d="M 700.70 315.60 L 856.70 315.60"/>
+<path class="wire" data-net="OUT" d="M 856.70 519.60 L 856.70 315.60"/>
+<path class="wire" data-net="SUM" d="M 952.70 315.60 L 952.70 111.60"/>
+<path class="wire" data-net="SUM" d="M 580.70 291.60 L 580.70 243.60 L 848.54 243.60 C 852.21 243.60 853.03 232.58 856.70 232.58 C 860.37 232.58 861.19 243.60 864.86 243.60 L 952.70 243.60"/>
+<path class="wire" data-net="SUM" d="M 400.70 195.60 L 580.70 195.60 L 580.70 243.60"/>
+<path class="wire" data-net="SUM" d="M 400.70 387.60 L 400.70 345.07 M 400.70 336.10 L 400.70 195.60"/>
+<circle class="junction" data-net="GND" cx="304.70" cy="351.60" r="4.2"/>
+<circle class="junction" data-net="OUT" cx="856.70" cy="315.60" r="4.2"/>
+<circle class="junction" data-net="SUM" cx="400.70" cy="195.60" r="4.2"/>
+<circle class="junction" data-net="SUM" cx="580.70" cy="243.60" r="4.2"/>
+<circle class="junction" data-net="SUM" cx="952.70" cy="243.60" r="4.2"/>
+<style>.ground-mark,.power-mark{fill:none;stroke:#000000;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}</style>
+<g data-component="Cf" data-type="capacitor">
+<g transform="translate(904.70 111.60) rotate(0)"><line x1="-48" y1="0" x2="-5.28" y2="0" class="symbol"/>
+<line x1="5.28" y1="0" x2="48" y2="0" class="symbol"/>
+<line x1="-5.28" y1="-21.6" x2="-5.28" y2="21.6" class="symbol"/>
+<line x1="5.28" y1="-21.6" x2="5.28" y2="21.6" class="symbol"/></g>
+<text class="name" text-anchor="middle" x="904.70" y="67.00">Cf</text>
+<text class="value" text-anchor="middle" x="904.70" y="162.20">47n</text>
+</g>
+<g data-component="Rf" data-type="resistor">
+<g transform="translate(904.70 315.60) rotate(0)"><line x1="-48" y1="0" x2="-26.400000000000002" y2="0" class="symbol"/>
+<line x1="26.400000000000002" y1="0" x2="48" y2="0" class="symbol"/>
+<rect x="-26.400000000000002" y="-8.64" width="52.800000000000004" height="17.28" class="symbol"/></g>
+<text class="name" text-anchor="middle" x="904.70" y="271.00">Rf</text>
+<text class="value" text-anchor="middle" x="904.70" y="366.20">16k</text>
+</g>
+<g data-component="Rg" data-type="resistor">
+<g transform="translate(352.70 195.60) rotate(0) scale(-1 1)"><line x1="-48" y1="0" x2="-26.400000000000002" y2="0" class="symbol"/>
+<line x1="26.400000000000002" y1="0" x2="48" y2="0" class="symbol"/>
+<rect x="-26.400000000000002" y="-8.64" width="52.800000000000004" height="17.28" class="symbol"/></g>
+<text class="name" text-anchor="middle" x="352.70" y="151.00">Rg</text>
+<text class="value" text-anchor="middle" x="352.70" y="246.20">8.2k</text>
+</g>
+<g data-component="Rin" data-type="resistor">
+<g transform="translate(352.70 387.60) rotate(0)"><line x1="-48" y1="0" x2="-26.400000000000002" y2="0" class="symbol"/>
+<line x1="26.400000000000002" y1="0" x2="48" y2="0" class="symbol"/>
+<rect x="-26.400000000000002" y="-8.64" width="52.800000000000004" height="17.28" class="symbol"/></g>
+<text class="name" text-anchor="middle" x="352.70" y="343.00">Rin</text>
+<text class="value" text-anchor="middle" x="352.70" y="438.20">10k</text>
+</g>
+<g data-component="Rl" data-type="resistor">
+<g transform="translate(904.70 519.60) rotate(0)"><line x1="-48" y1="0" x2="-26.400000000000002" y2="0" class="symbol"/>
+<line x1="26.400000000000002" y1="0" x2="48" y2="0" class="symbol"/>
+<rect x="-26.400000000000002" y="-8.64" width="52.800000000000004" height="17.28" class="symbol"/></g>
+<text class="name" text-anchor="middle" x="904.70" y="475.00">Rl</text>
+<text class="value" text-anchor="middle" x="904.70" y="570.20">100k</text>
+</g>
+<g data-component="U1" data-type="opamp">
+<g transform="translate(628.70 315.60) rotate(0)"><path class="symbol" d="M -28.799999999999997 -36.0 L -28.799999999999997 36.0 L 45.599999999999994 0 Z"/>
+<line x1="-48" y1="-24" x2="-28.799999999999997" y2="-24" class="symbol"/>
+<line x1="-48" y1="24" x2="-28.799999999999997" y2="24" class="symbol"/>
+<line x1="45.599999999999994" y1="0" x2="72" y2="0" class="symbol"/>
+<line x1="0" y1="-48" x2="0" y2="-21.84" class="symbol"/>
+<line x1="0" y1="48" x2="0" y2="21.84" class="symbol"/>
+<text class="mark" x="-22.799999999999997" y="-19.68">−</text>
+<text class="mark" x="-22.799999999999997" y="27.119999999999997">+</text></g>
+<text class="name" text-anchor="start" x="712.70" y="273.60">U1</text>
+<text class="value" text-anchor="start" x="712.70" y="294.00">NE5532</text>
+<text class="pin" text-anchor="end" x="569.70" y="335.10">IN+</text>
+<text class="pin" text-anchor="end" x="569.70" y="287.10">IN-</text>
+<text class="pin" text-anchor="start" x="711.70" y="311.10">OUT</text>
+</g>
+<g data-component="Vin" data-type="dc_source">
+<g transform="translate(136.70 315.60) rotate(0)"><line x1="0" y1="-48" x2="0" y2="-24" class="symbol"/>
+<line x1="0" y1="24" x2="0" y2="48" class="symbol"/>
+<circle cx="0" cy="0" r="24" class="symbol"/>
+<text class="mark" x="0" y="-2.4000000000000004">+</text>
+<text class="mark" x="0" y="15.600000000000001">−</text></g>
+<text class="name" text-anchor="start" x="191.90" y="307.44">Vin</text>
+<text class="value" text-anchor="start" x="191.90" y="333.36">in</text>
+</g>
+</svg>
