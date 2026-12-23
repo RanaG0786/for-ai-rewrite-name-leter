@@ -1,0 +1,21 @@
+{
+  "components": [
+    {"id": "Vcc", "type": "dc_source", "value": "9V"},
+    {"id": "R1",  "type": "resistor", "value": "10k"},
+    {"id": "R2",  "type": "resistor", "value": "47k"},
+    {"id": "R3",  "type": "resistor", "value": "330"},
+    {"id": "C1",  "type": "capacitor", "value": "1u"},
+    {"id": "C2",  "type": "capacitor", "value": "10n"},
+    {"id": "D1",  "type": "led", "value": "red"},
+    {"id": "U1",  "type": "ne555", "value": "NE555"}
+  ],
+  "nets": [
+    {"name": "VCC",    "pins": ["Vcc.p", "U1.VCC", "U1.RESET", "R1.a"]},
+    {"name": "DISCH",  "pins": ["U1.DISCH", "R1.b", "R2.a"]},
+    {"name": "TIMING", "pins": ["U1.THRES", "U1.TRIG", "R2.b", "C1.a"]},
+    {"name": "CTRL",   "pins": ["U1.CTRL", "C2.a"]},
+    {"name": "GND",    "pins": ["Vcc.n", "U1.GND", "C1.b", "C2.b", "D1.b"]},
+    {"name": "OUT",    "pins": ["U1.OUT", "R3.a"]},
+    {"name": "LED_A",  "pins": ["R3.b", "D1.a"]}
+  ]
+}
