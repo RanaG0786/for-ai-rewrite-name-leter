@@ -1,0 +1,26 @@
+# My own test: V-SHUNT style preamp input stage (simplified)
+title V-SHUNT style input shunt preamp (simplified test)
+Vin: terminal left
+Rin: resistor 10k right
+node sum
+Rg: resistor 8.2k down
+GND1: ground down
+at sum
+wire right
+U1: opamp right
+wire right
+Vout: terminal right
+# ground the non-inverting input
+at U1.in+
+wire down 2
+GND3: ground down
+# feedback: Rf from output back to summing node
+at U1.out
+wire up 4
+Rf: resistor 16k left label "Rf"
+wire to sum
+# tone cap across feedback
+at U1.out
+wire up 2
+Cf: capacitor 47nF left label "tone"
+wire to sum
