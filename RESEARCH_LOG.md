@@ -37,3 +37,36 @@
 3. **Wavedrom CLI output needs viewBox fix**; PyPI `wavedrom` is a broken legacy port.
 
 ---
+
+## Layout bake-off: old rev_2 vs rev_4 → ULTIMATE (2026-12-23)
+
+User: "old layout is also not perfect see both compare everything take something
+from here then make one." Both renders inspected fresh; verdicts:
+
+| Aspect | OLD rev_2/3 | rev_4 | Taken into ULTIMATE |
+|---|---|---|---|
+| Tone networks | local: bass ABOVE U1b, treble BELOW, short wipers | stranded at y=−4/−8, long trunks | **old** |
+| VR2 wiper | short direct riser | detour around bottom-left quadrant | **old** |
+| Compactness | tight ~3:1 band | tall/loose, wasted space | **old** |
+| Wire-through-body | none | trunkB cut through C_LB/C_LT bodies | **old** (by construction) |
+| Op-amp labels | collisions (R_bias2↔U1b, U2a↔R_bias3) | fixed (labels above triangles) | **rev_4** |
+| Stage captions / NODE labels | none | yes | **rev_4** |
+| Verification | visual only | bijective geometry proof | **rev_4** |
+| QA pipeline | check_png | + content audit + pixel corners | **rev_4** |
+
+Result: `outputs/rev_ultimate/` — old's compact local structure + rev_4's
+verification/labels/captions. New guard: **body-crossing check** (any wire
+intersecting a passive strictly inside its terminal span, not at a terminal,
+fails the build). One-command pipeline: netlist validation → draw → geometry
+verification (66 terminals, 31 wires, 23↔23 bijective, 0 shorts/splits) →
+content audit → body-crossing check → SVG → PNG (corners white, ink 0.031).
+
+## New resvg lesson (cost another debug round)
+Generic `font-family="sans"` in schemdraw SVG output **cannot be resolved by
+resvg even with font_dirs + font_family/sans_serif_family all set** — usvg
+logs `No match for "sans"` and silently drops ALL text. Fix: string-replace
+`font-family="sans"` → `font-family="DejaVu Sans"` in the SVG before
+rendering, plus `skip_system_fonts=True, font_dirs=[mpl-data/fonts/ttf]`.
+Also: `matplotlib.font_manager.findSystemFonts()` no longer surfaces mpl-data
+fonts in this venv (returns [] with that filter) — build the path from
+`Path(fm.__file__).parent/"mpl-data"/"fonts"/"ttf"` directly.

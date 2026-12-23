@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>V-SHUNT schematics — rev_4 fresh redraw + netlistsvg render</title>
+<title>V-SHUNT schematics — rev_ultimate hybrid + rev_4 + netlistsvg</title>
 <style>
   body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background:#f6f7f9; color:#1a1a1a; }
   h1 { font-size: 20px; margin: 0 0 4px; }
@@ -21,7 +21,27 @@
 </head>
 <body>
   <h1>V-SHUNT Ultimate Preamp — LEFT CHANNEL</h1>
-  <p class="sub">Two independent renders of the same 31-component netlist &middot; 2026-12-23</p>
+  <p class="sub">Three renders of the same 31-component netlist &middot; 2026-12-23</p>
+
+  <h2>rev_ultimate — the hybrid: best of old rev_2 + rev_4 (current best)</h2>
+  <div class="card"><img src="ultimate.png" alt="V-SHUNT ultimate hybrid layout"></div>
+  <div class="checks">
+    <span class="chip">netlist validated: 31 comps / 23 nets</span>
+    <span class="chip">geometry proof: 66 terminals, 23 nets &#8596; 23 clusters, 0 shorts / 0 splits</span>
+    <span class="chip">body-crossing check: no wire through any component</span>
+    <span class="chip">content audit: all labels present</span>
+    <span class="chip">PNG corners white, ink 0.031</span>
+    <span class="chip">visual inspection performed (region crops)</span>
+  </div>
+  <div class="meta">
+    From the <b>old rev_2 layout</b>: tone networks local to U1b (bass ABOVE, treble BELOW),
+    short direct wiper risers, compact proportions, loudness RC above-right of NODE_B.
+    From <b>rev_4</b>: collision-free op-amp labels, stage captions, NODE A/B labels,
+    white bg, and the bijective geometry verifier. New: a <b>body-crossing check</b>
+    (rev_4's trunk-through-capacitor bug is impossible here by construction).
+    One-command build: <code>python outputs/rev_ultimate/build_ultimate.py</code>
+    (netlist &rarr; draw &rarr; verify &rarr; audit &rarr; SVG + PNG).
+  </div>
 
   <h2>rev_4 — fresh hand layout (schemdraw, written this session)</h2>
   <div class="card"><img src="my_layout.png" alt="V-SHUNT fresh hand layout"></div>
@@ -56,12 +76,15 @@
 
   <div class="meta" style="margin-top:24px">
     <b>Files:</b>
+    <a href="ultimate.svg">ultimate.svg</a> ·
+    <a href="ultimate.png">ultimate.png</a> ·
     <a href="my_layout.svg">my_layout.svg</a> ·
     <a href="my_layout.png">my_layout.png</a> ·
     <a href="vshunt_full.svg">vshunt_full.svg</a> ·
     <a href="vshunt_full.png">vshunt_full.png</a> ·
     <a href="schematic.html">555 test schematic</a><br>
     <b>GitHub:</b>
+    <a href="https://github.com/RanaG0786/for-ai-rewrite-name-leter/tree/arena/25f1b808-for-ai-rewrite-name-leter/outputs/rev_ultimate">outputs/rev_ultimate</a> ·
     <a href="https://github.com/RanaG0786/for-ai-rewrite-name-leter/tree/arena/25f1b808-for-ai-rewrite-name-leter/outputs/rev_4">outputs/rev_4</a> ·
     <a href="https://github.com/RanaG0786/for-ai-rewrite-name-leter/blob/arena/25f1b808-for-ai-rewrite-name-leter/tool_tests/REPORT_09_netlistsvg_vshunt.md">REPORT_09</a><br>
     <b>Known issues:</b> 8 open items in <code>docs/ISSUE_LEDGER.md</code> carried forward unresolved
