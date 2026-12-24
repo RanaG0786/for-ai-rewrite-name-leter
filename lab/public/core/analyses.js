@@ -3,6 +3,7 @@
 import {node, parseValue, devName, formatValue} from './netlist.js';
 import {db, mag, interp, max, min, avg, groupDelayUs, resample, aWeight, integrateNoise, riaaDb, harmonics} from './measure.js';
 import {supplyRun, relayRun} from '../circuits/power.js';
+import {specSheet} from './specsheet.js';
 
 const A = (a) => Array.from(a);
 const line = (name, x, y, extra = {}) => ({name, x: A(x), y: A(y), ...extra});
@@ -33,6 +34,8 @@ export const ANALYSES = {
       ...[20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000].map((f) => [f, fmt(interp(a.f, a.gain, f)),
         fmt(interp(a.f, a.gain, f) - interp(a.f, a.gain, 1000)), fmt(interp(a.f, a.phase, f), 1)])]}]};
   }},
+
+  specsheet: {title: 'Spec sheet', run: specSheet},
 
   controls: {title: 'Control curves', async run(b) {
     const charts = [];

@@ -95,7 +95,12 @@ export function netlist(circuit, opts = {}) {
       }
       case 'SW': lines.push(`${name} ${n[0]} ${n[1]} ${(sw[p.ref] ?? p.value === 'on') ? 0.01 : 1e9}`); break;
       case 'OPAMP': opamp = true; lines.push(`${name} ${n[0]} ${n[1]} ${n[2]} opamp`); break;
-      case 'V': lines.push(`${name} ${n[0]} ${n[1]} ${sources[p.ref] ?? p.value}`); break;
+      case 'V': {
+        const src = sources[p.ref] ?? p.value;
+        // {expr} turns the source into a formula of time (used for two-tone tests).
+        lines.push(src.expr ? `B${name} ${n[0]} ${n[1]} V=${src.expr}` : `${name} ${n[0]} ${n[1]} ${src}`);
+        break;
+      }
       case 'I': lines.push(`${name} ${n[0]} ${n[1]} ${sources[p.ref] ?? p.value}`); break;
       case 'B': lines.push(`${name} ${n[0]} ${n[1]} ${(sources[p.ref] ?? p.value).replace(/\{(\w[\w+-]*)\}/g, (_, x) => node(x))}`); break;
       case 'E': lines.push(`${name} ${n[0]} ${n[1]} ${n[2]} ${n[3]} ${val()}`); break;

@@ -1,6 +1,6 @@
 // All circuits of the lab. Specs are the project's own JSON files.
 import {vshunt, riaa} from './preamp.js';
-import {booster, poweramp, psu35, psu15, protection} from './power.js';
+import {booster, poweramp, ab50b, psu35, psu15, protection} from './power.js';
 import {REV_C} from './revc.js';
 
 export async function loadCircuits(readJson) {
@@ -13,7 +13,7 @@ export async function loadCircuits(readJson) {
     vshunt(b, {id: 'vshunt_b', name: 'V-SHUNT preamp, Rev B', about: 'Corrected tone, coupling and loudness network.'}),
     vshunt(b, {id: 'vshunt_c', name: 'V-SHUNT preamp, Rev C (lab optimiser)', about: 'Rev B with values found by the lab optimiser. A candidate, not yet in the drawings or manuals.', values: REV_C}),
     riaa,
-    poweramp,
+    poweramp, ab50b,
     booster(la, {id: 'booster_a', name: 'LA4440 booster, Rev A (old)', about: 'Fixed resistor bias. Signal runs assume ideal 1:1 transformers, so audio figures are illustrations only.'}),
     booster(lb, {id: 'booster_b', name: 'LA4440 booster, Rev B', about: 'Vbe multiplier bias. Signal runs assume ideal 1:1 transformers, so audio figures are illustrations only.'}),
     psu35, psu15, protection,

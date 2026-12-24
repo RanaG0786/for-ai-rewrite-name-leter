@@ -1,3 +1,4 @@
+import {capLoad, shortPeak} from '../core/specsheet.js';
 // Power stages, supplies and speaker protection.
 import {partsFromSpec} from '../core/netlist.js';
 import {interp, max, min} from '../core/bench.js';
@@ -6,6 +7,7 @@ const R = (ref, a, b, value) => ({ref, type: 'R', nodes: [a, b], value});
 const C = (ref, a, b, value) => ({ref, type: 'C', nodes: [a, b], value});
 const Q = (ref, c, b, e, value) => ({ref, type: 'Q', nodes: [c, b, e], value});
 const D = (ref, a, k, value) => ({ref, type: 'D', nodes: [a, k], value});
+const L = (ref, a, b, value) => ({ref, type: 'L', nodes: [a, b], value});
 const V = (ref, p, n, value) => ({ref, type: 'V', nodes: [p, n], value});
 
 const idle = async (b, refs) => {
@@ -41,7 +43,7 @@ export const poweramp = {
   supplies: [{ref: 'VCC', label: '+35 V', volts: 35}, {ref: 'VEE', label: '−35 V', volts: -35}],
   input: {source: 'Vin', node: 'src', rms: 0.5}, output: 'out', load: 'Rload', settle: 0.03,
   soa: {refs: ['Q11', 'Q12'], limits: {imax: 15, vmax: 230, pmax: 150}},
-  analyses: ['response', 'waves', 'spectrum', 'level', 'power', 'noise', 'impedance', 'soa', 'dc', 'temperature', 'tolerance', 'sweep'],
+  analyses: ['response', 'specsheet', 'waves', 'spectrum', 'level', 'power', 'noise', 'impedance', 'soa', 'dc', 'temperature', 'tolerance', 'sweep'],
   targets: [
     {id: 'gain', label: 'Gain at 1 kHz', unit: 'dB', min: 26, max: 28, claim: '27', get: (b) => b.gain(1000)},
     {id: 'p50', label: 'Output power at 1 kHz, THD below 1 % (0.9 V in)', unit: 'W', min: 45, claim: '50', get: async (b) => {
@@ -53,8 +55,34 @@ export const poweramp = {
     {id: 'idle', label: 'Idle current per output transistor', unit: 'mA', min: 50, max: 130, claim: '60–120', get: (b) => idle(b, 'Q11')},
     {id: 'bw', label: 'Response at 20 kHz against 1 kHz', unit: 'dB', min: -0.5, max: 0.5, claim: '±0.5', get: async (b) => (await b.gain(20000)) - (await b.gain(1000))},
     {id: 'bass', label: 'Response at 20 Hz against 1 kHz', unit: 'dB', min: -0.5, max: 0.5, claim: '±0.5', get: async (b) => (await b.gain(20)) - (await b.gain(1000))},
+    {id: 'cap', label: 'Square-wave overshoot at the amplifier output, 2.2 µF across the load', unit: '%', max: 45, claim: '<45', get: async (b) => (await capLoad(b, 0.2)).overCapped},
+    {id: 'short', label: 'Peak output transistor current into shorted leads (0.9 V in)', unit: 'A', max: 15, claim: '<15', get: (b) => shortPeak(b, 0.9)},
   ],
   tune: ['Rb1', 'Rb2', 'Rbias', 'Cg', 'Cin'],
+};
+
+// Rev B adds what the service manuals show and Rev A lacked: an output inductor so a capacitive load
+// cannot upset the feedback loop, a voltage-dependent current limiter, and a current limit on the
+// voltage stage so the limiter cannot overload it.
+export const ab50b = {
+  ...poweramp,
+  id: 'ab50_b', name: '50 W class AB amplifier, Rev B (protected)',
+  about: 'Rev A plus an output inductor with damping resistor, a current limiter on both output halves and a current limit on the voltage stage. The limiter protects for a short time only; a fuse or the protection relay must still cut a lasting short. Simulated only.',
+  parts: [
+    ...poweramp.parts.filter((p) => !['Q9', 'Q10', 'Rload', 'Re6'].includes(p.ref)),
+    // smaller emitter resistor, so the 8 mA working current stays well under the 20 mA limit of Q15
+    R('Re6', 'e6', 'vn', '33'),
+    // stoppers give the limiter something to pull against
+    R('Rst1', 'vh', 'b9', '100'), R('Rst2', 'vl', 'b10', '100'),
+    Q('Q9', 'vp', 'b9', 'de1', 'BD139'), Q('Q10', 'vn', 'b10', 'de2', 'BD140'),
+    Q('Q13', 'k13', 's13', 'out', '2N5551'), D('D3', 'b9', 'k13', '1N4148'),
+    R('Rl1', 'o1', 's13', '470'), R('Rl2', 's13', 'out', '750'), R('Rl3', 's13', '0', '10k'),
+    Q('Q14', 'k14', 's14', 'out', '2N5401'), D('D4', 'k14', 'b10', '1N4148'),
+    R('Rl4', 'o2', 's14', '470'), R('Rl5', 's14', 'out', '750'), R('Rl6', 's14', '0', '10k'),
+    Q('Q15', 'c1', 'e6', 'vn', '2N5551'),
+    L('Lout', 'out', 'spk', '1.5u'), R('Rl', 'out', 'spk', '10'), R('Rload', 'spk', '0', '8'),
+  ],
+  output: 'spk', ampOutput: 'out',
 };
 
 /** LA4440 booster DC network from the spec, with assumed ideal transformers for signal runs. */
