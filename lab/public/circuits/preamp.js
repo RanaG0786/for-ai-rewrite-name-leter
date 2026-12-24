@@ -69,6 +69,7 @@ export function vshunt(spec, {id, name, about, values = {}}) {
     analyses: ['response', 'controls', 'waves', 'spectrum', 'level', 'noise', 'impedance', 'dc', 'tolerance', 'sweep'],
     targets: VSHUNT_TARGETS,
     tune: ['R1', 'R2', 'Cb', 'Ct1', 'Ct2', 'Rs_b1', 'Rs_b2', 'Rs_t1', 'Rs_t2'],
+    ties: [['R1', 'R2'], ['Ct1', 'Ct2'], ['Rs_b1', 'Rs_b2'], ['Rs_t1', 'Rs_t2']],
   };
 }
 

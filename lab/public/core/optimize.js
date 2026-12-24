@@ -71,12 +71,19 @@ async function simplex(f, start, {iterations, step = 0.15, onStep}) {
  * Returns stock values and the before/after readings.
  */
 export async function optimize(bench, refs, targets, {iterations = 150, restarts = 2, range = 1, onStep} = {}) {
-  const parts = refs.map((r) => bench.circuit.parts.find((p) => p.ref === r)).filter(Boolean);
+  // Parts listed together in circuit.ties (mirror pairs) move as one variable.
+  const ties = bench.circuit.ties || [];
+  const groups = [];
+  for (const ref of refs) {
+    if (groups.some((g) => g.includes(ref))) continue;
+    groups.push(ties.find((t) => t.includes(ref)) ?? [ref]);
+  }
+  const parts = groups.map((g) => bench.circuit.parts.find((p) => p.ref === g[0])).filter(Boolean);
   const startValues = parts.map((p) => parseValue(bench.state.values[p.ref] ?? p.value));
   const x0 = startValues.map(Math.log10);
   const series = parts.map((p) => (p.type === 'C' ? E12 : E24));
   const clamp = (x) => x.map((v, i) => Math.max(x0[i] - range, Math.min(x0[i] + range, v)));
-  const patch = (vals) => Object.fromEntries(parts.map((p, i) => [p.ref, vals[i]]));
+  const patch = (vals) => Object.fromEntries(groups.flatMap((g, i) => g.map((ref) => [ref, vals[i]])));
   const evaluate = async (vals) => (await score(bench.with({values: patch(vals)}), targets)).cost;
   const f = async (x) => {
     const c = clamp(x);

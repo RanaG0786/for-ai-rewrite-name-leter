@@ -117,8 +117,16 @@ export function drawChart(spec) {
       }
       if (!s.noLine) {
         let d = '', pen = false;
-        const stride = Math.max(1, Math.floor(s.x.length / 2500));
-        for (let k = 0; k < s.x.length; k += stride) {
+        // Long records: keep the lowest and highest sample of each slice, so peaks are not lost.
+        const stride = spec.xy ? 1 : Math.max(1, Math.floor(s.x.length / 1500));
+        const picks = [];
+        for (let a = 0; a < s.x.length; a += stride) {
+          let lo = a, hi = a;
+          for (let k = a + 1; k < Math.min(a + stride, s.x.length); k++) { if (s.y[k] < s.y[lo]) lo = k; if (s.y[k] > s.y[hi]) hi = k; }
+          picks.push(Math.min(lo, hi));
+          if (lo !== hi) picks.push(Math.max(lo, hi));
+        }
+        for (const k of picks) {
           if (!ok(k)) { pen = false; continue; }
           d += `${pen ? 'L' : 'M'}${sx(s.x[k]).toFixed(2)} ${sy(s.y[k]).toFixed(2)}`;
           pen = true;

@@ -264,7 +264,7 @@ export const ANALYSES = {
 
   timing: {title: 'Relay timing', async run(b) {
     const r = await relayRun(b);
-    const step = 5, t = A(r.t).filter((_, i) => i % step === 0), pick = (y) => A(y).filter((_, i) => i % step === 0);
+    const t = A(r.t), pick = A;
     return {charts: [
       chart('Amplifier output and the filtered sense voltage', 'Time (s)', 'V', [line('amplifier output', t, pick(r.amp)), line('sense node', t, pick(r.sense))]),
       chart('Timer capacitor', 'Time (s)', 'V', [line('timer', t, pick(r.timer))]),
