@@ -140,3 +140,10 @@ test('every lesson step names a real circuit, test, part and node', () => {
     }
   }
 });
+
+test('a 5 mV cartridge reaches full power only with the higher phono gain', async () => {
+  const chain = await bench('vshunt_c').with({pos: {VR3: 1}}).gain(1000);
+  const volts = async (values) => 0.005 * 10 ** ((await bench('riaa').with({values}).gain(1000) + chain) / 20);
+  assert.ok(await volts({}) < 0.863);
+  assert.ok(await volts({Rg: 130, Cg: 330e-6}) > 0.863);
+});

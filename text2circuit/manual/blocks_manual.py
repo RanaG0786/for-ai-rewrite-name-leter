@@ -249,6 +249,12 @@ def build_one(key, info):
     common.service(m, info)
     if key == "ab50_b":
         idle_check(m, good)
+    if key == "riaa":
+        m.h1("Optional change: more gain for record players")
+        m.p("With this preamplifier and amplifier a 5 mV cartridge reaches only about 21 W at full volume. Changing Rg "
+            "from 200 Ω to 130 Ω (and Cg to 330 µF) adds 3.7 dB, giving the full 50 W, with RIAA error still within "
+            "0.35 dB and unchanged noise. Simulated only; drawing and parts list show the unit without it. "
+            "See docs/SYSTEM_LEVELS.md.")
     fault_pages(m, r)
     critical_parts(m, key, r)
     final_test(m, r)

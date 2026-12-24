@@ -18,6 +18,10 @@ export const LESSONS = [
   {title: 'Reservoir capacitors and ripple', circuit: 'psu35', steps: [
     {tab: 'supply', text: 'Note the ripple and the inrush current with 10 000 µF, then press "Pin curves".'},
     {tab: 'supply', values: {C1: 0.0022, C2: 0.0022}, text: 'With 2200 µF the ripple is much larger and the lowest rail voltage drops.'}]},
+  {title: 'Is a record player loud enough?', circuit: 'riaa', steps: [
+    {tab: 'response', text: 'Gain is 35.7 dB at 1 kHz. A 5 mV cartridge then gives 0.3 V, and the preamp at full volume about 0.6 V: the amplifier needs 0.9 V for full power. Press "Pin curves".'},
+    {tab: 'response', values: {Rg: 130, Cg: 0.00033}, text: 'Rg 130 Ω and Cg 330 µF: 3.7 dB more gain, enough for full power.'},
+    {tab: 'riaa', values: {Rg: 130, Cg: 0.00033}, text: 'The RIAA curve is still right.'}]},
   {title: 'The RIAA curve', circuit: 'riaa', steps: [
     {tab: 'response', text: 'A record is cut with weak bass and strong treble. This stage does the opposite.'},
     {tab: 'riaa', text: 'The error against the standard curve, after the ideal curve is taken away.'}]},

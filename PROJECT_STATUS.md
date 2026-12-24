@@ -135,3 +135,7 @@ Added for the existing circuits (no new circuit blocks, owner's instruction): pr
 diagram and test points, fault quiz, heat and heatsink, hot and loudspeaker-like load on the safe
 operating area chart, guided lessons. The AB50-B, PH-1, PSU and SP-1 manuals carry the level diagrams and
 heat results. `R_bias3` link confirmed in SPICE (2.9 dB less preamp noise). Simulation only.
+
+Later the same day: sheet grid references, manual pages for safety-critical parts, final test and idle
+check, and a system level check (`docs/SYSTEM_LEVELS.md`): a 5 mV cartridge gets only 21 W; optional PH-1
+`Rg` 130 Ω fixes it. Lab tests: 28 pass. Still open: see `TASKS.md`.

@@ -347,7 +347,7 @@ $('#lessonList').replaceChildren(...LESSONS.map((l) => {
 }));
 
 async function research() {
-  const names = ['LAB_GUIDE.md', 'LAB_RESEARCH.md', 'SERVICE_MANUAL_SURVEY.md', 'APP_TESTS.md', 'AMPLIFIER_RESEARCH.md', 'V-SHUNT_NOISE.md'];
+  const names = ['LAB_GUIDE.md', 'LAB_RESEARCH.md', 'SERVICE_MANUAL_SURVEY.md', 'APP_TESTS.md', 'AMPLIFIER_RESEARCH.md', 'V-SHUNT_NOISE.md', 'SYSTEM_LEVELS.md'];
   const texts = await Promise.all(names.map(async (n) => { const r = await fetch(`/docs/${n}`); return r.ok ? r.text() : ''; }));
   $('#doc').innerHTML = texts.filter(Boolean).map(markdown).join('<hr>') || 'No notes yet.';
   for (const t of $('#doc').querySelectorAll('table')) t.tabIndex = 0;   // keyboard users can scroll wide tables
