@@ -53,7 +53,8 @@ for (const [id, names] of Object.entries(BLOCKS)) {
     analyses.push({name, title: ANALYSES[name].title, ...a});
   }
   const targets = (await checkTargets(b)).map((r) => ({...r, label: c.targets.find((t) => t.id === r.id).label,
-    claim: c.targets.find((t) => t.id === r.id).claim, unit: c.targets.find((t) => t.id === r.id).unit}));
+    claim: c.targets.find((t) => t.id === r.id).claim, unit: c.targets.find((t) => t.id === r.id).unit,
+    min: c.targets.find((t) => t.id === r.id).min, max: c.targets.find((t) => t.id === r.id).max}));
   const healthy = await READ[id](b);
   const table = [];
   for (const f of faultList(c)) {

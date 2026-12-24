@@ -85,3 +85,14 @@ Lessons used or still to use:
 * Amplifier ICs specify muting and protection behaviour. The LA4440 booster work has no mute.
 * Fewer than half of the power-transistor files mention safe operating area, so choose output
   transistors from data sheets that publish the curve.
+
+## A Yamaha service manual, read page by page in part (THR10/THR5, 64 pages)
+
+From `tardate/Datasheets` on GitHub (contents and pages 9, 27–34 and 64 looked at, not every page). It has
+specifications, panel layouts, a wiring diagram, a block diagram with stage gains, disassembly steps,
+pattern drawings, firmware update, a numbered production test with input voltages, parts lists, and circuit
+sheets with a grid (A–L, 1–9) and cross-references between sheets; safety parts carry a warning mark.
+
+Taken from it: a **safety-critical parts** page and a **final test record** in our amplifier, phono, supply
+and protection manuals. Not taken yet: grid references and cross-references on our circuit sheets, wiring
+diagram between boards. Disassembly and board patterns cannot be done: there is no enclosure or board.

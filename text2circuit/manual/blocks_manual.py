@@ -182,6 +182,50 @@ def idle_check(m, good):
         "For the first switch-on use a bench supply with a current limit, or resistors in series with each rail.")
 
 
+def hazard(key, got, good):
+    """Why a single-part fault is dangerous, judged from its simulated readings; None if it is not."""
+    if got is None:
+        return None
+    if key == "ab50_b":
+        if abs(got["Output DC (V)"]) > 1:
+            return f"{got['Output DC (V)']:.0f} V DC on the speaker output"
+        if max(got["Q11 mA"], got["Q12 mA"]) > 200:
+            return f"idle current {max(got['Q11 mA'], got['Q12 mA']):.0f} mA: output transistors overheat"
+    if key == "riaa" and abs(got["Output DC (V)"]) > 1:
+        return f"{got['Output DC (V)']:.0f} V DC at the output"
+    if key == "psu15" and max(abs(got["+15 V out (V)"]), abs(got["−15 V out (V)"])) > 16.5:
+        return "regulated rail too high for the op-amps"
+    if key in ("psu15", "psu35") and got["Ripple (V p-p)"] > 5 * max(good["Ripple (V p-p)"], 0.5):
+        return "very high ripple: diode, capacitor or transformer overstressed"
+    if key == "protect" and got["Relay on after (s)"] != "never" and "no trip" in (got["+DC trip (s)"], got["−DC trip (s)"]):
+        return "relay still closes but no longer trips on DC (hidden failure)"
+    return None
+
+
+def critical_parts(m, key, r):
+    rows = [[f["fault"], why] for f in r["faults"] if (why := hazard(key, f["got"], r["healthy"]))]
+    if not rows:
+        return
+    m.h1("Safety-critical parts")
+    m.p("The failures below damage something or remove a protection. Replace these parts only with the same value, "
+        "type and rating, then repeat the final test. The list comes from simulating single open and short faults "
+        "of the parts shown in the fault tables. Wiring faults, drift and combined faults are not covered, so it is "
+        "not complete.")
+    m.table([["Failure", "Result (SIM)"], *rows], [2, 5])
+
+
+def final_test(m, r):
+    """Pass limits for a finished or repaired unit; the limits are this design's goals."""
+    def limit(t):
+        parts = ([f"≥ {t['min']:g}"] if t.get("min") is not None else []) + ([f"≤ {t['max']:g}"] if t.get("max") is not None else [])
+        return " and ".join(parts) + f" {t['unit']}"
+    m.h1("Final test record")
+    m.p("Fill in after building or repairing. Limits are design goals checked in simulation only. Use a dummy "
+        "load, not a loudspeaker.")
+    m.table([["Test", "Pass limit", "Measured", "Pass?"],
+             *[[t["label"], limit(t), "", ""] for t in r["targets"] if t["id"] not in ("pm", "gm", "short")]], [4, 2, 1.3, 0.8])
+
+
 def build_one(key, info):
     r = REPORT[key]
     spec = json.loads((doc.HERE.parent / "specs" / f"{key}.json").read_text(encoding="utf-8"))
@@ -206,6 +250,8 @@ def build_one(key, info):
     if key == "ab50_b":
         idle_check(m, good)
     fault_pages(m, r)
+    critical_parts(m, key, r)
+    final_test(m, r)
     charts(m, r["analyses"])
     common.back(m, info)
     m.save()
