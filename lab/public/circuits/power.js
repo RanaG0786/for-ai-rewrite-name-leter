@@ -39,7 +39,7 @@ export const poweramp = {
     R('Rz', 'out', 'z', '10'), C('Cz', 'z', '0', '100n'), R('Rload', 'out', '0', '8'),
   ],
   supplies: [{ref: 'VCC', label: '+35 V', volts: 35}, {ref: 'VEE', label: '−35 V', volts: -35}],
-  input: {source: 'Vin', node: 'src', rms: 0.5}, output: 'out', load: 'Rload', settle: 0.3,
+  input: {source: 'Vin', node: 'src', rms: 0.5}, output: 'out', load: 'Rload', settle: 0.03,
   soa: {refs: ['Q11', 'Q12'], limits: {imax: 15, vmax: 230, pmax: 150}},
   analyses: ['response', 'waves', 'spectrum', 'level', 'power', 'noise', 'impedance', 'soa', 'dc', 'temperature', 'tolerance', 'sweep'],
   targets: [
@@ -83,7 +83,7 @@ export function booster(spec, {id, name, about}) {
   return {
     id, name, about, group: 'Power', parts,
     supplies: [{ref: 'VCC', label: '+12 V', volts: 12}],
-    input: {source: 'Vin', node: 'sig', rms: 0.7}, output: 'out', load: 'Rload', settle: 0.2,
+    input: {source: 'Vin', node: 'sig', rms: 0.7}, output: 'out', load: 'Rload', settle: 0.05,
     soa: {refs: ['Q1_PWR', 'Q2_PWR'], limits: {imax: 15, vmax: 230, pmax: 150}},
     analyses: ['waves', 'spectrum', 'level', 'power', 'soa', 'dc', 'temperature', 'response', 'sweep'],
     targets: [

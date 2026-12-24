@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual audio lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Virtual audio lab</h1>
+  <span id="status">Starting the simulator…</span>
+  <nav id="views"><button data-view="bench" class="on">Bench</button><button data-view="compare">Compare revisions</button><button data-view="research">Research notes</button></nav>
+</header>
+<main>
+  <aside>
+    <label>Circuit<select id="circuit"></select></label>
+    <p id="about"></p>
+    <section id="controls"></section>
+    <details id="partsBox"><summary>Parts and faults</summary>
+      <p class="hint">Type a value such as 22k or 68n. Choose a fault to open or short a part.</p>
+      <table id="parts"></table>
+    </details>
+    <div class="row"><button id="reset">Reset bench</button><button id="netlistBtn">Show netlist</button></div>
+  </aside>
+  <section id="bench" class="view">
+    <nav id="tabs"></nav>
+    <div id="toolbar">
+      <button id="pin" title="Keep these curves and draw them behind the next results">Pin curves</button>
+      <button id="unpin">Clear pins</button>
+      <span id="pins"></span>
+      <label id="sweepBox" hidden>Part <select id="sweepRef"></select></label>
+    </div>
+    <div id="output"></div>
+  </section>
+  <section id="compare" class="view" hidden>
+    <p>Runs the same test on every revision of this circuit and draws the curves together.</p>
+    <div class="row"><label>Test <select id="compareTest"></select></label><button id="compareRun">Compare</button></div>
+    <div id="compareOut"></div>
+  </section>
+  <section id="research" class="view" hidden><article id="doc"></article></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

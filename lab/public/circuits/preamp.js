@@ -60,7 +60,7 @@ export function vshunt(spec, {id, name, about, values = {}}) {
   parts.push({ref: 'Rload', type: 'R', nodes: ['L_OUT', '0'], value: 100e3});
   return {
     id, name, about, group: 'Preamp', parts, input: {source: 'Vin', node: 'L_IN', rms: 0.1}, output: 'L_OUT', load: 'Rload',
-    swing: 13, settle: 0.3,
+    swing: 13, settle: 0.02,
     controls: [
       {ref: 'VR1', kind: 'pot', label: 'Bass', def: 0.5}, {ref: 'VR2', kind: 'pot', label: 'Treble', def: 0.5},
       {ref: 'VR3', kind: 'pot', label: 'Volume', def: 0.87}, {ref: 'SW1', kind: 'sw', label: 'Loudness', def: false},
@@ -98,7 +98,7 @@ export const riaa = {
     {ref: 'Ro', type: 'R', nodes: ['o2', 'out'], value: '100'},
     {ref: 'Rload', type: 'R', nodes: ['out', '0'], value: '47k'},
   ],
-  input: {source: 'Vin', node: 'src', rms: 0.005}, output: 'out', load: 'Rload', swing: 13, settle: 0.8,
+  input: {source: 'Vin', node: 'src', rms: 0.005}, output: 'out', load: 'Rload', swing: 13, settle: 0.1,
   analyses: ['response', 'riaa', 'waves', 'spectrum', 'level', 'noise', 'impedance', 'dc', 'tolerance', 'sweep'],
   targets: [
     {id: 'riaa', label: 'Largest error from the RIAA curve, 20 Hz–20 kHz', unit: 'dB', max: 0.5, claim: '±0.5', get: riaaError},

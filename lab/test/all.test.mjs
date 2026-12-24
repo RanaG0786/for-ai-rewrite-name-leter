@@ -1,0 +1,66 @@
+// node --test : every analysis of every circuit must run and give finite curves, plus numbers
+// that were checked against the separate Python code and against hand formulas.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {setup, checkTargets} from './common.mjs';
+import {ANALYSES} from '../public/core/analyses.js';
+import {stock, E24} from '../public/core/optimize.js';
+import {parseValue} from '../public/core/netlist.js';
+import {harmonics} from '../public/core/measure.js';
+
+const {bench, circuits} = await setup();
+const targets = async (id) => Object.fromEntries((await checkTargets(bench(id))).map((r) => [r.id, r]));
+const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} is not ${b} ± ${tol}`);
+
+test('value parsing and stock values', () => {
+  assert.equal(parseValue('4.7kΩ'), 4700);
+  assert.equal(parseValue('B50K BASS'), 50000);
+  near(parseValue('150pF'), 150e-12, 1e-18, 'pF');
+  assert.equal(stock(4650, E24), 4700);
+  assert.equal(stock(9.9, E24), 10);
+});
+
+test('harmonic fit finds 1 % second harmonic', () => {
+  const t = Float64Array.from({length: 4000}, (_, i) => i * 2.5e-6);
+  const y = t.map((x) => Math.sin(2e3 * Math.PI * x) + 0.01 * Math.sin(4e3 * Math.PI * x));
+  near(harmonics(t, y, 1000).thd, 1, 0.01, 'THD');
+});
+
+test('V-SHUNT matches the Python manual figures', async () => {
+  const a = await targets('vshunt_a'), b = await targets('vshunt_b');
+  near(a.bassUp.value, 3.72, 0.03, 'Rev A bass');
+  near(b.bassUp.value, 7.89, 0.03, 'Rev B bass');
+  near(b.trebUp.value, 6.40, 0.03, 'Rev B treble');
+  near(b.l50.value, 7.75, 0.03, 'Rev B loudness');
+  near(b.v15.value, -15.68, 0.05, 'volume law');
+});
+
+test('Rev C meets every claim except the noise figure', async () => {
+  const failed = (await checkTargets(bench('vshunt_c'))).filter((r) => !r.ok).map((r) => r.id);
+  assert.deepEqual(failed, ['snr']);
+});
+
+test('booster bias matches the Python figures', async () => {
+  near((await targets('booster_a')).idle25.value, 85, 2, 'Rev A idle');
+  assert.ok((await targets('booster_a')).drift.value > 90);
+  assert.ok((await targets('booster_b')).drift.value < 0);
+});
+
+test('supply ripple agrees with I / (2 f C)', async () => {
+  const t = await targets('psu35');
+  near(t.ripple.value, 1.5 / (2 * 50 * 0.01), 0.45, 'ripple');
+});
+
+for (const c of circuits) {
+  test(`all analyses run: ${c.id}`, async () => {
+    for (const id of c.analyses) {
+      const t = Date.now();
+      const r = await ANALYSES[id].run(bench(c.id));
+      for (const ch of r.charts) for (const s of ch.series) {
+        assert.ok(s.x.length === s.y.length && s.x.length > 0, `${id}: ${ch.title}: ${s.name} is empty`);
+        assert.ok(s.y.every(Number.isFinite), `${id}: ${ch.title}: ${s.name} has a non-number`);
+      }
+      if (process.env.TIMES) console.log(c.id, id, Date.now() - t, 'ms');
+    }
+  });
+}

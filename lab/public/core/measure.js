@@ -31,7 +31,12 @@ export function resample(t, y, t0, t1, n) {
 export function harmonics(t, y, f0, cycles = 5, h = 10) {
   const t1 = t[t.length - 1], n = 512 * cycles;
   const [, v] = resample(t, y, t1 - cycles / f0, t1, n);
+  // Remove a slow drift (capacitors still settling): compare the means of the first and last cycle.
+  const per = n / cycles;
+  const cycleMean = (k) => v.slice(k * per, (k + 1) * per).reduce((a, b) => a + b, 0) / per;
+  const slope = cycles > 1 ? (cycleMean(cycles - 1) - cycleMean(0)) / ((cycles - 1) * per) : 0;
   const mean = v.reduce((a, b) => a + b, 0) / n;
+  for (let i = 0; i < n; i++) v[i] -= slope * (i - (n - 1) / 2);
   const amp = [];
   for (let k = 1; k <= h; k++) {
     let s = 0, c = 0;

@@ -23,6 +23,11 @@ export class Bench {
     return b;
   }
 
+  /** Front-panel positions used when the user has not moved a control. */
+  defaults(kind) {
+    return Object.fromEntries((this.circuit.controls || []).filter((c) => c.kind === kind).map((c) => [c.ref, c.def]));
+  }
+
   param(name) {
     return this.state.params[name] ?? this.circuit.controls?.find((c) => c.ref === name)?.def;
   }
@@ -31,7 +36,8 @@ export class Bench {
     const c = this.circuit, s = this.state;
     const auto = c.sources ? c.sources(this) : {};
     return netlist(c, {
-      values: s.values, pos: s.pos, sw: s.sw, fault: s.fault, temp: s.temp,
+      values: s.values, fault: s.fault, temp: s.temp,
+      pos: {...this.defaults('pot'), ...s.pos}, sw: {...this.defaults('sw'), ...s.sw},
       sources: {...auto, ...sources}, extra, analysis, save,
     });
   }
@@ -90,15 +96,18 @@ export class Bench {
 
   /** Sine (or square) transient. Returns in/out and supply currents after settling. */
   async tran({rms: vrms = this.param('level') ?? this.circuit.input.rms, freq = this.param('freq') ?? 1000,
-    square = false, cycles = 5, points = 400, settle} = {}) {
+    square = false, cycles = 5, points = 200, settle, save} = {}) {
     const c = this.circuit;
     const amp = vrms * Math.SQRT2, T = 1 / freq;
     const wait = settle ?? Math.max(c.settle ?? 0.02, 4 * T);
     const t0 = Math.ceil(wait / T) * T, t1 = t0 + cycles * T, step = T / points;
+    // The square wave starts at 0 V (ngspice charges capacitors to the t = 0 value, so a wave that starts
+    // high leaves a slow offset) and its first high half-period is cut in two, which keeps it centred.
+    const tr = T / 2000;
     const src = square
-      ? `dc 0 pulse(${-vrms} ${vrms} 0 ${T / 2000} ${T / 2000} ${T / 2 - T / 2000} ${T})`
+      ? `dc 0 pwl(0 0 ${tr} ${vrms} ${T / 4} ${vrms} ${T / 4 + tr} ${-vrms} ${3 * T / 4} ${-vrms} ${3 * T / 4 + tr} ${vrms} ${5 * T / 4} ${vrms}) r=${T / 4}`
       : `dc 0 sin(0 ${amp} ${freq})`;
-    const r = await this.run(`.tran ${step} ${t1} ${t0} ${step}`, {sources: {[c.input.source]: src}, save: c.save});
+    const r = await this.run(`.tran ${step} ${t1} ${t0} ${step}`, {sources: {[c.input.source]: src}, save: save ?? c.save});
     const t = Float64Array.from(r.time, (x) => x - r.time[0]);
     const inNode = node(c.input.node);
     const supplies = Object.fromEntries((c.supplies || []).map((s) => [s.label, {
@@ -116,7 +125,7 @@ export class Bench {
     const load = this.loadOhms();
     const out = {vin: vrms, thd: h.thd, amp: h.amp, vrms: rms(vo), vpk: max(vo.map(Math.abs))};
     out.gain = db(h.amp[0] / Math.SQRT2 / vrms);
-    if (load) {
+    if (load && load < 1000) {
       out.irms = out.vrms / load;
       out.pout = out.vrms ** 2 / load;
     }
