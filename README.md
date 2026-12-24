@@ -24,20 +24,22 @@ See [docs/LAB_GUIDE.md](docs/LAB_GUIDE.md).
 | `text2circuit/` | Circuit description to drawing, checks and service manuals. Current drawing tool. |
 | `docs/` | Research, design notes and calculations |
 | `tool_tests/` | Independent checkers, earlier revisions of netlists, research and survey scripts |
-| `examples/`, `schematic_generator/`, `build_*.py`, `gen_schematic.py`, `schematic_qa.py`, `outputs/` | Earlier drawing generator and its outputs. Kept for history. |
+| `legacy/` | The first drawing generator, its netlists and outputs. Not used by anything current. |
 | `uploads/` | Original files from the owner. Do not edit. |
-| `AGENTS.md`, `INSPECTION.md`, `PROJECT_STATUS.md` | Rules and work log for assistants |
+| `TASKS.md`, `AGENTS.md`, `INSPECTION.md`, `PROJECT_STATUS.md` | Owner's open requests, rules and work log for assistants |
 
 ## Circuits and their state
 
-| Circuit | Latest | State (simulation only) |
-|---|---|---|
-| V-SHUNT preamp | Rev C | Meets every claim that can be calculated except signal-to-noise above 110 dB. Values not yet in the drawings or manuals. |
-| Phono (RIAA) stage | first version | Within 0.33 dB of the curve. No drawing. |
-| 50 W class AB power amplifier | Rev B | Output inductor and current limiter; stable with capacitive loads. No drawing. |
-| LA4440 booster | Rev B | Bias corrected. Audio figures depend on unknown transformers. |
-| ±35 V and ±15 V supplies | first version | No mains side, fuse or soft start. |
-| Speaker delay and DC protection | first version | No drawing. |
+All have a drawing in `text2circuit/sheets/`. Manuals are in `text2circuit/manual/pdf/`.
+
+| Circuit | Latest | Manual | State (simulation only) |
+|---|---|---|---|
+| V-SHUNT preamp | Rev C | covers Rev A and B | Rev C meets every claim that can be calculated except signal-to-noise above 110 dB. |
+| Phono (RIAA) stage | first version | PH-1 | Within 0.33 dB of the curve. |
+| 50 W class AB power amplifier | Rev B | AB50-B | Output inductor and current limiter; stable with capacitive loads. |
+| LA4440 booster | Rev B | LA4440-PP | Bias corrected. Audio figures depend on unknown transformers. |
+| ±35 V and ±15 V supplies | first version | PSU-35, PSU-15 | No soft start. |
+| Speaker delay and DC protection | first version | SP-1 | |
 
 ## Documents
 

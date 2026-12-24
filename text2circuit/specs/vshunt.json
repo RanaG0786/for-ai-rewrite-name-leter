@@ -1,6 +1,6 @@
 {
  "title": "V-SHUNT ULTIMATE PREAMP — LEFT CHANNEL",
- "source": "examples/vshunt_preamp_left_rev_b.py",
+ "source": "netlists/vshunt_preamp_left_rev_b.py",
  "sheet": [244, 80],
  "parts": [
   {"ref": "J_IN", "type": "port", "at": [6, 36], "value": "L_IN"},
@@ -44,7 +44,7 @@
   {"title": "3 · LOUDNESS / VOLUME", "from": 105, "to": 163, "y": 75},
   {"title": "4 · OUTPUT GAIN", "from": 166, "to": 240, "y": 75}
  ],
- "notes": ["Revision B. Netlist: examples/vshunt_preamp_left_rev_b.py. SW1 connects the loudness bass (R_LB, R_LB2, R_LB3, C_LB) and treble (R_LT, C_LT) paths to the volume wiper. Supply pins and decoupling are not drawn."],
+ "notes": ["Revision B. Netlist: netlists/vshunt_preamp_left_rev_b.py. SW1 connects the loudness bass (R_LB, R_LB2, R_LB3, C_LB) and treble (R_LT, C_LT) paths to the volume wiper. Supply pins and decoupling are not drawn."],
  "nets": {
   "L_IN": ["J_IN.1", "C_in.1"],
   "U1A_INP": ["C_in.2", "R_bias1.1", "U1a.in+"],

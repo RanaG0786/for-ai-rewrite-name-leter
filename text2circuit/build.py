@@ -34,7 +34,7 @@ def source_nets(path):
 
 
 def parity(spec):
-    want = source_nets(HERE.parent / spec["source"])
+    want = source_nets(HERE / spec["source"])
     got = {n: set(p) for n, p in spec["nets"].items()}
     return [f"{n}: source {sorted(want.get(n, []))} != spec {sorted(got.get(n, []))}"
             for n in sorted(set(want) | set(got)) if want.get(n) != got.get(n)]

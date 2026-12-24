@@ -47,7 +47,7 @@ Build and maintain a simple, reusable, netlist-driven schematic generator.
 Use it for the existing LA4440 push-pull schematic and V-SHUNT preamp
 (left-channel) schematic, if those files are present.
 
-Current project files in `/home/user/`:
+Files of the first generator (now under `legacy/` in the repository; the current tool is `text2circuit/`):
 
 - `schematic_generator/` (`__init__.py`, `model.py`, `symbols.py`, `validate.py`, `layout.py`, `router.py`, `render.py`, `qa.py`)
 - `examples/la4440_pushpull.py`
