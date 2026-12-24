@@ -272,7 +272,7 @@ def render(spec):
     total_h = y + 52
 
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{total_h}" viewBox="0 0 {W} {total_h}" '
-            f'font-family="DejaVu Sans" fill="{INK}" stroke-linecap="round" stroke-linejoin="round">'
+            f'font-family="DejaVu Sans, Verdana, Arial, sans-serif" fill="{INK}" stroke-linecap="round" stroke-linejoin="round">'
             f'<style>line,polyline,.sym circle,.sym polygon{{stroke:{INK};stroke-width:2}}'
             f'.junction,text{{stroke:none}}</style>'
             f'<rect class="bg" x="0" y="0" width="{W}" height="{total_h}" fill="#fff"/>'

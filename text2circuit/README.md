@@ -52,19 +52,22 @@ in this repo that the nets must match exactly).
 
 ## Drafting rules (how to make it look like a service manual)
 
-The build FAILS on the first three. The rest need your eyes.
+The build FAILS on rules 1-4. The rest need your eyes.
 
 1. **No dogleg (jog):** line pins up so a wire runs straight, not stepping sideways.
 2. **No wire crossing** if moving a part or trunk can avoid it.
 3. **No crowded junction dots** (closer than 7 cells). One four-way junction with a single
    dot is better than two dots squeezed side by side.
-4. **Align** parts that belong together: a divider in one column, a pot wiper directly
+4. **One node, one upright line:** do not draw the same signal as two vertical wires side
+   by side (checked). Parallel branches go on evenly spaced rows with parts in columns.
+5. **Align** parts that belong together: a divider in one column, a pot wiper directly
    over the node it feeds, the signal chain on one row.
-5. **Mirror** symmetric circuits (tone stack, push-pull) about one axis.
-6. Put ground symbols of neighbouring parts at the same height.
+6. **Mirror** symmetric circuits (tone stack, push-pull) about one axis.
+7. Put ground symbols of neighbouring parts at the same height.
 
-A crossing or junction can be electrically necessary in other circuits; these three
-checks are strict on purpose for the current sheets.
+A crossing can be electrically necessary in other circuits; these checks are strict on
+purpose. Many guides also advise against four-way junctions; the current sheets allow one
+where splitting it made the drawing harder to read.
 
 ## Choosing where a trunk wire runs
 
@@ -81,7 +84,7 @@ Pins left out are connected automatically.
 It reads only the finished SVG: text against text, wires, symbols and sheet edge;
 drawing geometry against the sheet edge; wires through symbols; diagonal wires; and
 whether the nets traced from the drawn lines equal the spec's nets. `test_qa.py`
-injects faults to show these checks can fail. `tidy.py` applies drafting rules 1–3.
+injects faults to show these checks can fail. `tidy.py` applies drafting rules 1–4.
 
 **A PASS is not proof the sheet looks right.** Open every tile in `sheets/review/` (2x zoom),
 then the whole sheet. When a person finds a new kind of fault, add a check for it.
