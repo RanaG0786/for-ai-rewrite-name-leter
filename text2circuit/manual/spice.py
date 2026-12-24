@@ -17,7 +17,7 @@ Ib2 inn 0 200n
 Rin a inn 300k
 G1 0 x a inn 1
 R1 x 0 100k
-C1 x 0 1.5915n
+C1 x 0 15.915n
 Dp x hi dclamp
 Dn lo x dclamp
 Vh hi 0 13
