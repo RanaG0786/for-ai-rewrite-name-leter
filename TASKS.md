@@ -1,0 +1,42 @@
+# Owner's open requests
+
+**Rule for every assistant: read this file at the start of every turn and again before ending one.
+Do not end a turn while a doable item below is open. Keep the states true.** A turn can still be cut
+off by the platform or the Stop button; then the next turn continues from this list.
+
+## The requests, in the owner's words
+
+Night of 23–24 December 2026:
+
+> Im gont to sleep now u r goning to do your biggest work half is reseach for test to curcuit improve
+> it and fix your stucture reseach install and trst more app and grab thing from it and download or see
+> at least 1000 servmanual or disfants companies like sony yamaha and more se components see whats
+> missing and make a vertual lab where curcuit test and it can be improved or how it can mett
+> expectations gharp charts all type copare charts and graphs with everything a v w in out and more
+> make lab reasch about this lab also and add it in it and dont end this your research until i
+> interrupt u have u continue until i stop u by stop botton when u think u finished u should reash more
+> think different more meter what u do unyil i stop u have to keep doning some no meter se at other
+> projects or whatever
+
+Later:
+
+> Am going now research for text2 curcuit manual
+
+> Even strectutre thing in text2curcuit and more ... write them in a file that u see in start and at
+> end before u again end u stoped before i stoped u now don't make more mistakes
+
+## State
+
+| # | Request | State | What is still open |
+|---|---|---|---|
+| 1 | Virtual lab: test circuits, improve them, meet expectations | working | keep adding tests |
+| 2 | Charts of V, A, W, in/out, comparisons | working | |
+| 3 | Research about virtual labs, shown inside the lab | working | |
+| 4 | Research circuit testing and improve the circuits | partly | hot safe-operating-area limit; preamp noise target; amplifier overshoot |
+| 5 | Fix the structure (repository and text2circuit) | open | |
+| 6 | text2circuit: drawings of every circuit, matching the simulation | open | |
+| 7 | text2circuit: service manuals, researched and improved | open | safety, specs, pinouts, level diagram, fault flow chart, checks after repair |
+| 8 | Install and test more tools and take useful things from them | partly | only Lcapy used so far |
+| 9 | 1000+ service manuals or datasheets; Sony, Yamaha and others | partly | 6,705 files searched by script, but very few are Sony or Yamaha manuals; read more of them |
+| 10 | Find what components and functions are missing | partly | missing blocks not designed yet: thermal cut-out, mute, soft start, input selector, headphone output |
+| 11 | Keep researching; look at other projects | ongoing | |

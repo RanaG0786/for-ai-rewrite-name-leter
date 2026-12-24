@@ -1,5 +1,7 @@
 # Persistent Project Instructions
 
+**First and last step of every turn: read [TASKS.md](TASKS.md), the owner's open requests.**
+
 This project generates electrical schematics with Schemdraw. These instructions
 must be read at the start of every work session, before editing files.
 
