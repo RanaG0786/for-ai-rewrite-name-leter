@@ -12,7 +12,7 @@ in `examples/` are unchanged. The new netlists are `examples/*_rev_b.py`.
 | Cb | 82 nF | 100 nF |
 | C_couple | 2.2 µF | 10 µF |
 | R_bias3 | 5.6 kΩ | 16 kΩ |
-| R_LB, C_LB | 1.5 kΩ, 10 µF | 2.2 kΩ, 220 nF |
+| R_LB (C_LB stays 220 nF) | 68 kΩ | 2.2 kΩ |
 | R_psu, each rail (not in netlist) | 100 Ω | 10 Ω |
 
 Loudness wiring: VR3 wiper → C_couple.1 and SW1. The other side of SW1 goes to R_LB (then C_LB to ground) and to
@@ -49,3 +49,9 @@ LA4440, the transformers, audio power and distortion are not simulated.
 
 The nodal solver and ngspice agree within 0.004 dB over 12 preamp settings. `docs/V-SHUNT_CALCULATIONS.md`
 describes Rev A.
+
+## Manuals
+
+Both PDFs in `text2circuit/manual/pdf/` have three parts: **OLD** (Rev A), **NEW** (Rev B), each with its own
+schematics, charts and simulated readings, and **COMPARE** at the end. Against the datasheet, the old preamp meets
+12 claims and the new one 10: the new loudness switch lowers the level and stays active at unity volume.
