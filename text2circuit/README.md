@@ -64,6 +64,8 @@ The build FAILS on rules 1-4. The rest need your eyes.
    over the node it feeds, the signal chain on one row.
 6. **Mirror** symmetric circuits (tone stack, push-pull) about one axis.
 7. Put ground symbols of neighbouring parts at the same height.
+8. Do not let one stage's row run straight on into the next stage's part: it reads as one
+   series chain. Start the next stage from the signal output. (Eye check only.)
 
 A crossing can be electrically necessary in other circuits; these checks are strict on
 purpose. Many guides also advise against four-way junctions; the current sheets allow one

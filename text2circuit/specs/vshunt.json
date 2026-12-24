@@ -20,20 +20,20 @@
   {"ref": "VR2", "type": "potentiometer", "at": [74, 66], "value": "B50K TREBLE"},
   {"ref": "Rs_t2", "type": "resistor", "at": [85, 66], "value": "6.8kΩ"},
   {"ref": "Ct2", "type": "capacitor", "at": [96, 66], "value": "4.7nF"},
-  {"ref": "C_LB", "type": "capacitor", "at": [126, 18], "value": "220nF"},
-  {"ref": "R_LB", "type": "resistor", "at": [140, 18], "value": "68kΩ"},
-  {"ref": "C_LT", "type": "capacitor", "at": [126, 32], "value": "150pF"},
-  {"ref": "R_LT", "type": "resistor", "at": [140, 32], "value": "120kΩ"},
-  {"ref": "SW1", "type": "switch", "at": [153, 32], "value": "LOUD"},
-  {"ref": "VR3", "type": "potentiometer", "at": [112, 46], "value": "B50K VOL", "rot": 270, "flip": true},
-  {"ref": "C_couple", "type": "capacitor", "at": [126, 46], "value": "2.2µF"},
-  {"ref": "Rg", "type": "resistor", "at": [171, 46], "value": "8.2kΩ"},
-  {"ref": "Rf", "type": "resistor", "at": [192, 36], "value": "16kΩ"},
-  {"ref": "U2a", "type": "opamp", "at": [192, 48], "value": "NE5532"},
-  {"ref": "R_bias3", "type": "resistor", "at": [183, 58], "value": "5.6kΩ", "rot": 90},
-  {"ref": "R_out", "type": "resistor", "at": [210, 48], "value": "100Ω"},
-  {"ref": "C_out", "type": "capacitor", "at": [224, 48], "value": "4.7µF"},
-  {"ref": "J_OUT", "type": "port", "at": [236, 48], "value": "L_OUT", "rot": 180}
+  {"ref": "C_LB", "type": "capacitor", "at": [126, 28], "value": "220nF"},
+  {"ref": "R_LB", "type": "resistor", "at": [140, 28], "value": "68kΩ"},
+  {"ref": "C_LT", "type": "capacitor", "at": [126, 40], "value": "150pF"},
+  {"ref": "R_LT", "type": "resistor", "at": [140, 40], "value": "120kΩ"},
+  {"ref": "SW1", "type": "switch", "at": [153, 40], "value": "LOUD"},
+  {"ref": "VR3", "type": "potentiometer", "at": [114, 52], "value": "B50K VOL", "rot": 270, "flip": true},
+  {"ref": "C_couple", "type": "capacitor", "at": [126, 52], "value": "2.2µF"},
+  {"ref": "Rg", "type": "resistor", "at": [171, 52], "value": "8.2kΩ"},
+  {"ref": "Rf", "type": "resistor", "at": [192, 42], "value": "16kΩ"},
+  {"ref": "U2a", "type": "opamp", "at": [192, 54], "value": "NE5532"},
+  {"ref": "R_bias3", "type": "resistor", "at": [183, 64], "value": "5.6kΩ", "rot": 90},
+  {"ref": "R_out", "type": "resistor", "at": [210, 54], "value": "100Ω"},
+  {"ref": "C_out", "type": "capacitor", "at": [224, 54], "value": "4.7µF"},
+  {"ref": "J_OUT", "type": "port", "at": [236, 54], "value": "L_OUT", "rot": 180}
  ],
  "flags": {"GND": "ground"},
  "net_labels": {"NODE_A": "NODE_A"},
@@ -72,10 +72,10 @@
   "LT_MID": ["C_LT.2", "R_LT.1"]
  },
  "wires": {
-  "LOUD_NET": [["R_LB.2", [146, 18], [146, 32], "SW1.1"], ["R_LT.2", [146, 32]]],
+  "LOUD_NET": [["R_LB.2", [146, 28], [146, 40], "SW1.1"], ["R_LT.2", [146, 40]]],
   "NODE_A": [["U1a.out", [46, 38], "R1.1"], [[39, 38], [39, 44], [22, 44], [22, 40], "U1a.in-"], [[46, 38], [46, 18], "Rs_b1.1"], [[46, 38], [46, 66], "Ct1.1"]],
   "U1B_INN": [["R1.2", [74, 38], "U1b.in-"], ["VR1.2", [74, 38], "VR2.2"], [[74, 28], "R2.1"]],
-  "NODE_B": [["Rs_b2.2", [102, 18], [102, 66], "Ct2.2"], ["U1b.out", [102, 40]], ["R2.2", [93, 28], [93, 40]], [[102, 18], "C_LB.1"], [[102, 32], "C_LT.1"], [[102, 40], [112, 40], "VR3.3"]],
-  "RG_IN": [["C_couple.2", [160, 46], "Rg.1"], ["SW1.2", [160, 32], [160, 46]]]
+  "NODE_B": [["Rs_b2.2", [102, 18], [102, 66], "Ct2.2"], ["U1b.out", [102, 40]], ["R2.2", [93, 28], [93, 40]], [[102, 28], "C_LB.1"], [[102, 40], "C_LT.1"], [[114, 40], "VR3.3"]],
+  "RG_IN": [["C_couple.2", [160, 52], "Rg.1"], ["SW1.2", [160, 40], [160, 52]]]
  }
 }
