@@ -33,9 +33,9 @@ Later:
 | 2 | Charts of V, A, W, in/out, comparisons | working | |
 | 3 | Research about virtual labs, shown inside the lab | working | |
 | 4 | Research circuit testing and improve the circuits | partly | hot safe-operating-area limit; preamp noise target; amplifier overshoot |
-| 5 | Fix the structure (repository and text2circuit) | open | |
-| 6 | text2circuit: drawings of every circuit, matching the simulation | open | |
-| 7 | text2circuit: service manuals, researched and improved | open | safety, specs, pinouts, level diagram, fault flow chart, checks after repair |
+| 5 | Fix the structure (repository and text2circuit) | partly | text2circuit: drawings now come from the simulated circuits; repository folders not reorganised |
+| 6 | text2circuit: drawings of every circuit, matching the simulation | done for all 11 lab circuits | LA4440 sheets come from their own spec; one long base wire on the amplifier sheets could be neater |
+| 7 | text2circuit: service manuals, researched and improved | partly | two manuals improved (safety, specification, pinouts, flow chart, repair record); no manuals yet for amplifier, phono, supplies, protection |
 | 8 | Install and test more tools and take useful things from them | partly | only Lcapy used so far |
 | 9 | 1000+ service manuals or datasheets; Sony, Yamaha and others | partly | 6,705 files searched by script, but very few are Sony or Yamaha manuals; read more of them |
 | 10 | Find what components and functions are missing | partly | missing blocks not designed yet: thermal cut-out, mute, soft start, input selector, headphone output |

@@ -2,7 +2,7 @@
  "title": "±15 V REGULATED SUPPLY FOR THE PREAMP",
  "sheet": [
   160,
-  84
+  92
  ],
  "parts": [
   {
@@ -80,8 +80,8 @@
    "type": "capacitor_polar",
    "value": "100µF 25V",
    "at": [
-    133,
-    60
+    132,
+    76
    ],
    "rot": 270
   },

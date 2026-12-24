@@ -44,6 +44,7 @@ def _on(p, a, b):
 def check(svg, spec):
     root = ET.fromstring(svg)
     texts, lines, symbols, wires, junctions, pins = [], [], [], [], [], {}
+    names_beside = []                       # 15 px part names (the parts list uses 13 px)
     W, H = float(root.get("width")), float(root.get("height"))
     for el in root:
         tag, cls = el.tag.replace(NS, ""), el.get("class", "").split()
@@ -53,6 +54,8 @@ def check(svg, spec):
             s, size = el.text or "", float(el.get("font-size"))
             texts.append((s, fonts.box(float(el.get("x")), float(el.get("y")),
                                        float(el.get("textLength")), size), None))
+            if size == 15:
+                names_beside.append((s, texts[-1][1]))
         elif "sym" in cls:
             pts, names = [], []
             for c in el:
@@ -76,7 +79,16 @@ def check(svg, spec):
                 wires.append((p[0], p[1]))
 
     bad = {k: [] for k in ("text-text", "text-wire", "text-symbol", "margin",
-                           "wire-through-symbol", "connectivity", "symbol-overlap")}
+                           "wire-through-symbol", "connectivity", "symbol-overlap", "label-nearer-other-part")}
+    boxes = dict(symbols)
+
+    def gap(a, b):
+        return max(b[0] - a[2], a[0] - b[2], 0) ** 2 + max(b[1] - a[3], a[1] - b[3], 0) ** 2
+    for s, b in names_beside:                                  # a part's name belongs beside that part
+        if s in boxes and s in {p["ref"] for p in spec["parts"] if p["type"] != "port"}:
+            nearest = min((gap(b, sb), n) for n, sb in symbols if n != s)
+            if nearest[0] < gap(b, boxes[s]):
+                bad["label-nearer-other-part"].append(f"{s} is nearer to {nearest[1]}")
     bad["symbol-overlap"] = [f"{a} on {b}" for i, (a, sa) in enumerate(symbols)
                              for b, sb in symbols[i + 1:] if _hit(sa, sb, -1.0)]
     for i, (s, b, owner) in enumerate(texts):

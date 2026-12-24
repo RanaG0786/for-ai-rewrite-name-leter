@@ -46,6 +46,8 @@ Symbols and text
 | Parts-list columns touching | Width follows longest value | eye |
 | IC name outside its box | Drawn centred inside | renderer |
 | Ground squeezed between wire and transformer | Move the transformer out | eye |
+| One part drawn on top of another, build still PASS | Move apart | `symbol-overlap` |
+| A part's name closer to another part | Move apart | `label-nearer-other-part` |
 | Supply label beside the bar on one sheet only | Leave room above the bar | eye |
 
 ## How these slipped through

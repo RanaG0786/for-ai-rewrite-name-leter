@@ -13,6 +13,20 @@ Needs Python 3 with `venv`. Output goes to `text2circuit/sheets/*.svg` and `*.pn
 Before and after any drawing change, read `INSPECTION.md` and follow it. The optional spec key
 `leads` (`{"Q1.E": 10}`) lengthens the wire to a ground or supply symbol, in grid cells.
 
+## Drawings of the lab circuits
+
+The lab's circuits are the source of truth. `layouts/<name>.json` gives only positions and labels:
+
+```sh
+(cd lab && node export.mjs)                     # 1. export the simulated parts
+text2circuit/.venv/bin/python text2circuit/from_lab.py   # 2. write specs/ from layouts/
+./text2circuit/run.sh                           # 3. draw and check
+text2circuit/.venv/bin/python text2circuit/autotune.py ab50 5   # optional: tidy positions for 5 minutes
+```
+
+The build fails if a spec is stale (`lab-parity`) and a lab test fails if the export is stale.
+A layout with `"large": true` allows plain wire crossings and unlevel grounds.
+
 ## Prompt to give an AI
 
 > Write a text2circuit JSON spec for: *<describe the circuit>*. Follow
@@ -46,7 +60,9 @@ in this repo that the nets must match exactly).
 | `resistor`, `capacitor`, `capacitor_polar` (1 is +), `switch` | `1`, `2` |
 | `potentiometer` | `1`, `2` (wiper), `3` |
 | `diode`, `led` | `A`, `K` |
-| `npn` | `B`, `C`, `E` |
+| `npn`, `pnp` | `B`, `C`, `E` |
+| `inductor`, `fuse` | `1`, `2` |
+| `zener` | `A`, `K` |
 | `opamp` | `in+`, `in-`, `out` (`in-` is on top unless `flip`) |
 | `transformer` | `p1`, `p2`, `s1`, `s2`, plus `CT` with `"params": {"ct": "pri"}` or `"sec"` |
 | `speaker` | `in1`, `in2` |
@@ -97,7 +113,7 @@ then the whole sheet. When a person finds a new kind of fault, add a check for i
 ## Limits
 
 - You still choose part positions, and sometimes trunk paths. Labels are automatic; placement is not.
-- No PNP, MOSFET, regulator or connector-block symbols yet.
+- No MOSFET, relay-contact or connector-block symbols yet (regulators are drawn as `ic` boxes).
 - Symbols are original drawings in common IEEE style, not certified to IEEE 315 or IEC 60617.
 - It draws the netlist. It does not simulate or judge whether the circuit will work.
 - Crowded layouts can fail to route; the error names the net.
