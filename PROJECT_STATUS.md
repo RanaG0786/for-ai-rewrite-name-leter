@@ -119,3 +119,28 @@ ISSUE_LEDGER electrical items / right-channel sheet / more tool tests
   circuit-json, 4 traced components, pixel-verified render).
 - RESEARCH_LOG round 2: Blockpic, mufasir-fazili SPICE→journal-SVG, toolchain-rejection
   precedents recorded for future rounds.
+
+### Addendum 3 — round-3 label review (same date)
+
+- Fixed the four defects the differential review named on `2b56acd`, all at their
+  source (symbol art / `label_overrides.json`, never by editing generated SVG):
+  LA4440 pin names `VCC`/`OUT2` printed over each other (OUT2 sat 8 art-units above
+  its own lead), `R3 1kΩ`/`R1 10Ω` as a 1 px stack, `Cb 82nF` above the sheet title,
+  `R_bias2`/`R_bias3` hugging their zigzags at ~8 px.
+- New gate `outputs/circuit_draw/qa_labels.py`, wired into `run.sh`: (A) no two
+  texts *inside one symbol instance* may overlap, (B) labels >90 % aligned in x must
+  keep ≥6 px vertical air, (C) no label within 12 px of the sheet title.
+  `tool_tests/test_qa_labels.py` reproduces each original defect and proves the gate
+  fires (4/4) — a gate that cannot fail is not evidence.
+- `build_component_comparison.py`: `nest_svg` computed its font/xlink normalisation
+  and then emitted the raw markup; `cat_order` omitted the `Analog` category, so the
+  LA4440 IC was silently dropped from a chart titled "every symbol in one image"
+  (60 of 61 shown). Both fixed — the chart now shows `Analog (1)` and its PNG builds.
+- `requirements.txt`: `resvg-py>=0.11.0` → `>=0.6.0` (0.11 does not exist on PyPI;
+  the old pin made `run.sh` fail from a fresh clone).
+- Honest limit: `C_LT 150pF` / `R_LT 120kΩ` are still a two-line block (78 % x-aligned,
+  1 px apart) because the pocket between the branch art, `Rf`'s label and the x=1460
+  feedback wire is ~13 px short of holding two 37 px lines plus air. Fixing it needs a
+  device/wire move, not a label move.
+- Gates after the change: collisions 0/0/0/0, label-placement PASS, drafting PASS,
+  netlist verify 23/23 + 19/19, geometry round-trip PASS, `run.sh` ALL GATES PASS.
