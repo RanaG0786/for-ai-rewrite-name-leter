@@ -10,8 +10,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "eecircuit-engine": "^1.9.0",
-    "uplot": "^1.6.32"
+    "eecircuit-engine": "^1.9.0"
   },
   "type": "module"
 }
