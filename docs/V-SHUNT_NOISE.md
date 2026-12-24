@@ -14,4 +14,8 @@ noise come on top. Reproduce: `text2circuit/.venv/bin/python tool_tests/datashee
 **Recommendation:** link out `R_bias3` (one wire, +3.3 dB). Reaching 110 dB means new pot values and
 capacitors throughout, with too little margin to survive a real build. Claiming about 107 dB is more honest.
 
-Nothing above has been applied to the drawings, the lab circuits or the manuals yet.
+The link is described as an optional modification in the V-SHUNT manual. The drawings and lab circuits are unchanged.
+
+## Circuit simulation of the link (2026-12-23)
+
+The lab's noise analysis (ngspice, both Rev B and Rev C) with `R_bias3` shorted: 5.91 → 4.25 µV A-weighted (Rev B), 5.94 → 4.28 µV (Rev C), 2.9 dB in both. Gain at 20 Hz, 1 kHz and 20 kHz is unchanged to 0.001 dB. The figures are at the lab's default control settings and a 0.1 V reference output, so compare the difference, not the absolute SNR, with the table above. To repeat it: V-SHUNT in the lab, "Parts and faults", set `R_bias3` to short, open "Noise". Output DC offset with real input bias current is not verified.

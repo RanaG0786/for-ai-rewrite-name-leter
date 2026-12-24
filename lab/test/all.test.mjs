@@ -119,3 +119,11 @@ test('a shorted input resistor to ground is visible to the meter, an unchanged c
   const f = faultList(b.circuit).find((x) => x.ref === 'Rin' && x.mode === 'short');
   assert.ok(!sameReadings(good, await readNodes(new Bench(b.sim, withFault(b.circuit, f)))));
 });
+
+test('linking R_bias3 lowers preamp noise by about 3 dB and leaves the gain alone', async () => {
+  const b = bench('vshunt_c');
+  const linked = new Bench(b.sim, withFault(b.circuit, faultList(b.circuit).find((f) => f.ref === 'R_bias3' && f.mode === 'short')));
+  const uv = async (x) => parseFloat((await ANALYSES.noise.run(x)).tables[0].rows[2][1]);
+  near(20 * Math.log10(await uv(b) / await uv(linked)), 2.9, 0.3, 'dB');
+  near(await linked.gain(1000), await b.gain(1000), 0.01, 'gain');
+});

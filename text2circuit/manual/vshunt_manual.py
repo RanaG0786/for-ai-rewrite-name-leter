@@ -321,6 +321,11 @@ def section(m, rev, spec, d):
              ["7", "20 Hz, controls centred", "Change from 1 kHz", f"{at(unity, 20) - at(unity, 1000):+.1f} dB"],
              ["8", "Repeat 2 to 7 on the right channel", "Compare with left", "within 1 dB"]], [0.5, 3, 2.3, 1.7])
 
+    m.h2("Optional modification: less hiss")
+    m.p("Replace R_bias3 (16 kΩ, at the U2A input; the matching part on the right channel too) with a wire link. "
+        "Simulated with the lab's op-amp model: output noise falls from 5.9 to 4.3 µV A-weighted (about 2.9 dB) with the same "
+        "gain at 20 Hz, 1 kHz and 20 kHz. Not yet built or measured; check output DC offset after fitting. "
+        "The drawings and parts list show the unit without this change. See docs/V-SHUNT_NOISE.md.")
     h1("Troubleshooting (from fault simulation)")
     m.p("Every resistor and capacitor was opened and shorted one at a time in simulation. Find the symptom, "
         "then check the listed test point first: it is the first one that differs from the voltage chart. "

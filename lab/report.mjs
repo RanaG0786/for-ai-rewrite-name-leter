@@ -8,8 +8,8 @@ import {supplyRun, relayRun} from './public/circuits/power.js';
 import {faultList, withFault} from './public/core/faults.js';
 
 const BLOCKS = {
-  ab50_b: ['response', 'stability', 'level', 'power', 'dc'], riaa: ['response', 'riaa', 'level', 'noise', 'dc'],
-  psu35: ['supply'], psu15: ['supply'], protect: ['timing'],
+  ab50_b: ['levels', 'response', 'stability', 'level', 'power', 'thermal', 'dc'], riaa: ['levels', 'response', 'riaa', 'level', 'noise', 'dc'],
+  psu35: ['levels', 'supply'], psu15: ['levels', 'supply'], protect: ['levels', 'timing'],
 };
 const {sim, circuits, bench} = await setup();
 const round = (v, d = 2) => (Number.isFinite(v) ? Number(v.toFixed(d)) : null);
