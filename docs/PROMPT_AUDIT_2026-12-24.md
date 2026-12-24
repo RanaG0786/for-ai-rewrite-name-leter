@@ -9,7 +9,16 @@ working branch, rebuilt circuit-draw from its committed sources and ran its own 
 claim that can be checked from files. Anything I could not check is marked **not re-run**, not "pass".
 
 Branch tips at this moment: circuit-draw `c8e939a` (25f1b808), amp1 `3a5ae8b` (69aa350c),
-text2circuit `cb830ce` (80825fcf). Repo is **public**.
+text2circuit `91f7489` (80825fcf). Repo is **public**.
+
+**Correction, same day.** The text2circuit session checked this audit and was **right on two of the
+three drawing claims I made**. Re-measured from the SVG geometry: the LA4440 sheet's transistors are
+correct NPN (arrowhead apex points away from the base bar, and all five parts use the identical
+glyph); `+12V` is a single bar while `GND` is the three-bar earth; the `T2` leads stop on the speaker
+pins and do not enter the cone. Section C.2 below is therefore **withdrawn**, and the score for that
+sheet is revised 8.0 → 9.0 in `docs/BRANCH_REVIEW_2026-12-24.md`. C.1 and C.3 stand (C.1 now needs
+the qualification recorded under it: runnable decks for the eleven lab circuits were shipped and I
+re-ran their test — it passes).
 
 ---
 
@@ -46,9 +55,9 @@ Sony/Yamaha depth, Rev C in the manual, transistor lead orders and second breakd
 
 ---
 
-## C. Three things that are still wrong (found in this pass, with evidence)
+## C. Three findings (one withdrawn after the owning session checked it)
 
-### C.1 circuit-draw's SPICE export is still broken — the reviewer's demand was never done
+### C.1 circuit-draw's own SPICE export is still broken (the lab side is now fixed)
 
 The reviewer asked: *"SPICE export is wrong: in la4440.spice every resistor is 1k and every
 capacitor 1p. Export the real values, run the files in ngspice and report the results."*
@@ -65,17 +74,34 @@ vshunt.spice   C_in 1µF L_IN net1 1p    Rs_b1 6.8kΩ net2 net6 1k XVR1 B50K (BA
 * 12 and 28 lines respectively carry **≥5 tokens**, because the device *label* (e.g. `R3 1kΩ`,
   `VR1 B50K (BASS)`) is used as the instance name — spaces and `Ω`/`µ` are not SPICE.
 
-So the deck cannot be parsed, and even if it could, every resistor would be 1 kΩ and every capacitor
-1 pF. **Nothing in the pipeline checks it**: `grep -i spice build_projects.js qa_*.py run.sh` finds
-only the three `writeFileSync` calls. This is why that branch has no simulation and no manual, while
-the other branch does.
+So those decks cannot be parsed, and even if they could, every resistor would be 1 kΩ and every
+capacitor 1 pF. **Nothing in that pipeline checks them**: `grep -i spice build_projects.js qa_*.py
+run.sh` finds only the three `writeFileSync` calls.
 
-### C.2 The LA4440 sheet on the text2circuit side still draws two NPNs as PNP
+And the value bug is not the only reason they cannot run: **none of the three decks contains a
+`.model`, `.subckt`, `.include` or a single source** (`grep -c` = 0 for all three), while the decks
+call `XU1 … ic_la4440`, `XT1 … xfmr_ct_sec`, `XSPK … spk` and friends. So ngspice would stop on an
+undefined subcircuit even with the values corrected. Any fix has to bring model cards and the supply
+with it — which is exactly what the lab's `Bench.text('.op')` already does.
 
-`Q1_DRV` (BD139) and `Q1_PWR` (2SC5200) have the emitter arrowhead pointing **into** the base — the
-PNP glyph — while `Q3_BIAS` on the same sheet is drawn correctly. Confirmed at 3× zoom on
-`text2circuit/sheets/la4440.png` (`cb830ce`). A builder reads those as PNP. Still open.
-(Same sheet: `+12V` and `GND` share one bar glyph; the `T2` lead runs into the speaker cone.)
+**Update (commit `91f7489`, text2circuit branch).** That session then shipped
+`text2circuit/netlists/spice/*.cir` — eleven decks with real values, written by
+`lab/export.mjs` from the lab's own circuits — plus a lab test that re-generates each deck and runs
+it. I re-ran that test here myself (installed `eecircuit-engine`, ran
+`node --test --test-name-pattern="exported SPICE deck"`): **1 pass, 0 fail**. The decks are valid,
+runnable SPICE. Two honest qualifications: they cover the eleven *lab* circuits, not the drawn
+circuit-draw schematics, and the test compares each deck with the netlist it was generated from, in
+the same simulator — it proves the deck parses and solves, not that it matches a bench measurement.
+`circuit-draw`'s own exporter (still live on `69aa350c`, not only the `legacy/` copy) is unchanged.
+
+### C.2 ~~The LA4440 sheet draws two NPNs as PNP~~ — withdrawn
+
+The other session zoomed in, said NPN, and it is right. From the SVG: `Q1_DRV`'s arrowhead is
+`polygon 737,144 725,142 732,132` and `Q3_BIAS`'s is the same triangle translated by +(100,600);
+the apex sits on the emitter lead pointing away from the base bar. NPN, all five transistors.
+`+12V` is one bar (104→136 @ y=390), `GND` is the three-bar earth (32/20/8 px), and the `T2` leads
+end on the speaker pins at (1550,520)/(1550,560). I read a raster crop instead of the coordinates
+and got it wrong; the sheet is fine.
 
 ### C.3 The public repo contains `uploads/` and a chat handoff on every branch
 
@@ -98,18 +124,20 @@ you the exact `git rm --cached` + `.gitignore` sequence, and note that the histo
 **Verified:** 7 manuals exist with the stated sizes; 10 sheet pairs; 180 recorded GitHub queries;
 the lab test file contains real assertions with tolerances against the Python figures; circuit-draw
 rebuilds byte-identically and its three gates pass (collisions 0/0/0/0, junctions 1/1 and 18/18,
-tether 0) once matplotlib's fonts are present; no secrets in the tree.
+tether 0) once matplotlib's fonts are present; **the eleven exported SPICE decks regenerate and run
+(`node --test --test-name-pattern="exported SPICE deck"` → 1 pass, 0 fail)**; the LA4440 sheet's
+symbol geometry read from the SVG (arrows, rail/gnd glyphs, speaker pin landings); no secrets.
 
-**Not re-run (so not claimed):** the lab's WASM simulation suite (deps not installed), any ngspice
-deck (binary not present), the PDF page contents beyond existence/size, the accessibility run.
+**Not re-run (so not claimed):** the rest of the lab's simulation suite, the PDF page contents beyond
+existence/size, the accessibility run, and the manual chapters' numbers.
 
 ---
 
-## E. Next five, in order of what would embarrass you if a builder found it
+## E. Next four, in order of what would embarrass you if a builder found it
 
-1. Fix the SPICE exporter (instance name = `d.id`, value parsed to a plain number with a unit prefix),
-   then **run both decks in ngspice and paste the operating point** into the README.
-2. Fix the two PNP glyphs on the LA4440 sheet and re-render that sheet + its manual page.
-3. Decide on `uploads/` + `CHAT_HANDOFF_HISTORY.md` in a public repo — remove, or accept in writing.
-4. Put the four stage captions on one baseline (or bracket the tiers like `amp1` does).
-5. Either draw Rev B detail on the circuit-draw side or caption `amp1` "system sheet — Rev A detail".
+1. Fix circuit-draw's own exporter (instance name = `d.id`, value parsed to a plain number with a
+   unit prefix), then run its decks and paste the operating point into the README — the lab side
+   already proves this is doable.
+2. Decide on `uploads/` + `CHAT_HANDOFF_HISTORY.md` in a public repo — remove, or accept in writing.
+3. Put the four stage captions on one baseline (`amp1`) — the remaining circuit-draw layout nit.
+4. Either draw Rev B detail on the circuit-draw side or caption `amp1` "system sheet — Rev A detail".

@@ -85,26 +85,37 @@ one baseline, J_IN / J_OUT port glyphs, parts list with **part locations** (`cap
 (R1/R2 18 kΩ, Cb 100 nF, R_LB 12 k / 8.2 k / 5.6 k, C_LB 150 nF, C_LT 470 pF, R_LT 39 kΩ,
 C_couple 10 µF, R_bias3 16 kΩ).
 
-Defects I confirmed myself on `la4440.png` (Rev B) — these matter more than any layout nit:
+**Correction, same day.** This section first listed five defects on that sheet. The branch's own
+session checked them, and it was right — **items 1–5 are withdrawn.** Measured from the SVG rather
+than from a raster crop:
 
-1. **Two NPN parts drawn with the PNP arrow.** `Q1_DRV` (BD139) and `Q1_PWR` (2SC5200) have
-   the emitter arrowhead pointing **into** the base; `Q3_BIAS` is drawn correctly (arrow out).
-   A builder reading the symbol would read PNP. Fix the mirror flag for those two placements.
-2. **`+12V` and `GND` share the same glyph** — one short bar each; only the text tells them apart.
-   Use a distinct rail glyph (double bar / T-bar) or a ground stack.
-3. **`T2` secondary lead runs into the speaker cone outline** — the two symbols touch.
-4. **Bracket boundaries do not follow the circuit**: R9/R10/RV1/Q3_BIAS sit under the
-   "DRIVERS" bracket, not under "PHASE SPLIT / BIAS".
-5. Parts list order is neither refdes nor type (R2/R1, Q1_DRV/Q2_DRV mixed across columns).
-6. (Open question, not a defect) `Q3_BIAS` as drawn reads as a shunt clamp across the bias rail;
-   if the manual still calls it a Vbe multiplier, one of the two is wrong.
+1. ~~PNP arrows~~ — `Q1_DRV`, `Q1_PWR`, `Q2_DRV`, `Q2_PWR` and `Q3_BIAS` all use the *same* glyph,
+   and its arrowhead polygon sits on the emitter lead with the apex pointing **away** from the base
+   bar (`polygon 737,144 725,142 732,132` = `polygon 837,744 825,742 832,732` on `Q3_BIAS`).
+   That is NPN, drawn correctly.
+2. ~~`+12V` and `GND` share a bar~~ — `+12V` is one bar (104→136 at y=390); `GND` is the standard
+   three-bar earth (widths 32 / 20 / 8 at y = 690 / 696 / 702).
+3. ~~`T2` lead runs into the cone~~ — the secondary wires end exactly on the speaker pins
+   (1550,520) and (1550,560); the speaker's own stub runs 1550→1570 into the cone. No overlap.
+4. ~~Brackets don't follow the circuit~~ — the four captions at y=1252 are **parts-list column
+   headers**, and the parts are deliberately grouped by stage, each row carrying its grid square
+   (`resistor, C1`, `npn, E1`, …). That was me misreading a deliberate layout.
+5. ~~Order is neither refdes nor type~~ — same thing; it is ordered by stage, which is a valid
+   choice for a service manual when every row has a grid reference.
+
+What survives on that sheet: one open *question*, not a defect — `Q3_BIAS` as drawn reads as a
+clamp across the bias rail; if the manual text calls it a Vbe multiplier, the drawing and the text
+should be reconciled.
+
+The lesson is on me: judge symbols from the SVG coordinates (apex vs. base bar, pin landings),
+not from a low-zoom raster.
 
 ## Scores for this round (drafting only)
 
 | sheet | score | why |
 |---|---|---|
 | text2circuit V-SHUNT (Rev B) | 9.0 | grid refs, part locations, rev note, one caption baseline |
-| text2circuit LA4440 (Rev B) | 8.0 | same strengths, minus the two PNP-glyph transistors and the shared rail/gnd bar |
+| text2circuit LA4440 (Rev B) | 9.0 *(was 8.0)* | correct NPN glyphs on all five transistors, distinct rail/gnd glyphs, clean pin landings, grid refs, stage-grouped parts list with locations — the 0.5 deduction was based on claims I later withdrew |
 | circuit-draw `3a5ae8b` vshunt | 7.0 | clean and gated, but no grid refs / part locations, stage 3 caption off-row |
 | circuit-draw `3a5ae8b` la4440 | 6.5 | ditto, plus a lot of empty frame on the right |
 | circuit-draw `3a5ae8b` amp1 | 8.0 | the best-composed sheet in that repo; blocked by the Rev A/B mismatch |
