@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2588" height="1250" viewBox="-78 -15 2588 1250">
+<title>AMP-1 · V-SHUNT preamp + LA4440 booster (system sheet)</title><style>.wire{fill:none;stroke:#000;stroke-width:3.2;stroke-linecap:butt;stroke-linejoin:miter}.label{font-family:'Times New Roman','SimSun',serif;font-style:italic;fill:#000}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
+<rect x="-52" y="11" width="2536" height="1049" fill="white"/><path d="M 80 560 L 110 560" class="wire"/>
+<path d="M 190 560 L 340 560" class="wire"/>
+<path d="M 700 560 L 900 560" class="wire"/>
+<path d="M 1560 560 L 1720 560" class="wire"/>
+<path d="M 1800 560 L 1860 560 L 1860 600" class="wire"/>
+<path d="M 430 380 L 430 420" class="wire"/>
+<path d="M 600 380 L 600 420" class="wire"/>
+<path d="M 1230 260 L 1230 280" class="wire"/>
+<path d="M 1230 360 L 1230 380" class="wire"/>
+<path d="M 1400 740 L 1400 720" class="wire"/>
+<path d="M 60 824 L 60 810 L 320 810 L 320 824" class="wire"/>
+<path d="M 340 824 L 340 810 L 700 810 L 700 824" class="wire"/>
+<path d="M 900 824 L 900 810 L 1560 810 L 1560 824" class="wire"/>
+<path d="M 1620 824 L 1620 810 L 1900 810 L 1900 824" class="wire"/>
+<g transform="translate(60,560) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><circle cx="-7.086614" cy="0" r="2.47907" fill="none" stroke="#000" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></circle><line x1="10" y1="0" x2="-4.607544" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g>
+<text x="60" y="540" font-size="30" text-anchor="middle" class="label">L_IN</text>
+<g transform="translate(150,560) scale(1,1) rotate(270)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="8.05064" y1="-3.233605" x2="-8.05064" y2="-3.233605" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="8.05064" y1="3.233605" x2="-8.05064" y2="3.233605" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="0" y1="-3.233605" x2="0" y2="-20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="0" y1="3.233605" x2="0" y2="20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g>
+<text x="132" y="514" font-size="30" text-anchor="start" class="label">C_in 1µF</text>
+<g transform="translate(1760,560) scale(1,1) rotate(270)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="-20" x2="0" y2="-14" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><circle cx="0" cy="0" r="14" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></circle><polygon points="14,-8 28,-22 28,22 14,8" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></polygon><line x1="0" y1="20" x2="0" y2="14" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g>
+<text x="1720" y="656" font-size="30" text-anchor="middle" class="label">SPK 8Ω</text>
+<g transform="translate(1860,620) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="-10" x2="0" y2="-2" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-8" y1="-2" x2="8" y2="-2" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-5.2" y1="2" x2="5.2" y2="2" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-2.8" y1="6" x2="2.8" y2="6" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g>
+<g transform="translate(430,340) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="20" x2="0" y2="1.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><polygon points="-10,-0.88 10,-0.88 10,2.36 -10,2.36" fill="#000" stroke="none"></polygon></g></g></g>
+<text x="470" y="345" font-size="30" text-anchor="start" class="label">+15V</text>
+<g transform="translate(600,340) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="20" x2="0" y2="1.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><polygon points="-10,-0.88 10,-0.88 10,2.36 -10,2.36" fill="#000" stroke="none"></polygon></g></g></g>
+<text x="640" y="345" font-size="30" text-anchor="start" class="label">−15V</text>
+<g transform="translate(520,740) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="-10" x2="0" y2="-2" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-8" y1="-2" x2="8" y2="-2" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-5.2" y1="2" x2="5.2" y2="2" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-2.8" y1="6" x2="2.8" y2="6" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g>
+<g transform="translate(1230,220) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="20" x2="0" y2="1.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><polygon points="-10,-0.88 10,-0.88 10,2.36 -10,2.36" fill="#000" stroke="none"></polygon></g></g></g>
+<text x="1270" y="225" font-size="30" text-anchor="start" class="label">+12V</text>
+<g transform="translate(1230,320) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="-20" x2="0" y2="-13" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><rect x="-9" y="-13" width="18" height="26" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></rect><path d="M 0 -13 C 5 -6 -5 6 0 13" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></path><line x1="0" y1="20" x2="0" y2="13" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g>
+<text x="1256" y="328" font-size="30" text-anchor="start" class="label">F1 6A</text>
+<g transform="translate(1400,760) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="-10" x2="0" y2="-2" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-8" y1="-2" x2="8" y2="-2" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-5.2" y1="2" x2="5.2" y2="2" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-2.8" y1="6" x2="2.8" y2="6" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g>
+<text x="60" y="90" font-size="30" text-anchor="start" class="label">AMP-1 · INTEGRATED AMPLIFIER — SIGNAL PATH</text>
+<text x="60" y="128" font-size="22" text-anchor="start" class="label">V-SHUNT Rev B preamp → LA4440 Rev B booster · left channel shown</text>
+<text x="362" y="462" font-size="26" text-anchor="start" class="label">V-SHUNT PREAMP</text>
+<text x="362" y="494" font-size="22" text-anchor="start" class="label">Rev B · L channel</text>
+<text x="362" y="524" font-size="22" text-anchor="start" class="label">NE5532 ×2 · ±15 V</text>
+<text x="362" y="554" font-size="22" text-anchor="start" class="label">tone ±10 dB</text>
+<text x="922" y="424" font-size="26" text-anchor="start" class="label">LA4440 BOOSTER</text>
+<text x="922" y="456" font-size="22" text-anchor="start" class="label">Rev B · mono</text>
+<text x="922" y="486" font-size="22" text-anchor="start" class="label">LA4440 + BD139 ×3</text>
+<text x="922" y="516" font-size="22" text-anchor="start" class="label">2SC5200 ×2 · +12 V</text>
+<text x="918" y="616" font-size="20" text-anchor="start" class="label">T1 → BD139 → 2SC5200 → T2</text>
+<text x="71.2" y="852" font-size="22" text-anchor="start" class="label">1 · INPUT</text>
+<text x="388" y="852" font-size="22" text-anchor="start" class="label">2 · PREAMP</text>
+<text x="1084.8" y="852" font-size="22" text-anchor="start" class="label">3 · BOOSTER</text>
+<text x="1654.4" y="852" font-size="22" text-anchor="start" class="label">4 · LOAD</text>
+<text x="60" y="906" font-size="26" text-anchor="start" class="label">NOTES</text>
+<text x="60" y="944" font-size="20" text-anchor="start" class="label">1. Module internals: sheets 1 and 2.</text>
+<text x="60" y="976" font-size="20" text-anchor="start" class="label">2. Decoupling and loudness network not drawn.</text>
+<text x="60" y="1008" font-size="20" text-anchor="start" class="label">3. F1 6 A fast-blow: R4-open draws ≈ 6 A/side.</text>
+<text x="1580" y="918" font-size="20" text-anchor="start" class="label">AMP-1 · INTEGRATED AMPLIFIER</text>
+<text x="1580" y="958" font-size="20" text-anchor="start" class="label">SHEET AMP-1 · REV B · 2026-12-24</text>
+<text x="1580" y="986" font-size="20" text-anchor="start" class="label">DRAWN IN CIRCUIT-DRAW (APP RENDERER)</text>
+<text x="1580" y="1012" font-size="20" text-anchor="start" class="label">SCALE 1:1 · A3</text>
+<rect x="340" y="420" width="360" height="280" class="wire"/>
+<rect x="900" y="380" width="660" height="340" class="wire"/>
+<rect x="1560" y="884" width="780" height="136" class="wire"/>
+<path d="M 1560 930 L 2340 930" class="wire"/><rect x="-78" y="-15" width="2588" height="1250" fill="none" stroke="#000" stroke-width="3"/>
+<rect x="-71" y="-8" width="2574" height="1236" fill="none" stroke="#000" stroke-width="1"/>
+<line x1="-71" y1="1090" x2="2503" y2="1090" stroke="#000" stroke-width="2"/>
+<text x="-54" y="1120" font-size="19" font-family="Times New Roman,serif">PARTS LIST — AMP-1 · V-SHUNT preamp + LA4440 booster (system sheet)</text>
+<text x="-42" y="1142" font-size="14" font-family="Times New Roman,serif" font-weight="bold">QTY</text>
+<text x="4" y="1142" font-size="14" font-family="Times New Roman,serif" font-weight="bold">REFDES</text>
+<text x="1111.04" y="1142" font-size="14" font-family="Times New Roman,serif" font-weight="bold">VALUE</text>
+<text x="1815.52" y="1142" font-size="14" font-family="Times New Roman,serif" font-weight="bold">DEVICE</text>
+<line x1="-42" y1="1148" x2="2444" y2="1148" stroke="#000" stroke-width="1"/>
+<text x="-42" y="1168" font-size="14" font-family="Times New Roman,serif">1</text>
+<text x="4" y="1168" font-size="14" font-family="Times New Roman,serif">C_in</text>
+<text x="1111.04" y="1168" font-size="14" font-family="Times New Roman,serif">1µF</text>
+<text x="1815.52" y="1168" font-size="14" font-family="Times New Roman,serif">Cap</text>
+<text x="-42" y="1189" font-size="14" font-family="Times New Roman,serif">1</text>
+<text x="4" y="1189" font-size="14" font-family="Times New Roman,serif">F1</text>
+<text x="1111.04" y="1189" font-size="14" font-family="Times New Roman,serif">6A</text>
+<text x="1815.52" y="1189" font-size="14" font-family="Times New Roman,serif">Fuse</text>
+<text x="-42" y="1210" font-size="14" font-family="Times New Roman,serif">1</text>
+<text x="4" y="1210" font-size="14" font-family="Times New Roman,serif">SPK</text>
+<text x="1111.04" y="1210" font-size="14" font-family="Times New Roman,serif">8Ω</text>
+<text x="1815.52" y="1210" font-size="14" font-family="Times New Roman,serif">Speaker</text></svg>

@@ -144,3 +144,31 @@ ISSUE_LEDGER electrical items / right-channel sheet / more tool tests
   device/wire move, not a label move.
 - Gates after the change: collisions 0/0/0/0, label-placement PASS, drafting PASS,
   netlist verify 23/23 + 19/19, geometry round-trip PASS, `run.sh` ALL GATES PASS.
+
+### Addendum 4 — the combined sheet (AMP-1)
+
+- New third sheet `outputs/circuit_draw/amp1.{svg,png,json,spice}`: **one signal
+  path built from both projects** — text2circuit's V-SHUNT Rev B preamp and
+  LA4440 Rev B booster as blocks, with the input coupling cap, a 6 A rail fuse
+  from the fault analysis, and the 8 Ω load. It adopts that project's
+  composition conventions (a single baseline of stage bands, centred stage
+  captions, a title block with sheet/revision line, short captions) and keeps
+  this project's QTY parts list and its separate rail-bar / ground glyphs.
+- Composition facts: 10 devices, 8 nets, 0 floating pins, geometry round-trip
+  8/8, collision 0/0/0/0, label placement A/B/C = 0, drafting ortho/junction/
+  crossing/tether PASS. `run.sh` now builds and gates all three sheets →
+  ALL GATES PASS.
+- Bugs this sheet exposed and fixed at source: (1) three separate stroke
+  annotations per stage band produced eight phantom T-junctions in the drafting
+  gate — each band is now a **single polyline** whose end ticks are its own
+  vertices; (2) the speaker art's cone base was drawn at x=9, i.e. *inside* the
+  14-unit voice-coil circle, so every speaker on every sheet carried a chord
+  across its coil — the cone base moved to the tangent at x=14; (3) long title
+  and note strings inflated the content bbox (the renderer sizes the canvas from
+  text bounds at 1.2 × font-size per character), which is what squeezed the
+  LA4440 sheet into the left half of its frame — the new sheet keeps every
+  string inside a measured budget and captions are centred with that same
+  metric.
+- Still open from the round-4 review: the LA4440 re-composition (P0), the
+  op-amp input-order rule (`U2a` is drawn −/top while `U1a`/`U1b` are +/top on
+  vshunt), and the `C_LT`/`R_LT` two-line block.

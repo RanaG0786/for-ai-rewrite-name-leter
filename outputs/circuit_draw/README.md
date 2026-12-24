@@ -1,17 +1,26 @@
 # circuit-draw — service sheets for the example netlists
 
-Two service-manual style schematic sheets rendered by the **circuit-draw**
-engine, built strictly from the authoritative example netlists:
+Three service-manual style sheets rendered by the **circuit-draw** engine:
 
 | sheet | source | devices | nets |
 |---|---|---|---|
-| `vshunt` | `examples/vshunt_preamp_left.py` | 35 | 23 |
-| `la4440` | `examples/la4440_pushpull.py` | 27 | 19 |
+| `vshunt` | `examples/vshunt_preamp_left.py` (Rev A netlist) | 35 | 23 |
+| `la4440` | `examples/la4440_pushpull.py` (Rev A netlist) | 27 | 19 |
+| `amp1` | system sheet: both circuits, Rev B blocks + input fuse | 10 | 8 |
 
-No topology is invented: every build runs a **netlist verify** (pin partition
-identical to the example netlist) and a **geometry round-trip** (clusters
-rebuilt purely from wire geometry + pin coordinates must equal the netlist
-engine's clusters).
+`vshunt` and `la4440` are drawn strictly from the authoritative example
+netlists: every build runs a **netlist verify** (pin partition identical to the
+example netlist) and a **geometry round-trip** (clusters rebuilt purely from
+wire geometry + pin coordinates must equal the netlist engine's clusters).
+
+`amp1` is the combined sheet the round-4 review asked for: it puts the
+text2circuit **V-SHUNT Rev B preamp block** and the **LA4440 Rev B booster
+block** on one signal path and borrows that project's composition conventions
+(one baseline of stage bands, centred stage captions, title block, revision
+line), while keeping this project's QTY parts list and its separate rail-bar /
+ground glyphs. Being block level it has no expected netlist to diff against, so
+its evidence is different: 0 floating pins, geometry round-trip 8/8, and the
+same three QA gates as the detailed sheets.
 
 ## One command (fresh clone)
 
@@ -20,7 +29,7 @@ bash outputs/circuit_draw/run.sh
 ```
 
 `run.sh` vendors its own engine (`app_src/` — no `tools/` checkout needed),
-builds both sheets, runs both QA gates, and renders the PNGs. Exit 0 means
+builds all three sheets, runs the three QA gates, and renders the PNGs. Exit 0 means
 every gate passed. Python deps: `pip install -r outputs/circuit_draw/requirements.txt`
 (uses `python3` if it has `resvg-py`, else the repo `.venv`).
 
@@ -28,8 +37,8 @@ Dev tree (embedded clone at `tools/circuit-draw/`, not committed):
 
 ```sh
 cd tools/circuit-draw && node projects/build_projects.js && cd ../..
-python3 outputs/circuit_draw/qa_collisions.py outputs/circuit_draw/la4440.svg outputs/circuit_draw/vshunt.svg
-python3 outputs/circuit_draw/qa_drafting.py  outputs/circuit_draw/la4440.svg outputs/circuit_draw/vshunt.svg
+python3 outputs/circuit_draw/qa_collisions.py outputs/circuit_draw/la4440.svg outputs/circuit_draw/vshunt.svg outputs/circuit_draw/amp1.svg
+python3 outputs/circuit_draw/qa_drafting.py  outputs/circuit_draw/la4440.svg outputs/circuit_draw/vshunt.svg outputs/circuit_draw/amp1.svg
 python3 outputs/circuit_draw/render_png.py   outputs/circuit_draw/la4440.svg -o outputs/circuit_draw/la4440.png
 ```
 
@@ -55,23 +64,28 @@ python3 outputs/circuit_draw/render_png.py   outputs/circuit_draw/la4440.svg -o 
 
 ```sh
 python3 outputs/circuit_draw/qa_collisions.py --report outputs/circuit_draw/qa_report.md \
-    outputs/circuit_draw/la4440.svg outputs/circuit_draw/vshunt.svg   # exit 0 = zero hits
+    outputs/circuit_draw/la4440.svg outputs/circuit_draw/vshunt.svg outputs/circuit_draw/amp1.svg   # exit 0 = zero hits
+python3 outputs/circuit_draw/qa_labels.py \
+    outputs/circuit_draw/la4440.svg outputs/circuit_draw/vshunt.svg outputs/circuit_draw/amp1.svg   # exit 0 = PASS
 python3 outputs/circuit_draw/qa_drafting.py \
-    outputs/circuit_draw/la4440.svg outputs/circuit_draw/vshunt.svg   # exit 0 = PASS
+    outputs/circuit_draw/la4440.svg outputs/circuit_draw/vshunt.svg outputs/circuit_draw/amp1.svg   # exit 0 = PASS
 ```
 
-| gate | what it checks | la4440 | vshunt |
-|---|---|---|---|
-| collisions (a) | text–text overlap | 0 | 0 |
-| collisions (b) | text–wire touch | 0 | 0 |
-| collisions (c) | text–symbol overlap | 0 | 0 |
-| collisions (d) | margin (8 px inside viewBox) | 0 | 0 |
-| drafting ortho | every wire segment H/V | PASS | PASS |
-| drafting junctions | dots exactly match the app's degree≥3 rule (T / 4-way / pin-on-wire) | 1/1 | 18/18 |
-| drafting crossings | every proper X classified (dot = connected, no dot = isolated by convention) | 1 | 3 |
-| drafting tether | label-box → pin-field gap ≤ 60 px | PASS | PASS |
-| netlist verify | pin partition == example netlist | PASS | PASS |
-| geometry round-trip | geometry clusters == netlist clusters | 23/23 | 19/19 |
+| gate | what it checks | la4440 | vshunt | amp1 |
+|---|---|---|---|---|
+| collisions (a) | text–text overlap | 0 | 0 | 0 |
+| collisions (b) | text–wire touch | 0 | 0 | 0 |
+| collisions (c) | text–symbol overlap | 0 | 0 | 0 |
+| collisions (d) | margin (8 px inside viewBox) | 0 | 0 | 0 |
+| label placement (A) | no two texts inside one symbol instance overlap | 0 | 0 | 0 |
+| label placement (B) | labels >90 % x-aligned keep ≥6 px air | 0 | 0 | 0 |
+| label placement (C) | no label within 12 px of the sheet title | 0 | 0 | 0 |
+| drafting ortho | every wire segment H/V | PASS | PASS | PASS |
+| drafting junctions | dots exactly match the app's degree≥3 rule (T / 4-way / pin-on-wire) | 1/1 | 18/18 | 0/0 |
+| drafting crossings | every proper X classified (dot = connected, no dot = isolated by convention) | 1 | 3 | 0 |
+| drafting tether | label-box → pin-field gap ≤ 60 px | PASS | PASS | PASS |
+| netlist verify | pin partition == example netlist | PASS | PASS | n/a (block level) |
+| geometry round-trip | geometry clusters == netlist clusters | 19/19 | 23/23 | 8/8 |
 
 Honest history: before this revision the collision baseline was **31 (la4440)
 + 49 (vshunt) = 80 violations** from workaround symbols and drifted labels
@@ -89,7 +103,7 @@ the committed SVGs — never hand-edited.
 * `fix_labels.py`, `label_overrides.json`, `label_specs.json` — labels-after-routing
 * `render_png.py` — standalone PNG rendering (resvg, DejaVu Serif substitution)
 * `component_lib.json` — exported symbol library (61 components)
-* `*.json / *.svg / *.spice / *.png` — build products for both sheets
+* `*.json / *.svg / *.spice / *.png` — build products for the three sheets
 * `qa_report.md` — last QA run output (regenerated by `--report`)
 
 ## Notes

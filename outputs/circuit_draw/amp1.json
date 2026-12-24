@@ -1,0 +1,585 @@
+{
+  "name": "AMP-1 · V-SHUNT preamp + LA4440 booster (system sheet)",
+  "devices": [
+    {
+      "id": "J_IN",
+      "type": "pin",
+      "x": 60,
+      "y": 560,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "net": "L_IN"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "C_in",
+      "type": "cap",
+      "x": 150,
+      "y": 560,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "1µF"
+      },
+      "label": "C_in 1µF",
+      "labelOff": {
+        "x": -18,
+        "y": -46
+      }
+    },
+    {
+      "id": "SPK",
+      "type": "spk",
+      "x": 1760,
+      "y": 560,
+      "rot": 270,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "8Ω"
+      },
+      "label": "SPK 8Ω",
+      "labelOff": {
+        "x": -40,
+        "y": 96
+      }
+    },
+    {
+      "id": "GND_SPK",
+      "type": "gnd",
+      "x": 1860,
+      "y": 620,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "0",
+        "net": "GND"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "RAIL_P15",
+      "type": "vdd",
+      "x": 430,
+      "y": 340,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "+15V",
+        "net": "+15V"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "RAIL_N15",
+      "type": "vdd",
+      "x": 600,
+      "y": 340,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "−15V",
+        "net": "-15V"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "GND_PRE",
+      "type": "gnd",
+      "x": 520,
+      "y": 740,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "0",
+        "net": "GND"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "RAIL_P12",
+      "type": "vdd",
+      "x": 1230,
+      "y": 220,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "+12V",
+        "net": "+12V"
+      },
+      "label": "",
+      "labelOff": null
+    },
+    {
+      "id": "F1",
+      "type": "fuse",
+      "x": 1230,
+      "y": 320,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "6A"
+      },
+      "label": "F1 6A",
+      "labelOff": {
+        "x": 26,
+        "y": 8
+      }
+    },
+    {
+      "id": "GND_BST",
+      "type": "gnd",
+      "x": 1400,
+      "y": 760,
+      "rot": 0,
+      "mirrorX": false,
+      "mirrorY": false,
+      "params": {
+        "value": "0",
+        "net": "GND"
+      },
+      "label": "",
+      "labelOff": null
+    }
+  ],
+  "wires": [
+    {
+      "id": "wire_14",
+      "points": [
+        {
+          "x": 80,
+          "y": 560
+        },
+        {
+          "x": 110,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "wire_15",
+      "points": [
+        {
+          "x": 190,
+          "y": 560
+        },
+        {
+          "x": 340,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "wire_16",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 900,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "wire_17",
+      "points": [
+        {
+          "x": 1560,
+          "y": 560
+        },
+        {
+          "x": 1720,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "wire_18",
+      "points": [
+        {
+          "x": 1800,
+          "y": 560
+        },
+        {
+          "x": 1860,
+          "y": 560
+        },
+        {
+          "x": 1860,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "wire_19",
+      "points": [
+        {
+          "x": 430,
+          "y": 380
+        },
+        {
+          "x": 430,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "wire_20",
+      "points": [
+        {
+          "x": 600,
+          "y": 380
+        },
+        {
+          "x": 600,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "wire_21",
+      "points": [
+        {
+          "x": 1230,
+          "y": 260
+        },
+        {
+          "x": 1230,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "wire_22",
+      "points": [
+        {
+          "x": 1230,
+          "y": 360
+        },
+        {
+          "x": 1230,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "wire_23",
+      "points": [
+        {
+          "x": 1400,
+          "y": 740
+        },
+        {
+          "x": 1400,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "wire_24",
+      "points": [
+        {
+          "x": 60,
+          "y": 824
+        },
+        {
+          "x": 60,
+          "y": 810
+        },
+        {
+          "x": 320,
+          "y": 810
+        },
+        {
+          "x": 320,
+          "y": 824
+        }
+      ]
+    },
+    {
+      "id": "wire_26",
+      "points": [
+        {
+          "x": 340,
+          "y": 824
+        },
+        {
+          "x": 340,
+          "y": 810
+        },
+        {
+          "x": 700,
+          "y": 810
+        },
+        {
+          "x": 700,
+          "y": 824
+        }
+      ]
+    },
+    {
+      "id": "wire_28",
+      "points": [
+        {
+          "x": 900,
+          "y": 824
+        },
+        {
+          "x": 900,
+          "y": 810
+        },
+        {
+          "x": 1560,
+          "y": 810
+        },
+        {
+          "x": 1560,
+          "y": 824
+        }
+      ]
+    },
+    {
+      "id": "wire_30",
+      "points": [
+        {
+          "x": 1620,
+          "y": 824
+        },
+        {
+          "x": 1620,
+          "y": 810
+        },
+        {
+          "x": 1900,
+          "y": 810
+        },
+        {
+          "x": 1900,
+          "y": 824
+        }
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "id": "txt_1",
+      "x": 60,
+      "y": 90,
+      "text": "AMP-1 · INTEGRATED AMPLIFIER — SIGNAL PATH",
+      "fontSize": 30
+    },
+    {
+      "id": "txt_2",
+      "x": 60,
+      "y": 128,
+      "text": "V-SHUNT Rev B preamp → LA4440 Rev B booster · left channel shown",
+      "fontSize": 22
+    },
+    {
+      "id": "txt_4",
+      "x": 362,
+      "y": 462,
+      "text": "V-SHUNT PREAMP",
+      "fontSize": 26
+    },
+    {
+      "id": "txt_5",
+      "x": 362,
+      "y": 494,
+      "text": "Rev B · L channel",
+      "fontSize": 22
+    },
+    {
+      "id": "txt_6",
+      "x": 362,
+      "y": 524,
+      "text": "NE5532 ×2 · ±15 V",
+      "fontSize": 22
+    },
+    {
+      "id": "txt_7",
+      "x": 362,
+      "y": 554,
+      "text": "tone ±10 dB",
+      "fontSize": 22
+    },
+    {
+      "id": "txt_9",
+      "x": 922,
+      "y": 424,
+      "text": "LA4440 BOOSTER",
+      "fontSize": 26
+    },
+    {
+      "id": "txt_10",
+      "x": 922,
+      "y": 456,
+      "text": "Rev B · mono",
+      "fontSize": 22
+    },
+    {
+      "id": "txt_11",
+      "x": 922,
+      "y": 486,
+      "text": "LA4440 + BD139 ×3",
+      "fontSize": 22
+    },
+    {
+      "id": "txt_12",
+      "x": 922,
+      "y": 516,
+      "text": "2SC5200 ×2 · +12 V",
+      "fontSize": 22
+    },
+    {
+      "id": "txt_13",
+      "x": 918,
+      "y": 616,
+      "text": "T1 → BD139 → 2SC5200 → T2",
+      "fontSize": 20
+    },
+    {
+      "id": "txt_25",
+      "x": 71.2,
+      "y": 852,
+      "text": "1 · INPUT",
+      "fontSize": 22
+    },
+    {
+      "id": "txt_27",
+      "x": 388,
+      "y": 852,
+      "text": "2 · PREAMP",
+      "fontSize": 22
+    },
+    {
+      "id": "txt_29",
+      "x": 1084.8,
+      "y": 852,
+      "text": "3 · BOOSTER",
+      "fontSize": 22
+    },
+    {
+      "id": "txt_31",
+      "x": 1654.4,
+      "y": 852,
+      "text": "4 · LOAD",
+      "fontSize": 22
+    },
+    {
+      "id": "txt_32",
+      "x": 60,
+      "y": 906,
+      "text": "NOTES",
+      "fontSize": 26
+    },
+    {
+      "id": "txt_33",
+      "x": 60,
+      "y": 944,
+      "text": "1. Module internals: sheets 1 and 2.",
+      "fontSize": 20
+    },
+    {
+      "id": "txt_34",
+      "x": 60,
+      "y": 976,
+      "text": "2. Decoupling and loudness network not drawn.",
+      "fontSize": 20
+    },
+    {
+      "id": "txt_35",
+      "x": 60,
+      "y": 1008,
+      "text": "3. F1 6 A fast-blow: R4-open draws ≈ 6 A/side.",
+      "fontSize": 20
+    },
+    {
+      "id": "txt_38",
+      "x": 1580,
+      "y": 918,
+      "text": "AMP-1 · INTEGRATED AMPLIFIER",
+      "fontSize": 20
+    },
+    {
+      "id": "txt_39",
+      "x": 1580,
+      "y": 958,
+      "text": "SHEET AMP-1 · REV B · 2026-12-24",
+      "fontSize": 20
+    },
+    {
+      "id": "txt_40",
+      "x": 1580,
+      "y": 986,
+      "text": "DRAWN IN CIRCUIT-DRAW (APP RENDERER)",
+      "fontSize": 20
+    },
+    {
+      "id": "txt_41",
+      "x": 1580,
+      "y": 1012,
+      "text": "SCALE 1:1 · A3",
+      "fontSize": 20
+    }
+  ],
+  "annotations": [
+    {
+      "id": "a_3",
+      "type": "rect",
+      "x1": 340,
+      "y1": 420,
+      "x2": 700,
+      "y2": 700
+    },
+    {
+      "id": "a_8",
+      "type": "rect",
+      "x1": 900,
+      "y1": 380,
+      "x2": 1560,
+      "y2": 720
+    },
+    {
+      "id": "a_36",
+      "type": "rect",
+      "x1": 1560,
+      "y1": 884,
+      "x2": 2340,
+      "y2": 1020
+    },
+    {
+      "id": "a_37",
+      "type": "line",
+      "x1": 1560,
+      "y1": 930,
+      "x2": 2340,
+      "y2": 930
+    }
+  ],
+  "nextId": 58,
+  "labelCounters": {},
+  "style": {
+    "wireWidth": 3.2,
+    "fontSize": 30,
+    "gridVisible": true,
+    "orthogonalWire": true
+  }
+}

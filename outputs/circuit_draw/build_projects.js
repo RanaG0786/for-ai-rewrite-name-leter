@@ -277,6 +277,95 @@ function buildLa4440() {
   return p;
 }
 
+
+/* ================================================ AMP-1 (system) ======== */
+/* New sheet built from BOTH projects: text2circuit's circuit blocks (V-SHUNT
+ * Rev B preamp -> LA4440 Rev B booster) and its composition conventions
+ * (stage bands on one baseline, title block, short stage captions), plus
+ * circuit-draw's QTY parts list and separate rail / ground glyphs.
+ * Captions are centred with the renderer's own width metric (chars * fs * 1.2)
+ * so a caption never overflows its band. */
+function buildAmp1() {
+  idc = 0;
+  const p = R.create("AMP-1 · V-SHUNT preamp + LA4440 booster (system sheet)");
+  const FS = 26, FSS = 22, FSN = 20;
+  const cap = (cx, y, str, fs) => text(p, cx - (Array.from(str).length * fs * 1.2) / 2, y, str, fs);
+
+  text(p, 60, 90, "AMP-1 · INTEGRATED AMPLIFIER — SIGNAL PATH", 30);
+  text(p, 60, 128, "V-SHUNT Rev B preamp → LA4440 Rev B booster · left channel shown", FSS);
+
+  /* ---- module blocks (rect + name; pins land on the rect edges) */
+  anno(p, "rect", 340, 420, 700, 700);                       // preamp
+  text(p, 362, 462, "V-SHUNT PREAMP", FS);
+  text(p, 362, 494, "Rev B · L channel", FSS);
+  text(p, 362, 524, "NE5532 ×2 · ±15 V", FSS);
+  text(p, 362, 554, "tone ±10 dB", FSS);
+
+  anno(p, "rect", 900, 380, 1560, 720);                      // booster
+  text(p, 922, 424, "LA4440 BOOSTER", FS);
+  text(p, 922, 456, "Rev B · mono", FSS);
+  text(p, 922, 486, "LA4440 + BD139 ×3", FSS);
+  text(p, 922, 516, "2SC5200 ×2 · +12 V", FSS);
+  text(p, 918, 616, "T1 → BD139 → 2SC5200 → T2", FSN);
+
+  /* ---- signal path (y = 560) */
+  dev(p, "pin", 60, 560, { id: "J_IN", params: { net: "L_IN" } });        // pin (80,560)
+  wire(p, [[80, 560], [110, 560]]);
+  dev(p, "cap", 150, 560, { id: "C_in", rot: 270, params: { value: "1µF" },
+    label: "C_in 1µF", labelOff: { x: -18, y: -46 } });
+  wire(p, [[190, 560], [340, 560]]);                                       // -> preamp input
+  wire(p, [[700, 560], [900, 560]]);                                       // preamp out -> booster in
+
+  dev(p, "spk", 1760, 560, { id: "SPK", rot: 270, params: { value: "8Ω" },
+    label: "SPK 8Ω", labelOff: { x: -40, y: 96 } });                       // in1 (1720,560) in2 (1800,560)
+  wire(p, [[1560, 560], [1720, 560]]);                                     // booster out -> SPK.in1
+  wire(p, [[1800, 560], [1860, 560], [1860, 600]]);                        // SPK.in2 -> chassis return
+  dev(p, "gnd", 1860, 620, { id: "GND_SPK", params: { net: "GND" } });     // pin (1860,600)
+
+
+  /* ---- rails: vdd bar glyph for every rail, gnd glyph for ground */
+  dev(p, "vdd", 430, 340, { id: "RAIL_P15", params: { net: "+15V", value: "+15V" } });  // pin (430,380)
+  wire(p, [[430, 380], [430, 420]]);
+  dev(p, "vdd", 600, 340, { id: "RAIL_N15", params: { net: "-15V", value: "−15V" } });  // pin (600,380)
+  wire(p, [[600, 380], [600, 420]]);
+  dev(p, "gnd", 520, 740, { id: "GND_PRE", params: { net: "GND" } });                    // pin (520,720)
+
+  dev(p, "vdd", 1230, 220, { id: "RAIL_P12", params: { net: "+12V", value: "+12V" } }); // pin (1230,260)
+  wire(p, [[1230, 260], [1230, 280]]);
+  dev(p, "fuse", 1230, 320, { id: "F1", params: { value: "6A" }, label: "F1 6A", labelOff: { x: 26, y: 8 } });
+  wire(p, [[1230, 360], [1230, 380]]);
+  dev(p, "gnd", 1400, 760, { id: "GND_BST", params: { net: "GND" } });                   // pin (1400,740)
+  wire(p, [[1400, 740], [1400, 720]]);
+
+  /* ---- stage bands: one shared baseline, captions centred on their band */
+  const bands = [
+    [60, 320, "1 · INPUT"],
+    [340, 700, "2 · PREAMP"],
+    [900, 1560, "3 · BOOSTER"],
+    [1620, 1900, "4 · LOAD"],
+  ];
+  for (const [x1, x2, c] of bands) {
+    // one polyline per band: end ticks are vertices of the same wire, so the
+    // drafting gate sees no T-junctions (three separate strokes did)
+    wire(p, [[x1, 824], [x1, 810], [x2, 810], [x2, 824]]);
+    cap((x1 + x2) / 2, 852, c, FSS);
+  }
+
+  /* ---- notes (left) + title block (right) */
+  text(p, 60, 906, "NOTES", FS);
+  text(p, 60, 944, "1. Module internals: sheets 1 and 2.", FSN);
+  text(p, 60, 976, "2. Decoupling and loudness network not drawn.", FSN);
+  text(p, 60, 1008, "3. F1 6 A fast-blow: R4-open draws ≈ 6 A/side.", FSN);
+
+  anno(p, "rect", 1560, 884, 2340, 1020);
+  anno(p, "line", 1560, 930, 2340, 930);
+  text(p, 1580, 918, "AMP-1 · INTEGRATED AMPLIFIER", FSN);
+  text(p, 1580, 958, "SHEET AMP-1 · REV B · 2026-12-24", FSN);
+  text(p, 1580, 986, "DRAWN IN CIRCUIT-DRAW (APP RENDERER)", FSN);
+  text(p, 1580, 1012, "SCALE 1:1 · A3", FSN);
+  return p;
+}
+
 /* ==================================================== expected nets ====== */
 const EXPECT_VSHUNT = {
   L_IN: ["J_IN.1", "C_in.1"],
@@ -533,21 +622,32 @@ function serviceSheet(svg, project) {
 /* ============================================================ main ======= */
 const v = buildVshunt();
 const l = buildLa4440();
+const am = buildAmp1();
 applyLabelOverrides(v, "vshunt");
 applyLabelOverrides(l, "la4440");
+applyLabelOverrides(am, "amp1");
+{ const rep = R.netlist(am).checkReport();
+  console.log("\n=== AMP-1 (system) ===");
+  console.log(`devices=${am.devices.length} wires=${am.wires.length} texts=${am.texts.length}`);
+  const fl = /Floating pins: (\d+)/.exec(rep);
+  console.log(`floating pins: ${fl ? fl[1] : "?"}`); }
 const okV = verify(v, EXPECT_VSHUNT, "V-SHUNT");
 const okL = verify(l, EXPECT_LA4440, "LA4440");
 const geoV = verifyGeometry(v, "V-SHUNT");
 const geoL = verifyGeometry(l, "LA4440");
-if (!okV || !okL || !geoV || !geoL) process.exit(1);
+const geoA = verifyGeometry(am, "AMP-1");
+if (!okV || !okL || !geoV || !geoL || !geoA) process.exit(1);
 
 const sv = R.save(OUT("vshunt.json"), v, true);
 const sl = R.save(OUT("la4440.json"), l, true);
+const sa = R.save(OUT("amp1.json"), am, true);
 console.log("\nsaved", sv.path, sv.bytes, "bytes");
 console.log("saved", sl.path, sl.bytes, "bytes");
 
 // exports for QA
 const fs = require("node:fs");
+fs.writeFileSync(OUT("amp1.svg"), serviceSheet(R.renderSVG(am), am));
+fs.writeFileSync(OUT("amp1.spice"), R.netlist(am).generateSPICE());
 fs.writeFileSync(OUT("vshunt.svg"), serviceSheet(R.renderSVG(v), v));
 fs.writeFileSync(OUT("la4440.svg"), serviceSheet(R.renderSVG(l), l));
 fs.writeFileSync(OUT("vshunt.spice"), R.netlist(v).generateSPICE());
