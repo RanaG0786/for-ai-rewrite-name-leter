@@ -101,6 +101,38 @@ def _prim(kind, data):
     return f'<polyline points="{pts}" fill="none"/>'
 
 
+ZONE = 250          # px between sheet grid references
+MARGIN = 26         # px outside the frame that holds the grid letters and numbers
+
+
+def zones(length):
+    """Number of grid strips along one side; a thin strip at the end joins the one before."""
+    return max(1, (length + ZONE - 80) // ZONE)
+
+
+def zone(x, y, W, H):
+    """Sheet grid reference of a point: column letter, row number."""
+    return f"{chr(65 + min(int(x // ZONE), zones(W) - 1))}{min(int(y // ZONE), zones(H) - 1) + 1}"
+
+
+def _grid(W, H):
+    """Grid letters and numbers around the drawing, as on a service manual circuit sheet."""
+    marks = []
+    def mark(x, y, t):
+        marks.append(f'<text x="{x:.0f}" y="{y:.0f}" font-size="14" text-anchor="middle">{t}</text>')
+    def tick(x1, y1, x2, y2):
+        marks.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"/>')
+    for i in range(zones(W)):
+        mark((i * ZONE + (W if i == zones(W) - 1 else (i + 1) * ZONE)) / 2, -8, chr(65 + i))
+        if i:
+            tick(i * ZONE, -MARGIN + 4, i * ZONE, 6)
+    for i in range(zones(H)):
+        mark(-12, (i * ZONE + (H if i == zones(H) - 1 else (i + 1) * ZONE)) / 2 + 5, i + 1)
+        if i:
+            tick(-MARGIN + 4, i * ZONE, 6, i * ZONE)
+    return f'<g class="bg grid">{"".join(marks)}</g>'
+
+
 def render(spec):
     refs = validate(spec)
     cols, rows = spec["sheet"]
@@ -260,7 +292,7 @@ def render(spec):
         texts.append(((x0 + x1 - w) / 2, y + 22, stage["title"], 15, True, w))
 
     # parts list, generated from the same spec so it cannot drift from the drawing
-    bom = [(p["ref"], p.get("value", ""), p["type"].replace("_", " "))
+    bom = [(p["ref"], p.get("value", ""), f'{p["type"].replace("_", " ")}, {zone((refs[p["ref"]][2][0] + refs[p["ref"]][2][2]) / 2 * G, (refs[p["ref"]][2][1] + refs[p["ref"]][2][3]) / 2 * G, W, H)}')
            for p in spec["parts"] if p["type"] not in ("port",)]
     ncols = max(1, min(4, (W - 40) // 320))
     per_col = -(-len(bom) // ncols)
@@ -283,10 +315,11 @@ def render(spec):
     texts.append((24, y + 32, title, 22, True, fonts.width(title, 22, True)))
     total_h = y + 52
 
-    head = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{total_h}" viewBox="0 0 {W} {total_h}" '
+    wide, tall = W + 2 * MARGIN, total_h + 2 * MARGIN
+    head = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{wide}" height="{tall}" viewBox="{-MARGIN} {-MARGIN} {wide} {tall}" '
             f'font-family="DejaVu Sans, Verdana, Arial, sans-serif" fill="{INK}" stroke-linecap="round" stroke-linejoin="round">'
             f'<style>line,polyline,.sym circle,.sym polygon{{stroke:{INK};stroke-width:2}}'
             f'.junction,text{{stroke:none}}</style>'
-            f'<rect class="bg" x="0" y="0" width="{W}" height="{total_h}" fill="#fff"/>'
+            f'<rect class="bg" x="{-MARGIN}" y="{-MARGIN}" width="{wide}" height="{tall}" fill="#fff"/>'
             f'<rect class="frame" x="6" y="6" width="{W-12}" height="{total_h-12}" fill="none" stroke="{INK}" stroke-width="2"/>')
-    return head + "".join(body) + "".join(_text(*t) for t in texts) + "</svg>\n"
+    return head + _grid(W, H) + "".join(body) + "".join(_text(*t) for t in texts) + "</svg>\n"

@@ -94,5 +94,5 @@ pattern drawings, firmware update, a numbered production test with input voltage
 sheets with a grid (A–L, 1–9) and cross-references between sheets; safety parts carry a warning mark.
 
 Taken from it: a **safety-critical parts** page and a **final test record** in our amplifier, phono, supply
-and protection manuals. Not taken yet: grid references and cross-references on our circuit sheets, wiring
+and protection manuals. Also taken: grid references on every circuit sheet, with the square of each part in the parts list. Not taken yet: cross-references between sheets, wiring
 diagram between boards. Disassembly and board patterns cannot be done: there is no enclosure or board.

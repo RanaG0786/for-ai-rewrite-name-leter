@@ -117,3 +117,6 @@ then the whole sheet. When a person finds a new kind of fault, add a check for i
 - Symbols are original drawings in common IEEE style, not certified to IEEE 315 or IEC 60617.
 - It draws the netlist. It does not simulate or judge whether the circuit will work.
 - Crowded layouts can fail to route; the error names the net.
+
+Each sheet has grid references (letters across, numbers down) and the parts list gives the square of every
+part, as on a service manual circuit diagram.

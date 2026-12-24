@@ -19,7 +19,7 @@ import fonts  # noqa: E402
 import from_lab  # noqa: E402
 import qa  # noqa: E402
 import tidy  # noqa: E402
-from render import render  # noqa: E402
+from render import MARGIN, render  # noqa: E402
 
 
 def source_nets(path):
@@ -63,7 +63,7 @@ def review_tiles(svg, name, tile=(640, 440), zoom=2):
     for r in range(math.ceil(height / h)):
         for c in range(math.ceil(width / w)):
             crop = re.sub(r'width="\d+" height="\d+" viewBox="[^"]*"',
-                          f'width="{w * zoom}" height="{h * zoom}" viewBox="{c * w} {r * h} {w} {h}"', svg, count=1)
+                          f'width="{w * zoom}" height="{h * zoom}" viewBox="{c * w - MARGIN} {r * h - MARGIN} {w} {h}"', svg, count=1)
             (folder / f"{name}_r{r}c{c}.png").write_bytes(to_png(crop))
 
 
