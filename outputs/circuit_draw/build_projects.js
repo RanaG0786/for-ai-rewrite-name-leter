@@ -38,6 +38,30 @@ function anno(project, type, x1, y1, x2, y2) {
   project.annotations.push({ id: uid("a"), type, x1, y1, x2, y2 });
 }
 
+/* Label-collision overrides (written by outputs/circuit_draw/fix_labels.py
+ * after qa_collisions.py reports text/wire/symbol hits). Device entries set an
+ * absolute labelOff; text entries set absolute x/y keyed by the deterministic
+ * txt_N id. Absent file = pure source labels. */
+function applyLabelOverrides(project, key) {
+  let raw;
+  try {
+    raw = require("node:fs").readFileSync(
+      path.resolve(__dirname, "..", "..", "..", "outputs", "circuit_draw", "label_overrides.json"),
+      "utf8");
+  } catch (e) {
+    if (e.code === "ENOENT") return;
+    throw e;
+  }
+  const ov = JSON.parse(raw)[key];
+  if (!ov) return;
+  for (const d of project.devices) {
+    if (ov.devices && ov.devices[d.id]) d.labelOff = { ...ov.devices[d.id] };
+  }
+  for (const t of project.texts) {
+    if (ov.texts && ov.texts[t.id]) Object.assign(t, ov.texts[t.id]);
+  }
+}
+
 /* ============================================================ V-SHUNT ==== */
 function buildVshunt() {
   idc = 0;
@@ -353,6 +377,8 @@ function verify(project, expected, name) {
 /* ============================================================ main ======= */
 const v = buildVshunt();
 const l = buildLa4440();
+applyLabelOverrides(v, "vshunt");
+applyLabelOverrides(l, "la4440");
 const okV = verify(v, EXPECT_VSHUNT, "V-SHUNT");
 const okL = verify(l, EXPECT_LA4440, "LA4440");
 if (!okV || !okL) process.exit(1);

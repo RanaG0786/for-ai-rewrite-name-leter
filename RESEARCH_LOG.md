@@ -121,3 +121,45 @@ Searches: "open source circuit diagram schematic generator netlist to SVG",
   own constraints). Their pipeline converged on netlistsvg (simple) + SKiDL (complex) + ngspice.
 - Already covered in REPORT_01–07/09: circuitmark, circuitgen, netlistsvg, NetlistDraw,
   wavedrom, circuit-draw.
+
+## 2026-12-23 — Round 3: service-manual pipeline research (mandated before any code)
+
+Scope per reviewer instruction: (A) standardized symbol libraries, (B) layout engines /
+service-manual conventions, (C) real3-type collision QA. Every source: URL · license · verdict.
+
+### A. Standardized analog symbol libraries
+
+| Source | License | Verdict |
+|---|---|---|
+| [romanmykh/ELECTRICIANSYMBOLS60617](https://github.com/romanmykh/ELECTRICIANSYMBOLS60617) + [live gallery](https://romanmykh.github.io/iec-60617-symbols/) | **null on API — verify README before reuse** | **CANDIDATE #1.** 526 symbols traced (potrace) directly from official IEC 60617 tables, per-symbol source-page citation, normalized `0 0 120 80` viewBox, one `symbols.json`, SVG/PNG export, offline after first load. Exactly the "IEC 60617 pack" requested. |
+| [basverdoes/ElectricalSymbolLibrary](https://github.com/basverdoes/ElectricalSymbolLibrary) | **CC0 (symbols) / CC BY-NC-SA (repo)** | **CANDIDATE #2 (safest license).** Publication-quality ANSI+IEC vector symbols, individual CC0 — free to embed. Covers analog basics incl. polarized caps, transistors, switches. |
+| [Acheron Electric Symbols](http://acheronproject.com/electric_symbols/electric_symbols/) | modified **BSD-3** | **CANDIDATE #3 for IEEE 315.** Explicitly follows **IEEE/ANSI 315-1975**, 1 mm grid, 1 mm strokes, layered (Values/Designators/Anchors/Drawings) Inkscape SVG. Anchors layer = built-in pin-anchor concept. |
+| [qelectrotech/qelectrotech-elements](https://github.com/qelectrotech/qelectrotech-elements) ([EN 60617 browse](https://download.qelectrotech.org/qet/elements/10_electric/91_en_60617/index.html)) | GPL tool / element terms vary | **BULK SOURCE, format friction:** EN 60617 element library, downloadable as SVG per symbol, but native format is proprietary `.elmt`. Use as cross-check, not pipeline input. |
+| [KiCad official kicad-symbols](https://gitlab.com/kicad/libraries/kicad-symbols) (+ mirrors) | **GPL-3.0+** (libs), KLC conventions | **RESEARCH-ONLY.** Highest-quality standard faces (incl. Device/R, Transistor_BJT, Switch, Transformer, Speaker, `power` flags) and `kicad-cli sym export svg` exists — but no kicad-cli in sandbox and GPL copyleft is a poor fit for this repo. Do not vendor. |
+| [davillenah/291_E_IEC60617_Symbols_Generator](https://github.com/davillenah/291_E_IEC60617_Symbols_Generator) | MIT | Partial: IEC 60617 + IRAM but power-switchgear focus (ACB/MCCB/contactors), not analog amplifiers. Skip. |
+| schemdraw (already in repo) | BSD-3 | Keep as reference/fallback (our ground truth for LED/Zener flags etc.). |
+
+### B. Layout engines & service-manual conventions
+
+| Source | License | Verdict |
+|---|---|---|
+| [senolgulgonul/weave](https://github.com/senolgulgonul/weave) | null on API — **read/learn only** | **ARCHITECTURE ROLE MODEL.** SPICE→LTspice: ELK layered layout **plus EE placement patterns** (feedback loop, divider leg, supply corner as patterns, not graph nodes), snaps to grid, symbol table stores pin offsets + bbox, and a **round-trip verifier** re-parses its own output back to a netlist and diffs connectivity net-by-net; ladder of fallback layout modes, never claims success the verifier didn't confirm. Adopt both ideas (patterns + round-trip parity). |
+| [GLODI-Engineering/omni-schematics #151 / PR #574](https://github.com/GLODI-Engineering/omni-schematics/issues/151) | **AGPL-3.0 — do not copy code** | **THE label rule, decided by real incident:** labels must be placed **after routing** with access to (1) routed wire segments and (2) real text metrics; document-level block-bbox gates **cannot** see rendered text-vs-wire faults; try faces/offsets until a label clears every wire + symbol; when no face is clear → **fewest-hits + explicit report (pin-or-report), never silent overlap**; gallery metric held at 0. This is our pipeline's label-placement + QA contract. |
+| [tscircuit/schematic-trace-solver PR #1212](https://github.com/tscircuit/schematic-trace-solver/pull/1212) | MIT (tscircuit) | Clearance detail: strict crossing tests miss **near-contact/endpoint contact/parallel overlap** — validate candidates with explicit **clearance** (they use 0.05 units), same-net attachment legal, blocked proposals never mutate output. Adopt: QA uses clearance ≥ ~1px, not bare intersection. |
+| netlistsvg + ELK (REPORT_03; [codeandcircuits writeup](https://codeandcircuits.com/posts/2026-06-03-programmatic-circuit-schematics/)) | MIT / article | Confirmed limitation: **ELK alone scatters multi-stage amplifiers** — general graph layout ignores EE spatial conventions (L→R stages, rails). Conclusion: keep our deterministic column/stage layout; do not outsource placement to raw ELK. |
+| [doee-hc/schematic](https://github.com/doee-hc/schematic) (JSON→ELK orthogonal SVG) | — | **DEAD (404 via API,2026-12-23)** — search index stale, same dead end as before. |
+| [Nic30/d3-hwschematic](https://github.com/Nic30/d3-hwschematic) | MIT | ELK-JSON + D3 viewer, PCB-oriented hierarchy. Reference only. |
+
+### C. Real collision QA (text-text, text-wire, text-symbol, margins)
+
+| Source | License | Verdict |
+|---|---|---|
+| [oguzdogmus/mimir #92 `visual.py`](https://github.com/oguzdogmus/mimir/issues/92) | repo-internal spec (read/learn) | **BLUEPRINT for our QA script:** estimate each text bbox from position/anchor/font-size (+ conservative width), apply transforms, and **refuse** any SVG where a label box intersects a stroked shape (line/polyline/polygon/path/rect/circle/ellipse) or leaves the viewBox; the error **names the label and what it touched**. We upgrade its char-count estimate to real font metrics (PIL + the same DejaVu font resvg renders with). |
+| [editnori/GRM PR #185 `chartOverlapCheck`](https://github.com/editnori/Genomic-Resistance-Mapping-GRM-/pull/185) | repo-internal (read/learn) | Report-format role model: oriented boxes (**getBBox + screen CTM**) + **separating-axis** tests for text-vs-text and text-vs-mark, plus viewport-clip checks; results reported **per category** with before→after counts (e.g. 10→0, 13→0) — never a bare "PASS". |
+| [SO: detect collision between svg path and text](https://stackoverflow.com/questions/27829329/detect-collision-between-svg-path-and-svg-text) | CC BY-SA | Techniques: `getPointAtLength()` stepping for path-vs-box; `getExtentOfChar()` for tight per-glyph boxes; `getBBox()` is loose (ascender/descender). |
+| [SVG checkIntersection polyfill](https://www.xjavascript.com/blog/is-there-a-polyfill-for-getintersectionlist-getenclosurelist-checkintersection-checkenclosure-for-firefox-svg/) | article (read/learn) | Transform-composition + AABB overlap reference; warns AABB gives false positives on diagonal strokes → for wires we test **segments**, not segment bboxes. |
+
+**Synthesis (drives ARCHITECTURE.md):** symbols from CC0/IEC/IEEE-315 packs (A), our own
+deterministic stage-column layout with post-routing label placement and net-label stubs (B,
+weave + omni-schematics rules), and a Python rendered-space QA gate with three collision
+categories + margins + named-violation output held at 0 before any PASS claim (C, mimir + GRM).

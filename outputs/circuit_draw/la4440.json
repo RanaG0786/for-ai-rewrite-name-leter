@@ -13,7 +13,10 @@
         "net": "+12V"
       },
       "label": "",
-      "labelOff": null
+      "labelOff": {
+        "x": -56,
+        "y": -20
+      }
     },
     {
       "id": "VDD1",
@@ -59,7 +62,7 @@
       "label": "",
       "labelOff": {
         "x": 56,
-        "y": -10
+        "y": -72
       }
     },
     {
@@ -75,8 +78,8 @@
       },
       "label": "",
       "labelOff": {
-        "x": 56,
-        "y": -10
+        "x": 108,
+        "y": 32
       }
     },
     {
@@ -93,7 +96,10 @@
         "k": "0.9"
       },
       "label": "T1",
-      "labelOff": null
+      "labelOff": {
+        "x": 0,
+        "y": -84
+      }
     },
     {
       "id": "T1_CT",
@@ -108,8 +114,8 @@
       },
       "label": "",
       "labelOff": {
-        "x": 0,
-        "y": -34
+        "x": 12,
+        "y": -84
       }
     },
     {
@@ -125,8 +131,8 @@
       },
       "label": "R3 1kΩ",
       "labelOff": {
-        "x": 40,
-        "y": 6
+        "x": 84,
+        "y": 124
       }
     },
     {
@@ -142,7 +148,10 @@
         "net": "+12V"
       },
       "label": "",
-      "labelOff": null
+      "labelOff": {
+        "x": 36,
+        "y": 5
+      }
     },
     {
       "id": "R4",
@@ -157,8 +166,8 @@
       },
       "label": "R4 130Ω",
       "labelOff": {
-        "x": -104,
-        "y": -8
+        "x": -194,
+        "y": 84
       }
     },
     {
@@ -188,7 +197,10 @@
         "value": "1p"
       },
       "label": "C2 47µF",
-      "labelOff": null
+      "labelOff": {
+        "x": 86,
+        "y": 34
+      }
     },
     {
       "id": "GND3",
@@ -217,7 +229,10 @@
         "model": "npn"
       },
       "label": "Q1_DRV BD139",
-      "labelOff": null
+      "labelOff": {
+        "x": 140,
+        "y": -94
+      }
     },
     {
       "id": "VDD3",
@@ -246,7 +261,10 @@
         "model": "npn"
       },
       "label": "Q2_DRV BD139",
-      "labelOff": null
+      "labelOff": {
+        "x": -28,
+        "y": 154
+      }
     },
     {
       "id": "VDD4",
@@ -261,7 +279,10 @@
         "net": "+12V"
       },
       "label": "",
-      "labelOff": null
+      "labelOff": {
+        "x": 40,
+        "y": 15
+      }
     },
     {
       "id": "R1",
@@ -275,7 +296,10 @@
         "value": "1k"
       },
       "label": "R1 10Ω",
-      "labelOff": null
+      "labelOff": {
+        "x": -66,
+        "y": -82
+      }
     },
     {
       "id": "R2",
@@ -291,7 +315,7 @@
       "label": "R2 10Ω",
       "labelOff": {
         "x": -104,
-        "y": -8
+        "y": 82
       }
     },
     {
@@ -307,8 +331,8 @@
       },
       "label": "R5 100Ω",
       "labelOff": {
-        "x": 0,
-        "y": 44
+        "x": -36,
+        "y": -74
       }
     },
     {
@@ -353,7 +377,7 @@
       },
       "label": "R6 100Ω",
       "labelOff": {
-        "x": 0,
+        "x": -96,
         "y": 44
       }
     },
@@ -369,7 +393,10 @@
         "model": "npn"
       },
       "label": "Q2_PWR 2SC5200",
-      "labelOff": null
+      "labelOff": {
+        "x": 224,
+        "y": 42
+      }
     },
     {
       "id": "VDD6",
@@ -399,7 +426,7 @@
       },
       "label": "R7 0.22Ω",
       "labelOff": {
-        "x": 0,
+        "x": -24,
         "y": 44
       }
     },
@@ -416,8 +443,8 @@
       },
       "label": "R8 0.22Ω",
       "labelOff": {
-        "x": 0,
-        "y": 44
+        "x": 46,
+        "y": 42
       }
     },
     {
@@ -434,7 +461,10 @@
         "k": "0.9"
       },
       "label": "T2",
-      "labelOff": null
+      "labelOff": {
+        "x": 0,
+        "y": -84
+      }
     },
     {
       "id": "GND4",
@@ -923,8 +953,8 @@
     },
     {
       "id": "txt_14",
-      "x": 646,
-      "y": 430,
+      "x": 614,
+      "y": 432,
       "text": "BIAS",
       "fontSize": 30
     },

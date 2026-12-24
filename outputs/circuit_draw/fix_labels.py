@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""Post-routing label placer: moves colliding labels until qa_collisions = 0.
+
+Implements ARCHITECTURE.md §5: labels are placed AFTER routing (the rendered
+SVG's wires + symbol bboxes are the fixed obstacle field), candidate offsets
+are searched outward from the current position, the nearest clearing offset
+wins, and anything that cannot be cleared is reported by name (never silent).
+
+Outputs/updates label_overrides.json consumed by build_projects.js:
+  { "<project>": { "devices": { "<id>": {"x":..,"y":..} },      # absolute labelOff
+                   "texts":   { "<txt_N>": {"x":..,"y":..} } } # absolute position }
+
+Run order:  build_projects.js  ->  fix_labels.py  ->  build_projects.js  ->  qa_collisions.py
+(usually one or two fix rounds converge).
+
+Usage: fix_labels.py [--projects vshunt,la4440] [--radius 160] [--step 4]
+"""
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from qa_collisions import analyze, text_box, boxes_overlap, seg_box_distance
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+TOOLS = ROOT / "tools" / "circuit-draw" / "projects"
+OVR = HERE / "label_overrides.json"
+SPECS = HERE / "label_specs.json"
+
+
+def load(p):
+    return json.loads(Path(p).read_text())
+
+
+def effective_off(dev, specs):
+    if isinstance(dev.get("labelOff"), dict):
+        return dict(dev["labelOff"])
+    spec = specs.get(dev["type"]) or specs.get("__default")
+    return {"x": spec["off"][0], "y": spec["off"][1]}
+
+
+def source_map(project, specs):
+    """(x, y) int -> ('device', dev, effective_off) | ('text', txt)."""
+    m = {}
+    for d in project["devices"]:
+        off = effective_off(d, specs)
+        m[(int(d["x"] + off["x"]), int(d["y"] + off["y"]))] = ("device", d, off)
+    for t in project["texts"]:
+        m[(int(t["x"]), int(t["y"]))] = ("text", t)
+    return m
+
+
+def violations_of(i, texts, wires, symbols, vb, half, sym_infl, clr, margin):
+    """Return list of classes this text currently violates."""
+    b = texts[i]["box"]
+    hits = []
+    vx, vy, vw, vh = vb
+    for j in range(len(texts)):
+        if j != i and boxes_overlap(b, texts[j]["box"], clr):
+            hits.append("a")
+            break
+    for (p, q) in wires:
+        if seg_box_distance((p, q), (b[0] - half, b[1] - half, b[2] + half, b[3] + half)) <= 0:
+            hits.append("b")
+            break
+    for sb in symbols:
+        if boxes_overlap(b, (sb[0] - sym_infl, sb[1] - sym_infl, sb[2] + sym_infl, sb[3] + sym_infl), clr):
+            hits.append("c")
+            break
+    if b[0] < vx + margin or b[1] < vy + margin or b[2] > vx + vw - margin or b[3] > vy + vh - margin:
+        hits.append("d")
+    return hits
+
+
+def candidates(radius, step):
+    pts = []
+    r2 = radius * radius
+    for dx in range(-radius, radius + 1, step):
+        for dy in range(-radius, radius + 1, step):
+            if dx == 0 and dy == 0:
+                continue
+            d2 = dx * dx + dy * dy
+            if d2 <= r2:
+                pts.append((d2, abs(dy), abs(dx), dx, dy))  # prefer short, then horizontal
+    pts.sort()
+    return [(dx, dy) for _, _, _, dx, dy in pts]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--projects", default="vshunt,la4440")
+    ap.add_argument("--radius", type=int, default=160)
+    ap.add_argument("--step", type=int, default=4)
+    ap.add_argument("--max-passes", type=int, default=10)
+    a = ap.parse_args()
+
+    specs = load(SPECS)
+    overrides = load(OVR) if OVR.exists() else {}
+    cands = candidates(a.radius, a.step)
+    unresolved_all = []
+
+    for key in a.projects.split(","):
+        key = key.strip()
+        svg = HERE / f"{key}.svg"
+        project = load(TOOLS / f"{key}.json")
+        src = source_map(project, specs)
+
+        res = analyze(str(svg))
+        items = res["items"]
+        texts, wires, symbols = items["texts"], items["wires"], items["symbols"]
+        vb, clr, margin = res["viewBox"], items["clearance"], items["margin"]
+        half = items["stroke"] / 2 + clr
+        sym_infl = 3.0 + clr
+
+        # map every rendered text to its JSON source
+        mapped = []
+        for t in texts:
+            keypos = (int(round(t["x"])), int(round(t["y"])))
+            s = src.get(keypos)
+            if s is None:
+                unresolved_all.append(f'{key}: UNMAPPED text "{t["s"]}" @ {keypos}')
+                mapped.append(None)
+            else:
+                mapped.append(s)
+
+        def record(s, dx, dy):
+            if s is None:
+                return
+            kind, obj = s[0], s[1]
+            ov = overrides.setdefault(key, {"devices": {}, "texts": {}})
+            if kind == "device":
+                off = s[2]
+                ov["devices"][obj["id"]] = {"x": int(off["x"] + dx), "y": int(off["y"] + dy)}
+            else:
+                ov.setdefault("texts", {})[obj["id"]] = {
+                    "x": int(obj["x"] + dx), "y": int(obj["y"] + dy)}
+
+        moved_delta = [ (0, 0) for _ in texts ]   # cumulative per text this run
+
+        for pcount in range(a.max_passes):
+            bad = [i for i in range(len(texts))
+                   if violations_of(i, texts, wires, symbols, vb, half, sym_infl, clr, margin)]
+            if not bad:
+                break
+            progressed = False
+            for i in bad:
+                # re-check (earlier moves in this pass may have fixed it)
+                if not violations_of(i, texts, wires, symbols, vb, half, sym_infl, clr, margin):
+                    continue
+                t = texts[i]
+                found = None
+                for dx, dy in cands:
+                    nb = (t["box"][0] + dx, t["box"][1] + dy, t["box"][2] + dx, t["box"][3] + dy)
+                    ok = True
+                    for j in range(len(texts)):
+                        if j != i and boxes_overlap(nb, texts[j]["box"], clr):
+                            ok = False
+                            break
+                    if ok:
+                        for (p, q) in wires:
+                            if seg_box_distance((p, q), (nb[0] - half, nb[1] - half,
+                                                         nb[2] + half, nb[3] + half)) <= 0:
+                                ok = False
+                                break
+                    if ok:
+                        for sb in symbols:
+                            if boxes_overlap(nb, (sb[0] - sym_infl, sb[1] - sym_infl,
+                                                  sb[2] + sym_infl, sb[3] + sym_infl), clr):
+                                ok = False
+                                break
+                    if ok:
+                        vx, vy, vw, vh = vb
+                        if not (nb[0] >= vx + margin and nb[1] >= vy + margin
+                                and nb[2] <= vx + vw - margin and nb[3] <= vy + vh - margin):
+                            ok = False
+                    if ok:
+                        found = (dx, dy)
+                        break
+                if found is None:
+                    unresolved_all.append(
+                        f'{key}: NO CLEAR SPOT for "{t["s"]}" @ ({t["x"]:.0f},{t["y"]:.0f}) '
+                        f'within {a.radius}px')
+                    continue
+                dx, dy = found
+                t["box"] = (t["box"][0] + dx, t["box"][1] + dy,
+                            t["box"][2] + dx, t["box"][3] + dy)
+                t["x"] += dx
+                t["y"] += dy
+                moved_delta[i] = (moved_delta[i][0] + dx, moved_delta[i][1] + dy)
+                record(mapped[i], *moved_delta[i])
+                progressed = True
+            if not progressed:
+                break
+
+        # final state
+        bad = [i for i in range(len(texts))
+               if violations_of(i, texts, wires, symbols, vb, half, sym_infl, clr, margin)]
+        print(f"{key}: moved {sum(1 for d in moved_delta if d != (0,0))} labels, "
+              f"remaining violations: {len(bad)}")
+        for i in bad:
+            unresolved_all.append(f'{key}: STILL VIOLATING "{texts[i]["s"]}" @ '
+                                  f'({texts[i]["x"]:.0f},{texts[i]["y"]:.0f})')
+
+    if unresolved_all:
+        print("\n".join("  ! " + u for u in unresolved_all))
+        OVR.write_text(json.dumps(overrides, indent=1))
+        print(f"wrote {OVR} (partial) — re-run build + qa")
+        sys.exit(1)
+    OVR.write_text(json.dumps(overrides, indent=1))
+    print(f"wrote {OVR}")
+
+
+if __name__ == "__main__":
+    main()

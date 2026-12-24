@@ -1,0 +1,421 @@
+{
+ "__default": {
+  "off": [
+   0,
+   -32
+  ],
+  "anchor": "middle"
+ },
+ "nmos": {
+  "off": [
+   48,
+   22
+  ],
+  "anchor": "start"
+ },
+ "pmos": {
+  "off": [
+   48,
+   22
+  ],
+  "anchor": "start"
+ },
+ "npn": {
+  "off": [
+   14,
+   26
+  ],
+  "anchor": "start"
+ },
+ "pnp": {
+  "off": [
+   14,
+   26
+  ],
+  "anchor": "start"
+ },
+ "res": {
+  "off": [
+   18,
+   6
+  ],
+  "anchor": "start"
+ },
+ "var_res": {
+  "off": [
+   18,
+   6
+  ],
+  "anchor": "start"
+ },
+ "cap": {
+  "off": [
+   24,
+   6
+  ],
+  "anchor": "start"
+ },
+ "var_cap": {
+  "off": [
+   24,
+   6
+  ],
+  "anchor": "start"
+ },
+ "ind": {
+  "off": [
+   24,
+   6
+  ],
+  "anchor": "start"
+ },
+ "var_ind": {
+  "off": [
+   24,
+   6
+  ],
+  "anchor": "start"
+ },
+ "xfmr": {
+  "off": [
+   0,
+   -76
+  ],
+  "anchor": "middle"
+ },
+ "diode": {
+  "off": [
+   0,
+   36
+  ],
+  "anchor": "middle"
+ },
+ "led": {
+  "off": [
+   0,
+   36
+  ],
+  "anchor": "middle"
+ },
+ "zener": {
+  "off": [
+   0,
+   36
+  ],
+  "anchor": "middle"
+ },
+ "battery": {
+  "off": [
+   36,
+   6
+  ],
+  "anchor": "start"
+ },
+ "pot": {
+  "off": [
+   18,
+   6
+  ],
+  "anchor": "start"
+ },
+ "sw_spdt": {
+  "off": [
+   0,
+   -40
+  ],
+  "anchor": "middle"
+ },
+ "spk": {
+  "off": [
+   0,
+   -36
+  ],
+  "anchor": "middle"
+ },
+ "fuse": {
+  "off": [
+   24,
+   6
+  ],
+  "anchor": "start"
+ },
+ "xtal": {
+  "off": [
+   24,
+   6
+  ],
+  "anchor": "start"
+ },
+ "vdd": {
+  "off": [
+   40,
+   5
+  ],
+  "anchor": "start",
+  "text": "value"
+ },
+ "gnd": null,
+ "pin": {
+  "off": [
+   0,
+   -20
+  ],
+  "anchor": "middle",
+  "text": "net"
+ },
+ "pin_dot": {
+  "off": [
+   0,
+   -20
+  ],
+  "anchor": "middle",
+  "text": "net"
+ },
+ "v_src": {
+  "off": [
+   -38,
+   8
+  ],
+  "anchor": "end"
+ },
+ "i_src": {
+  "off": [
+   -38,
+   8
+  ],
+  "anchor": "end"
+ },
+ "v_noise": {
+  "off": [
+   44,
+   -20
+  ],
+  "anchor": "start",
+  "text": "display"
+ },
+ "i_noise": {
+  "off": [
+   32,
+   -20
+  ],
+  "anchor": "start",
+  "text": "display"
+ },
+ "gm": {
+  "off": [
+   32,
+   6
+  ],
+  "anchor": "start",
+  "text": "display"
+ },
+ "vccs": {
+  "off": [
+   32,
+   6
+  ],
+  "anchor": "start",
+  "text": "display"
+ },
+ "vcvs": {
+  "off": [
+   32,
+   6
+  ],
+  "anchor": "start",
+  "text": "display"
+ },
+ "ro": {
+  "off": [
+   24,
+   6
+  ],
+  "anchor": "start",
+  "text": "display"
+ },
+ "rpi": {
+  "off": [
+   24,
+   6
+  ],
+  "anchor": "start",
+  "text": "display"
+ },
+ "cgs": {
+  "off": [
+   24,
+   6
+  ],
+  "anchor": "start",
+  "text": "display"
+ },
+ "cgd": {
+  "off": [
+   24,
+   6
+  ],
+  "anchor": "start",
+  "text": "display"
+ },
+ "sw_closed": {
+  "off": [
+   0,
+   -32
+  ],
+  "anchor": "middle"
+ },
+ "sw_open": {
+  "off": [
+   0,
+   -32
+  ],
+  "anchor": "middle"
+ },
+ "opamp": {
+  "off": [
+   0,
+   -62
+  ],
+  "anchor": "middle"
+ },
+ "comp": {
+  "off": [
+   0,
+   -62
+  ],
+  "anchor": "middle"
+ },
+ "comp_u": {
+  "off": [
+   0,
+   -62
+  ],
+  "anchor": "middle"
+ },
+ "fd_amp": {
+  "off": [
+   0,
+   -74
+  ],
+  "anchor": "middle"
+ },
+ "fd_amp_x": {
+  "off": [
+   0,
+   -74
+  ],
+  "anchor": "middle"
+ },
+ "v_amp": {
+  "off": [
+   0,
+   -70
+  ],
+  "anchor": "middle"
+ },
+ "inv": {
+  "off": [
+   0,
+   -44
+  ],
+  "anchor": "middle"
+ },
+ "buf": {
+  "off": [
+   0,
+   -44
+  ],
+  "anchor": "middle"
+ },
+ "and": {
+  "off": [
+   0,
+   -44
+  ],
+  "anchor": "middle"
+ },
+ "nand": {
+  "off": [
+   0,
+   -44
+  ],
+  "anchor": "middle"
+ },
+ "or": {
+  "off": [
+   0,
+   -44
+  ],
+  "anchor": "middle"
+ },
+ "nor": {
+  "off": [
+   0,
+   -44
+  ],
+  "anchor": "middle"
+ },
+ "xor": {
+  "off": [
+   0,
+   -44
+  ],
+  "anchor": "middle"
+ },
+ "xnor": {
+  "off": [
+   0,
+   -44
+  ],
+  "anchor": "middle"
+ },
+ "dff": {
+  "off": [
+   0,
+   -46
+  ],
+  "anchor": "middle"
+ },
+ "delay": {
+  "off": [
+   0,
+   -36
+  ],
+  "anchor": "middle"
+ },
+ "ndmos": {
+  "off": [
+   48,
+   22
+  ],
+  "anchor": "start"
+ },
+ "pdmos": {
+  "off": [
+   48,
+   22
+  ],
+  "anchor": "start"
+ },
+ "tl_arrow": {
+  "off": [
+   0,
+   -32
+  ],
+  "anchor": "middle"
+ },
+ "tl_rect": {
+  "off": [
+   0,
+   -32
+  ],
+  "anchor": "middle"
+ },
+ "tl_circle": {
+  "off": [
+   0,
+   -32
+  ],
+  "anchor": "middle"
+ }
+}
