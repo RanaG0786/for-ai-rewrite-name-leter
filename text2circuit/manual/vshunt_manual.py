@@ -5,6 +5,7 @@ import random
 
 import numpy as np
 
+import common
 import doc
 import iso226
 import spice
@@ -354,6 +355,56 @@ def section(m, rev, spec, d):
         "substitute for measurements on a built unit, or for a safety review of the power supply.")
 
 
+def service_info(d):
+    """The facts common.py needs, computed from the Rev B simulation."""
+    unity = d[("vol", .87)]
+    zin = 1 / np.interp(1000, unity["frequency"].real, abs(unity["i(vin)"])) / 1000
+    zout = abs(np.interp(1000, d["zout"]["frequency"].real, abs(d["zout"][f"v({OUT})"])))
+    bass = [at(d[("bass", x)], 50) - at(unity, 50) for x in (1, 0)]
+    treble = [at(d[("treble", x)], 10000) - at(unity, 10000) for x in (1, 0)]
+    dc = {tp: float(d["op"][f"v({spice.node(net)})"][0]) for tp, net, _ in TEST_POINTS}
+    levels = [[f"{tp} {label}", f"{100 * 10 ** (at(unity, 1000, spice.node(net)) / 20):.0f} mV RMS, {dc[tp]:+.3f} V DC"]
+              for tp, net, label in TEST_POINTS]
+    return {
+        "use": "Line-level stereo preamplifier between a source (player, phone, tuner) and a power amplifier, "
+               "with bass, treble, loudness and volume controls. Indoor, dry use.",
+        "misuse": "Driving loudspeakers or headphones directly; microphone or turntable inputs (no RIAA stage); "
+                  "running without the ±15 V regulated supply; outdoor or wet places.",
+        "hazards": [("DANGER", "A mains power supply for this unit carries lethal voltage. Unplug before opening; "
+                               "use an earthed metal case and a fused inlet."),
+                    ("CAUTION", "Electrolytic capacitors fitted the wrong way round can burst."),
+                    ("NOTICE", "Turn the connected power amplifier down before power-on: a fault can put DC or a "
+                               "loud thump on the output.")],
+        "spec": [["Supply", "±15 V DC regulated", "design"],
+                 ["Maximum gain at 1 kHz", f"{at(d[('vol', 1)], 1000):+.1f} dB", "SIM"],
+                 ["Input impedance, 1 kHz", f"{zin:.0f} kΩ", "SIM"],
+                 ["Output impedance, 1 kHz", f"{zout:.0f} Ω", "SIM"],
+                 ["Bass at 50 Hz, knob max / min", f"{bass[0]:+.1f} / {bass[1]:+.1f} dB", "SIM"],
+                 ["Treble at 10 kHz, knob max / min", f"{treble[0]:+.1f} / {treble[1]:+.1f} dB", "SIM"],
+                 ["Signal-to-noise, A-weighted", "about 104 dB", "SIM (lab)"],
+                 ["THD", "0.0004 % (ideal op-amp model; real value higher)", "SIM (lab)"],
+                 ["Size, weight, power draw", "not defined: no enclosure or PCB", "—"]],
+        "parts": ["NE5532"],
+        "flow": [("Are +15 V on pin 8 and −15 V on pin 4 of U1, U2, U3?",
+                  "Repair the supply first: regulator, fuse, series resistor, shorted capacitor."),
+                 ("Is every op-amp output within 20 mV of 0 V DC?",
+                  "Check that op-amp, its input resistor to ground and feedback parts."),
+                 ("With 100 mV 1 kHz in, is TP2 about 100 mV?", "Check J_IN, C_in, R_bias1, U1a."),
+                 ("Is the level at TP3 as in the level table, tones centred?", "Check R1, R2, U1b and the tone network."),
+                 ("Does TP4 follow the volume knob?", "Check VR3, SW1 and the loudness parts."),
+                 ("Is TP6 as in the level table?", "Check C_couple, Rg, Rf, U2a, R_out, C_out, J_OUT.")],
+        "levels": levels,
+        "record": [("Supply rails at U1, U2, U3", "+15 V and −15 V, each ±0.5 V"),
+                   ("DC offset at L_OUT and R_OUT", "under 20 mV"),
+                   ("1 kHz, 100 mV in, tones centred, volume 87 %", "about 100 mV out, both channels"),
+                   ("Bass and treble end to end, 50 Hz / 10 kHz", "as in the specification, ±1 dB"),
+                   ("Square wave 1 kHz on the oscilloscope", "no ringing or oscillation")],
+        "revisions": [["A", "First netlist. Weak tone range, loudness mainly changed level, bass rolled off."],
+                      ["B", "Corrected tone, coupling and loudness network. Current released drawing."],
+                      ["C", "Candidate only (not in this manual): new tone-network values from the lab optimiser."]],
+    }
+
+
 def measurements(d):
     """(name, value, unit) read from one version's simulation."""
     unity = d[("vol", .87)]
@@ -452,6 +503,16 @@ def main():
     spec_old["notes"] = ["OLD circuit, Rev A, kept for reference. " + " ".join(spec_old.get("notes", []))]
     spec_new = copy.deepcopy(SPEC)
     spec_new["title"] += " (NEW, REV B)"
+    info = service_info(new)
+    common.front(m, info)
+    common.service(m, info)
+    m.h2("Expected signal levels (Rev B): 100 mV RMS 1 kHz in, volume 87 %, tones centred")
+    m.table([["Test point", "SIM level and DC"], *info["levels"]], [3, 3])
+    m.p("Test-point positions on a board: not defined, there is no PCB layout. Use the pins named above.")
+    m.h2("Power and ground wiring")
+    m.blocks([("", [("±15 V SUPPLY", "regulated"), ("SERIES R", "10 Ω each rail"), ("RESERVOIR", "100 µF each"),
+                    ("AT EACH IC", "100 nF + 10 µF")])])
+    m.p("Ground every input, output and decoupling part to one star point; join it to the chassis at one place.")
     section(m, {"tag": "OLD", "rpsu": "100 Ω",
                 "sw1": "SW1 adds the R_LB/C_LB and R_LT/C_LT paths around C_couple.",
                 "intro": "<b>Old circuit (Rev A), kept for reference. Do not build this version.</b> Tone range is under "
@@ -464,6 +525,7 @@ def main():
             spec_new, new)
     compare(m, old, new)
     loudness_theory(m, new)
+    common.back(m, info)
     m.save()
     for k, (ok, bad) in count.items():
         print(f"{k}: {ok} pass, {bad} fail")

@@ -11,7 +11,7 @@ export async function loadCircuits(readJson) {
   const list = [
     vshunt(a, {id: 'vshunt_a', name: 'V-SHUNT preamp, Rev A (old)', about: 'The original netlist. Kept for comparison.'}),
     vshunt(b, {id: 'vshunt_b', name: 'V-SHUNT preamp, Rev B', about: 'Corrected tone, coupling and loudness network.'}),
-    vshunt(b, {id: 'vshunt_c', name: 'V-SHUNT preamp, Rev C (lab optimiser)', about: 'Rev B with values found by the lab optimiser. A candidate, not yet in the drawings or manuals.', values: REV_C}),
+    vshunt(b, {id: 'vshunt_c', name: 'V-SHUNT preamp, Rev C (lab optimiser)', about: 'Rev B with values found by the lab optimiser. A candidate with its own drawing; not yet in the manuals.', values: REV_C}),
     riaa,
     poweramp, ab50b,
     booster(la, {id: 'booster_a', name: 'LA4440 booster, Rev A (old)', about: 'Fixed resistor bias. Signal runs assume ideal 1:1 transformers, so audio figures are illustrations only.'}),

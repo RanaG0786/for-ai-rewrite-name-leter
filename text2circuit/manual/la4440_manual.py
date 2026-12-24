@@ -4,6 +4,7 @@ import json
 
 import numpy as np
 
+import common
 import doc
 import spice
 
@@ -159,6 +160,42 @@ def new_steps(base, warm):
             ["6", "Wait 10 minutes warm, measure again", "about the same or lower; if it keeps rising, remove power"]]
 
 
+def service_info(d):
+    base = d[("base", 25)]
+    return {
+        "use": "Experimental 12 V transformer-coupled push-pull booster between an LA4440 amplifier and a "
+               "loudspeaker. For bench study by an experienced builder.",
+        "misuse": "Unattended use, use in a vehicle or a finished product, supply above 12 V, running without "
+                  "heatsinks or without a current limit. The design is not released.",
+        "hazards": [("WARNING", "A bias fault can draw tens of amperes: parts can burst and wires can burn. Power "
+                                "only through a 1 A current-limited supply until all readings are right."),
+                    ("WARNING", "Fit a fuse in the 12 V lead close to the battery or supply; a lead-acid battery "
+                                "without a fuse can start a fire."),
+                    ("CAUTION", "Output transistors and their heatsink get hot enough to burn skin."),
+                    ("NOTICE", "Never power without T2 and the load wired as drawn.")],
+        "spec": [["Supply", "12 V DC", "design"],
+                 ["BIAS voltage, RV1 for 20 mA" , f"{volts(base, 'BIAS'):.2f} V", "SIM"],
+                 ["Idle current per side, 25 °C", f"{amps(base) * 1000:.0f} mA", "SIM"],
+                 ["Load", "4 Ω (assumed)", "not specified"],
+                 ["Gain, power, distortion", "not specified: transformer ratios unknown", "—"]],
+        "parts": ["LA4440", "BD139", "2SC5200"],
+        "flow": [("Is 12 V present and the current below the limit with no signal?",
+                  "Power off. Look for a shorted transistor, C2 or C3, or an open bias part."),
+                 ("Is BIAS near the value in the DC voltage chart?", "Check R3, Q3_BIAS, R9, R10, RV1, C2."),
+                 ("Are the R7 and R8 voltages low and nearly equal?", "Swap-check Q1, Q2, the drivers and T1 halves."),
+                 ("Does the LA4440 show its pin voltages from the component data?",
+                  "Check the LA4440 supply and its external parts."),
+                 ("Is there signal on both T1 secondary halves?", "Check the LA4440 input, outputs and T1."),
+                 ("Is there signal across the loudspeaker?", "Check T2 windings and the speaker leads.")],
+        "record": [("Supply current with no signal", "steady, well below the 1 A limit"),
+                   ("BIAS to ground", f"about {volts(base, 'BIAS'):.1f} V"),
+                   ("DC across R7 and across R8", f"about {amps(base) * 220:.1f} mV each"),
+                   ("Same readings after 10 minutes warm", "not rising")],
+        "revisions": [["A", "Fixed resistor bias. Idle current rises with temperature."],
+                      ["B", "Transistor bias (Q3_BIAS) with trimmer RV1."]],
+    }
+
+
 def main():
     trims_old, trims_new = {"fixed bias": 1.0}, {"RV1 minimum": 0.0, "RV1 middle": 0.5, "RV1 maximum": 1.0}
     old, new = simulate(REV_A, trims_old), simulate(SPEC, trims_new)
@@ -178,6 +215,9 @@ def main():
     spec_old["notes"] = ["OLD circuit, Rev A, kept for reference. " + " ".join(spec_old.get("notes", []))]
     spec_new["title"] += " (NEW, REV B)"
     a = lambda d, ref, mode: amps(d[("fault", ref, mode)])  # noqa: E731
+    info = service_info(new)
+    common.front(m, info)
+    common.service(m, info)
     section(m, {"tag": "OLD", "steps": old_steps,
                 "intro": "<b>Old circuit (Rev A), kept for reference. Do not build this version.</b>",
                 "danger": f"<b>An open R4 or shorted R3 puts the bases near the supply</b>: about {a(old, 'R4', 'open'):.0f} A "
@@ -195,6 +235,7 @@ def main():
                         "output junctions, so check by measurement.",
                 "bias": "R3 feeds that voltage and Q3_BIAS with R9, R10 and RV1 holds it."}, spec_new, trims_new, new)
     compare(m, old, new)
+    common.back(m, info)
     m.save()
     for name, d in (("old", old), ("new", new)):
         print(f"{name}: {amps(d[('base', 25)]) * 1000:.0f} mA @25C, {amps(d[('base', 70)]) * 1000:.0f} mA @70C")

@@ -1,6 +1,8 @@
 // node --test : every analysis of every circuit must run and give finite curves, plus numbers
 // that were checked against the separate Python code and against hand formulas.
 import test from 'node:test';
+import fs from 'node:fs/promises';
+import {loadCircuits} from '../public/circuits/index.js';
 import assert from 'node:assert/strict';
 import {setup, checkTargets} from './common.mjs';
 import {ANALYSES} from '../public/core/analyses.js';
@@ -83,4 +85,10 @@ test('loop gain: Rev B keeps its margins with capacitive loads, Rev A does not',
     assert.ok(r.pm >= 60 && r.gm >= 10, `Rev B ${c}: ${r.pm}, ${r.gm}`);
   }
   assert.ok((await bench('ab50').loopGain(1e-7)).gm < 3);
+});
+
+test('drawings are made from the circuits simulated today (node export.mjs was run)', async () => {
+  const saved = JSON.parse(await fs.readFile(new URL('../../text2circuit/lab_circuits.json', import.meta.url), 'utf8'));
+  const circuits = await loadCircuits(async (p) => JSON.parse(await fs.readFile(new URL(`../../${p}`, import.meta.url), 'utf8')));
+  assert.deepEqual(saved, Object.fromEntries(circuits.map((c) => [c.id, c.parts.map((p) => ({ref: p.ref, type: p.type, nodes: p.nodes, value: String(p.value)}))])));
 });
