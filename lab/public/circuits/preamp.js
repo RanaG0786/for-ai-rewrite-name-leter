@@ -61,12 +61,13 @@ export function vshunt(spec, {id, name, about, values = {}}) {
   return {
     id, name, about, group: 'Preamp', parts, input: {source: 'Vin', node: 'L_IN', rms: 0.1}, output: 'L_OUT', load: 'Rload',
     swing: 13, settle: 0.02,
+    path: [['Input', 'L_IN'], ['After buffer', 'NODE_A'], ['After tone stage', 'NODE_B'], ['Volume wiper', 'VOL_WIPER'], ['Output', 'L_OUT']],
     controls: [
       {ref: 'VR1', kind: 'pot', label: 'Bass', def: 0.5}, {ref: 'VR2', kind: 'pot', label: 'Treble', def: 0.5},
       {ref: 'VR3', kind: 'pot', label: 'Volume', def: 0.87}, {ref: 'SW1', kind: 'sw', label: 'Loudness', def: false},
     ],
     curves: {ref: 'VR1', also: ['VR2', 'VR3']},
-    analyses: ['response', 'specsheet', 'controls', 'waves', 'spectrum', 'level', 'noise', 'impedance', 'dc', 'tolerance', 'sweep'],
+    analyses: ['response', 'probe', 'levels', 'specsheet', 'controls', 'waves', 'spectrum', 'level', 'noise', 'impedance', 'dc', 'tolerance', 'sweep'],
     targets: VSHUNT_TARGETS,
     tune: ['R1', 'R2', 'Cb', 'Ct1', 'Ct2', 'Rs_b1', 'Rs_b2', 'Rs_t1', 'Rs_t2'],
     ties: [['R1', 'R2'], ['Ct1', 'Ct2'], ['Rs_b1', 'Rs_b2'], ['Rs_t1', 'Rs_t2']],
@@ -99,8 +100,9 @@ export const riaa = {
     {ref: 'Ro', type: 'R', nodes: ['o2', 'out'], value: '100'},
     {ref: 'Rload', type: 'R', nodes: ['out', '0'], value: '47k'},
   ],
+  path: [['Input', 'src'], ['Op-amp input', 'inp'], ['Op-amp output', 'o'], ['Output', 'out']],
   input: {source: 'Vin', node: 'src', rms: 0.005}, output: 'out', load: 'Rload', swing: 13, settle: 0.1,
-  analyses: ['response', 'specsheet', 'riaa', 'waves', 'spectrum', 'level', 'noise', 'impedance', 'dc', 'tolerance', 'sweep'],
+  analyses: ['response', 'probe', 'levels', 'specsheet', 'riaa', 'waves', 'spectrum', 'level', 'noise', 'impedance', 'dc', 'tolerance', 'sweep'],
   targets: [
     {id: 'riaa', label: 'Largest error from the RIAA curve, 20 Hz–20 kHz', unit: 'dB', max: 0.5, claim: '±0.5', get: riaaError},
     {id: 'gain', label: 'Gain at 1 kHz', unit: 'dB', min: 34, max: 40, claim: '34–40', get: (b) => b.gain(1000)},

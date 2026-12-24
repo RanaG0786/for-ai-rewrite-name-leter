@@ -9,8 +9,11 @@ import {ANALYSES} from '../public/core/analyses.js';
 import {stock, E24} from '../public/core/optimize.js';
 import {parseValue} from '../public/core/netlist.js';
 import {harmonics} from '../public/core/measure.js';
+import {Bench} from '../public/core/bench.js';
+import {readNodes, sameReadings} from '../public/core/probe.js';
+import {faultList, withFault} from '../public/core/faults.js';
 
-const {bench, circuits} = await setup();
+const {sim, bench, circuits} = await setup();
 const targets = async (id) => Object.fromEntries((await checkTargets(bench(id))).map((r) => [r.id, r]));
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} is not ${b} ± ${tol}`);
 
@@ -94,7 +97,25 @@ test('drawings are made from the circuits simulated today (node export.mjs was r
 });
 
 test('a simulation that fails never returns the previous circuit\'s results', async () => {
-  const {sim} = await setup();
   await sim('* good\nV1 a 0 dc 5\nR1 a 0 1k\n.tran 1u 10u\n.end');
   await assert.rejects(sim('* bad\nV1 a 0 dc 7\nR1 a 0 1k\n.save @nothing[id]\n.tran 1u 10u\n.end'));
+});
+
+test('probe and level diagram agree with the amplifier gain', async () => {
+  const r = await ANALYSES.levels.run(bench('ab50_b'));
+  const row = r.tables[0].rows.find((x) => x[2] === 'spk');
+  near(Number(row[5]), await bench('ab50_b').gain(1000), 0.1, 'gain at the speaker');
+});
+
+test('worst-case heat agrees with the class AB formula, 2 V² / (π² R), plus idle', async () => {
+  const r = await ANALYSES.thermal.run(bench('ab50_b'));
+  near(parseFloat(r.tables[0].rows[1][1]), 2 * 35 ** 2 / (Math.PI ** 2 * 8), 3, 'watts');
+});
+
+test('a shorted input resistor to ground is visible to the meter, an unchanged circuit is not', async () => {
+  const b = bench('riaa');
+  const good = await readNodes(b);
+  assert.ok(sameReadings(good, await readNodes(bench('riaa'))));
+  const f = faultList(b.circuit).find((x) => x.ref === 'Rin' && x.mode === 'short');
+  assert.ok(!sameReadings(good, await readNodes(new Bench(b.sim, withFault(b.circuit, f)))));
 });

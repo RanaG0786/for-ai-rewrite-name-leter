@@ -43,8 +43,11 @@ export const poweramp = {
   supplies: [{ref: 'VCC', label: '+35 V', volts: 35}, {ref: 'VEE', label: '−35 V', volts: -35}],
   input: {source: 'Vin', node: 'src', rms: 0.5}, output: 'out', load: 'Rload', settle: 0.03,
   loop: {ref: 'Rf'},
+  path: [['Input', 'src'], ['Input transistor base', 'b1'], ['Voltage stage output', 'vh'], ['Driver emitter', 'de1'], ['Output emitter', 'o1'], ['Amplifier output', 'out']],
   soa: {refs: ['Q11', 'Q12'], limits: {imax: 15, vmax: 230, pmax: 150}},
-  analyses: ['response', 'specsheet', 'stability', 'waves', 'spectrum', 'level', 'power', 'noise', 'impedance', 'soa', 'dc', 'temperature', 'tolerance', 'sweep'],
+  controls: [{ref: 'rsa', kind: 'param', label: 'Heatsink', unit: '°C/W', min: 0.3, max: 4, step: 0.1, def: 1},
+    {ref: 'ambient', kind: 'param', label: 'Room temperature', unit: '°C', min: 0, max: 50, step: 5, def: 25}],
+  analyses: ['response', 'probe', 'levels', 'thermal', 'specsheet', 'stability', 'waves', 'spectrum', 'level', 'power', 'noise', 'impedance', 'soa', 'dc', 'temperature', 'tolerance', 'sweep'],
   targets: [
     {id: 'gain', label: 'Gain at 1 kHz', unit: 'dB', min: 26, max: 28, claim: '27', get: (b) => b.gain(1000)},
     {id: 'p50', label: 'Output power at 1 kHz, THD below 1 % (0.9 V in)', unit: 'W', min: 45, claim: '50', get: async (b) => {
@@ -86,6 +89,7 @@ export const ab50b = {
     L('Lout', 'out', 'spk', '1.5u'), R('Rl', 'out', 'spk', '10'), R('Rload', 'spk', '0', '8'),
   ],
   output: 'spk', ampOutput: 'out',
+  path: [...poweramp.path, ['Speaker', 'spk']],
 };
 
 /** LA4440 booster DC network from the spec, with assumed ideal transformers for signal runs. */
@@ -114,9 +118,10 @@ export function booster(spec, {id, name, about}) {
   return {
     id, name, about, group: 'Power', parts,
     supplies: [{ref: 'VCC', label: '+12 V', volts: 12}],
-    input: {source: 'Vin', node: 'sig', rms: 0.7}, output: 'out', load: 'Rload', settle: 0.05,
+    input: {source: 'Vin', node: 'sig', rms: 0.7}, hidden: ['a1', 'a2', 'w1', 'w2', 'sig'],
+    path: [['Driver base', pins['Q1_DRV.B']], ['Driver emitter', pins['Q1_DRV.E']], ['Power emitter', pins['Q1_PWR.E']], ['Output', 'out']], output: 'out', load: 'Rload', settle: 0.05,
     soa: {refs: ['Q1_PWR', 'Q2_PWR'], limits: {imax: 15, vmax: 230, pmax: 150}},
-    analyses: ['waves', 'spectrum', 'level', 'power', 'soa', 'dc', 'temperature', 'response', 'sweep'],
+    analyses: ['waves', 'probe', 'levels', 'spectrum', 'level', 'power', 'soa', 'dc', 'temperature', 'response', 'sweep'],
     targets: [
       {id: 'idle25', label: 'Idle current per side at 25 °C', unit: 'mA', min: 15, max: 130, claim: '15–130', get: (b) => idle(b.with({temp: 25}), 'Q1_PWR')},
       {id: 'drift', label: 'Idle current change, 25 to 70 °C', unit: 'mA', max: 10, claim: '<10', get: async (b) => (await idle(b.with({temp: 70}), 'Q1_PWR')) - (await idle(b.with({temp: 25}), 'Q1_PWR'))},
@@ -143,7 +148,7 @@ export const psu35 = {
     return {Va: `dc 0 sin(0 ${amp} ${f})`, Vb: `dc 0 sin(0 ${amp} ${f})`, Ip: `i=${i}*tanh(v(n_vp))`, In: `i=${i}*tanh(-v(n_vn))`};
   },
   rails: [{net: 'vp', label: '+ rail'}, {net: 'vn', label: '− rail'}], diode: 'D1', raw: {ref: 'Va', label: 'transformer'},
-  analyses: ['supply', 'dc'],
+  analyses: ['supply', 'probe', 'levels', 'dc'],
   targets: [
     {id: 'ripple', label: 'Ripple, peak to peak, at the set load', unit: 'V', max: 2.5, claim: '<2.5', get: async (b) => (await supplyRun(b)).ripple},
     {id: 'volts', label: 'Lowest rail voltage at the set load', unit: 'V', min: 32, claim: '>32', get: async (b) => (await supplyRun(b)).low},
@@ -214,7 +219,7 @@ export const protection = {
     const amp = {music: 'dc 0 sin(0 28 20)', dcpos: 'dc 0 pwl(0 0 7 0 7.001 10 14 10)', dcneg: 'dc 0 pwl(0 0 7 0 7.001 -10 14 -10)'}[k];
     return {V12: 'dc 0 pwl(0 0 0.05 12)', Vamp: amp};
   },
-  analyses: ['timing'],
+  analyses: ['timing', 'probe', 'levels'],
   targets: [
     {id: 'delay', label: 'Turn-on delay', unit: 's', min: 2, max: 6, claim: '2–6', get: async (b) => (await relayRun(b.with({select: {case: 'music'}}))).on},
     {id: 'music', label: 'Relay drop-outs while playing 20 Hz at full level', unit: '', max: 0, claim: '0', get: async (b) => (await relayRun(b.with({select: {case: 'music'}}))).drops},

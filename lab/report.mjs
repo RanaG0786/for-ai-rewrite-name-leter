@@ -5,6 +5,7 @@ import {setup, checkTargets} from './test/common.mjs';
 import {Bench} from './public/core/bench.js';
 import {ANALYSES} from './public/core/analyses.js';
 import {supplyRun, relayRun} from './public/circuits/power.js';
+import {faultList, withFault} from './public/core/faults.js';
 
 const BLOCKS = {
   ab50_b: ['response', 'stability', 'level', 'power', 'dc'], riaa: ['response', 'riaa', 'level', 'noise', 'dc'],
@@ -41,29 +42,6 @@ async function supply(b) {
   return {...out, 'Ripple (V p-p)': round(r.ripple, 3)};
 }
 
-/** Open and short faults on each real part (test sources and loads are left alone). */
-function faults(c) {
-  const out = [];
-  const skip = new Set(['Rload', 'Ra', 'Rb']);
-  for (const p of c.parts) {
-    if (skip.has(p.ref) || !['R', 'C', 'D', 'Q', 'L'].includes(p.type)) continue;
-    const short = (a, b) => ({ref: `R_${p.ref}_short`, type: 'R', nodes: [a, b], value: '0.5'});
-    // Open = the lead lifted off the board; the 1 GΩ to ground only stops the loose end floating.
-    const lifted = (leads) => [
-      ...c.parts.map((x) => (x === p ? {...p, nodes: p.nodes.map((n, i) => (leads.includes(i) ? `x_${p.ref}_${i}` : n))} : x)),
-      ...leads.map((i) => ({ref: `R_${p.ref}_open${i}`, type: 'R', nodes: [`x_${p.ref}_${i}`, '0'], value: '1G'})),
-    ];
-    if (p.type === 'Q') {
-      out.push([`${p.ref} open (all leads)`, lifted([0, 1, 2])]);
-      out.push([`${p.ref} shorted C–E`, [...c.parts, short(p.nodes[0], p.nodes[2])]]);
-    } else {
-      out.push([`${p.ref} open`, lifted([0])]);
-      if (p.type !== 'L') out.push([`${p.ref} shorted`, [...c.parts, short(...p.nodes)]]);
-    }
-  }
-  return out;
-}
-
 const report = {};
 for (const [id, names] of Object.entries(BLOCKS)) {
   const c = circuits.find((x) => x.id === id);
@@ -78,10 +56,10 @@ for (const [id, names] of Object.entries(BLOCKS)) {
     claim: c.targets.find((t) => t.id === r.id).claim, unit: c.targets.find((t) => t.id === r.id).unit}));
   const healthy = await READ[id](b);
   const table = [];
-  for (const [fault, parts] of faults(c)) {
+  for (const f of faultList(c)) {
     let got;
-    try { got = await READ[id](new Bench(sim, {...c, parts})); } catch { got = null; }
-    table.push({fault, got});
+    try { got = await READ[id](new Bench(sim, withFault(c, f))); } catch { got = null; }
+    table.push({fault: f.name, got});
   }
   report[id] = {name: c.name, about: c.about, analyses, targets, healthy, faults: table};
 }

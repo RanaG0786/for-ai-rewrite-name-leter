@@ -4,6 +4,8 @@ import {node, parseValue, devName, formatValue} from './netlist.js';
 import {db, mag, interp, max, min, avg, groupDelayUs, resample, aWeight, integrateNoise, riaaDb, harmonics} from './measure.js';
 import {supplyRun, relayRun} from '../circuits/power.js';
 import {specSheet} from './specsheet.js';
+import {netsOf, where, readNodes, scope} from './probe.js';
+import {LIMITS, derate, dissipation, temperatures, sinkNeeded} from './thermal.js';
 
 const A = (a) => Array.from(a);
 const line = (name, x, y, extra = {}) => ({name, x: A(x), y: A(y), ...extra});
@@ -24,6 +26,51 @@ const uniform = (w, y, cycles = 5, n = 1000) => {
 };
 
 export const ANALYSES = {
+  probe: {title: 'Probe (meter and scope)', async run(b, {net} = {}) {
+    const c = b.circuit, nets = netsOf(c);
+    const at = nets.includes(net) ? net : [c.output, c.rails?.[0]?.net, 'coil'].find((n) => nets.includes(n)) ?? nets[0];
+    const all = await readNodes(b), r = all[at], s = await scope(b, at);
+    const slow = s.kind !== 'signal';
+    const charts = [chart(`Scope on ${at}`, 'Time (ms)', 'V', [line(at, s.t, s.v)])];
+    const rows = [['Reading', 'Value'], ['Where to put the probe', where(c, at)],
+      [slow ? 'Average voltage' : 'DC voltage, no signal', formatValue(r.dc, 'V')],
+      [slow ? 'Ripple or change, rms' : 'Signal, rms', formatValue(r.ac, 'V')], ['Signal, peak', formatValue(r.peak, 'V')],
+      ['Lowest and highest', `${formatValue(s.lo, 'V')} to ${formatValue(s.hi, 'V')}`]];
+    if (!slow) {
+      const freqHz = b.param('freq') ?? 1000, level = b.param('level') ?? c.input.rms;
+      rows.push(['Level', `${fmt(db(r.ac), 1)} dBV`], ['Gain from the input', `${fmt(db(r.ac / level), 1)} dB`]);
+      // The same circuit with this node as its output gives response and spectrum at the test point.
+      const here = new b.constructor(b.sim, {...c, output: at}, b.state);
+      here.cache = b.cache;
+      const a = await here.ac();
+      charts.push(freq(`Response from input to ${at}`, 'dB', [line(at, a.f, a.gain)], {xMin: 10, xMax: 100000}));
+      const w = await b.tran({freq: freqHz});
+      const h = harmonics(w.t, w.raw[`v(${node(at)})`], freqHz);
+      if (h.amp[0] > 1e-6) {
+        charts.push(chart(`Spectrum at ${at}`, 'Harmonic', 'dB below fundamental', [line(at, h.amp.map((_, i) => i + 1), h.amp.map((x) => db(x / h.amp[0])))], {bars: true, yMin: -160, yMax: 0}));
+        rows.push(['THD at this point', `${fmt(h.thd, 4)} %`]);
+      }
+    }
+    return {charts, tables: [{title: `Node ${at}`, rows}], net: at, nets: nets.map((n) => [n, where(c, n)])};
+  }},
+
+  levels: {title: 'Signal levels and test points', async run(b) {
+    const c = b.circuit, all = await readNodes(b);
+    const signal = !!c.input;
+    const level = signal ? b.param('level') ?? c.input.rms : 0;
+    const charts = [];
+    const tables = [{title: signal ? `Test points: DC with no signal; signal with ${formatValue(level, 'V')} rms in at ${formatValue(b.param('freq') ?? 1000, 'Hz')}` : 'Test points, working normally',
+      rows: [['Node', 'Find it at', signal ? 'DC' : 'Average', signal ? 'Signal rms' : 'Ripple rms'],
+        ...Object.entries(all).map(([n, r]) => [n, where(c, n), formatValue(Math.abs(r.dc) < 5e-4 ? 0 : r.dc, 'V'), formatValue(r.ac < 1e-6 ? 0 : r.ac, 'V')])]}];
+    const path = (c.path || []).filter(([, n]) => all[n]);
+    if (signal && path.length) {
+      charts.push(chart('Level along the signal path', 'Stage', 'dBV', [line('level', path.map((_, i) => i + 1), path.map(([, n]) => db(all[n].ac)), {points: true})]));
+      tables.unshift({title: 'Level diagram', rows: [['Stage', 'Point', 'Node', 'Signal rms', 'Level (dBV)', 'Gain from input (dB)'],
+        ...path.map(([label, n], i) => [i + 1, label, n, formatValue(all[n].ac, 'V'), fmt(db(all[n].ac), 1), fmt(db(all[n].ac / level), 1)])]});
+    }
+    return {charts, tables};
+  }},
+
   response: {title: 'Frequency response', async run(b) {
     const a = await b.ac();
     return {charts: [
@@ -173,6 +220,26 @@ export const ANALYSES = {
     return {charts};
   }},
 
+  thermal: {title: 'Heat and heatsink', async run(b) {
+    const rsa = b.param('rsa'), ambient = b.param('ambient');
+    const rows = [];
+    for (const v of levels(b)) rows.push({v, ...(await dissipation(b, v))});
+    const t = rows.map((r) => temperatures(r, rsa, ambient));
+    const p = rows.map((r) => r.pout);
+    const worst = t.reduce((m, x, i) => (x.total > t[m].total ? i : m), 0);
+    const w = t[worst];
+    return {charts: [
+      chart('Temperature against output power', 'Output power (W)', '°C', [line('junction of the hottest transistor', p, t.map((x) => x.tj), {points: true}),
+        line('its case', p, t.map((x) => x.tc), {points: true}), line('heatsink', p, t.map((x) => x.sink), {points: true})], {hLines: [{y: LIMITS.tjMax, label: 'junction limit'}, {y: 70, label: 'heatsink 70 °C'}]}),
+      chart('Heat in the output transistors', 'Output power (W)', 'W', [line('one channel, total', p, t.map((x) => x.total), {points: true}), line('hottest one', p, t.map((x) => x.hottest), {points: true})]),
+    ], tables: [{title: `Worst steady sine: ${fmt(p[worst], 1)} W out, ${fmt(ambient, 0)} °C room, ${fmt(rsa, 2)} °C/W heatsink`, rows: [['Quantity', 'Value'],
+      ['Heat from both transistors', `${fmt(w.total, 1)} W`], ['Heatsink', `${fmt(w.sink, 0)} °C`], ['Junction', `${fmt(w.tj, 0)} °C (limit ${LIMITS.tjMax})`],
+      ['Heatsink needed for 70 °C, one channel', `${fmt(sinkNeeded(w.total, ambient, 70), 2)} °C/W or lower`],
+      ['Heatsink needed for 70 °C, two channels on one', `${fmt(sinkNeeded(2 * w.total, ambient, 70), 2)} °C/W or lower`],
+      ['Power limit left at this case temperature', `${fmt(100 * derate(w.tc), 0)} % of ${LIMITS.pmax} W`]]}],
+    notes: ['A steady sine tone is the test case; music averages far less. Points above the rated power are the amplifier clipping, where the transistors run cooler than at mid power. 0.833 °C/W junction to case comes from the 2SC5200 datasheet (2SA1943 assumed equal), 0.5 °C/W is an assumed insulator. No warm-up time, no hot spots, no reactive load.']};
+  }},
+
   soa: {title: 'Safe operating area', async run(b) {
     const c = b.circuit, {refs, limits} = c.soa;
     const parts = refs.map((r) => c.parts.find((p) => p.ref === r));
@@ -188,11 +255,24 @@ export const ANALYSES = {
       series.push(line(p.ref, vce, ic.map((x) => Math.max(x, 1e-3))));
       rows.push([p.ref, `${fmt(max(vce), 1)} V`, formatValue(max(ic), 'A'), formatValue(max(power), 'W'), formatValue(avg(uniform(w, power)), 'W')]);
     }
+    // A loudspeaker is not a resistor: the same impedance at 45° puts current where the voltage is high.
+    const ohms = b.loadOhms();
+    const reactive = c.parts.map((p) => (p.ref === c.load ? {...p, value: ohms * Math.SQRT1_2, nodes: [p.nodes[0], 'react']} : p));
+    reactive.push({ref: 'Lload', type: 'L', nodes: ['react', '0'], value: (ohms * Math.SQRT1_2) / (2 * Math.PI * (b.param('freq') ?? 1000))});
+    const there = new b.constructor(b.sim, {...c, parts: reactive}, b.state);
+    there.cache = b.cache;
+    const x = await there.tran({rms: (b.param('level') ?? c.input.rms) * 1.4, save});
+    const q = parts[0], net = (n) => (node(n) === '0' ? new Float64Array(x.t.length) : x.raw[`v(${node(n)})`]);
+    const up = net(q.nodes[0]), down = net(q.nodes[2]);
+    series.push(line(`${q.ref}, ${fmt(ohms, 0)} Ω at 45°`, Float64Array.from(up, (v, i) => Math.abs(v - down[i])), Float64Array.from(x.raw[`i(@${devName(q).toLowerCase()}[ic])`], (i) => Math.max(Math.abs(i), 1e-3))));
+    const heat = temperatures(await dissipation(b, (b.param('level') ?? c.input.rms) * 1.4), b.param('rsa') ?? 1, b.param('ambient') ?? 25);
     const v = logSpace(3, limits.vmax, 60);
-    series.push(line(`${limits.pmax} W and ${limits.imax} A at 25 °C case`, v, v.map((x) => Math.min(limits.imax, limits.pmax / x)), {dash: true}));
+    const limit = (share) => v.map((volts) => Math.min(limits.imax, (share * limits.pmax) / volts));
+    series.push(line(`${limits.pmax} W and ${limits.imax} A at 25 °C case`, v, limit(1), {dash: true}),
+      line(`the same, case at ${fmt(heat.tc, 0)} °C`, v, limit(derate(heat.tc)), {dash: true}));
     return {charts: [chart('Current against voltage over the signal cycle', 'Collector–emitter (V)', 'Collector current (A)', series, {xy: true, yLog: true})],
       tables: [{title: 'Peaks, at 1.4 × the set level into a resistor', rows}],
-      notes: ['The limit line is only the flat power and current limit. The datasheet second-breakdown limit is lower at high voltage, and a hot case lowers it further.']};
+      notes: ['The limit lines are the flat power and current limits, cold and at the simulated case temperature. The datasheet second-breakdown limit at high voltage is not included and is lower.']};
   }},
 
   dc: {title: 'DC voltages, currents, power', async run(b) {

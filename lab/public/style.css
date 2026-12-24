@@ -40,3 +40,4 @@ pre { grid-column: 1 / -1; background: #fff; padding: 10px; border-radius: 8px; 
 article { background: #fff; border-radius: 10px; padding: 18px 24px; max-width: 900px; }
 article table { border-collapse: collapse; font-size: 13px; }
 @media (max-width: 800px) { main { flex-direction: column; } aside, .view { width: 100%; } }
+.card-less { grid-column: 1 / -1; }

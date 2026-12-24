@@ -37,7 +37,8 @@ function selectCircuit(id) {
   current = circuits.find((c) => c.id === id);
   $('#circuit').value = id;
   $('#about').textContent = current.about;
-  if (![...current.analyses.map((a) => a.id), 'targets', 'optimise'].includes(tab)) tab = current.analyses[0].id;
+  if (![...current.analyses.map((a) => a.id), 'targets', 'optimise', 'quiz'].includes(tab)) tab = current.analyses[0].id;
+  $('#probeNet').replaceChildren();
   buildControls();
   buildParts();
   buildTabs();
@@ -113,13 +114,14 @@ function buildParts() {
 }
 
 function buildTabs() {
-  const all = [...current.analyses, {id: 'targets', title: 'Targets ✓✗'}, {id: 'optimise', title: 'Improve'}];
+  const all = [...current.analyses, {id: 'targets', title: 'Targets ✓✗'}, {id: 'optimise', title: 'Improve'}, {id: 'quiz', title: 'Fault quiz'}];
   $('#tabs').replaceChildren(...all.map((a) => {
     const b = make('button', {textContent: a.title, className: a.id === tab ? 'on' : ''});
     b.onclick = () => { tab = a.id; buildTabs(); run(); };
     return b;
   }));
   $('#sweepBox').hidden = tab !== 'sweep';
+  $('#probeBox').hidden = tab !== 'probe';
 }
 
 const table = ({title, rows}) => make('div', {className: 'card'}, make('strong', {textContent: title}),
@@ -151,6 +153,7 @@ async function run() {
   const mine = ++token, box = $('#output');
   lastResult = null;
   if (tab === 'optimise') return showOptimiser(box);
+  if (tab === 'quiz') return showQuiz(box);
   box.replaceChildren(make('p', {className: 'card', textContent: 'Simulating… large tests take some seconds.'}));
   try {
     if (tab === 'targets') {
@@ -158,9 +161,13 @@ async function run() {
       if (mine === token) box.replaceChildren(targetTable(rows));
       return;
     }
-    const result = await call('run', request({analysis: tab, args: {ref: $('#sweepRef').value}}));
+    const result = await call('run', request({analysis: tab, args: {ref: $('#sweepRef').value, net: $('#probeNet').value}}));
     if (mine !== token) return;
     lastResult = result;
+    if (result.nets) {
+      $('#probeNet').replaceChildren(...result.nets.map(([n, at]) => new Option(`${n} — ${at}`, n)));
+      $('#probeNet').value = result.net;
+    }
     show(box, result);
   } catch (e) {
     if (mine === token) fail(box, e);
@@ -195,6 +202,60 @@ function showOptimiser(box) {
   };
   card.append(make('p', {textContent: 'The lab changes part values, simulates each try and keeps what brings the circuit closer to the goals. It checks only what you tick, so read the Targets tab afterwards.'}), goals, parts, go, out);
   box.replaceChildren(card);
+}
+
+const quizzes = {};
+
+/** Find the hidden fault with a meter and scope, as on a repair bench. */
+function showQuiz(box) {
+  const id = current.id, game = (quizzes[id] ||= {});
+  const volts = (r) => [formatValue(Math.abs(r.dc) < 5e-4 ? 0 : r.dc, 'V'), formatValue(r.ac < 1e-6 ? 0 : r.ac, 'V')];
+  const start = make('button', {textContent: game.q ? 'New fault' : 'Put a fault in', className: 'on'});
+  const card = make('div', {className: 'card'}, make('p', {textContent: 'One part has a lifted lead or a solder bridge. Measure test points, compare with a healthy unit, then name the fault. Part edits and faults from the left panel are ignored here.'}), start);
+  const out = make('div', {className: 'grid card-less'});
+  box.replaceChildren(card, out);
+  const clean = () => ({...request(), state: {...structuredClone(state()), values: {}, fault: undefined}});
+  start.onclick = async () => {
+    start.disabled = true;
+    out.replaceChildren(make('p', {textContent: 'Breaking something…'}));
+    try {
+      game.q = await call('quizNew', clean());
+      game.net = undefined;
+      game.log = [['Node', 'DC', 'Signal rms', 'Healthy DC', 'Healthy signal']];
+      game.tries = 0;
+      if (current.id === id && tab === 'quiz') showQuiz(box);
+    } catch (e) { fail(out, e); start.disabled = false; }
+  };
+  if (!game.q) return;
+  const net = make('select', {}, ...game.q.nets.map(([n, at]) => new Option(`${n} — ${at}`, n)));
+  net.value = game.net ?? (game.q.nets.find(([n]) => n === game.q.output) ?? game.q.nets.at(-1))[0];
+  net.onchange = () => { game.net = net.value; };
+  const measure = make('button', {textContent: 'Measure'});
+  const guess = make('select', {}, ...game.q.faults.map((name, i) => new Option(name, i)));
+  const answer = make('button', {textContent: 'This is the fault'});
+  const verdict = make('p', {textContent: ''});
+  const readings = make('div', {className: 'grid'});
+  card.append(make('div', {className: 'row'}, make('label', {}, 'Test point ', net), measure),
+    make('div', {className: 'row'}, make('label', {}, 'My answer ', guess), answer), verdict);
+  const draw = (chart) => readings.replaceChildren(...(game.log.length > 1 ? [table({title: `Readings (${game.log.length - 1})`, rows: game.log})] : []), ...(chart ? [drawChart(chart)] : []));
+  out.append(readings);
+  draw();
+  measure.onclick = async () => {
+    measure.disabled = true;
+    try {
+      const r = await call('quizRead', {...clean(), secret: game.q.secret, net: net.value});
+      if (!game.log.some((row) => row[0] === net.value)) game.log.push([net.value, ...volts(r.seen), ...volts(r.good)]);
+      draw(r.chart);
+    } catch (e) { fail(readings, e); }
+    measure.disabled = false;
+  };
+  answer.onclick = async () => {
+    game.tries++;
+    const r = await call('quizAnswer', {...clean(), secret: game.q.secret, guess: Number(guess.value)});
+    verdict.textContent = r.right ? `Correct: ${r.answer}. ${game.log.length - 1} readings, ${game.tries} answers.`
+      : r.same ? `Not that one, but a meter cannot tell them apart. It was: ${r.answer}.` : 'Not that one. Measure more.';
+    verdict.className = r.right ? 'pass' : 'fail';
+  };
 }
 
 async function compare() {
@@ -267,6 +328,7 @@ for (const b of document.querySelectorAll('#views button')) {
 }
 $('#circuit').onchange = () => selectCircuit($('#circuit').value);
 $('#sweepRef').onchange = run;
+$('#probeNet').onchange = run;
 $('#reset').onclick = () => { delete states[current.id]; selectCircuit(current.id); };
 $('#netlistBtn').onclick = async () => $('#output').replaceChildren(make('pre', {textContent: await call('netlist', request())}));
 $('#compareRun').onclick = compare;

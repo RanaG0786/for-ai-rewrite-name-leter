@@ -25,6 +25,16 @@ Later:
 > Even strectutre thing in text2curcuit and more ... write them in a file that u see in start and at
 > end before u again end u stoped before i stoped u now don't make more mistakes
 
+24 December 2026, after the assistant ended a turn and proposed new circuit blocks next:
+
+> Don't add new curcuit in it
+>
+> I told u to add new things not new curcuit and I said u strictly not to stop but u don't remember
+> stick yourself to prompt at start and at end also resee my old prompts again
+
+**So:** no new circuits. "New things" = features, tests, charts, tools, research and manual content for
+the circuits already here. Do not end a turn to report progress or to ask whether to continue.
+
 ## State
 
 | # | Request | State | What is still open |
@@ -38,5 +48,5 @@ Later:
 | 7 | text2circuit: service manuals, researched and improved | done for all blocks | seven manuals; still open: V-SHUNT idle/DC adjustment, maker pinout drawings, V-SHUNT Rev C, lead order of most transistors not verified |
 | 8 | Install and test more tools and take useful things from them | partly | only Lcapy used so far |
 | 9 | 1000+ service manuals or datasheets; Sony, Yamaha and others | partly | 6,705 files searched by script, but very few are Sony or Yamaha manuals; read more of them |
-| 10 | Find what components and functions are missing | partly | missing blocks not designed yet: thermal cut-out, mute, soft start, input selector, headphone output |
+| 10 | Find what components and functions are missing | partly | functions missing from the lab, drawings and manuals. **No new circuit blocks (owner, 24 Dec)** |
 | 11 | Keep researching; look at other projects | ongoing | |
