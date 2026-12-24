@@ -190,7 +190,7 @@ export async function supplyRun(b) {
   const tail = rails[0].v.slice(first);
   const id = r[`i(@${d}[id])`];
   return {
-    t, rails, id, ripple: max(tail) - min(tail), low: min(tail), high: max(tail),
+    t, rails, id, ripple: max(tail) - min(tail) < 1e-6 ? 0 : max(tail) - min(tail), low: min(tail), high: max(tail),
     inrush: max(id), repetitive: max(id.slice(first)), secondary: r[`i(${c.raw.ref.toLowerCase()})`],
   };
 }

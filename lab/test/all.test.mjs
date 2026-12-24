@@ -92,3 +92,9 @@ test('drawings are made from the circuits simulated today (node export.mjs was r
   const circuits = await loadCircuits(async (p) => JSON.parse(await fs.readFile(new URL(`../../${p}`, import.meta.url), 'utf8')));
   assert.deepEqual(saved, JSON.parse(JSON.stringify(Object.fromEntries(circuits.map((c) => [c.id, c.parts.map((p) => ({ref: p.ref, type: p.type, nodes: p.nodes, value: String(p.value)}))])))));
 });
+
+test('a simulation that fails never returns the previous circuit\'s results', async () => {
+  const {sim} = await setup();
+  await sim('* good\nV1 a 0 dc 5\nR1 a 0 1k\n.tran 1u 10u\n.end');
+  await assert.rejects(sim('* bad\nV1 a 0 dc 7\nR1 a 0 1k\n.save @nothing[id]\n.tran 1u 10u\n.end'));
+});

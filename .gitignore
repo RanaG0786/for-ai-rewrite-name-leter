@@ -3,3 +3,4 @@ tools/
 __pycache__/
 *.pyc
 .pytest_cache/
+text2circuit/manual/lab_report.json

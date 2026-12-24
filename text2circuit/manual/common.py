@@ -29,6 +29,18 @@ PARTS_DATA = {
                "Supply 18 V operating, 25 V no signal (30 s), 50 V surge 0.2 s; 15 W at 75 °C case; load 2–8 Ω per "
                "channel, 4–8 Ω bridged"],
 }
+# Parts whose datasheets have not been read for this project: no pinout or limit is claimed.
+PARTS_DATA.update({ref: [f"{ref} {role}", "Lead order not verified here: read the maker's package drawing.",
+                         "Limits not checked here: read the maker's datasheet."]
+                   for ref, role in (("2N5551", "NPN small signal"), ("2N5401", "PNP small signal"),
+                                     ("BD140", "PNP driver"), ("2SA1943", "PNP output"), ("1N4148", "signal diode"),
+                                     ("1N5408", "3 A rectifier diode"), ("7815", "+15 V regulator"),
+                                     ("7915", "−15 V regulator"), ("BC547", "NPN small signal"),
+                                     ("BC557", "PNP small signal"), ("1N4007", "rectifier diode"),
+                                     ("10 A bridge", "bridge rectifier"), ("1N5404", "3 A rectifier diode"))})
+
+for _ref in ("1N4148", "1N5408", "1N4007", "1N5404"):
+    PARTS_DATA[_ref][1] = "Two leads; the banded end is the cathode."
 
 
 def label(word):
@@ -113,7 +125,7 @@ def service(m, info):
              ["Dummy load, 4 Ω and 8 Ω, rated above the output power", "power tests without a loudspeaker"],
              ["Insulation / earth-leakage tester", "safety check of a mains-powered build"]], [3, 4])
     m.h1("Fault-finding flow chart")
-    m.p("Work from the top. The troubleshooting tables in the OLD and NEW parts name likely parts.")
+    m.p("Work from the top. " + info.get("tables", "The troubleshooting tables in the OLD and NEW parts name likely parts."))
     flowchart(m, info["flow"])
 
 

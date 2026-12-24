@@ -6,7 +6,9 @@ export async function createSim(Simulation) {
   const once = async (net) => {
     engine.setNetList(net);
     const r = await engine.runSim();
-    if (!r || !r.numPoints) throw new Error('ngspice: ' + (engine.getError().join(' | ') || 'no data'));
+    // A run that aborts or cannot write leaves the PREVIOUS circuit's results in place, so never return them.
+    const errors = engine.getError().join(' | ');
+    if (!r || !r.numPoints || /no writable vector|simulation\(s\) aborted/i.test(errors)) throw new Error('ngspice: ' + (errors || 'no data'));
     const out = {points: r.numPoints};
     r.variableNames.forEach((name, i) => {
       const v = r.data[i].values;

@@ -96,7 +96,7 @@ class Manual(BaseDocTemplate):
                              style=TableStyle(style), repeatRows=1), Spacer(1, 8)]
 
     def plot(self, lines, title, ylabel, xlabel="Frequency (Hz)", log=True, height=2.7, ylim=None,
-             marks=(), limits=(), band=None):
+             marks=(), limits=(), band=None, ylog=False):
         """Line chart. Log charts use an audio axis, 20 Hz to 20 kHz. The legend sits below the plot so it
         cannot hide a curve. marks: (x, y, label) points. limits: (y, label) lines. band: (x, low, high, label)."""
         fig, ax = plt.subplots(figsize=(7.2, height + 0.3))
@@ -108,7 +108,11 @@ class Manual(BaseDocTemplate):
             ax.axhline(y, color="#b00020", linestyle=":", linewidth=1, label=label)
         if marks:
             ax.plot([m[0] for m in marks], [m[1] for m in marks], "kx", markersize=7, label=marks[0][2])
-        if log:
+        if ylog:
+            ax.set_yscale("log")
+        if log == "wide":                       # logarithmic over the data's own range
+            ax.set_xscale("log")
+        elif log:
             ax.set_xscale("log")
             ax.set_xlim(20, 20000)
             ticks = [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000]
@@ -154,6 +158,9 @@ class Manual(BaseDocTemplate):
         """Full schematic on a landscape page; the drawing QA must pass."""
         svg = render(spec)
         bad = {**qa.check(svg, spec), **tidy.check(svg)}
+        if spec.get("large"):                   # same allowance as build.py
+            bad.pop("crossing", None)
+            bad.pop("uneven-grounds", None)
         if any(bad.values()):
             raise ValueError(f"{heading}: drawing QA failed: {json.dumps(bad)[:800]}")
         width = float(svg.split('width="')[1].split('"')[0])

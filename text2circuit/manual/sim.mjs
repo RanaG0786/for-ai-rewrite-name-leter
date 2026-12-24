@@ -8,7 +8,9 @@ const out = [];
 for (const net of nets) {
   sim.setNetList(net);
   const r = await sim.runSim();
-  if (!r || !r.numPoints) { out.push({error: sim.getError().join(' | ') || 'no data'}); continue; }
+  // An aborted run leaves the previous circuit's results in place: report it, never return them.
+  const errors = sim.getError().join(' | ');
+  if (!r || !r.numPoints || /no writable vector|simulation\(s\) aborted/i.test(errors)) { out.push({error: errors || 'no data'}); continue; }
   out.push({names: r.variableNames.map(n => n.toLowerCase()),
     data: r.data.map(d => d.values.map(v => typeof v === 'number' ? v : [v.real, v.img]))});
 }
