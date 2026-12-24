@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:s="https://github.com/nturley/netlistsvg" width="204" height="306">
+  <style>svg {
+    stroke: #000;
+    fill: none;
+  }
+  text {
+    fill: #000;
+    stroke: none;
+    font-size: 10px;
+    font-weight: bold;
+    font-family: "Courier New", monospace;
+  }
+  .nodelabel {
+    text-anchor: middle;
+  }
+  .inputPortLabel {
+    text-anchor: end;
+  }
+  .splitjoinBody {
+    fill: #000;
+  }
+  .symbol {
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    stroke-width: 2;
+  }
+  .detail {
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    fill: #000;
+  }</style>
+  <g s:type="resistor_h" s:width="50" s:height="10" transform="translate(47,143)" id="cell_R1">
+    <s:alias val="r_h"/>
+    <text class="nodelabel cell_R1" x="25" y="-5" s:attribute="ref">R1</text>
+    <text class="nodelabel cell_R1" x="25" y="20" s:attribute="value">4.7kΩ</text>
+    <path d="M10,0 H40 V10 H10 Z" class="symbol cell_R1"/>
+    <path d="M0,5 H10 M40,5 H50" class="connect cell_R1"/>
+    <g s:x="0" s:y="5" s:pid="A" s:position="left"/>
+    <g s:x="50" s:y="5" s:pid="B" s:position="right"/>
+  </g>
+  <g s:type="gnd" s:width="20" s:height="30" transform="translate(172,199)" id="cell_gnd1001">
+    <s:alias val="gnd"/>
+    <text x="30" y="20" class="nodelabel cell_gnd1001" s:attribute="name"></text>
+    <path d="M0,0 H20 M3,5 H17 M7,10 H13 M10,0 V-15" class="cell_gnd1001"/>
+    <g s:x="10" s:y="-15" s:pid="A" s:position="top"/>
+  </g>
+  <g s:type="transistor_npn" s:width="32" s:height="32" transform="translate(117,132)" id="cell_Q1">
+    <s:alias val="q_npn"/>
+    <text x="35" y="20" s:attribute="ref" class="cell_Q1">Q1</text>
+    <circle r="16" cx="16" cy="16" class="symbol cell_Q1"/>
+    <path d="M0,16 H12 M12,6 V26" class="detail cell_Q1"/>
+    <path d="m12,10 11,-8" class="detail cell_Q1"/>
+    <path d="m12,21 11,8" class="detail cell_Q1"/>
+    <path d="m23,29 -6,-1 3,-5 z" style="fill:#000000" class="cell_Q1"/>
+    <g s:x="22" s:y="2" s:pid="C" s:position="top"/>
+    <g s:x="0" s:y="16" s:pid="B" s:position="left"/>
+    <g s:x="23" s:y="29" s:pid="E" s:position="bottom"/>
+  </g>
+  <g s:type="diode_led_v" s:width="20" s:height="50" transform="translate(129,62)" id="cell_D1">
+    <s:alias val="d_led_v"/>
+    <text x="25" y="25" s:attribute="ref" class="cell_D1">D1</text>
+    <path d="M0,15 H20 L10,35 Z M0,35 H20" class="symbol cell_D1"/>
+    <path d="M10,0 V15 M10,35 V50" class="connect cell_D1"/>
+    <path d="m-5,20 -7,7" class="detail cell_D1"/>
+    <path d="m-12,24 -3,6 6,-3 z" class="detail cell_D1"/>
+    <path d="m0,25 -7,7" class="detail cell_D1"/>
+    <path d="m-7,29 -3,6 6,-3 z" class="detail cell_D1"/>
+    <g s:x="10" s:y="0" s:pid="+" s:position="top"/>
+    <g s:x="10" s:y="50" s:pid="-" s:position="bottom"/>
+  </g>
+  <g s:type="vcc" s:width="20" s:height="30" transform="translate(49,12)" id="cell_vcc1002">
+    <s:alias val="vcc"/>
+    <text x="10" y="-4" class="nodelabel cell_vcc1002" s:attribute="name"></text>
+    <path d="M0,0 H20 L10,15 Z M10,15 V30" class="cell_vcc1002"/>
+    <g s:x="10" s:y="30" s:pid="A" s:position="bottom"/>
+  </g>
+  <g s:type="resistor_h" s:width="50" s:height="10" transform="translate(74,47)" id="cell_R2">
+    <s:alias val="r_h"/>
+    <text class="nodelabel cell_R2" x="25" y="-5" s:attribute="ref">R2</text>
+    <text class="nodelabel cell_R2" x="25" y="20" s:attribute="value">330Ω</text>
+    <path d="M10,0 H40 V10 H10 Z" class="symbol cell_R2"/>
+    <path d="M0,5 H10 M40,5 H50" class="connect cell_R2"/>
+    <g s:x="0" s:y="5" s:pid="A" s:position="left"/>
+    <g s:x="50" s:y="5" s:pid="B" s:position="right"/>
+  </g>
+  <g s:type="gnd" s:width="20" s:height="30" transform="translate(172,264)" id="cell_gnd1003">
+    <s:alias val="gnd"/>
+    <text x="30" y="20" class="nodelabel cell_gnd1003" s:attribute="name"></text>
+    <path d="M0,0 H20 M3,5 H17 M7,10 H13 M10,0 V-15" class="cell_gnd1003"/>
+    <g s:x="10" s:y="-15" s:pid="A" s:position="top"/>
+  </g>
+  <g s:type="resistor_h" s:width="50" s:height="10" transform="translate(117,234)" id="cell_R3">
+    <s:alias val="r_h"/>
+    <text class="nodelabel cell_R3" x="25" y="-5" s:attribute="ref">R3</text>
+    <text class="nodelabel cell_R3" x="25" y="20" s:attribute="value">100kΩ</text>
+    <path d="M10,0 H40 V10 H10 Z" class="symbol cell_R3"/>
+    <path d="M0,5 H10 M40,5 H50" class="connect cell_R3"/>
+    <g s:x="0" s:y="5" s:pid="A" s:position="left"/>
+    <g s:x="50" s:y="5" s:pid="B" s:position="right"/>
+  </g>
+  <g s:type="inputExt" s:width="30" s:height="20" transform="translate(12,138)" id="cell_CTRL">
+    <text x="15" y="-4" class="cell_CTRL" s:attribute="ref">CTRL</text>
+    <s:alias val="$_inputExt_"/>
+    <path d="M0,0 V20 H15 L30,10 15,0 Z" class="cell_CTRL"/>
+    <g s:x="30" s:y="10" s:pid="Y" s:position="right"/>
+  </g>
+  <line x1="140" x2="140" y1="161" y2="174" class="net_1001"/>
+  <line x1="140" x2="182" y1="174" y2="174" class="net_1001"/>
+  <line x1="182" x2="182" y1="174" y2="184" class="net_1001"/>
+  <line x1="139" x2="139" y1="112" y2="122" class="net_4"/>
+  <line x1="139" x2="139" y1="122" y2="122" class="net_4"/>
+  <line x1="139" x2="139" y1="122" y2="134" class="net_4"/>
+  <line x1="124" x2="139" y1="52" y2="52" class="net_5"/>
+  <line x1="139" x2="139" y1="52" y2="62" class="net_5"/>
+  <line x1="167" x2="182" y1="239" y2="239" class="net_1003"/>
+  <line x1="182" x2="182" y1="239" y2="249" class="net_1003"/>
+  <line x1="59" x2="59" y1="42" y2="52" class="net_1002"/>
+  <line x1="59" x2="74" y1="52" y2="52" class="net_1002"/>
+  <line x1="47" x2="42" y1="148" y2="148" class="net_2"/>
+  <line x1="97" x2="117" y1="148" y2="148" class="net_3"/>
+  <line x1="97" x2="107" y1="148" y2="148" class="net_3"/>
+  <line x1="107" x2="107" y1="148" y2="239" class="net_3"/>
+  <circle cx="107" cy="148" r="2" style="fill:#000" class="net_3"/>
+  <line x1="107" x2="117" y1="239" y2="239" class="net_3"/>
+</svg>

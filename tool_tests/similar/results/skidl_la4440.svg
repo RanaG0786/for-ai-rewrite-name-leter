@@ -1,0 +1,415 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="149.838mm" height="140.205mm" viewBox="0 0 149.838 140.205">
+<style>
+  text { font-family: "DejaVu Sans", Verdana, Arial, sans-serif; }
+  a { cursor: pointer; }
+  g.sheet:hover rect { stroke-width: 0.6; }
+</style>
+<rect width="149.838" height="140.205" style="fill:#FFFFFF" />
+<g class="frame">
+<rect x="5.0" y="5.000" width="139.838" height="130.205" style="stroke:#840000; stroke-width:0.3; fill:none" />
+<rect x="64.838" y="115.205" width="80.0" height="20.0" style="stroke:#840000; stroke-width:0.3; fill:none" />
+<text x="66.838" y="121.205" style="font-size:3.5px; fill:#840000">SKiDL-Generated Schematic</text>
+<text x="66.838" y="127.205" style="font-size:2.5px; fill:#840000">Sheet: /</text>
+<text x="66.838" y="132.205" style="font-size:2.5px; fill:#840000">File: la4440.svg</text>
+</g>
+<g transform="translate(-70.808 -32.973)">
+<g class="part" data-ref="C2">
+<rect x="132.334" y="57.404" width="0.508" height="4.572" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="131.064,57.912 131.064,58.928" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="130.556,58.420 131.572,58.420" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<rect x="133.858" y="57.404" width="0.508" height="4.572" style="stroke:#840000; stroke-width:0.152; fill:#840000" />
+<rect x="132.334" y="57.404" width="0.508" height="4.572" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="131.064,57.912 131.064,58.928" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="130.556,58.420 131.572,58.420" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<rect x="133.858" y="57.404" width="0.508" height="4.572" style="stroke:#840000; stroke-width:0.152; fill:#840000" />
+<polyline points="129.540,59.690 132.334,59.690" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="137.160,59.690 134.366,59.690" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="field halo" x="133.350" y="55.551" transform="rotate(0 133.350 55.551)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">C2</text>
+<text class="field" x="133.350" y="55.551" transform="rotate(0 133.350 55.551)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#840000">C2</text>
+<text class="field halo" x="133.350" y="67.207" transform="rotate(0 133.350 67.207)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">47µF</text>
+<text class="field" x="133.350" y="67.207" transform="rotate(0 133.350 67.207)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#840000">47µF</text>
+</g>
+<g class="part" data-ref="Q1_DRV">
+<polyline points="152.400,72.390 155.575,72.390" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="155.575,70.485 155.575,74.295" style="stroke:#840000; stroke-width:0.508; fill:none" />
+<polyline points="155.575,71.755 157.480,69.850" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="155.575,73.025 157.480,74.930" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<circle cx="156.210" cy="72.390" r="2.819" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="156.210,74.168 156.718,73.660 157.226,74.676 156.210,74.168" style="stroke:#840000; stroke-width:0.152; fill:#840000" />
+<polyline points="152.400,72.390 155.575,72.390" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="155.575,70.485 155.575,74.295" style="stroke:#840000; stroke-width:0.508; fill:none" />
+<polyline points="155.575,71.755 157.480,69.850" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="155.575,73.025 157.480,74.930" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<circle cx="156.210" cy="72.390" r="2.819" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="156.210,74.168 156.718,73.660 157.226,74.676 156.210,74.168" style="stroke:#840000; stroke-width:0.152; fill:#840000" />
+<polyline points="149.860,72.390 152.400,72.390" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="157.480,67.310 157.480,69.850" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="157.480,77.470 157.480,74.930" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="field halo" x="163.206" y="71.437" transform="rotate(0 163.206 71.437)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">Q1_DRV</text>
+<text class="field" x="163.206" y="71.437" transform="rotate(0 163.206 71.437)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#840000">Q1_DRV</text>
+<text class="field halo" x="163.206" y="73.342" transform="rotate(0 163.206 73.342)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">BD139</text>
+<text class="field" x="163.206" y="73.342" transform="rotate(0 163.206 73.342)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#840000">BD139</text>
+</g>
+<g class="part" data-ref="Q1_PWR">
+<polyline points="175.260,82.550 178.435,82.550" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="178.435,80.645 178.435,84.455" style="stroke:#840000; stroke-width:0.508; fill:none" />
+<polyline points="178.435,81.915 180.340,80.010" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="178.435,83.185 180.340,85.090" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<circle cx="179.070" cy="82.550" r="2.819" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="179.070,84.328 179.578,83.820 180.086,84.836 179.070,84.328" style="stroke:#840000; stroke-width:0.152; fill:#840000" />
+<polyline points="175.260,82.550 178.435,82.550" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="178.435,80.645 178.435,84.455" style="stroke:#840000; stroke-width:0.508; fill:none" />
+<polyline points="178.435,81.915 180.340,80.010" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="178.435,83.185 180.340,85.090" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<circle cx="179.070" cy="82.550" r="2.819" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="179.070,84.328 179.578,83.820 180.086,84.836 179.070,84.328" style="stroke:#840000; stroke-width:0.152; fill:#840000" />
+<polyline points="172.720,82.550 175.260,82.550" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="180.340,77.470 180.340,80.010" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="180.340,87.630 180.340,85.090" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="field halo" x="186.066" y="81.598" transform="rotate(0 186.066 81.598)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">Q1_PWR</text>
+<text class="field" x="186.066" y="81.598" transform="rotate(0 186.066 81.598)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#840000">Q1_PWR</text>
+<text class="field halo" x="186.066" y="83.503" transform="rotate(0 186.066 83.503)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">2SC5200</text>
+<text class="field" x="186.066" y="83.503" transform="rotate(0 186.066 83.503)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#840000">2SC5200</text>
+</g>
+<g class="part" data-ref="Q2_DRV">
+<polyline points="146.050,92.710 149.225,92.710" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="149.225,90.805 149.225,94.615" style="stroke:#840000; stroke-width:0.508; fill:none" />
+<polyline points="149.225,92.075 151.130,90.170" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="149.225,93.345 151.130,95.250" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<circle cx="149.860" cy="92.710" r="2.819" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="149.860,94.488 150.368,93.980 150.876,94.996 149.860,94.488" style="stroke:#840000; stroke-width:0.152; fill:#840000" />
+<polyline points="146.050,92.710 149.225,92.710" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="149.225,90.805 149.225,94.615" style="stroke:#840000; stroke-width:0.508; fill:none" />
+<polyline points="149.225,92.075 151.130,90.170" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="149.225,93.345 151.130,95.250" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<circle cx="149.860" cy="92.710" r="2.819" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="149.860,94.488 150.368,93.980 150.876,94.996 149.860,94.488" style="stroke:#840000; stroke-width:0.152; fill:#840000" />
+<polyline points="143.510,92.710 146.050,92.710" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="151.130,87.630 151.130,90.170" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="151.130,97.790 151.130,95.250" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="field halo" x="156.856" y="91.758" transform="rotate(0 156.856 91.758)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">Q2_DRV</text>
+<text class="field" x="156.856" y="91.758" transform="rotate(0 156.856 91.758)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#840000">Q2_DRV</text>
+<text class="field halo" x="156.856" y="93.663" transform="rotate(0 156.856 93.663)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">BD139</text>
+<text class="field" x="156.856" y="93.663" transform="rotate(0 156.856 93.663)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#840000">BD139</text>
+</g>
+<g class="part" data-ref="Q2_PWR">
+<polyline points="158.750,118.110 161.925,118.110" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="161.925,116.205 161.925,120.015" style="stroke:#840000; stroke-width:0.508; fill:none" />
+<polyline points="161.925,117.475 163.830,115.570" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="161.925,118.745 163.830,120.650" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<circle cx="162.560" cy="118.110" r="2.819" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="162.560,119.888 163.068,119.380 163.576,120.396 162.560,119.888" style="stroke:#840000; stroke-width:0.152; fill:#840000" />
+<polyline points="158.750,118.110 161.925,118.110" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="161.925,116.205 161.925,120.015" style="stroke:#840000; stroke-width:0.508; fill:none" />
+<polyline points="161.925,117.475 163.830,115.570" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="161.925,118.745 163.830,120.650" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<circle cx="162.560" cy="118.110" r="2.819" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="162.560,119.888 163.068,119.380 163.576,120.396 162.560,119.888" style="stroke:#840000; stroke-width:0.152; fill:#840000" />
+<polyline points="156.210,118.110 158.750,118.110" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="163.830,113.030 163.830,115.570" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="163.830,123.190 163.830,120.650" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="field halo" x="155.310" y="125.043" transform="rotate(0 155.310 125.043)" dominant-baseline="central" text-anchor="end" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">Q2_PWR</text>
+<text class="field" x="155.310" y="125.043" transform="rotate(0 155.310 125.043)" dominant-baseline="central" text-anchor="end" style="font-size:1.27px; fill:#840000">Q2_PWR</text>
+<text class="field halo" x="155.310" y="126.948" transform="rotate(0 155.310 126.948)" dominant-baseline="central" text-anchor="end" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">2SC5200</text>
+<text class="field" x="155.310" y="126.948" transform="rotate(0 155.310 126.948)" dominant-baseline="central" text-anchor="end" style="font-size:1.27px; fill:#840000">2SC5200</text>
+</g>
+<g class="part" data-ref="R1">
+<rect x="128.270" y="71.374" width="5.080" height="2.032" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<rect x="128.270" y="71.374" width="5.080" height="2.032" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="127.000,72.390 128.270,72.390" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="134.620,72.390 133.350,72.390" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="field halo" x="130.810" y="69.521" transform="rotate(0 130.810 69.521)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">R1</text>
+<text class="field" x="130.810" y="69.521" transform="rotate(0 130.810 69.521)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#840000">R1</text>
+<text class="field halo" x="130.810" y="76.503" transform="rotate(0 130.810 76.503)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">10Ω</text>
+<text class="field" x="130.810" y="76.503" transform="rotate(0 130.810 76.503)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#840000">10Ω</text>
+</g>
+<g class="part" data-ref="R2">
+<rect x="125.984" y="86.360" width="2.032" height="5.080" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<rect x="125.984" y="86.360" width="2.032" height="5.080" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="127.000,85.090 127.000,86.360" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="127.000,92.710 127.000,91.440" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="field halo" x="130.161" y="87.948" transform="rotate(0 130.161 87.948)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">R2</text>
+<text class="field" x="130.161" y="87.948" transform="rotate(0 130.161 87.948)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#840000">R2</text>
+<text class="field halo" x="130.161" y="89.853" transform="rotate(0 130.161 89.853)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">10Ω</text>
+<text class="field" x="130.161" y="89.853" transform="rotate(0 130.161 89.853)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#840000">10Ω</text>
+</g>
+<g class="part" data-ref="R3">
+<rect x="125.984" y="43.180" width="2.032" height="5.080" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<rect x="125.984" y="43.180" width="2.032" height="5.080" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="127.000,41.910 127.000,43.180" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="127.000,49.530 127.000,48.260" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="field halo" x="130.161" y="44.768" transform="rotate(0 130.161 44.768)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">R3</text>
+<text class="field" x="130.161" y="44.768" transform="rotate(0 130.161 44.768)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#840000">R3</text>
+<text class="field halo" x="130.161" y="46.673" transform="rotate(0 130.161 46.673)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">1kΩ</text>
+<text class="field" x="130.161" y="46.673" transform="rotate(0 130.161 46.673)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#840000">1kΩ</text>
+</g>
+<g class="part" data-ref="R4">
+<rect x="120.904" y="74.930" width="2.032" height="5.080" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<rect x="120.904" y="74.930" width="2.032" height="5.080" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="121.920,73.660 121.920,74.930" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="121.920,81.280 121.920,80.010" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="field halo" x="123.836" y="76.518" transform="rotate(0 123.836 76.518)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">R4</text>
+<text class="field" x="123.836" y="76.518" transform="rotate(0 123.836 76.518)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#840000">R4</text>
+<text class="field halo" x="123.836" y="78.423" transform="rotate(0 123.836 78.423)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">130Ω</text>
+<text class="field" x="123.836" y="78.423" transform="rotate(0 123.836 78.423)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#840000">130Ω</text>
+</g>
+<g class="part" data-ref="R5">
+<rect x="165.354" y="78.740" width="2.032" height="5.080" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<rect x="165.354" y="78.740" width="2.032" height="5.080" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="166.370,77.470 166.370,78.740" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="166.370,85.090 166.370,83.820" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="field halo" x="166.992" y="75.618" transform="rotate(0 166.992 75.618)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">R5</text>
+<text class="field" x="166.992" y="75.618" transform="rotate(0 166.992 75.618)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#840000">R5</text>
+<text class="field halo" x="166.992" y="86.943" transform="rotate(0 166.992 86.943)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">100Ω</text>
+<text class="field" x="166.992" y="86.943" transform="rotate(0 166.992 86.943)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#840000">100Ω</text>
+</g>
+<g class="part" data-ref="R6">
+<rect x="150.114" y="111.760" width="2.032" height="5.080" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<rect x="150.114" y="111.760" width="2.032" height="5.080" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="151.130,110.490 151.130,111.760" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="151.130,118.110 151.130,116.840" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="field halo" x="150.508" y="119.963" transform="rotate(0 150.508 119.963)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">R6</text>
+<text class="field" x="150.508" y="119.963" transform="rotate(0 150.508 119.963)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#840000">R6</text>
+<text class="field halo" x="150.508" y="121.868" transform="rotate(0 150.508 121.868)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">100Ω</text>
+<text class="field" x="150.508" y="121.868" transform="rotate(0 150.508 121.868)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#840000">100Ω</text>
+</g>
+<g class="part" data-ref="R7">
+<rect x="179.324" y="104.140" width="2.032" height="5.080" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<rect x="179.324" y="104.140" width="2.032" height="5.080" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="180.340,102.870 180.340,104.140" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="180.340,110.490 180.340,109.220" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="field halo" x="183.501" y="105.728" transform="rotate(0 183.501 105.728)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">R7</text>
+<text class="field" x="183.501" y="105.728" transform="rotate(0 183.501 105.728)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#840000">R7</text>
+<text class="field halo" x="183.501" y="107.633" transform="rotate(0 183.501 107.633)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">0.22Ω</text>
+<text class="field" x="183.501" y="107.633" transform="rotate(0 183.501 107.633)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#840000">0.22Ω</text>
+</g>
+<g class="part" data-ref="R8">
+<rect x="165.100" y="137.414" width="5.080" height="2.032" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<rect x="165.100" y="137.414" width="5.080" height="2.032" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="163.830,138.430 165.100,138.430" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="171.450,138.430 170.180,138.430" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="field halo" x="167.640" y="135.562" transform="rotate(0 167.640 135.562)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">R8</text>
+<text class="field" x="167.640" y="135.562" transform="rotate(0 167.640 135.562)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#840000">R8</text>
+<text class="field halo" x="167.640" y="142.543" transform="rotate(0 167.640 142.543)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">0.22Ω</text>
+<text class="field" x="167.640" y="142.543" transform="rotate(0 167.640 142.543)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#840000">0.22Ω</text>
+</g>
+<g class="part" data-ref="SPK">
+<rect x="209.550" y="120.650" width="3.556" height="5.080" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="213.106,120.650 215.646,118.110 215.646,128.270 213.106,125.730" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<rect x="209.550" y="120.650" width="3.556" height="5.080" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="213.106,120.650 215.646,118.110 215.646,128.270 213.106,125.730" style="stroke:#840000; stroke-width:0.254; fill:none" />
+<polyline points="207.010,121.920 209.550,121.920" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="207.010,124.460 209.550,124.460" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="field halo" x="211.328" y="114.124" transform="rotate(0 211.328 114.124)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">SPK</text>
+<text class="field" x="211.328" y="114.124" transform="rotate(0 211.328 114.124)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#840000">SPK</text>
+<text class="field halo" x="211.328" y="130.123" transform="rotate(0 211.328 130.123)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">SPEAKER</text>
+<text class="field" x="211.328" y="130.123" transform="rotate(0 211.328 130.123)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#840000">SPEAKER</text>
+</g>
+<g class="part" data-ref="T1">
+<path d="M 115.570 57.150 A 1.289 1.289 0 0 1 114.300 58.395" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 115.570 59.690 A 1.289 1.289 0 0 1 114.300 60.935" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 115.570 62.230 A 1.289 1.289 0 0 1 114.300 63.475" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 115.570 64.770 A 1.289 1.289 0 0 1 114.300 66.015" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 114.300 55.880 A 1.270 1.270 0 0 1 115.570 57.150" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 114.300 58.420 A 1.270 1.270 0 0 1 115.570 59.690" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 114.300 60.960 A 1.270 1.270 0 0 1 115.570 62.230" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 114.300 63.500 A 1.270 1.270 0 0 1 115.570 64.770" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="116.205,55.880 116.205,66.040" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="117.475,66.040 117.475,55.880" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 118.135 57.150 A 1.228 1.228 0 0 1 119.380 55.880" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 118.135 59.690 A 1.228 1.228 0 0 1 119.380 58.420" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 118.135 62.230 A 1.228 1.228 0 0 1 119.380 60.960" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 119.380 58.395 A 1.244 1.244 0 0 1 118.135 57.150" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 119.380 60.935 A 1.244 1.244 0 0 1 118.135 59.690" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 119.380 63.475 A 1.244 1.244 0 0 1 118.135 62.230" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 118.161 64.770 A 1.228 1.228 0 0 1 119.405 63.500" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 119.405 66.015 A 1.244 1.244 0 0 1 118.161 64.770" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 115.570 57.150 A 1.289 1.289 0 0 1 114.300 58.395" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 115.570 59.690 A 1.289 1.289 0 0 1 114.300 60.935" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 115.570 62.230 A 1.289 1.289 0 0 1 114.300 63.475" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 115.570 64.770 A 1.289 1.289 0 0 1 114.300 66.015" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 114.300 55.880 A 1.270 1.270 0 0 1 115.570 57.150" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 114.300 58.420 A 1.270 1.270 0 0 1 115.570 59.690" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 114.300 60.960 A 1.270 1.270 0 0 1 115.570 62.230" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 114.300 63.500 A 1.270 1.270 0 0 1 115.570 64.770" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="116.205,55.880 116.205,66.040" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="117.475,66.040 117.475,55.880" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 118.135 57.150 A 1.228 1.228 0 0 1 119.380 55.880" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 118.135 59.690 A 1.228 1.228 0 0 1 119.380 58.420" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 118.135 62.230 A 1.228 1.228 0 0 1 119.380 60.960" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 119.380 58.395 A 1.244 1.244 0 0 1 118.135 57.150" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 119.380 60.935 A 1.244 1.244 0 0 1 118.135 59.690" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 119.380 63.475 A 1.244 1.244 0 0 1 118.135 62.230" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 118.161 64.770 A 1.228 1.228 0 0 1 119.405 63.500" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 119.405 66.015 A 1.244 1.244 0 0 1 118.161 64.770" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="106.680,55.880 114.300,55.880" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="106.680,66.040 114.300,66.040" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="127.000,66.040 119.380,66.040" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="127.000,60.960 119.380,60.960" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="127.000,55.880 119.380,55.880" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="field halo" x="116.840" y="50.624" transform="rotate(0 116.840 50.624)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">T1</text>
+<text class="field" x="116.840" y="50.624" transform="rotate(0 116.840 50.624)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#840000">T1</text>
+<text class="field halo" x="116.840" y="52.529" transform="rotate(0 116.840 52.529)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">CT secondary</text>
+<text class="field" x="116.840" y="52.529" transform="rotate(0 116.840 52.529)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#840000">CT secondary</text>
+</g>
+<g class="part" data-ref="T2">
+<path d="M 187.960 123.190 A 1.289 1.289 0 0 1 186.690 124.435" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 187.960 125.730 A 1.289 1.289 0 0 1 186.690 126.975" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 187.960 128.270 A 1.289 1.289 0 0 1 186.690 129.515" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 187.960 130.810 A 1.289 1.289 0 0 1 186.690 132.055" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 186.690 121.920 A 1.270 1.270 0 0 1 187.960 123.190" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 186.690 124.460 A 1.270 1.270 0 0 1 187.960 125.730" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 186.690 127.000 A 1.270 1.270 0 0 1 187.960 128.270" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 186.690 129.540 A 1.270 1.270 0 0 1 187.960 130.810" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="188.595,121.920 188.595,132.080" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="189.865,132.080 189.865,121.920" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 190.525 123.190 A 1.228 1.228 0 0 1 191.770 121.920" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 190.525 125.730 A 1.228 1.228 0 0 1 191.770 124.460" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 190.525 128.270 A 1.228 1.228 0 0 1 191.770 127.000" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 191.770 124.435 A 1.244 1.244 0 0 1 190.525 123.190" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 191.770 126.975 A 1.244 1.244 0 0 1 190.525 125.730" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 191.770 129.515 A 1.244 1.244 0 0 1 190.525 128.270" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 190.551 130.810 A 1.228 1.228 0 0 1 191.795 129.540" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 191.795 132.055 A 1.244 1.244 0 0 1 190.551 130.810" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 187.960 123.190 A 1.289 1.289 0 0 1 186.690 124.435" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 187.960 125.730 A 1.289 1.289 0 0 1 186.690 126.975" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 187.960 128.270 A 1.289 1.289 0 0 1 186.690 129.515" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 187.960 130.810 A 1.289 1.289 0 0 1 186.690 132.055" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 186.690 121.920 A 1.270 1.270 0 0 1 187.960 123.190" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 186.690 124.460 A 1.270 1.270 0 0 1 187.960 125.730" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 186.690 127.000 A 1.270 1.270 0 0 1 187.960 128.270" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 186.690 129.540 A 1.270 1.270 0 0 1 187.960 130.810" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="188.595,121.920 188.595,132.080" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="189.865,132.080 189.865,121.920" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 190.525 123.190 A 1.228 1.228 0 0 1 191.770 121.920" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 190.525 125.730 A 1.228 1.228 0 0 1 191.770 124.460" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 190.525 128.270 A 1.228 1.228 0 0 1 191.770 127.000" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 191.770 124.435 A 1.244 1.244 0 0 1 190.525 123.190" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 191.770 126.975 A 1.244 1.244 0 0 1 190.525 125.730" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 191.770 129.515 A 1.244 1.244 0 0 1 190.525 128.270" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 190.551 130.810 A 1.228 1.228 0 0 1 191.795 129.540" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<path d="M 191.795 132.055 A 1.244 1.244 0 0 1 190.551 130.810" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="179.070,121.920 186.690,121.920" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="179.070,127.000 186.690,127.000" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="179.070,132.080 186.690,132.080" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="199.390,132.080 191.770,132.080" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="199.390,121.920 191.770,121.920" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="field halo" x="189.230" y="118.569" transform="rotate(0 189.230 118.569)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">T2</text>
+<text class="field" x="189.230" y="118.569" transform="rotate(0 189.230 118.569)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#840000">T2</text>
+<text class="field halo" x="189.230" y="136.701" transform="rotate(0 189.230 136.701)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">CT primary</text>
+<text class="field" x="189.230" y="136.701" transform="rotate(0 189.230 136.701)" dominant-baseline="central" text-anchor="middle" style="font-size:1.27px; fill:#840000">CT primary</text>
+</g>
+<g class="part" data-ref="U1">
+<rect x="81.280" y="50.800" width="15.240" height="15.240" style="stroke:#840000; stroke-width:0.250; fill:none" />
+<polyline points="88.900,48.260 88.900,50.800" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="pin_name" x="88.900" y="51.308" transform="rotate(-90 88.900 51.308)" style="font-size:0.000px; fill:#0000C8" dominant-baseline="central" text-anchor="end">VCC</text>
+<polyline points="88.900,68.580 88.900,66.040" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="pin_name" x="88.900" y="65.532" transform="rotate(-90 88.900 65.532)" style="font-size:0.000px; fill:#0000C8" dominant-baseline="central" text-anchor="start">GND</text>
+<polyline points="99.060,55.880 96.520,55.880" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="pin_name" x="96.012" y="55.880" transform="rotate(0 96.012 55.880)" style="font-size:0.000px; fill:#0000C8" dominant-baseline="central" text-anchor="end">OUT2</text>
+<polyline points="99.060,60.960 96.520,60.960" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<text class="pin_name" x="96.012" y="60.960" transform="rotate(0 96.012 60.960)" style="font-size:0.000px; fill:#0000C8" dominant-baseline="central" text-anchor="end">OUT1</text>
+<text class="field halo" x="80.380" y="57.468" transform="rotate(0 80.380 57.468)" dominant-baseline="central" text-anchor="end" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">U1</text>
+<text class="field" x="80.380" y="57.468" transform="rotate(0 80.380 57.468)" dominant-baseline="central" text-anchor="end" style="font-size:1.27px; fill:#840000">U1</text>
+<text class="field halo" x="80.380" y="59.373" transform="rotate(0 80.380 59.373)" dominant-baseline="central" text-anchor="end" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">LA4440</text>
+<text class="field" x="80.380" y="59.373" transform="rotate(0 80.380 59.373)" dominant-baseline="central" text-anchor="end" style="font-size:1.27px; fill:#840000">LA4440</text>
+</g>
+<line x1="172.720" y1="121.920" x2="179.070" y2="121.920" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="172.720" y1="110.490" x2="180.340" y2="110.490" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="172.720" y1="121.920" x2="172.720" y2="110.490" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="171.450" y1="132.080" x2="179.070" y2="132.080" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="171.450" y1="138.430" x2="171.450" y2="132.080" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="166.370" y1="85.090" x2="172.720" y2="85.090" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="172.720" y1="85.090" x2="172.720" y2="82.550" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="127.000" y1="69.850" x2="128.270" y2="69.850" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="127.000" y1="55.880" x2="128.270" y2="55.880" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="127.000" y1="72.390" x2="127.000" y2="69.850" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="128.270" y1="69.850" x2="128.270" y2="55.880" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="127.000" y1="85.090" x2="135.890" y2="85.090" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="127.000" y1="66.040" x2="135.890" y2="66.040" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="135.890" y1="85.090" x2="135.890" y2="66.040" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="163.830" y1="138.430" x2="163.830" y2="123.190" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="134.620" y1="72.390" x2="149.860" y2="72.390" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="151.130" y1="118.110" x2="156.210" y2="118.110" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="127.000" y1="92.710" x2="143.510" y2="92.710" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="157.480" y1="77.470" x2="166.370" y2="77.470" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="151.130" y1="110.490" x2="151.130" y2="97.790" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="180.340" y1="102.870" x2="180.340" y2="87.630" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="199.390" y1="124.460" x2="207.010" y2="124.460" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="199.390" y1="132.080" x2="199.390" y2="124.460" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="199.390" y1="121.920" x2="207.010" y2="121.920" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="99.060" y1="66.040" x2="106.680" y2="66.040" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="99.060" y1="66.040" x2="99.060" y2="60.960" style="stroke:#008484; stroke-width:0.1524" />
+<line x1="99.060" y1="55.880" x2="106.680" y2="55.880" style="stroke:#008484; stroke-width:0.1524" />
+<text class="net_label halo" x="128.740" y="59.690" transform="rotate(0 128.740 59.690)" dominant-baseline="central" text-anchor="end" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">BIAS</text>
+<text class="net_label" x="128.740" y="59.690" transform="rotate(0 128.740 59.690)" dominant-baseline="central" text-anchor="end" style="font-size:1.27px; fill:#840000">BIAS</text>
+<g class="power" data-net="GND">
+<text class="field" x="140.970" y="59.690" transform="rotate(-90 140.970 59.690)" style="font-size:1.270px; fill:#840000" dominant-baseline="central" text-anchor="start">GND</text>
+<polyline points="137.160,59.690 138.430,59.690 138.430,58.420 139.700,59.690 138.430,60.960 138.430,59.690" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="137.160,59.690 137.160,59.690" style="stroke:#840000; stroke-width:0.152; fill:none" />
+</g>
+<g class="power" data-net="+12V">
+<text class="field" x="157.480" y="63.754" transform="rotate(0 157.480 63.754)" style="font-size:1.270px; fill:#840000" dominant-baseline="central" text-anchor="start">+12V</text>
+<polyline points="156.718,66.040 157.480,64.770" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="157.480,64.770 158.242,66.040" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="157.480,67.310 157.480,64.770" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="157.480,67.310 157.480,67.310" style="stroke:#840000; stroke-width:0.152; fill:none" />
+</g>
+<g class="power" data-net="+12V">
+<text class="field" x="180.340" y="73.914" transform="rotate(0 180.340 73.914)" style="font-size:1.270px; fill:#840000" dominant-baseline="central" text-anchor="start">+12V</text>
+<polyline points="179.578,76.200 180.340,74.930" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="180.340,74.930 181.102,76.200" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="180.340,77.470 180.340,74.930" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="180.340,77.470 180.340,77.470" style="stroke:#840000; stroke-width:0.152; fill:none" />
+</g>
+<g class="power" data-net="+12V">
+<text class="field" x="151.130" y="84.074" transform="rotate(0 151.130 84.074)" style="font-size:1.270px; fill:#840000" dominant-baseline="central" text-anchor="start">+12V</text>
+<polyline points="150.368,86.360 151.130,85.090" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="151.130,85.090 151.892,86.360" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="151.130,87.630 151.130,85.090" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="151.130,87.630 151.130,87.630" style="stroke:#840000; stroke-width:0.152; fill:none" />
+</g>
+<g class="power" data-net="+12V">
+<text class="field" x="163.830" y="109.474" transform="rotate(0 163.830 109.474)" style="font-size:1.270px; fill:#840000" dominant-baseline="central" text-anchor="start">+12V</text>
+<polyline points="163.068,111.760 163.830,110.490" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="163.830,110.490 164.592,111.760" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="163.830,113.030 163.830,110.490" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="163.830,113.030 163.830,113.030" style="stroke:#840000; stroke-width:0.152; fill:none" />
+</g>
+<g class="power" data-net="+12V">
+<text class="field" x="127.000" y="38.354" transform="rotate(0 127.000 38.354)" style="font-size:1.270px; fill:#840000" dominant-baseline="central" text-anchor="start">+12V</text>
+<polyline points="126.238,40.640 127.000,39.370" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="127.000,39.370 127.762,40.640" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="127.000,41.910 127.000,39.370" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="127.000,41.910 127.000,41.910" style="stroke:#840000; stroke-width:0.152; fill:none" />
+</g>
+<text class="net_label halo" x="127.000" y="50.330" transform="rotate(-90 127.000 50.330)" dominant-baseline="central" text-anchor="end" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">BIAS</text>
+<text class="net_label" x="127.000" y="50.330" transform="rotate(-90 127.000 50.330)" dominant-baseline="central" text-anchor="end" style="font-size:1.27px; fill:#840000">BIAS</text>
+<text class="net_label halo" x="121.920" y="72.860" transform="rotate(-90 121.920 72.860)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">BIAS</text>
+<text class="net_label" x="121.920" y="72.860" transform="rotate(-90 121.920 72.860)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#840000">BIAS</text>
+<g class="power" data-net="GND">
+<text class="field" x="121.920" y="85.090" transform="rotate(0 121.920 85.090)" style="font-size:1.270px; fill:#840000" dominant-baseline="central" text-anchor="start">GND</text>
+<polyline points="121.920,81.280 121.920,82.550 123.190,82.550 121.920,83.820 120.650,82.550 121.920,82.550" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="121.920,81.280 121.920,81.280" style="stroke:#840000; stroke-width:0.152; fill:none" />
+</g>
+<text class="net_label halo" x="127.800" y="60.960" transform="rotate(0 127.800 60.960)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#FFFFFF; stroke:#FFFFFF; stroke-width:0.3; stroke-linejoin:round">BIAS</text>
+<text class="net_label" x="127.800" y="60.960" transform="rotate(0 127.800 60.960)" dominant-baseline="central" text-anchor="start" style="font-size:1.27px; fill:#840000">BIAS</text>
+<g class="power" data-net="GND">
+<text class="field" x="175.260" y="127.000" transform="rotate(-90 175.260 127.000)" style="font-size:1.270px; fill:#840000" dominant-baseline="central" text-anchor="end">GND</text>
+<polyline points="179.070,127.000 177.800,127.000 177.800,128.270 176.530,127.000 177.800,125.730 177.800,127.000" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="179.070,127.000 179.070,127.000" style="stroke:#840000; stroke-width:0.152; fill:none" />
+</g>
+<g class="power" data-net="+12V">
+<text class="field" x="88.900" y="44.704" transform="rotate(0 88.900 44.704)" style="font-size:1.270px; fill:#840000" dominant-baseline="central" text-anchor="start">+12V</text>
+<polyline points="88.138,46.990 88.900,45.720" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="88.900,45.720 89.662,46.990" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="88.900,48.260 88.900,45.720" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="88.900,48.260 88.900,48.260" style="stroke:#840000; stroke-width:0.152; fill:none" />
+</g>
+<g class="power" data-net="GND">
+<text class="field" x="88.900" y="72.390" transform="rotate(0 88.900 72.390)" style="font-size:1.270px; fill:#840000" dominant-baseline="central" text-anchor="start">GND</text>
+<polyline points="88.900,68.580 88.900,69.850 90.170,69.850 88.900,71.120 87.630,69.850 88.900,69.850" style="stroke:#840000; stroke-width:0.152; fill:none" />
+<polyline points="88.900,68.580 88.900,68.580" style="stroke:#840000; stroke-width:0.152; fill:none" />
+</g>
+</g>
+</svg>
