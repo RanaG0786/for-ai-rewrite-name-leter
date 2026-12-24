@@ -32,7 +32,7 @@ Later:
 | 1 | Virtual lab: test circuits, improve them, meet expectations | working | keep adding tests |
 | 2 | Charts of V, A, W, in/out, comparisons | working | |
 | 3 | Research about virtual labs, shown inside the lab | working | |
-| 4 | Research circuit testing and improve the circuits | partly | hot safe-operating-area limit; preamp noise target; amplifier overshoot |
+| 4 | Research circuit testing and improve the circuits | partly | preamp noise answered (docs/V-SHUNT_NOISE.md: linking R_bias3 gives +3.3 dB; not yet applied to drawings or lab). Open: hot safe-operating-area limit; amplifier overshoot |
 | 5 | Fix the structure (repository and text2circuit) | done | old generator in `legacy/`, old logs in `docs/history/`, current netlists in `text2circuit/netlists/` |
 | 6 | text2circuit: drawings of every circuit, matching the simulation | done for all 11 lab circuits | LA4440 sheets come from their own spec; one long base wire on the amplifier sheets could be neater |
 | 7 | text2circuit: service manuals, researched and improved | done for all blocks | seven manuals; still open: V-SHUNT idle/DC adjustment, maker pinout drawings, V-SHUNT Rev C, lead order of most transistors not verified |

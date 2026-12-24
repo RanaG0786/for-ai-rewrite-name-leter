@@ -45,7 +45,7 @@ All have a drawing in `text2circuit/sheets/`. Manuals are in `text2circuit/manua
 
 * [Lab guide](docs/LAB_GUIDE.md) and [lab research](docs/LAB_RESEARCH.md)
 * [Service manual and datasheet survey](docs/SERVICE_MANUAL_SURVEY.md): what is still missing
-* [Amplifier research](docs/AMPLIFIER_RESEARCH.md), [Revision B changes](docs/REVISION_B.md), [V-SHUNT calculations](docs/V-SHUNT_CALCULATIONS.md)
+* [Amplifier research](docs/AMPLIFIER_RESEARCH.md), [Revision B changes](docs/REVISION_B.md), [V-SHUNT calculations](docs/V-SHUNT_CALCULATIONS.md), [V-SHUNT noise](docs/V-SHUNT_NOISE.md)
 * [Tools tried](docs/APP_TESTS.md) and [similar projects](docs/SIMILAR_PROJECTS.md)
 
 ## Tests
