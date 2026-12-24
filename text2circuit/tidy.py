@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 NS = "{http://www.w3.org/2000/svg}"
 JOG = 120           # px; a step this short between two parallel runs is a dogleg
 DOTS = 70           # px; junction dots closer than this read as one messy knot
-LEVEL = 60          # px; ground symbols this close in height must be level
+LEVEL = 100         # px; ground symbols this close in height must be level
 BUS = 90            # px; same-side upright wires closer than this should be one bus
 
 

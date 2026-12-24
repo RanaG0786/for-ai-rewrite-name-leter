@@ -3,6 +3,11 @@
 This project generates electrical schematics with Schemdraw. These instructions
 must be read at the start of every work session, before editing files.
 
+## Drawing inspection (required)
+
+Read `INSPECTION.md` before editing any drawing and follow it before reporting it done.
+The current generator is `text2circuit/` (see its `README.md`).
+
 ## Start-of-session checklist
 
 1. Inspect the actual workspace and list its files.

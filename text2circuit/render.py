@@ -131,7 +131,8 @@ def render(spec):
                 # local stub to a ground/power symbol: no long rail wires
                 kind = flags[net]
                 vy = 1 if kind == "ground" else -1
-                path = [a, (a[0] + 2 * d[0], a[1] + 2 * d[1])]
+                n = spec.get("leads", {}).get(pin, 2)
+                path = [a, (a[0] + n * d[0], a[1] + n * d[1])]
                 turn = 180 if kind == "power" and d == (0, 1) else 0   # mirrored stage
                 if d != (0, -vy if turn else vy):
                     if d[1]:
@@ -217,6 +218,11 @@ def render(spec):
                 tx = x * G - d[0] * 25 - (w if d[0] > 0 else 0 if d[0] < 0 else w / 2)
                 ty = y * G + 4 if d[0] else y * G - d[1] * 34 + 4
                 inner += _text(tx, ty, n, 12, False, w, "pinname")
+            x, y = (v * G for v in parts[ref]["at"])
+            names = [(parts[ref].get("label", ref), 15, True), (parts[ref].get("value"), 14, False)]
+            for i, (t, size, bold) in enumerate(n for n in names if n[0]):
+                w = fonts.width(t, size, bold)
+                inner += _text(x - w / 2, y - 4 + 20 * i, t, size, bold, w, "pinname")
         body.append(f'<g class="sym" id="{escape(ref)}">{inner}{marks}</g>')
     for net, kind, g, _, at in flag_syms:
         inner = "".join(_prim(*p) for p in g)
@@ -231,6 +237,8 @@ def render(spec):
         lines = [(p.get("label", ref), 15, True)]
         if p.get("value"):
             lines.append((p["value"], 14, False))
+        if p["type"] == "ic":                       # name goes centred inside the box
+            continue                                # drawn with the box above
         texts += lab.block(tuple(v * G for v in refs[ref][2]), lines)
     for net, name in spec.get("net_labels", {}).items():
         runs = sorted((s for s in segments if s[0] == net),

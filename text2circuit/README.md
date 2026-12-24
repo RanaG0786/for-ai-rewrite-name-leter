@@ -10,6 +10,9 @@ places the labels, draws a service-manual sheet with a parts list, and checks th
 
 Needs Python 3 with `venv`. Output goes to `text2circuit/sheets/*.svg` and `*.png`.
 
+Before and after any drawing change, read `INSPECTION.md` and follow it. The optional spec key
+`leads` (`{"Q1.E": 10}`) lengthens the wire to a ground or supply symbol, in grid cells.
+
 ## Prompt to give an AI
 
 > Write a text2circuit JSON spec for: *<describe the circuit>*. Follow
