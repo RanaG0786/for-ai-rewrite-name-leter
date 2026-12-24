@@ -42,7 +42,7 @@ the circuits already here. Do not end a turn to report progress or to ask whethe
 | 1 | Virtual lab: test circuits, improve them, meet expectations | working | added: probe, level diagram, fault quiz, heat and heatsink, guided lessons |
 | 2 | Charts of V, A, W, in/out, comparisons | working | |
 | 3 | Research about virtual labs, shown inside the lab | working | |
-| 4 | Research circuit testing and improve the circuits | partly | preamp noise answered (docs/V-SHUNT_NOISE.md: linking R_bias3 gives +3.3 dB; confirmed in SPICE, in the V-SHUNT manual as an optional change; drawings unchanged). Hot case limit and loudspeaker-like load are now in the lab. Open: second-breakdown limit; amplifier overshoot |
+| 4 | Research circuit testing and improve the circuits | partly | preamp noise answered (docs/V-SHUNT_NOISE.md: linking R_bias3 gives +3.3 dB; confirmed in SPICE, in the V-SHUNT manual as an optional change; drawings unchanged). Hot case limit and loudspeaker-like load are now in the lab. Overshoot re-checked: 10 % at the amplifier output, no value change needed. Open: second-breakdown limit |
 | 5 | Fix the structure (repository and text2circuit) | done | old generator in `legacy/`, old logs in `docs/history/`, current netlists in `text2circuit/netlists/` |
 | 6 | text2circuit: drawings of every circuit, matching the simulation | done for all 11 lab circuits | LA4440 sheets come from their own spec; one long base wire on the amplifier sheets could be neater |
 | 7 | text2circuit: service manuals, researched and improved | done for all blocks | seven manuals; still open: V-SHUNT idle/DC adjustment, maker pinout drawings, V-SHUNT Rev C, lead order of most transistors not verified |

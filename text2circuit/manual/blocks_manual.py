@@ -168,6 +168,20 @@ def charts(m, analyses):
             m.p(note)
 
 
+def idle_check(m, good):
+    """Idle current from the voltage across the output emitter resistors (no need to break a wire)."""
+    m.h1("Idle current and output DC check")
+    m.table([["Step", "Meter (DC volts)", "Expected (SIM, 25 °C)"],
+             ["1. No speaker, input shorted, fuses fitted", "-", "-"],
+             ["2. Switch on; watch the supply current and heatsink", "-", "no rapid heating"],
+             ["3. Across Re11 (0.22 Ω)", "mV ÷ 0.22 = mA in Q11", f"{good['Q11 mA'] * 0.22:.0f} mV ({good['Q11 mA']:.0f} mA)"],
+             ["4. Across Re12 (0.22 Ω)", "mV ÷ 0.22 = mA in Q12", f"{good['Q12 mA'] * 0.22:.0f} mV ({good['Q12 mA']:.0f} mA)"],
+             ["5. Amplifier output to ground", "output offset", f"{1000 * good['Output DC (V)']:.0f} mV (limit ±50 mV)"]], [3, 2.2, 2.2])
+    m.p("There is no bias preset: if step 3 or 4 is far from the figure, find the faulty part (fault tables) rather than "
+        "changing values. Real transistors spread more than the simulation; no built unit has been measured. "
+        "For the first switch-on use a bench supply with a current limit, or resistors in series with each rail.")
+
+
 def build_one(key, info):
     r = REPORT[key]
     spec = json.loads((doc.HERE.parent / "specs" / f"{key}.json").read_text(encoding="utf-8"))
@@ -189,6 +203,8 @@ def build_one(key, info):
     m.p(r["about"])
     m.sheet(spec, "Schematic and parts list")
     common.service(m, info)
+    if key == "ab50_b":
+        idle_check(m, good)
     fault_pages(m, r)
     charts(m, r["analyses"])
     common.back(m, info)

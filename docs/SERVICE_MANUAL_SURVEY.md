@@ -35,7 +35,7 @@ The script is `tool_tests/survey/survey.py`.
 
 | Item | Seen in | State now |
 |---|---|---|
-| Output inductor with resistor, so cables and speakers cannot upset the amplifier | common power-amplifier practice | **Added** in the 50 W Rev B. Overshoot at the amplifier output with 2.2 µF fell from about 90 % to about 47 %. |
+| Output inductor with resistor, so cables and speakers cannot upset the amplifier | common power-amplifier practice | **Added** in the 50 W Rev B. Overshoot at the amplifier output with 2.2 µF fell from about 90 % to about 10 % (re-checked 23 Dec 2026). The speaker terminals still ring with such a pure capacitor, about 105 %, because the inductor resonates with it; a larger inductor makes that worse. |
 | Current limiting | LEM, Yamaha protection | **Added** in Rev B. Shorted-output peak fell from 49 A to 10 A (simulated). |
 | Speaker relay: turn-on delay and DC fault | Yamaha, LEM | Exists as a simulated block. No schematic drawing or board. |
 | Over-temperature cut-out and fan control | LEM, Yamaha | **Missing.** |
