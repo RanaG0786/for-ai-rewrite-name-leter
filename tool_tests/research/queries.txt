@@ -1,0 +1,180 @@
+audio analyzer
+audio analyzer python
+audio measurement software
+audio measurement soundcard
+THD measurement
+THD+N python
+distortion analyzer audio
+sweep sine measurement
+log sine sweep impulse response
+frequency response measurement
+frequency response plot
+bode plot analyzer
+bode plotter arduino
+bode plot python audio
+phase response plot
+group delay measurement
+square wave response amplifier
+audio oscilloscope soundcard
+FFT spectrum analyzer audio
+noise floor measurement audio
+A-weighting filter
+ITU-R 468 weighting
+ISO 226 equal loudness
+loudness compensation
+loudness contour filter
+dynamic loudness equalizer
+QuantAsylum QA403
+REW room eq wizard
+ARTA measurement
+audio precision report
+ngspice plot
+ngspice python
+PySpice
+spicelib
+LTspice plot python
+LTspice audio amplifier
+monte carlo circuit simulation
+circuit tolerance analysis
+worst case analysis electronics
+sensitivity analysis circuit
+audio amplifier design
+audio power amplifier
+class AB amplifier
+class AB amplifier LTspice
+class D amplifier design
+hifi preamplifier
+tone control circuit
+baxandall tone control
+baxandall calculator
+tone stack calculator
+NE5532 preamp
+LA4440 amplifier
+2SC5200 amplifier
+BD139 driver amplifier
+transformer coupled push pull
+Vbe multiplier bias
+bias current thermal stability
+heatsink calculator
+thermal resistance calculator
+safe operating area transistor plot
+SOA calculator
+amplifier power dissipation calculator
+linear power supply design
+toroidal transformer calculator
+rectifier ripple calculator
+smoothing capacitor calculator
+speaker protection circuit
+DC protection amplifier
+soft start inrush amplifier
+clipping indicator circuit
+VU meter LED circuit
+speaker crossover calculator
+speaker impedance measurement
+thiele small measurement
+amplifier damping factor
+output impedance measurement
+slew rate audio
+amplifier stability phase margin
+middlebrook loop gain ngspice
+zobel network calculator
+grounding audio amplifier
+star ground PCB
+amplifier PCB kicad
+audio PCB layout guidelines
+kicad audio preamp
+kicad power amplifier
+interactive HTML BOM
+kicad BOM generator
+kicad fab documentation
+kicad exploded view
+PCB render documentation
+assembly instructions generator
+wiring harness documentation
+WireViz
+block diagram as code
+level diagram gain structure
+service manual generator
+technical manual generator PDF
+hardware documentation generator
+electronics datasheet generator
+datasheet template latex
+open hardware documentation
+test report generator electronics
+automated test electronics PDF report
+production test audio amplifier
+calibration procedure generator
+reportlab charts
+matplotlib engineering plot style
+matplotlib log frequency axis
+mplcursors datasheet plot
+plot digitizer datasheet
+audio frequency response graph
+decibel plot library
+smith chart python
+scientific plot style sheet
+SciencePlots
+plotly bode plot
+d3 frequency response
+svg chart audio
+web audio analyzer
+webusb oscilloscope audio
+arduino audio analyzer
+esp32 audio spectrum analyzer
+raspberry pi audio measurement
+sound card oscilloscope
+amplifier test jig
+dummy load audio
+audio signal generator
+multitone test audio
+intermodulation distortion measurement
+crosstalk measurement
+signal to noise ratio measurement audio
+PSRR measurement
+wow and flutter measurement
+python-acoustics
+pyfar
+scipy audio filter design
+biquad calculator
+digital loudness compensation
+tone control DSP
+camilladsp
+easyeffects loudness
+equalizer APO loudness
+circuit schematic AI generator
+netlist to schematic
+schematic drawing python
+schemdraw
+lcapy
+circuit analysis symbolic python
+symbolic circuit transfer function
+modified nodal analysis python
+analog filter design tool
+op amp noise calculator
+johnson noise calculator
+amplifier design handbook
+audio electronics book
+Douglas Self amplifier
+Self blameless amplifier
+Elliott Sound Products
+diyaudio amplifier project
+open source audio amplifier
+open hardware headphone amplifier
+phono preamp open hardware
+balanced line driver design
+audio input selector relay
+volume control relay attenuator
+motorized potentiometer controller
+remote volume preamp
+amplifier chassis design
+front panel designer
+enclosure generator laser cut
+repair guide electronics
+troubleshooting flowchart generator
+mermaid flowchart troubleshooting
+fault tree electronics
+FMEA electronics tool
+MTBF calculator
+component derating tool
+capacitor lifetime calculator
+safety earth amplifier mains

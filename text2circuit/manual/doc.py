@@ -9,6 +9,8 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter  # noqa: E402
+from matplotlib.transforms import ScaledTranslation  # noqa: E402
 from reportlab.graphics.shapes import Drawing, Line, Polygon, Rect, String  # noqa: E402
 from reportlab.lib import colors  # noqa: E402
 from reportlab.lib.pagesizes import A4, landscape  # noqa: E402
@@ -93,12 +95,26 @@ class Manual(BaseDocTemplate):
         self.story += [Table(cells, colWidths=[WIDTH * w / sum(widths) for w in widths],
                              style=TableStyle(style), repeatRows=1), Spacer(1, 8)]
 
-    def plot(self, lines, title, ylabel, xlabel="Frequency (Hz)", log=True, height=2.7, ylim=None):
-        fig, ax = plt.subplots(figsize=(7.2, height))
+    def plot(self, lines, title, ylabel, xlabel="Frequency (Hz)", log=True, height=2.7, ylim=None,
+             marks=(), limits=(), band=None):
+        """Line chart. Log charts use an audio axis, 20 Hz to 20 kHz. The legend sits below the plot so it
+        cannot hide a curve. marks: (x, y, label) points. limits: (y, label) lines. band: (x, low, high, label)."""
+        fig, ax = plt.subplots(figsize=(7.2, height + 0.3))
+        if band:
+            ax.fill_between(*band[:3], alpha=0.25, color="C0", label=band[3])
         for x, y, label, *fmt in lines:
             ax.plot(x, y, fmt[0] if fmt else "-", label=label, linewidth=1.4)
+        for y, label in limits:
+            ax.axhline(y, color="#b00020", linestyle=":", linewidth=1, label=label)
+        if marks:
+            ax.plot([m[0] for m in marks], [m[1] for m in marks], "kx", markersize=7, label=marks[0][2])
         if log:
             ax.set_xscale("log")
+            ax.set_xlim(20, 20000)
+            ticks = [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000]
+            ax.xaxis.set_major_locator(FixedLocator(ticks))
+            ax.xaxis.set_major_formatter(FuncFormatter(lambda f, _: f"{f / 1000:g}k" if f >= 1000 else f"{f:g}"))
+            ax.xaxis.set_minor_formatter(NullFormatter())
         if ylim:
             ax.set_ylim(*ylim)
         ax.set_title(title, fontsize=10)
@@ -106,13 +122,14 @@ class Manual(BaseDocTemplate):
         ax.set_ylabel(ylabel, fontsize=8)
         ax.tick_params(labelsize=7)
         ax.grid(True, which="both", alpha=0.3)
-        ax.legend(fontsize=7, ncol=3)
+        below = ax.transAxes + ScaledTranslation(0, -28 / 72, fig.dpi_scale_trans)  # 28 pt under the axis, any height
+        ax.legend(fontsize=7, ncol=4, loc="upper center", bbox_to_anchor=(0.5, 0), bbox_transform=below, frameon=False)
         fig.tight_layout()
         buf = io.BytesIO()
         fig.savefig(buf, format="png", dpi=200)
         plt.close(fig)
         buf.seek(0)
-        self.story += [Image(buf, width=WIDTH, height=WIDTH * height / 7.2), Spacer(1, 6)]
+        self.story += [Image(buf, width=WIDTH, height=WIDTH * (height + 0.3) / 7.2), Spacer(1, 6)]
 
     def blocks(self, rows):
         """rows = [(channel, [(title, subtitle), ...])]"""

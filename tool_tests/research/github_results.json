@@ -1,0 +1,4808 @@
+{
+ "audio analyzer": {
+  "total": 3053,
+  "top": [
+   {
+    "repo": "birdnet-team/BirdNET-Analyzer",
+    "stars": 1786,
+    "about": "BirdNET analyzer for scientific audio data processing.",
+    "licence": "MIT",
+    "pushed": "2026-12-21"
+   },
+   {
+    "repo": "MiteshPuthran/Speech-Emotion-Analyzer",
+    "stars": 1405,
+    "about": "The neural network model is capable of detecting five different male/female emotions from audio speeches. (Deep Learning, NLP, Python)",
+    "licence": "MIT",
+    "pushed": "2023-02-07"
+   },
+   {
+    "repo": "hvianna/audioMotion-analyzer",
+    "stars": 988,
+    "about": "High-resolution real-time graphic audio spectrum analyzer JavaScript module with no dependencies.",
+    "licence": "AGPL-3.0",
+    "pushed": "2026-07-19"
+   },
+   {
+    "repo": "hvianna/audioMotion.js",
+    "stars": 649,
+    "about": "Media player and real-time audio spectrum analyzer written in JavaScript.",
+    "licence": "AGPL-3.0",
+    "pushed": "2026-11-22"
+   },
+   {
+    "repo": "markjay4k/Audio-Spectrum-Analyzer-in-Python",
+    "stars": 592,
+    "about": "A series of Jupyter notebooks and python files which stream audio from a microphone using pyaudio, then processes it.",
+    "licence": null,
+    "pushed": "2024-07-14"
+   }
+  ]
+ },
+ "audio analyzer python": {
+  "total": 322,
+  "top": [
+   {
+    "repo": "MiteshPuthran/Speech-Emotion-Analyzer",
+    "stars": 1405,
+    "about": "The neural network model is capable of detecting five different male/female emotions from audio speeches. (Deep Learning, NLP, Python)",
+    "licence": "MIT",
+    "pushed": "2023-02-07"
+   },
+   {
+    "repo": "markjay4k/Audio-Spectrum-Analyzer-in-Python",
+    "stars": 592,
+    "about": "A series of Jupyter notebooks and python files which stream audio from a microphone using pyaudio, then processes it.",
+    "licence": null,
+    "pushed": "2024-07-14"
+   },
+   {
+    "repo": "dlepaux/realtime-bpm-analyzer",
+    "stars": 340,
+    "about": "Tempo (BPM) detection for the browser with the Web Audio API: files, streams, the microphone or any audio node, live as the audio plays. Also runs in Node, Bun ",
+    "licence": "Apache-2.0",
+    "pushed": "2026-12-23"
+   },
+   {
+    "repo": "CNTRUN/Termux-command",
+    "stars": 119,
+    "about": "char const* const commands[] = { \"aapt\", \" aapt\", \" zipalign\", \"abduco\", \" abduco\", \"abook\", \" abook\", \"alpine\", \" alpine\", \" pico\", \" pilot\", \" rpdump\", \" rplo",
+    "licence": null,
+    "pushed": "2018-04-27"
+   },
+   {
+    "repo": "sylwekkominek/SpectrumAnalyzer",
+    "stars": 41,
+    "about": "Not yet another spectrum analyzer — an experimental DSP & graphics playground.  It combines real-time C++ performance with Python flexibility, offering fully cu",
+    "licence": "GPL-2.0",
+    "pushed": "2026-11-06"
+   }
+  ]
+ },
+ "audio measurement software": {
+  "total": 14,
+  "top": [
+   {
+    "repo": "F33RNI/SonicEval",
+    "stars": 18,
+    "about": "Audio Quality Measurement Software",
+    "licence": "AGPL-3.0",
+    "pushed": "2023-04-07"
+   },
+   {
+    "repo": "dgo42/Phonalyser",
+    "stars": 15,
+    "about": "Universal precise audio measurement software",
+    "licence": "AGPL-3.0",
+    "pushed": "2026-11-06"
+   },
+   {
+    "repo": "AkiyukiOkayasu/ImpulseResponseMeasurement",
+    "stars": 13,
+    "about": "Impulse response(IR) measurement software.",
+    "licence": "GPL-3.0",
+    "pushed": "2023-04-28"
+   },
+   {
+    "repo": "TrojanixLab-int/Messreihe",
+    "stars": 2,
+    "about": "☢️ A portable multi-language radiation analysis and calculation software for Geiger-Müller tubes using audio-ADC or manual insertion of measurements, sequential",
+    "licence": "NOASSERTION",
+    "pushed": "2026-03-13"
+   },
+   {
+    "repo": "morganroux/DelayFinder",
+    "stars": 1,
+    "about": "audio measurement software, specialized in subwoofer measurements",
+    "licence": null,
+    "pushed": "2019-01-19"
+   }
+  ]
+ },
+ "audio measurement soundcard": {
+  "total": 2,
+  "top": [
+   {
+    "repo": "photonzq/soundcard-lab",
+    "stars": 0,
+    "about": "Turns a Windows PC audio interface into bench instruments: triggered oscilloscope, averaged FFT spectrum and spectrogram, signal generator, lock-in amplifier wi",
+    "licence": "MIT",
+    "pushed": "2026-12-23"
+   },
+   {
+    "repo": "gkeeth/unbal2bal",
+    "stars": 0,
+    "about": "Mono unbalanced to balanced audio converter. Intended for measurements of unbalanced sources with a balanced soundcard.",
+    "licence": "CC-BY-SA-4.0",
+    "pushed": "2022-10-10"
+   }
+  ]
+ },
+ "THD measurement": {
+  "total": 32,
+  "top": [
+   {
+    "repo": "F33RNI/SonicEval",
+    "stars": 18,
+    "about": "Audio Quality Measurement Software",
+    "licence": "AGPL-3.0",
+    "pushed": "2023-04-07"
+   },
+   {
+    "repo": "aaalvinnn/THD-Measurement",
+    "stars": 7,
+    "about": "STM32-based THD measurement",
+    "licence": null,
+    "pushed": "2023-04-22"
+   },
+   {
+    "repo": "mister-r/DistortionsAnalyzer",
+    "stars": 6,
+    "about": "THD measurement and drawing Perl script",
+    "licence": "MIT",
+    "pushed": "2015-11-27"
+   },
+   {
+    "repo": "aspirinkisalol/LufiaASIO-Release",
+    "stars": 4,
+    "about": "A stress-tested universal ASIO router built for acoustic measurement and sustained high-throughput audio. Cross-route WASAPI, native ASIO, WDM-KS, DirectSound a",
+    "licence": null,
+    "pushed": "2026-07-23"
+   },
+   {
+    "repo": "mlamsk/MATLAB-Measurements",
+    "stars": 3,
+    "about": "MATLAB scripts for measuring THD, TOI, and spectral wav processing. These measurements are used to analyze the effectiveness of GuitarML",
+    "licence": null,
+    "pushed": "2021-11-18"
+   }
+  ]
+ },
+ "THD+N python": {
+  "total": 3,
+  "top": [
+   {
+    "repo": "ericsmacedo/harm-analysis",
+    "stars": 2,
+    "about": "Python package that measures THD, SNR, SINAD and THD+N from a signal’s FFT spectrum. It finds the fundamental, harmonics, DC and noise automatically.",
+    "licence": "MIT",
+    "pushed": "2026-11-27"
+   },
+   {
+    "repo": "kurapatijashmita/simulink-project",
+    "stars": 0,
+    "about": "THD+N measurement system using tone-tracking and adaptive notch filtering — implemented in MATLAB/Simulink and Python for real-time audio distortion analysis",
+    "licence": null,
+    "pushed": "2026-04-14"
+   },
+   {
+    "repo": "techniker67/UPA3-ANALYZER-CONTROL",
+    "stars": 0,
+    "about": "Windows program for the Rohde & Schwarz UPA audio analyzer via AR488 GPIB adapter — frequency response, THD+N, S/N, crosstalk, PDF/DOCX test report",
+    "licence": "MIT",
+    "pushed": "2026-12-10"
+   }
+  ]
+ },
+ "distortion analyzer audio": {
+  "total": 6,
+  "top": [
+   {
+    "repo": "javiervalcarce/audiosignalanalyzer",
+    "stars": 5,
+    "about": "A total harmonic distortion analyzer for audio signals",
+    "licence": "LGPL-3.0",
+    "pushed": "2016-06-17"
+   },
+   {
+    "repo": "MetrixRTA/MetrixRTA",
+    "stars": 1,
+    "about": "Real-time audio spectrum and distortion analyzer for Windows",
+    "licence": null,
+    "pushed": "2026-12-23"
+   },
+   {
+    "repo": "ismal/HandyAudioAnalyzer",
+    "stars": 1,
+    "about": "HandyAudioAnalyzer (H2A): oscilloscope, Bode plotter, THD meter and averaging distortion analyzer for the TiePie Handyscope HS3 (Python, PySide6)",
+    "licence": "MIT",
+    "pushed": "2026-12-23"
+   },
+   {
+    "repo": "Hikari-Tsai/plugin-analyzer",
+    "stars": 0,
+    "about": "Measure and analyse audio plugins (VST3/AU/AAX): frequency response, THD/IMD, aliasing, dynamics, Hammerstein, reverb, CPU and a standards-based specs table",
+    "licence": "NOASSERTION",
+    "pushed": "2026-12-07"
+   },
+   {
+    "repo": "AVKrobotic7/STM32F411RE-Nucleo-FreeRTOS-AudioDSP-AliasingLab-ST7789",
+    "stars": 0,
+    "about": "Real-time FreeRTOS audio DSP research lab on STM32F411RE Nucleo (MB1136) exploring ADC digitization (MAX4466), I2S Class-D playback (MAX98357A), aliasing/quanti",
+    "licence": "MIT",
+    "pushed": "2026-12-23"
+   }
+  ]
+ },
+ "sweep sine measurement": {
+  "total": 2,
+  "top": [
+   {
+    "repo": "jingyemingyue/ReverbScope",
+    "stars": 1,
+    "about": "Offline acoustic room-measurement desktop app and command line. Plays a sine sweep, derives the room impulse response and reports RT60/EDT/T20/T30, C50/C80/D50,",
+    "licence": "Apache-2.0",
+    "pushed": "2026-11-21"
+   },
+   {
+    "repo": "laurilehto1/impulse-response-measurement",
+    "stars": 0,
+    "about": "Room impulse responses measured with a sine sweep and a balloon pop, compared by impulse-to-noise ratio and auralization. Group project,  Aalto University.",
+    "licence": "MIT",
+    "pushed": "2026-12-15"
+   }
+  ]
+ },
+ "log sine sweep impulse response": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "Niratyay/Finding-Reverberation-time-using-log-sine-sweep",
+    "stars": 0,
+    "about": "Finding room impulse response using log sine sweep and then estimating RT60 and its energy decay curves.",
+    "licence": "MIT",
+    "pushed": "2026-08-15"
+   }
+  ]
+ },
+ "frequency response measurement": {
+  "total": 94,
+  "top": [
+   {
+    "repo": "molke-productions/qloud",
+    "stars": 32,
+    "about": "Tool to measure loudspeaker frequency and step responses and distortions",
+    "licence": "GPL-2.0",
+    "pushed": "2025-10-18"
+   },
+   {
+    "repo": "superbestaudiofriends/headphone-measurements-frequency-response",
+    "stars": 8,
+    "about": "SBAF Headphone Measurements Respository",
+    "licence": null,
+    "pushed": "2021-07-21"
+   },
+   {
+    "repo": "mathworks/Impedance-measurement-using-frequency-response-estimation",
+    "stars": 8,
+    "about": "This MATLAB Central File Exchange submission is designed to showcase an advanced workflow for measuring impedance using frequency response estimation techniques",
+    "licence": "NOASSERTION",
+    "pushed": "2024-06-25"
+   },
+   {
+    "repo": "yu2924/BodeAnalyzer",
+    "stars": 4,
+    "about": "frequency response analyzer application for audio",
+    "licence": "CC0-1.0",
+    "pushed": "2024-11-16"
+   },
+   {
+    "repo": "yokodev-pro/PrecisEQ-Repository-Generator",
+    "stars": 4,
+    "about": "Simply upload the frequency response measurement data (CSV) of your headphones to automatically generate a dedicated online headphone calibration repository for",
+    "licence": "NOASSERTION",
+    "pushed": "2026-11-12"
+   }
+  ]
+ },
+ "frequency response plot": {
+  "total": 123,
+  "top": [
+   {
+    "repo": "kfrlib/dspplot",
+    "stars": 18,
+    "about": "DSP plots (impulse/frequency/phase response)",
+    "licence": "MIT",
+    "pushed": "2022-03-05"
+   },
+   {
+    "repo": "OlivervZ11/NS-SFR",
+    "stars": 14,
+    "about": "The Natural Scene derived Spatial Frequency Response (NS-SFR) framework automatically extracts suitable step-edges from natural pictorial scenes and processes t",
+    "licence": null,
+    "pushed": "2022-02-15"
+   },
+   {
+    "repo": "ntotorica/SMP_Passivity_Enforcement",
+    "stars": 11,
+    "about": "Author: Nathan Totorica Date: 5/14/2021  # Singularity Matrix Pertubation (SMP) This code was written for a class project in the course entitled ECE 504: \"ST: P",
+    "licence": "GPL-3.0",
+    "pushed": "2021-05-14"
+   },
+   {
+    "repo": "FidelisAnalog/SJPlot",
+    "stars": 8,
+    "about": "Phono Cartridge Frequency Response Plotting Script",
+    "licence": "NOASSERTION",
+    "pushed": "2026-12-22"
+   },
+   {
+    "repo": "Jajaho/Bodeplot",
+    "stars": 5,
+    "about": "Frequency response plots using MATLAB®, Rigol DS1000Z oscilloscope and DG1000Z function generator.",
+    "licence": null,
+    "pushed": "2025-03-01"
+   }
+  ]
+ },
+ "bode plot analyzer": {
+  "total": 28,
+  "top": [
+   {
+    "repo": "yu2924/BodeAnalyzer",
+    "stars": 4,
+    "about": "frequency response analyzer application for audio",
+    "licence": "CC0-1.0",
+    "pushed": "2024-11-16"
+   },
+   {
+    "repo": "jschober2004-cpu/hantek-dso2d10-bode-analyzer",
+    "stars": 2,
+    "about": "Automated Frequency Response Analyzer (FRA / Bode Plotter) for Hantek DSO2D10 via SCPI and PyVISA with coherent Hann-windowed DFT",
+    "licence": "MIT",
+    "pushed": "2026-11-16"
+   },
+   {
+    "repo": "wwwcy9995/PoleZero-Plotter-Analyzer",
+    "stars": 2,
+    "about": "在信号与系统学习中用于了解系统零极点的小工具 An interactive tool to design continuous linear systems by placing poles and zeros. Visualizes the Magnitude Frequency Response (Bode Plo",
+    "licence": null,
+    "pushed": "2025-11-24"
+   },
+   {
+    "repo": "jvdoorn/SpectrumAnalyzer",
+    "stars": 2,
+    "about": "This project aims to provide everything you need for analyzing signals. It is able to generate, read and write signals. It analyzes signals using a discrete Fou",
+    "licence": "MIT",
+    "pushed": "2022-12-08"
+   },
+   {
+    "repo": "niztg/Impedance-Analyzer",
+    "stars": 2,
+    "about": "Swept-frequency audio-band impedance analyzer on the DE1-SoC. AD9833 generates a phase-continuous sine stimulus swept logarithmically 10 Hz–20 kHz via HPS SPI; ",
+    "licence": null,
+    "pushed": "2026-07-10"
+   }
+  ]
+ },
+ "bode plotter arduino": {
+  "total": 5,
+  "top": [
+   {
+    "repo": "DarkenAmber/PIDToolkit",
+    "stars": 10,
+    "about": "PID controller tuning in the browser - 6 tuning methods, animated step response & Bode plot, ready-to-paste code for Arduino, ESP32, MicroPython and IEC 61131-3",
+    "licence": null,
+    "pushed": "2026-07-03"
+   },
+   {
+    "repo": "kamalkadakara/Embedded-Sensor-Simulation-Arduino-",
+    "stars": 0,
+    "about": "CNT humidity, pressure and gas sensor simulation using LTSpice RC model — transfer function analysis, Bode plot, Python. TU Chemnitz Embedded Systems project.",
+    "licence": null,
+    "pushed": "2026-03-09"
+   },
+   {
+    "repo": "RegevHanoch/Virtual-Electrical-Engineering-Lab",
+    "stars": 0,
+    "about": "C-based virtual electrical engineering lab featuring signal generation, FFT analysis, digital filtering, Bode plots, and Arduino-based data acquisition.",
+    "licence": null,
+    "pushed": "2026-09-11"
+   },
+   {
+    "repo": "HanaShamsaei/RC-Filter-Signal-Processing",
+    "stars": 0,
+    "about": "Signal generation, filtering, and frequency response analysis using Arduino for PWM-based sine generation and MATLAB for visualization and Bode plot comparison.",
+    "licence": null,
+    "pushed": "2025-09-07"
+   },
+   {
+    "repo": "MohammedSharafaldeen/IMU-Controlled-Mobile-Robot-",
+    "stars": 0,
+    "about": "Developed an IMU-controlled wireless mobile robot using Arduino, MPU9250, and PID control. The robot was operated through hand gestures, with encoder-based clos",
+    "licence": null,
+    "pushed": "2026-07-25"
+   }
+  ]
+ },
+ "bode plot python audio": {
+  "total": 3,
+  "top": [
+   {
+    "repo": "warangchinmay/bode-live",
+    "stars": 6,
+    "about": "Interactive IIR filter designer with real-time audio processing, Z-plane editing, and live Bode plots.",
+    "licence": "MIT",
+    "pushed": "2026-02-23"
+   },
+   {
+    "repo": "ismal/HandyAudioAnalyzer",
+    "stars": 1,
+    "about": "HandyAudioAnalyzer (H2A): oscilloscope, Bode plotter, THD meter and averaging distortion analyzer for the TiePie Handyscope HS3 (Python, PySide6)",
+    "licence": "MIT",
+    "pushed": "2026-12-23"
+   },
+   {
+    "repo": "Alpha-Park/genpark-biquad-iir-filter-dsp-skill",
+    "stars": 0,
+    "about": "Second-order Biquad Infinite Impulse Response (IIR) digital audio filter with frequency response Bode plotting.",
+    "licence": null,
+    "pushed": "2026-09-28"
+   }
+  ]
+ },
+ "phase response plot": {
+  "total": 36,
+  "top": [
+   {
+    "repo": "kfrlib/dspplot",
+    "stars": 18,
+    "about": "DSP plots (impulse/frequency/phase response)",
+    "licence": "MIT",
+    "pushed": "2022-03-05"
+   },
+   {
+    "repo": "SailRain/dynamical-system-tuner-skill",
+    "stars": 9,
+    "about": "An Agent skill for trialing and tuning parameters of dynamical systems, generating MATLAB time-response plots, phase portraits, and parameter logs while enforci",
+    "licence": "MIT",
+    "pushed": "2026-06-22"
+   },
+   {
+    "repo": "CarterLoftus/baboon_sleep",
+    "stars": 4,
+    "about": "This repository contains all code necessary to reproduce the results from “Loftus et al. 2022. Ecological and social pressures interfere with homeostatic sleep ",
+    "licence": "GPL-3.0",
+    "pushed": "2022-07-12"
+   },
+   {
+    "repo": "dsego/pole-zero",
+    "stars": 2,
+    "about": "Interactive pole-zero plot with frequency & phase response",
+    "licence": "MIT",
+    "pushed": "2022-12-03"
+   },
+   {
+    "repo": "Priyansha29/Frequency-Response-Explorer-for-LTI-Systems",
+    "stars": 2,
+    "about": "An interactive MATLAB app to visualize frequency responses of discrete-time LTI systems. Supports transfer function and impulse response inputs, with dynamic ma",
+    "licence": null,
+    "pushed": "2025-09-29"
+   }
+  ]
+ },
+ "group delay measurement": {
+  "total": 5,
+  "top": [
+   {
+    "repo": "AdekoyaOlatolokikiAyomide/CouseraDatasharing",
+    "stars": 4,
+    "about": "How to share data with a statistician This is a guide for anyone who needs to share data with a statistician or data scientist. The target audiences I have in m",
+    "licence": null,
+    "pushed": "2020-11-13"
+   },
+   {
+    "repo": "RFingAdam/RFlect",
+    "stars": 2,
+    "about": "Professional antenna visualization software supporting active/passive chamber measurements and VNA S-parameters. Features 2D/3D gain patterns, efficiency analys",
+    "licence": "AGPL-3.0",
+    "pushed": "2026-11-21"
+   },
+   {
+    "repo": "AdekoyaOlatolokikiAyomide/How-to-share-data-",
+    "stars": 2,
+    "about": "How to share data with a statistician This is a guide for anyone who needs to share data with a statistician or data scientist. The target audiences I have in m",
+    "licence": null,
+    "pushed": "2020-11-13"
+   },
+   {
+    "repo": "Yverr0y/RFlect",
+    "stars": 1,
+    "about": "Professional antenna visualization software supporting active/passive chamber measurements and VNA S-parameters. Features 2D/3D gain patterns, efficiency analys",
+    "licence": "AGPL-3.0",
+    "pushed": "2026-09-01"
+   },
+   {
+    "repo": "bozenne/article-DelayedGSD",
+    "stars": 0,
+    "about": "R code for the simulation study of the article: Design and analysis of group sequential trials for repeated measurements when pipeline data occurs: a tutorial",
+    "licence": null,
+    "pushed": "2025-02-07"
+   }
+  ]
+ },
+ "square wave response amplifier": {
+  "total": 0,
+  "top": []
+ },
+ "audio oscilloscope soundcard": {
+  "total": 2,
+  "top": [
+   {
+    "repo": "tedyapo/oscilloscope-vector-display",
+    "stars": 18,
+    "about": "Experimental vector display on oscilloscope using soundcard audio output",
+    "licence": "MIT",
+    "pushed": "2025-07-24"
+   },
+   {
+    "repo": "photonzq/soundcard-lab",
+    "stars": 0,
+    "about": "Turns a Windows PC audio interface into bench instruments: triggered oscilloscope, averaged FFT spectrum and spectrogram, signal generator, lock-in amplifier wi",
+    "licence": "MIT",
+    "pushed": "2026-12-23"
+   }
+  ]
+ },
+ "FFT spectrum analyzer audio": {
+  "total": 154,
+  "top": [
+   {
+    "repo": "markjay4k/Audio-Spectrum-Analyzer-in-Python",
+    "stars": 592,
+    "about": "A series of Jupyter notebooks and python files which stream audio from a microphone using pyaudio, then processes it.",
+    "licence": null,
+    "pushed": "2024-07-14"
+   },
+   {
+    "repo": "phip1611/spectrum-analyzer",
+    "stars": 176,
+    "about": "An easy to use and fast `no_std` library (with `alloc`) to get the frequency spectrum of a digital signal (e.g. audio) using FFT.",
+    "licence": "MIT",
+    "pushed": "2026-12-01"
+   },
+   {
+    "repo": "alatsombath/Fountain-of-Colors",
+    "stars": 114,
+    "about": "Music visualizer for Rainmeter",
+    "licence": null,
+    "pushed": "2025-11-14"
+   },
+   {
+    "repo": "spleennooname/threejs-meydajs-fftspectrum",
+    "stars": 61,
+    "about": "🎙️  :notes: :musical_note: :musical_score: Real-time FFT spectrum analyzer with ThreeJS, MeydaJS, RxJS.",
+    "licence": "NOASSERTION",
+    "pushed": "2026-05-11"
+   },
+   {
+    "repo": "bradley219/avr_fft",
+    "stars": 56,
+    "about": "16-bit Real-Time Fast Fourier Transform Audio Spectrum Analyzer with AVR ATmega328P",
+    "licence": "NOASSERTION",
+    "pushed": "2020-06-01"
+   }
+  ]
+ },
+ "noise floor measurement audio": {
+  "total": 0,
+  "top": []
+ },
+ "A-weighting filter": {
+  "total": 7,
+  "top": [
+   {
+    "repo": "woshizja/sound-processor",
+    "stars": 59,
+    "about": "A small, dependency-free sound processor. Include a-weighting, time-weighting, gaussian filter, octave divide.",
+    "licence": null,
+    "pushed": "2019-05-31"
+   },
+   {
+    "repo": "audiojs/filter",
+    "stars": 9,
+    "about": "Biquad, comb, ladder filters",
+    "licence": "NOASSERTION",
+    "pushed": "2026-11-23"
+   },
+   {
+    "repo": "VitorAlan/Speeding-up-String-Similarity-Join-by-Rearranging-and-Weighting-Length-Filter-Parameters",
+    "stars": 0,
+    "about": "",
+    "licence": null,
+    "pushed": "2022-03-30"
+   },
+   {
+    "repo": "NayeemAhmedShaikh/web-audio-decibel-meter",
+    "stars": 0,
+    "about": "Zero-dependency TypeScript acoustics toolkit: IEC 61672-1:2013 A-weighting/C-weighting filters, logarithmic decibel addition, and sound distance propagation.",
+    "licence": "MIT",
+    "pushed": "2026-11-20"
+   },
+   {
+    "repo": "MirkoThulke/Python_AudioLogger",
+    "stars": 0,
+    "about": "Logs USB microphone audio input stream and allows calibration to 94dB. Detects dBA noise peaks. A-Weighting filter used from [waveform-analysis] (https://github",
+    "licence": "MIT",
+    "pushed": "2025-08-27"
+   }
+  ]
+ },
+ "ITU-R 468 weighting": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "avtools-io/itu-r-468-weighting",
+    "stars": 7,
+    "about": "A zero dependency Python ITU-R 468 noise weighting filter (1 kHz and 2 kHz)",
+    "licence": "MIT",
+    "pushed": "2026-12-22"
+   }
+  ]
+ },
+ "ISO 226 equal loudness": {
+  "total": 7,
+  "top": [
+   {
+    "repo": "jacobbaylesssmc/iso226",
+    "stars": 3,
+    "about": "Functions for ISO 226:2003 Equal-loudness contours, from pydsm",
+    "licence": "GPL-3.0",
+    "pushed": "2019-07-09"
+   },
+   {
+    "repo": "stoatworks-labs/contourtonist",
+    "stars": 2,
+    "about": "An equal-loudness compensation EQ that tracks the room level, so when the noise limit pulls the show down the bass doesn't go home with it. ISO 226:2003 contour",
+    "licence": "MIT",
+    "pushed": "2026-12-22"
+   },
+   {
+    "repo": "themeadery/jafnhar",
+    "stars": 1,
+    "about": "ISO 226 equal-loudness contour filtering using JUCE",
+    "licence": "AGPL-3.0",
+    "pushed": "2026-12-20"
+   },
+   {
+    "repo": "grahamfranz/Juce-Equal-Loudness",
+    "stars": 0,
+    "about": " A reusable JUCE module for real-time ISO 226:2003 equal-loudness compensation.",
+    "licence": "MIT",
+    "pushed": "2026-10-19"
+   },
+   {
+    "repo": "GrigoryEvko/iso226-2023",
+    "stars": 0,
+    "about": "Python implementation of the ISO 226:2023 standard for normal equal-loudness-level contours.",
+    "licence": null,
+    "pushed": "2025-10-22"
+   }
+  ]
+ },
+ "loudness compensation": {
+  "total": 19,
+  "top": [
+   {
+    "repo": "dpapavas/alsaloudness",
+    "stars": 46,
+    "about": "A loudness compensation plugin for ALSA",
+    "licence": "GPL-3.0",
+    "pushed": "2020-11-28"
+   },
+   {
+    "repo": "xeloria/ResonanceFX",
+    "stars": 33,
+    "about": "Free & open-source system-wide audio effects for rooted Android. Its own GPL-3 engine has 28 effects - parametric and graphic EQ, AutoEQ for thousands of headph",
+    "licence": "GPL-3.0",
+    "pushed": "2026-12-05"
+   },
+   {
+    "repo": "keunwoochoi/perceptual_weighting",
+    "stars": 16,
+    "about": "Loudness compensation for time-frequency representation",
+    "licence": null,
+    "pushed": "2016-09-27"
+   },
+   {
+    "repo": "himynameisfuego/ALC",
+    "stars": 7,
+    "about": "Adaptive Loudness Compensation in Music Listening",
+    "licence": null,
+    "pushed": "2026-03-23"
+   },
+   {
+    "repo": "houstoncuj/Educating-for-the-Large-Shop-to-make-Custom-Name-Patches",
+    "stars": 6,
+    "about": "In a needlework shop made for quantity result, an established curriculum should comply with certain principles and a timetable. The larger your embroidery proce",
+    "licence": null,
+    "pushed": "2021-04-20"
+   }
+  ]
+ },
+ "loudness contour filter": {
+  "total": 3,
+  "top": [
+   {
+    "repo": "danderfer/Comp_Sci_Sem_2",
+    "stars": 242,
+    "about": "According to all known laws of aviation, there is no way that a bee should be able to fly. Its wings are too small to get its fat little body off the ground. Th",
+    "licence": null,
+    "pushed": "2023-04-03"
+   },
+   {
+    "repo": "themeadery/jafnhar",
+    "stars": 1,
+    "about": "ISO 226 equal-loudness contour filtering using JUCE",
+    "licence": "AGPL-3.0",
+    "pushed": "2026-12-20"
+   },
+   {
+    "repo": "jeanibarz/equal-loudness-contour-estimation",
+    "stars": 0,
+    "about": "Web application to estimate your individualized equal-loudness-contour by subjective evaluation using bandpass filtered decorrelated pink noise.",
+    "licence": "MIT",
+    "pushed": "2021-02-11"
+   }
+  ]
+ },
+ "dynamic loudness equalizer": {
+  "total": 4,
+  "top": [
+   {
+    "repo": "M1ody12/Hyperion-Music",
+    "stars": 1,
+    "about": "Custom Android Auto music player with dynamic ambient color framing, smart folder management, exact playback position memory, built-in Bass Boost & Loudness equ",
+    "licence": "MIT",
+    "pushed": "2026-10-17"
+   },
+   {
+    "repo": "ButtTTTTT/chrome-volume-equalizer",
+    "stars": 0,
+    "about": "Real-time 0%-600% volume booster, automatic dynamic loudness compressor, and 3-band audio equalizer Chrome Extension (Manifest V3)",
+    "licence": null,
+    "pushed": "2026-11-09"
+   },
+   {
+    "repo": "DRNZY/Cadence",
+    "stars": 0,
+    "about": "Local-first desktop audio player & DSP suite with parametric EQ, dynamic loudness, and synced lyrics.",
+    "licence": "MIT",
+    "pushed": "2026-12-16"
+   },
+   {
+    "repo": "shawnrodis/MasteringReality",
+    "stars": 0,
+    "about": "Free all-in-one mastering plugin for Windows (VST3 + standalone): reference-track matching, learn-then-lock Full/Interstellar Auto, auto LUFS loudness, parametr",
+    "licence": "GPL-3.0",
+    "pushed": "2026-12-21"
+   }
+  ]
+ },
+ "QuantAsylum QA403": {
+  "total": 8,
+  "top": [
+   {
+    "repo": "dechamps/ASIO401",
+    "stars": 18,
+    "about": "An unofficial ASIO driver for the QuantAsylum QA403, QA402 and QA401 audio analyzers.",
+    "licence": "NOASSERTION",
+    "pushed": "2024-05-15"
+   },
+   {
+    "repo": "GarageDeveloper/qa40x-rs",
+    "stars": 2,
+    "about": "Open-source QuantAsylum QA402/QA403 audio analyzer app for macOS, Linux and Windows (Tauri + Rust)",
+    "licence": "Apache-2.0",
+    "pushed": "2026-12-07"
+   },
+   {
+    "repo": "GarageDeveloper/virtual-qa40x-rs",
+    "stars": 1,
+    "about": "Virtual QA402/QA403 audio analyzer over USB/IP (unofficial, not affiliated with QuantAsylum)",
+    "licence": "MIT",
+    "pushed": "2026-09-08"
+   },
+   {
+    "repo": "excitonlabs/QA403-Impedance-Fixture-V2",
+    "stars": 1,
+    "about": "A test fixture for the QuantAsylum QA403 for measuring impedance with optional attenuation before the analyser inputs to support high power testing",
+    "licence": "CC0-1.0",
+    "pushed": "2024-06-06"
+   },
+   {
+    "repo": "excitonlabs/QA403-Impedance-Fixture",
+    "stars": 0,
+    "about": "A test fixture for the QuantAsylum QA403 for measuring impedance",
+    "licence": "CC0-1.0",
+    "pushed": "2023-08-05"
+   }
+  ]
+ },
+ "REW room eq wizard": {
+  "total": 24,
+  "top": [
+   {
+    "repo": "koltyj/REW-mcp",
+    "stars": 27,
+    "about": "An MCP server designed to give Claude code the ability to control room EQ wizard as well as interpret the results into actionable corrective steps and to guide ",
+    "licence": "MIT",
+    "pushed": "2026-12-22"
+   },
+   {
+    "repo": "perivar/REWEQ2EQPreset",
+    "stars": 19,
+    "about": "An utility that creates preset files for some EQ Vst Plugins based on Room EQ Wizard analysis.",
+    "licence": "MIT",
+    "pushed": "2024-11-08"
+   },
+   {
+    "repo": "KevinMeinon/rew-mcp-server",
+    "stars": 18,
+    "about": "Connect AI assistants to Room EQ Wizard (REW) over MCP to measure, analyze, align, and generate EQ filters—using natural language.",
+    "licence": null,
+    "pushed": "2026-01-05"
+   },
+   {
+    "repo": "IvanBakhmutov/REW-EQ-CopyPaste-Assistant",
+    "stars": 12,
+    "about": "Room Eq Wizard EQ Copy-Paste assistant script for DSP software",
+    "licence": "MIT",
+    "pushed": "2026-08-25"
+   },
+   {
+    "repo": "ObsessiveCompulsiveAudiophile/MQX-Decoder",
+    "stars": 6,
+    "about": "Extract Audyssey MultEQ-X measurements and export them to REW (Room EQ Wizard)",
+    "licence": null,
+    "pushed": "2023-09-23"
+   }
+  ]
+ },
+ "ARTA measurement": {
+  "total": 6,
+  "top": [
+   {
+    "repo": "Highlander-maker/arta-mac",
+    "stars": 1,
+    "about": "Native macOS acoustic measurement app (Core Audio + Accelerate + SwiftUI) — swept-sine IR, gated FR, room acoustics, STI, with ARTA .pir/.frd interop",
+    "licence": null,
+    "pushed": "2026-12-08"
+   },
+   {
+    "repo": "Deign86/V-Serve-ARTA-Feedback-Analytics",
+    "stars": 1,
+    "about": "A centralized platform for collecting, analyzing, and reporting feedback on government service transactions through the ARTA Client Satisfaction Measurement (CS",
+    "licence": null,
+    "pushed": "2025-12-16"
+   },
+   {
+    "repo": "fons-sabalbosajr/embr3-client-satisfactory",
+    "stars": 1,
+    "about": "EMBR3 OCSM - Online Client Satisfaction Measurement for EMB Region III (DENR): ARTA-compliant client survey, staff admin panel, reports and the VERA AI assistan",
+    "licence": null,
+    "pushed": "2026-12-22"
+   },
+   {
+    "repo": "ArtaQuest/artanews",
+    "stars": 0,
+    "about": "Automated instrument-only journalism: a story exists only because a physical measurement crossed a threshold. You cannot fake a seismometer.",
+    "licence": "MIT",
+    "pushed": "2026-09-02"
+   },
+   {
+    "repo": "ARTA-Audio/.github",
+    "stars": 0,
+    "about": "Loudspeaker work on a bench you own depends on impulse, THD, and frequency plots from a two-channel analyzer. ARTA audio analyzer produces those plots. ARTA imp",
+    "licence": null,
+    "pushed": "2026-11-13"
+   }
+  ]
+ },
+ "audio precision report": {
+  "total": 3,
+  "top": [
+   {
+    "repo": "data-kush/Respiratory-Disease-Classification-through-Feature-Engineering",
+    "stars": 0,
+    "about": "Classifying respiratory diseases using audio data with CNN and MFCC features. Employs data augmentation and SMOTE for robust training. Analyzes ICBHI 2017 datas",
+    "licence": null,
+    "pushed": "2025-07-21"
+   },
+   {
+    "repo": "PrathibaPotnuri/Respiratory-Disease-Classification-through-Feature-Engineering",
+    "stars": 0,
+    "about": "Classifying respiratory diseases using audio data with CNN and MFCC features. Employs data augmentation and SMOTE for robust training. Analyzes ICBHI 2017 datas",
+    "licence": null,
+    "pushed": "2025-07-23"
+   },
+   {
+    "repo": "Hrithik116/Speech-based-Emotion-Detection-using-Machine-Learnning",
+    "stars": 0,
+    "about": "The proposed approach is based upon python modules like PyAudio, Librosa for audio input and analysing it and the MLP Classifier for Feature Extraction and Clas",
+    "licence": null,
+    "pushed": "2024-10-18"
+   }
+  ]
+ },
+ "ngspice plot": {
+  "total": 23,
+  "top": [
+   {
+    "repo": "scivision/python-ngspice",
+    "stars": 3,
+    "about": "Plot ngSPICE sim data with Python",
+    "licence": "MIT",
+    "pushed": "2026-05-18"
+   },
+   {
+    "repo": "lrvdijk/spice-plot",
+    "stars": 3,
+    "about": "A Python library to plot simulation results created with ngspice/ltspice with matplotlib.",
+    "licence": "MIT",
+    "pushed": "2014-10-13"
+   },
+   {
+    "repo": "qnzy/ngplot",
+    "stars": 1,
+    "about": "plot utility for ngspice raw files",
+    "licence": null,
+    "pushed": "2026-02-14"
+   },
+   {
+    "repo": "Diordany/spicemill",
+    "stars": 1,
+    "about": "Tool for plotting Ngspice simulation results with Pyplot.",
+    "licence": "MIT",
+    "pushed": "2024-03-28"
+   },
+   {
+    "repo": "awaqwqawa123/fuxian-spice-workbench",
+    "stars": 1,
+    "about": "伏线 · Local-first SPICE schematic editor, ngspice simulation, waveform plots and optional AI/MCP tools",
+    "licence": "MIT",
+    "pushed": "2026-11-16"
+   }
+  ]
+ },
+ "ngspice python": {
+  "total": 196,
+  "top": [
+   {
+    "repo": "VLSIDA/OpenRAM",
+    "stars": 1203,
+    "about": "An open-source static random access memory (SRAM) compiler.",
+    "licence": "BSD-3-Clause",
+    "pushed": "2026-10-29"
+   },
+   {
+    "repo": "PySpice-org/PySpice",
+    "stars": 901,
+    "about": "Simulate electronic circuit using Python and the Ngspice / Xyce simulators",
+    "licence": "GPL-3.0",
+    "pushed": "2026-09-03"
+   },
+   {
+    "repo": "medwatt/gmid",
+    "stars": 178,
+    "about": "gm/Id design toolkit: lookup tables, design charts, and automated multicorner sizing of analog circuits",
+    "licence": "Apache-2.0",
+    "pushed": "2026-09-22"
+   },
+   {
+    "repo": "nunobrum/spicelib",
+    "stars": 151,
+    "about": "Python library to interact with spice simulators such as LTSpice, QSPICE, NGSpice and others.",
+    "licence": "GPL-3.0",
+    "pushed": "2026-12-22"
+   },
+   {
+    "repo": "jonahsaunders/IC-Design-Studio",
+    "stars": 76,
+    "about": "Open-source desktop workspace for IC design — schematic capture, analog optimization, SPICE/RTL simulation, synthesis, and digital implementation in one Qt app.",
+    "licence": "GPL-3.0",
+    "pushed": "2026-12-24"
+   }
+  ]
+ },
+ "PySpice": {
+  "total": 126,
+  "top": [
+   {
+    "repo": "PySpice-org/PySpice",
+    "stars": 901,
+    "about": "Simulate electronic circuit using Python and the Ngspice / Xyce simulators",
+    "licence": "GPL-3.0",
+    "pushed": "2026-09-03"
+   },
+   {
+    "repo": "ACADLab/SPICEPilot",
+    "stars": 49,
+    "about": "This repository hosts the information of SPICEPilot: a training free LLM data-augmentation, new bench marking and future road-map.",
+    "licence": "MIT",
+    "pushed": "2026-04-02"
+   },
+   {
+    "repo": "rca/PySPICE",
+    "stars": 39,
+    "about": "Python wrapper around the NAIF CSPICE library",
+    "licence": "BSD-3-Clause",
+    "pushed": "2013-01-09"
+   },
+   {
+    "repo": "JonathanLiu1401/Aspice",
+    "stars": 39,
+    "about": "Agentic SPICE: a Claude Code skill for transistor-level analog CMOS design and Cadence ADE/Spectre netlists, built on PySpice and ngspice",
+    "licence": "MIT",
+    "pushed": "2026-12-14"
+   },
+   {
+    "repo": "yarpose/YARPOSE.ML-Electronics",
+    "stars": 38,
+    "about": "A Full open-source/Full with Python/ interactive course for all who like to know \"What is electronics?\" from scratch to basic applications.",
+    "licence": null,
+    "pushed": "2024-01-13"
+   }
+  ]
+ },
+ "spicelib": {
+  "total": 31,
+  "top": [
+   {
+    "repo": "nunobrum/spicelib",
+    "stars": 151,
+    "about": "Python library to interact with spice simulators such as LTSpice, QSPICE, NGSpice and others.",
+    "licence": "GPL-3.0",
+    "pushed": "2026-12-22"
+   },
+   {
+    "repo": "werner2101/spicelib",
+    "stars": 41,
+    "about": "Tools to collect and test spice models",
+    "licence": "BSD-2-Clause",
+    "pushed": "2013-04-07"
+   },
+   {
+    "repo": "spicefactory/Spicelib-Commands",
+    "stars": 16,
+    "about": "",
+    "licence": "Apache-2.0",
+    "pushed": "2015-07-20"
+   },
+   {
+    "repo": "modelica-3rdparty/SPICELib",
+    "stars": 15,
+    "about": "Free library with some of the modeling and analysis capabilities of the electric circuit simulator PSPICE.",
+    "licence": null,
+    "pushed": "2013-04-16"
+   },
+   {
+    "repo": "spicefactory/Spicelib-Reflect",
+    "stars": 12,
+    "about": "AS3 Reflection Library",
+    "licence": "Apache-2.0",
+    "pushed": "2011-11-06"
+   }
+  ]
+ },
+ "LTspice plot python": {
+  "total": 14,
+  "top": [
+   {
+    "repo": "lrvdijk/spice-plot",
+    "stars": 3,
+    "about": "A Python library to plot simulation results created with ngspice/ltspice with matplotlib.",
+    "licence": "MIT",
+    "pushed": "2014-10-13"
+   },
+   {
+    "repo": "pangavhanehreeshi/GmId-Implementation_GF180_LtSpice",
+    "stars": 2,
+    "about": "Open-source gm/Id sizing workflow for GF180MCU: LTspice tech sweeps, Python automation, .mat lookup tables, and analog design characterization plots.",
+    "licence": "Apache-2.0",
+    "pushed": "2026-12-03"
+   },
+   {
+    "repo": "LatteurO/Plot-Data",
+    "stars": 1,
+    "about": "A small graphical python software to generate matplotlib plots from LtSpice, MyDaq and LabView data",
+    "licence": null,
+    "pushed": "2021-02-14"
+   },
+   {
+    "repo": "dfalsafi/Electrocardiogram_ECG_Medical_Device_Design",
+    "stars": 1,
+    "about": "We designed a group-made ECG (input signal connected using electrodes) device that captures and digitizes the human pulse displayed on a plot. It started as an ",
+    "licence": null,
+    "pushed": "2026-05-27"
+   },
+   {
+    "repo": "RohanCoderiiitb/FGFET-Logic-in-Memory-Full-Adder",
+    "stars": 1,
+    "about": "Reproduction of Kim et al. (IEEE Access 2023): FGFET Logic-in-Memory full adders at 32 nm. Compact FGFET model (BSIM4 VFET/SFET + Verilog-A coupling capacitor),",
+    "licence": null,
+    "pushed": "2026-11-24"
+   }
+  ]
+ },
+ "LTspice audio amplifier": {
+  "total": 62,
+  "top": [
+   {
+    "repo": "chgopireddy/Full-Bridge-Class-D-Audio-Amplifier",
+    "stars": 6,
+    "about": "LTspice Model for Full Bridge Class D, Voltage Mode Control, Peak Current Mode Control ",
+    "licence": null,
+    "pushed": "2019-09-22"
+   },
+   {
+    "repo": "TheKiyaa/Analog_Amplifier_LTspice",
+    "stars": 1,
+    "about": "Transistor-level design and LTspice simulation of an AC/DC power supply and a Class AB audio amplifier with a Darlington input stage.",
+    "licence": null,
+    "pushed": "2026-08-24"
+   },
+   {
+    "repo": "illusion8064/audio-amplifier",
+    "stars": 1,
+    "about": "ltspice-designed audio amplifier: 500v/v gain, 1.5w output, thd analysis | preamp/gain/filter/power stages",
+    "licence": null,
+    "pushed": "2025-05-06"
+   },
+   {
+    "repo": "monishram2508/analog-audio-amplifier",
+    "stars": 1,
+    "about": "Hardware + LTspice implementation of a fully analog audio amplifier (speaker) system, built to amplify sounds from 10-20mV up to 5V, ideal for a speaker with an",
+    "licence": "MIT",
+    "pushed": "2026-05-13"
+   },
+   {
+    "repo": "Shahi-Paneer/class-ab-headphone-amp",
+    "stars": 1,
+    "about": "Op-amp plus discrete class-AB buffer headphone amplifier: LTspice simulations, schematics, and bench measurements.",
+    "licence": "MIT",
+    "pushed": "2026-12-13"
+   }
+  ]
+ },
+ "monte carlo circuit simulation": {
+  "total": 40,
+  "top": [
+   {
+    "repo": "teezeit/quantum_error_correction",
+    "stars": 4,
+    "about": "Monte Carlo Simulation of  [[4,2,2]]-concatenated toric quantum error correcting code performance for a brute force scalable Circuit-QED architecture",
+    "licence": null,
+    "pushed": "2016-09-24"
+   },
+   {
+    "repo": "conradhaupt/Qiskit-Bayesian-Inference-Module-QCA19-",
+    "stars": 4,
+    "about": "This project was developed for the Qiskit Camp Africa in 2019. It shows that Bayesian Inference can be integrated into Qiskit using the QInfer toolkit. This not",
+    "licence": null,
+    "pushed": "2025-03-14"
+   },
+   {
+    "repo": "niliev4/Spiking_Neural_Synapse_CMOS180",
+    "stars": 2,
+    "about": "Analog circuits for a Spiking Neuron (and Synapse) in CMOS 180 nm,  Cadence ADE XL (Monte Carlo) and ADE_L (Nominal) simulations.",
+    "licence": null,
+    "pushed": "2023-01-29"
+   },
+   {
+    "repo": "Mulundano/MonteQ",
+    "stars": 2,
+    "about": "MonteQ is a quantum circuit synthesis framework that uses Monte Carlo Tree Search, along with high level heuristics, to explore the factorially large set of Cli",
+    "licence": "MIT",
+    "pushed": "2026-09-21"
+   },
+   {
+    "repo": "lgili/SpiceLab",
+    "stars": 2,
+    "about": "Modern, typed Python toolkit for SPICE circuit simulation (NGSpice) and analysis (AC/TRAN/OP, Monte Carlo, stability).",
+    "licence": "MIT",
+    "pushed": "2025-12-05"
+   }
+  ]
+ },
+ "circuit tolerance analysis": {
+  "total": 11,
+  "top": [
+   {
+    "repo": "joaocarvalhoopen/Platform_to_search_any_circuit_component_RCL_values",
+    "stars": 3,
+    "about": "This is an easily customizable to any circuit with the purpose of optimize the values of R, C and L passive components. It also do tolerance analysis.",
+    "licence": null,
+    "pushed": "2019-09-01"
+   },
+   {
+    "repo": "gtambara/dac-nonlinearity-resistor-analysis",
+    "stars": 2,
+    "about": "When working with converters, precision is important, and it's known that commercial resistors tend to vary in their resistors values. This code is a tool based",
+    "licence": null,
+    "pushed": "2022-06-30"
+   },
+   {
+    "repo": "ilo-love7/spice-circuit-verification",
+    "stars": 1,
+    "about": "N7 SPICE analog circuit automated simulation verification (PySpice + ngspice): RC / Sallen-Key / op-amp AC+transient vs theory, ±5% tolerance Monte Carlo yield ",
+    "licence": "MIT",
+    "pushed": "2026-12-13"
+   },
+   {
+    "repo": "elycbarros/pycircuit-solver",
+    "stars": 1,
+    "about": "DC circuit analysis engine in Python using Modified Nodal Analysis (MNA) — supports resistors, independent/dependent sources, op-amps, Thévenin/Norton extractio",
+    "licence": "MIT",
+    "pushed": "2026-10-22"
+   },
+   {
+    "repo": "sangamdwivedi53-netizen/Low-Voltage-Circuit-Simulation",
+    "stars": 0,
+    "about": "Low-Voltage DC Circuit Simulation using Autodesk Tinkercad, including requirement definition, circuit modelling, design assumptions and resistor tolerance analy",
+    "licence": null,
+    "pushed": "2026-12-23"
+   }
+  ]
+ },
+ "worst case analysis electronics": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "hermes98761234/voltage-divider-finder",
+    "stars": 0,
+    "about": "Find the best E-series resistor pairs for voltage dividers, regulator feedback and ADC inputs, with worst-case and Monte Carlo tolerance analysis. Runs in your ",
+    "licence": "MIT",
+    "pushed": "2026-10-10"
+   }
+  ]
+ },
+ "sensitivity analysis circuit": {
+  "total": 12,
+  "top": [
+   {
+    "repo": "powsybl/powsybl-network-analysis",
+    "stars": 86,
+    "about": "PowSyBl steady-state network analysis: load flow, security and sensitivity analysis, network reduction, and soon state estimation and short circuit.",
+    "licence": "MPL-2.0",
+    "pushed": "2026-12-22"
+   },
+   {
+    "repo": "Robo-Sapien/Software-Development-for-I-O-circuit-analysis-for-MMIC-and-power-amplfiers-using-Smith-Chart",
+    "stars": 3,
+    "about": "A Smith Chart based software is being developed to define input/output matching topologies for designing amplifiers applications. Topology may be L-type, T-type",
+    "licence": "MIT",
+    "pushed": "2018-11-09"
+   },
+   {
+    "repo": "AbdelghaniMzid/Sensitivity-Analysis-of-Equivalent-Circuit-Parameters-in-Induction-Motors",
+    "stars": 2,
+    "about": "",
+    "licence": null,
+    "pushed": "2024-09-25"
+   },
+   {
+    "repo": "Unnatinegi12/Quantum-Circuit-Sensitivity-Analyser",
+    "stars": 1,
+    "about": "Qiskit-based analysis of quantum circuit sensitivity under gate perturbations and simulation noise.",
+    "licence": null,
+    "pushed": "2026-09-28"
+   },
+   {
+    "repo": "dvculha/ECSE-597-Circuit-simulation-and-modelling",
+    "stars": 1,
+    "about": "Principles of circuit simulation. Formulation of network equations. Frequency domain analysis. Nonlinear networks. Transient analysis. Sensitivity analysis. Har",
+    "licence": null,
+    "pushed": "2023-02-16"
+   }
+  ]
+ },
+ "audio amplifier design": {
+  "total": 356,
+  "top": [
+   {
+    "repo": "ohdsp/AmpOne",
+    "stars": 27,
+    "about": "Open Hardware DSP Platform - Class D Amplifier TDA7498, TDA7492 PCB design - Open Source Hardware - Untested",
+    "licence": null,
+    "pushed": "2017-02-19"
+   },
+   {
+    "repo": "Midhunsekar/DESIGN-OF-SMALL-AUDIO-BUG-DEVICES",
+    "stars": 22,
+    "about": "Compact, low-power audio surveillance system featuring a miniaturized microphone, amplifier, and wireless transmission for covert monitoring applications.",
+    "licence": null,
+    "pushed": "2024-03-05"
+   },
+   {
+    "repo": "UC3Music/uC3Moy",
+    "stars": 15,
+    "about": "UC3Music-e version of the CMoy pocket headphone amplifier (originally designed by Chu Moy )",
+    "licence": "GPL-2.0",
+    "pushed": "2016-10-08"
+   },
+   {
+    "repo": "BreezeFlamingoGorge/Sound-Forge-Plus-2026-Free-Professional-Audio-Editing",
+    "stars": 12,
+    "about": "Get Sound Forge Plus 2026 for free. Explore professional audio editing, advanced mastering, noise reduction, waveform processing, vocal pitch correction with Me",
+    "licence": null,
+    "pushed": "2026-11-11"
+   },
+   {
+    "repo": "gregjolley/amplifier",
+    "stars": 10,
+    "about": "Design, Simulation and Characterisation of a Class-B Audio Power Amplifier",
+    "licence": null,
+    "pushed": "2017-03-30"
+   }
+  ]
+ },
+ "audio power amplifier": {
+  "total": 304,
+  "top": [
+   {
+    "repo": "profdc9/PowerAmpAudio",
+    "stars": 26,
+    "about": "Power Amplifier based on Michael Chua's C300 amplifier",
+    "licence": null,
+    "pushed": "2022-05-05"
+   },
+   {
+    "repo": "TobiasVanDyk/Wolfson-WM8960-Arduino-Teensy-Driver",
+    "stars": 22,
+    "about": "2020: Proto-driver and example applications for Teensy MCUs using the Wolfson WM8960 USB Audio DAC with headphone stereo power amplifier. ",
+    "licence": "GPL-3.0",
+    "pushed": "2023-08-31"
+   },
+   {
+    "repo": "Midhunsekar/DESIGN-OF-SMALL-AUDIO-BUG-DEVICES",
+    "stars": 22,
+    "about": "Compact, low-power audio surveillance system featuring a miniaturized microphone, amplifier, and wireless transmission for covert monitoring applications.",
+    "licence": null,
+    "pushed": "2024-03-05"
+   },
+   {
+    "repo": "E12dward/Audio_Power_Amplifier_With_Spectrum_Display",
+    "stars": 16,
+    "about": "使用STM32的内部ADC对音频信号进行采样，再通过FFT形成频率和幅值对应的函数，显示在由单总线控制的8*10的RGB LED阵列上",
+    "licence": null,
+    "pushed": "2018-07-15"
+   },
+   {
+    "repo": "gregjolley/amplifier",
+    "stars": 10,
+    "about": "Design, Simulation and Characterisation of a Class-B Audio Power Amplifier",
+    "licence": null,
+    "pushed": "2017-03-30"
+   }
+  ]
+ },
+ "class AB amplifier": {
+  "total": 153,
+  "top": [
+   {
+    "repo": "prydin/classab-amp",
+    "stars": 14,
+    "about": "50W Class AB Audio Amplifier",
+    "licence": null,
+    "pushed": "2024-10-18"
+   },
+   {
+    "repo": "prydin/classab-amp-mosfet",
+    "stars": 9,
+    "about": "MOSFET-based 50W Class AB amplifier",
+    "licence": null,
+    "pushed": "2025-02-02"
+   },
+   {
+    "repo": "patsaoglou/BeatNTweet-HA220",
+    "stars": 8,
+    "about": "Headphone Amplifier project featuring the NE5532 OP-Amp and a powerful Class AB output stage ",
+    "licence": "MIT",
+    "pushed": "2025-04-17"
+   },
+   {
+    "repo": "YetAnotherElectronicsChannel/ClassAB_Amplifier",
+    "stars": 6,
+    "about": "",
+    "licence": null,
+    "pushed": "2020-06-07"
+   },
+   {
+    "repo": "YacineSot/sg13cmos5l_yacinesot_ip__diff_opamp_cmfb",
+    "stars": 5,
+    "about": "A high-performance, fully differential operational transconductance amplifier (OTA) integrated with a Monticelli Class-AB push-pull output stage, designed and s",
+    "licence": null,
+    "pushed": "2026-11-11"
+   }
+  ]
+ },
+ "class AB amplifier LTspice": {
+  "total": 20,
+  "top": [
+   {
+    "repo": "TheKiyaa/Analog_Amplifier_LTspice",
+    "stars": 1,
+    "about": "Transistor-level design and LTspice simulation of an AC/DC power supply and a Class AB audio amplifier with a Darlington input stage.",
+    "licence": null,
+    "pushed": "2026-08-24"
+   },
+   {
+    "repo": "dimitris-chatzoulis/class-ab-power-amplifier",
+    "stars": 1,
+    "about": "LTspice design and simulation of a Class-AB power amplifier using MOS output transistors and bipolar transistors for biasing, driving, and thermal compensation.",
+    "licence": null,
+    "pushed": "2026-06-16"
+   },
+   {
+    "repo": "Shahi-Paneer/class-ab-headphone-amp",
+    "stars": 1,
+    "about": "Op-amp plus discrete class-AB buffer headphone amplifier: LTspice simulations, schematics, and bench measurements.",
+    "licence": "MIT",
+    "pushed": "2026-12-13"
+   },
+   {
+    "repo": "deekshita04/3-Stage-Bjt-amplifier",
+    "stars": 1,
+    "about": "A complete three-stage audio amplifier designed and simulated in LTspice, featuring:  Pre-amplifier with two-transistor feedback configuration  Active bandpass ",
+    "licence": null,
+    "pushed": "2026-01-09"
+   },
+   {
+    "repo": "hpfletch/Headphone_Amplifier_Simulations",
+    "stars": 0,
+    "about": "LTSPICE Simulations for a low power class AB audio amplifier",
+    "licence": null,
+    "pushed": "2026-06-18"
+   }
+  ]
+ },
+ "class D amplifier design": {
+  "total": 110,
+  "top": [
+   {
+    "repo": "ohdsp/AmpOne",
+    "stars": 27,
+    "about": "Open Hardware DSP Platform - Class D Amplifier TDA7498, TDA7492 PCB design - Open Source Hardware - Untested",
+    "licence": null,
+    "pushed": "2017-02-19"
+   },
+   {
+    "repo": "psas/dxwifi-pa",
+    "stars": 7,
+    "about": "10W-class power amplifier research and design for DxWiFi",
+    "licence": null,
+    "pushed": "2019-02-11"
+   },
+   {
+    "repo": "NSJAINISHAANTH/PCB-Design-of-Low-noise-Class-D-Amplifier",
+    "stars": 7,
+    "about": "",
+    "licence": null,
+    "pushed": "2025-05-10"
+   },
+   {
+    "repo": "YacineSot/sg13cmos5l_yacinesot_ip__diff_opamp_cmfb",
+    "stars": 5,
+    "about": "A high-performance, fully differential operational transconductance amplifier (OTA) integrated with a Monticelli Class-AB push-pull output stage, designed and s",
+    "licence": null,
+    "pushed": "2026-11-11"
+   },
+   {
+    "repo": "nandhakumar0803/PCB-Design-of-Low-noise-Class-D-Amplifier",
+    "stars": 4,
+    "about": "This project presents the design and development of a low-noise Class D amplifier aimed at delivering high-fidelity audio for home theater systems. Class D ampl",
+    "licence": null,
+    "pushed": "2025-05-28"
+   }
+  ]
+ },
+ "hifi preamplifier": {
+  "total": 5,
+  "top": [
+   {
+    "repo": "FutureSharks/preamp-two",
+    "stars": 48,
+    "about": "An digitally controlled hi fi preamplifier 🔈🎵",
+    "licence": "GPL-3.0",
+    "pushed": "2022-11-20"
+   },
+   {
+    "repo": "FutureSharks/preamp-passive",
+    "stars": 13,
+    "about": "This is the Arduino code, PCB layouts and 3D drawings for a HiFi passive preamplifier",
+    "licence": "GPL-2.0",
+    "pushed": "2016-10-03"
+   },
+   {
+    "repo": "jagot/orpheus-alpha",
+    "stars": 1,
+    "about": "Simple HiFi preamplifier",
+    "licence": null,
+    "pushed": "2018-04-01"
+   },
+   {
+    "repo": "asibbald/DigitalPreamp",
+    "stars": 0,
+    "about": "An enhanced, digital version of a Hifi Preamplifier",
+    "licence": "CC0-1.0",
+    "pushed": "2025-02-01"
+   },
+   {
+    "repo": "royviggo/AmpControl",
+    "stars": 0,
+    "about": "Arduino based firmware for controlling input, display, volume and setup in a preamplifier.",
+    "licence": null,
+    "pushed": "2022-04-23"
+   }
+  ]
+ },
+ "tone control circuit": {
+  "total": 25,
+  "top": [
+   {
+    "repo": "rainsouthpixel19/goodhertz-trem-control",
+    "stars": 253,
+    "about": "For audio engineers shaping guitar and mix tones, Goodhertz Trem Control is the Windows plugin that models vintage tremolo circuits with tempo sync and waveform",
+    "licence": "NOASSERTION",
+    "pushed": "2026-12-13"
+   },
+   {
+    "repo": "apenam7/Synchronizing-Music-to-a-LED",
+    "stars": 2,
+    "about": "The project shows how to synchronize music to a LED, designing and building a low-power audio amplifier/speaker driver based on a LM386N, a LM358 low-power dual",
+    "licence": "MIT",
+    "pushed": "2019-06-14"
+   },
+   {
+    "repo": "pickle-lotus0976/baxandall-tone-control-circuit",
+    "stars": 1,
+    "about": "LTSpice prototype of Baxandall tone control — schematic, plots, BOM",
+    "licence": "MIT",
+    "pushed": "2025-09-13"
+   },
+   {
+    "repo": "Sergeant777-4/Audio-Bass-Treble-Tone-Control",
+    "stars": 1,
+    "about": "An analog op-amp based bass/treble tone control circuit, built and tested on a breadboard. The design uses a passive RC network to split the audio signal into l",
+    "licence": null,
+    "pushed": "2026-07-05"
+   },
+   {
+    "repo": "Sirivalli2004/MiniProject-EDC-AudioAmplifier",
+    "stars": 1,
+    "about": "Mini project on Audio Amplifier and Tone Control Circuit using LM386 — 4th Sem EDC Lab.",
+    "licence": null,
+    "pushed": "2025-08-07"
+   }
+  ]
+ },
+ "baxandall tone control": {
+  "total": 13,
+  "top": [
+   {
+    "repo": "arxwtf/2023_PiezoPreamp2",
+    "stars": 2,
+    "about": "Piezo preamplifier v2 with Baxandall tone control and battery indicator. KiCAD v7 project.",
+    "licence": "MIT",
+    "pushed": "2025-01-11"
+   },
+   {
+    "repo": "pickle-lotus0976/baxandall-tone-control-circuit",
+    "stars": 1,
+    "about": "LTSpice prototype of Baxandall tone control — schematic, plots, BOM",
+    "licence": "MIT",
+    "pushed": "2025-09-13"
+   },
+   {
+    "repo": "biziro3/baxandall-tone-control",
+    "stars": 0,
+    "about": "",
+    "licence": null,
+    "pushed": "2025-08-05"
+   },
+   {
+    "repo": "parinita2006/baxandall-tone-control-project-",
+    "stars": 0,
+    "about": "Design and implementation of a Baxandall tone control circuit with adjustable bass and treble response for audio signal processing applications.",
+    "licence": null,
+    "pushed": "2026-05-25"
+   },
+   {
+    "repo": "Vineet-kr-Singh/Baxandall-Audio-Tone-Control",
+    "stars": 0,
+    "about": "Design and implementation of a Baxandall audio tone control circuit with adjustable bass and treble response. Includes LTspice simulation, parameter sweeps, and",
+    "licence": "MIT",
+    "pushed": "2026-05-27"
+   }
+  ]
+ },
+ "baxandall calculator": {
+  "total": 0,
+  "top": []
+ },
+ "tone stack calculator": {
+  "total": 2,
+  "top": [
+   {
+    "repo": "alesuiss/filterdesigner",
+    "stars": 1,
+    "about": "Simulates the frequency response of custom circuits with R/C/L/opamps/potentiometers, where you can adjust the value of the pots to see the inpact on the freque",
+    "licence": "GPL-3.0",
+    "pushed": "2018-07-24"
+   },
+   {
+    "repo": "jwmann13/tone-row-calculator",
+    "stars": 0,
+    "about": "A Full Stack application that can create and store matrices for tone rows along with metadata about each tone row. This is created as the Capstone Project for T",
+    "licence": null,
+    "pushed": "2021-03-18"
+   }
+  ]
+ },
+ "NE5532 preamp": {
+  "total": 6,
+  "top": [
+   {
+    "repo": "johnwinans/2046-preamp-ne5532-mono",
+    "stars": 3,
+    "about": "NE5532 electret mic preamp",
+    "licence": "NOASSERTION",
+    "pushed": "2019-03-09"
+   },
+   {
+    "repo": "eugeneai/hw-mic-preamp",
+    "stars": 1,
+    "about": "Microphone preamplifier KICAD project. NE5532, ijector,line-in",
+    "licence": null,
+    "pushed": "2021-04-05"
+   },
+   {
+    "repo": "chachamottaki/Preamplifier-NE5532",
+    "stars": 0,
+    "about": "Presentation on microphone preamp using the NE5532 integrated circuit",
+    "licence": null,
+    "pushed": "2022-06-13"
+   },
+   {
+    "repo": "kadennav-cloud/NE5532-Audio-Preamplifier-PCB",
+    "stars": 0,
+    "about": "A single-channel analog audio preamplifier designed in KiCad 10 using the NE5532 op-amp, featuring power filtering, a custom dual-layer board layout, and copper",
+    "licence": null,
+    "pushed": "2026-11-06"
+   },
+   {
+    "repo": "saidijongo/Condenser-mic-preamplifier",
+    "stars": 0,
+    "about": "In this project I had to make an amplifier for a condenser microphone to for a remote video communication on a robot. Preamplifier is implemented by a low noise",
+    "licence": null,
+    "pushed": "2023-06-05"
+   }
+  ]
+ },
+ "LA4440 amplifier": {
+  "total": 4,
+  "top": [
+   {
+    "repo": "electroboy001/LA4440-Amplifier-is-OLD-but-Amazing",
+    "stars": 1,
+    "about": "This is the tutorial about LA4440 2.1 amplifier making, I designed the PCB and GERBER and order them from JLCPCB, include Audio Test",
+    "licence": null,
+    "pushed": "2022-10-23"
+   },
+   {
+    "repo": "roshanjoshua/AUDIO-AMPLIFIER",
+    "stars": 0,
+    "about": "LA4440 IC based Audio Amplifying circuit.",
+    "licence": null,
+    "pushed": "2026-11-09"
+   },
+   {
+    "repo": "huynguyen1989/LA4440_Power_Amp",
+    "stars": 0,
+    "about": "Power amplifier based on LA4440 Module",
+    "licence": null,
+    "pushed": "2024-10-28"
+   },
+   {
+    "repo": "akhil-alchemist/LA4440-Audio-Amplifier",
+    "stars": 0,
+    "about": "LA4440 Audio Amplifier Make your own computer speaker system This simple and inexpensive project will let you set up a small audio amplifier",
+    "licence": null,
+    "pushed": "2021-12-30"
+   }
+  ]
+ },
+ "2SC5200 amplifier": {
+  "total": 6,
+  "top": [
+   {
+    "repo": "creativeworldpro/Comfortable-Powerful-Amplifier-Circuit-Using-2SA1216-2SC5200-",
+    "stars": 1,
+    "about": "Today We Will Make A Awesome Electronics Amplifier Project Using Only A Few Electronics Component. It Is A Very Simple And Powerful Amplifier Circuit. Using Thi",
+    "licence": null,
+    "pushed": "2021-03-24"
+   },
+   {
+    "repo": "croompool90666-ui/500W-Mono-Amplifier-PCB",
+    "stars": 0,
+    "about": "500W Professional Mono Amplifier PCB with 2SC5200/2SA1943 Transistors - Gerber Files Ready for Manufacturing",
+    "licence": null,
+    "pushed": "2026-09-04"
+   },
+   {
+    "repo": "SrJewel/8-Transistor-2SC5200-2SA1943-Power-Amplifier-Circuit-PCB-Layout",
+    "stars": 0,
+    "about": "8 Transistor 2SC5200 & 2SA1943 Power Amplifier PCB Layout High-performance 500W RMS Mono Power Amplifier schematic PCB Layout",
+    "licence": null,
+    "pushed": "2026-09-21"
+   },
+   {
+    "repo": "croompool90666-ui/500W-Mono-ClassAB-Amplifier",
+    "stars": 0,
+    "about": "KiCad v7 project: 500W RMS Mono Class-AB Audio Amplifier (Toshiba 2SC5200 / 2SA1943). Includes schematic, PCB layout, BOM, Gerbers, and assembly drawings. Desig",
+    "licence": "MIT",
+    "pushed": "2026-09-06"
+   },
+   {
+    "repo": "croompool90666-ui/Class-H-Mono-Audio-Amplifier-PCB",
+    "stars": 0,
+    "about": "High-Power 500W-1000W Class-H Mono Audio Amplifier PCB with Dual Voltage Rail Switching (±40V/±80V), 2SC5200/2SA1943 output transistors, and complete Gerber fil",
+    "licence": "MIT",
+    "pushed": "2026-09-04"
+   }
+  ]
+ },
+ "BD139 driver amplifier": {
+  "total": 0,
+  "top": []
+ },
+ "transformer coupled push pull": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "danderfer/Comp_Sci_Sem_2",
+    "stars": 242,
+    "about": "According to all known laws of aviation, there is no way that a bee should be able to fly. Its wings are too small to get its fat little body off the ground. Th",
+    "licence": null,
+    "pushed": "2023-04-03"
+   }
+  ]
+ },
+ "Vbe multiplier bias": {
+  "total": 0,
+  "top": []
+ },
+ "bias current thermal stability": {
+  "total": 0,
+  "top": []
+ },
+ "heatsink calculator": {
+  "total": 5,
+  "top": [
+   {
+    "repo": "psklight/heatsink_calculator",
+    "stars": 5,
+    "about": "Linear heat sink calculator for thermal resistance and pressure drop",
+    "licence": null,
+    "pushed": "2020-06-24"
+   },
+   {
+    "repo": "dhanushkadcw/heatsink_project",
+    "stars": 0,
+    "about": "heatsink_calculator",
+    "licence": null,
+    "pushed": "2025-01-10"
+   },
+   {
+    "repo": "lingxinceng3-gif/heatsink-engineering-tool",
+    "stars": 0,
+    "about": "Heatsink Engineering Calculator",
+    "licence": null,
+    "pushed": "2026-10-31"
+   },
+   {
+    "repo": "hermes98761234/heatsink-thermal-calculator",
+    "stars": 0,
+    "about": "Heatsink & thermal calculator: junction-to-ambient resistance network, required heatsink Rθ, natural-convection fins, PCB copper, transient Zth (client-side, EN",
+    "licence": "MIT",
+    "pushed": "2026-10-10"
+   },
+   {
+    "repo": "yeshan-jun/thermoelectric-cooler-calculator",
+    "stars": 0,
+    "about": "A browser-based thermoelectric cooler calculator for TEC operating point, power supply, cooling capacity, and heatsink sizing.",
+    "licence": "MIT",
+    "pushed": "2026-07-31"
+   }
+  ]
+ },
+ "thermal resistance calculator": {
+  "total": 14,
+  "top": [
+   {
+    "repo": "psklight/heatsink_calculator",
+    "stars": 5,
+    "about": "Linear heat sink calculator for thermal resistance and pressure drop",
+    "licence": null,
+    "pushed": "2020-06-24"
+   },
+   {
+    "repo": "snjkmrd233etag/electronics-thermal-resistance-calculator",
+    "stars": 1,
+    "about": "",
+    "licence": null,
+    "pushed": "2026-04-02"
+   },
+   {
+    "repo": "sbezelev/ContactResistanceCalculator",
+    "stars": 1,
+    "about": "The code of a thermal contact resistance calculator",
+    "licence": null,
+    "pushed": "2024-01-06"
+   },
+   {
+    "repo": "sankar327/Cold-Plate-Calculator-for-MCP",
+    "stars": 1,
+    "about": "A single-node GPU + HBM cold-plate thermal simulator for liquid-cooled electronics. Models heat transfer through a resistance network covering spreading, conduc",
+    "licence": null,
+    "pushed": "2026-04-20"
+   },
+   {
+    "repo": "NigelWoodhouse/ThermalResistanceCalculator",
+    "stars": 0,
+    "about": "",
+    "licence": null,
+    "pushed": "2026-11-18"
+   }
+  ]
+ },
+ "safe operating area transistor plot": {
+  "total": 0,
+  "top": []
+ },
+ "SOA calculator": {
+  "total": 335,
+  "top": [
+   {
+    "repo": "sjhitchner/soapcalc",
+    "stars": 5,
+    "about": "Soap Saponification Calculator",
+    "licence": "MIT",
+    "pushed": "2020-10-13"
+   },
+   {
+    "repo": "MadushanSandaru1/SOAP-Calculator",
+    "stars": 4,
+    "about": "Java Netbeans Simple calculator using SOAP",
+    "licence": null,
+    "pushed": "2021-06-24"
+   },
+   {
+    "repo": "blastomussa/soap_calc",
+    "stars": 3,
+    "about": "python soap recipe calculator",
+    "licence": null,
+    "pushed": "2020-07-24"
+   },
+   {
+    "repo": "Cat-Ion/soap",
+    "stars": 3,
+    "about": "A lye calculator with some extras",
+    "licence": "MIT",
+    "pushed": "2014-08-12"
+   },
+   {
+    "repo": "AlexFiliakov/BlackScholesCalculator",
+    "stars": 2,
+    "about": "A Java implementation of the Black-Scholes Option Pricing Model, using closing stock prices from Yahoo! Finance. Created while studying for SOA Exam MFE.",
+    "licence": "MIT",
+    "pushed": "2018-11-03"
+   }
+  ]
+ },
+ "amplifier power dissipation calculator": {
+  "total": 0,
+  "top": []
+ },
+ "linear power supply design": {
+  "total": 87,
+  "top": [
+   {
+    "repo": "Mdshobu/Liberty-House-Club-Whitepaper",
+    "stars": 38,
+    "about": "# Liberty House Club **A Parallel Binance Chain to Enable Smart Contracts**  _NOTE: This document is under development. Please check regularly for updates!_  ##",
+    "licence": "Apache-2.0",
+    "pushed": "2022-04-22"
+   },
+   {
+    "repo": "BlockchainLabs/SpreadCoin",
+    "stars": 34,
+    "about": "SpreadCoin October 5, 2014 Introduction In proof-of-work cryptocurrencies new coins are generated by the network through the process of mining. One of the purpo",
+    "licence": null,
+    "pushed": "2016-07-12"
+   },
+   {
+    "repo": "vazeri/10A-LinearPowerSupply",
+    "stars": 17,
+    "about": "2 boards designed in Altium Designer 14, with digital meters",
+    "licence": null,
+    "pushed": "2018-01-23"
+   },
+   {
+    "repo": "LZH-ang/Analog-Circuit-Course-Design",
+    "stars": 7,
+    "about": "ADJ linear power supply with voltage-display 可调线性稳压电源 模电课程设计,以前的东西,上传保存",
+    "licence": "GPL-3.0",
+    "pushed": "2022-07-31"
+   },
+   {
+    "repo": "gregjolley/linear-power-supply",
+    "stars": 5,
+    "about": "Design of low-noise, high performance linear power supply.",
+    "licence": null,
+    "pushed": "2018-07-12"
+   }
+  ]
+ },
+ "toroidal transformer calculator": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "Priyadarshan-Saravanan/Toroidal-transformer-efficiency-calculator",
+    "stars": 0,
+    "about": "Toroidal transformer efficiency calculator",
+    "licence": null,
+    "pushed": "2026-12-05"
+   }
+  ]
+ },
+ "rectifier ripple calculator": {
+  "total": 0,
+  "top": []
+ },
+ "smoothing capacitor calculator": {
+  "total": 0,
+  "top": []
+ },
+ "speaker protection circuit": {
+  "total": 3,
+  "top": [
+   {
+    "repo": "diyaudioby/sp-laikov-v7",
+    "stars": 0,
+    "about": "Speaker protection circuit for amplifier Laikov v7",
+    "licence": null,
+    "pushed": "2019-09-18"
+   },
+   {
+    "repo": "Makout126/speaker-protection-circuit",
+    "stars": 0,
+    "about": "Relay-based speaker protection circuit with DC protection and turn-on delay.",
+    "licence": null,
+    "pushed": "2026-09-28"
+   },
+   {
+    "repo": "biswa-rx/Arduino-VU-meter",
+    "stars": 0,
+    "about": "This code is for VU meter made by Arduino. Making it so simple and budget friendly. This code also have auto Scaling (auto Sensitivity) which is use full for po",
+    "licence": null,
+    "pushed": "2022-01-25"
+   }
+  ]
+ },
+ "DC protection amplifier": {
+  "total": 8,
+  "top": [
+   {
+    "repo": "shmmolo/PCB-Dual_Power_Supply",
+    "stars": 2,
+    "about": "This project is a compact dual linear regulated power supply designed to provide symmetrical ±12 V DC outputs for analog circuits, audio amplifiers, and op-amp-",
+    "licence": null,
+    "pushed": "2025-10-29"
+   },
+   {
+    "repo": "stamatis-mavitzis/Power-Amplifier",
+    "stars": 1,
+    "about": "DIY Hi-Fi Power Amplifier designed in KiCad, featuring a discrete Class-AB amplifier stage, dedicated power supply, STM32-based speaker protection, thermal moni",
+    "licence": null,
+    "pushed": "2026-10-24"
+   },
+   {
+    "repo": "NicoB24/DC-Protection",
+    "stars": 0,
+    "about": "DC speaker protection for class D amplifier",
+    "licence": null,
+    "pushed": "2018-11-05"
+   },
+   {
+    "repo": "phenidone/dcprotect",
+    "stars": 0,
+    "about": "solid-state DC protection and muting relays for audio amplifiers",
+    "licence": null,
+    "pushed": "2026-02-10"
+   },
+   {
+    "repo": "musarrat-debug/Intelligent-Analog-Motor-Protection-Controller",
+    "stars": 0,
+    "about": "Design and implementation of an intelligent analog motor protection controller for a 24V DC motor using operational amplifiers and PSpice.",
+    "licence": null,
+    "pushed": "2026-09-26"
+   }
+  ]
+ },
+ "soft start inrush amplifier": {
+  "total": 0,
+  "top": []
+ },
+ "clipping indicator circuit": {
+  "total": 0,
+  "top": []
+ },
+ "VU meter LED circuit": {
+  "total": 4,
+  "top": [
+   {
+    "repo": "AngadPattnaik/VU-meter",
+    "stars": 0,
+    "about": "A circuit to VU meter display using a led matrix",
+    "licence": null,
+    "pushed": "2019-07-20"
+   },
+   {
+    "repo": "hansenkw/Vu-LED-Meter",
+    "stars": 0,
+    "about": "This is a decorative LED that shines based on the audio input through the 3.5mm audio jack connector. The design is a 2-layer printed circuit board based on Gre",
+    "licence": null,
+    "pushed": "2024-08-27"
+   },
+   {
+    "repo": "Saoqw/lm3914-vu-meter-3d",
+    "stars": 0,
+    "about": "9V 10-LED audio level indicator (VU meter) circuit built with the LM3914 dot/bar display driver IC.",
+    "licence": null,
+    "pushed": "2026-11-26"
+   },
+   {
+    "repo": "Manylawi/-VU-Meter-Project-Sound-Level-Indicator-using-LM3915-No-Microcontroller-",
+    "stars": 0,
+    "about": "This project implements a **VU (Volume Unit) Meter** that visually represents audio signal levels using a **microphone**, **LM3915 IC**, and **LED bar**. It’s a",
+    "licence": null,
+    "pushed": "2025-07-28"
+   }
+  ]
+ },
+ "speaker crossover calculator": {
+  "total": 2,
+  "top": [
+   {
+    "repo": "ville-valimaki/speakers",
+    "stars": 2,
+    "about": "Speaker design, enclosure and crossover calculator",
+    "licence": null,
+    "pushed": "2023-07-19"
+   },
+   {
+    "repo": "ncreighton/premium-speaker-box-001-speaker-box-building-crossov",
+    "stars": 0,
+    "about": "Tired of juggling spreadsheets, calculator tabs, and confusing crossover guides? This Notion workshop gives you one clean, interactive space to design your spea",
+    "licence": null,
+    "pushed": "2026-09-27"
+   }
+  ]
+ },
+ "speaker impedance measurement": {
+  "total": 4,
+  "top": [
+   {
+    "repo": "gameinstance/speaker-impedance-measurement",
+    "stars": 0,
+    "about": "An Arduino based speaker impedance measurement tool.",
+    "licence": null,
+    "pushed": "2018-09-16"
+   },
+   {
+    "repo": "Yoghourt33/Extended_speaker_impedance",
+    "stars": 0,
+    "about": "Speaker extended impedance (audio to HF), measurement and post-processing pipeline",
+    "licence": "GPL-3.0",
+    "pushed": "2026-05-26"
+   },
+   {
+    "repo": "stuartatpeasy/impedance_measurement_tool",
+    "stars": 0,
+    "about": "USB device for accurately measuring speaker driver impedance, to be used with REW",
+    "licence": null,
+    "pushed": "2026-11-21"
+   },
+   {
+    "repo": "balamuru/wt3-reborn",
+    "stars": 0,
+    "about": "Cross-platform, dependency-free speaker impedance, Thiele-Small (T/S) parameter, and LCR measurement suite for the legacy **Dayton Audio WT3**",
+    "licence": "NOASSERTION",
+    "pushed": "2026-12-10"
+   }
+  ]
+ },
+ "thiele small measurement": {
+  "total": 3,
+  "top": [
+   {
+    "repo": "SebastianCarvalhoSalazar/AcousticSourceModeling",
+    "stars": 1,
+    "about": "Python models of loudspeakers and ducts validated against measurements: Thiele–Small driver with LR2 voice coil, piston radiation, lossy ducts and Monte Carlo b",
+    "licence": "MIT",
+    "pushed": "2026-12-22"
+   },
+   {
+    "repo": "David12752/speakarbuilder",
+    "stars": 0,
+    "about": "Loudspeaker design workbench: crossovers, enclosures, Thiele/Small and measurements.",
+    "licence": "MIT",
+    "pushed": "2026-12-13"
+   },
+   {
+    "repo": "balamuru/wt3-reborn",
+    "stars": 0,
+    "about": "Cross-platform, dependency-free speaker impedance, Thiele-Small (T/S) parameter, and LCR measurement suite for the legacy **Dayton Audio WT3**",
+    "licence": "NOASSERTION",
+    "pushed": "2026-12-10"
+   }
+  ]
+ },
+ "amplifier damping factor": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "somersaudio/Unofficial-L-Acoustics-Calculator-Beta-0.9.1",
+    "stars": 1,
+    "about": " Built from L-Acoustics' own specs, this tool automatically solves amplifier-to-enclosure matching with real-time impedance validation, cable loss frequency ana",
+    "licence": null,
+    "pushed": "2026-06-23"
+   }
+  ]
+ },
+ "output impedance measurement": {
+  "total": 9,
+  "top": [
+   {
+    "repo": "turingbirds/howland_vccs",
+    "stars": 2,
+    "about": "Practical Measurement of Voltage-Controlled Current Source Output Impedance for Applications in Transcranial Electrical Stimulation",
+    "licence": null,
+    "pushed": "2022-03-26"
+   },
+   {
+    "repo": "Dearmoments/stm32-impedance-meter",
+    "stars": 1,
+    "about": "STM32F407 and FPGA based impedance measurement prototype with AD9238 acquisition, DDS output, and FFT processing.",
+    "licence": null,
+    "pushed": "2026-07-29"
+   },
+   {
+    "repo": "talhatallat/Weight-Measurement-System",
+    "stars": 1,
+    "about": "A load cell measures the weight using strain gauges. The difference between the length of the load cell at one side of the cell will help in determining the wei",
+    "licence": null,
+    "pushed": "2021-10-27"
+   },
+   {
+    "repo": "awdensmore/iv-sensor",
+    "stars": 1,
+    "about": "A sensor for voltage and current measurements used in electrochemical impedance spectroscopy. Output is suitable for 3V logic level (DSPs)",
+    "licence": "Apache-2.0",
+    "pushed": "2015-11-26"
+   },
+   {
+    "repo": "sushmithakrishna95/sushmithakrishna95-Low-frequency-Signal-Generator-and-Scalar-Network-Analyzer",
+    "stars": 1,
+    "about": "• Built a system using ARM MF4 microcontroller capable of capturing analog signals and generating various waveforms. • Configured UART for command line interfac",
+    "licence": null,
+    "pushed": "2018-10-03"
+   }
+  ]
+ },
+ "slew rate audio": {
+  "total": 3,
+  "top": [
+   {
+    "repo": "little-scale/slewenv-max-external",
+    "stars": 8,
+    "about": "A Max/MSP external that recreates the function generator capabilities of the Make Noise Maths module. This audio-rate integrator provides configurable rise and ",
+    "licence": null,
+    "pushed": "2025-06-20"
+   },
+   {
+    "repo": "msanfilipp-creator/Slew-Rate-Plugin",
+    "stars": 0,
+    "about": "A VST plug-in that will control slow rate of the audio from subtle to drastic. It will also include a saturator and clipper.",
+    "licence": "AGPL-3.0",
+    "pushed": "2026-12-23"
+   },
+   {
+    "repo": "LucasAlan03/-OPTIMIZATION-OF-A-MULTISTAGE-AUDIO-PREAMPLIFIER-WITHOUT-G-NFB-USING-PYTHON-AND-LTSPICE",
+    "stars": 0,
+    "about": "The codes are an automation routine for extracting important performance parameters from an audio amplifier, such as slew rate, frequency response, and total ha",
+    "licence": null,
+    "pushed": "2026-11-06"
+   }
+  ]
+ },
+ "amplifier stability phase margin": {
+  "total": 10,
+  "top": [
+   {
+    "repo": "Raghavan-04/OpAmp_Design_180nm",
+    "stars": 1,
+    "about": "This project compares single-stage and two-stage Miller-compensated operational amplifiers designed in gpdk180 technology. Key focus areas include transistor si",
+    "licence": null,
+    "pushed": "2026-05-25"
+   },
+   {
+    "repo": "Divyansh-saxena-10/Two_Stage-OPAM-Using-Cadence-Virtuoso",
+    "stars": 1,
+    "about": "This repository contains the complete design and simulation of a Two-Stage CMOS Operational Amplifier using Cadence Virtuoso that Includes schematic design, DC/",
+    "licence": null,
+    "pushed": "2026-01-19"
+   },
+   {
+    "repo": "JohnHamiltonWillis/operational-amplifier",
+    "stars": 0,
+    "about": "GDSII file of a three stage op-amp designed for output buffers, stability, gain and phase margin, biasing, and op amp compensation.",
+    "licence": null,
+    "pushed": "2023-07-18"
+   },
+   {
+    "repo": "Shruti-Narang/Two-Stage-Operational-Transconductance-Amplifier-Layout-",
+    "stars": 0,
+    "about": "Designed a two-stage operational amplifier with proper device matching & low IR drop. Verified layout through DRC/LVS checks in Mentor Calibre and analyzed gain",
+    "licence": null,
+    "pushed": "2025-10-31"
+   },
+   {
+    "repo": "DevenGaikwad/cmos-ota-compensation-stability",
+    "stars": 0,
+    "about": "Reproducible ngspice study of Miller compensation for a two-stage CMOS operational transconductance amplifier driving capacitive loads. Compares phase margin, r",
+    "licence": null,
+    "pushed": "2026-12-07"
+   }
+  ]
+ },
+ "middlebrook loop gain ngspice": {
+  "total": 0,
+  "top": []
+ },
+ "zobel network calculator": {
+  "total": 0,
+  "top": []
+ },
+ "grounding audio amplifier": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "Erriez/DualTDA7293PowerAmplifier",
+    "stars": 7,
+    "about": "Dual TDA7293 30 Watt Audio Power Amplifier",
+    "licence": "MIT",
+    "pushed": "2026-01-04"
+   }
+  ]
+ },
+ "star ground PCB": {
+  "total": 0,
+  "top": []
+ },
+ "amplifier PCB kicad": {
+  "total": 92,
+  "top": [
+   {
+    "repo": "ohdsp/AmpOne",
+    "stars": 27,
+    "about": "Open Hardware DSP Platform - Class D Amplifier TDA7498, TDA7492 PCB design - Open Source Hardware - Untested",
+    "licence": null,
+    "pushed": "2017-02-19"
+   },
+   {
+    "repo": "Stustup/C-Audio-BHOA",
+    "stars": 5,
+    "about": "A fully balanced headphone amp from paralleling multiple opamps. With inspiration from the Schiit Magni Heresy",
+    "licence": "GPL-3.0",
+    "pushed": "2025-03-19"
+   },
+   {
+    "repo": "Loredati-svg/TPA3116D2-Class-D-Amplifier",
+    "stars": 4,
+    "about": "2×50W stereo Class-D audio amplifier based on TI TPA3116D2 – KiCad PCB design",
+    "licence": null,
+    "pushed": "2026-11-30"
+   },
+   {
+    "repo": "RoMadrigal/GuitarAmplifier-PCB-IE0308",
+    "stars": 3,
+    "about": "Repositorio para el proyecto final del curso IE0308 sobre el diseño de una PCB de un amplificador para guitarra.",
+    "licence": "MIT",
+    "pushed": "2025-12-07"
+   },
+   {
+    "repo": "flavian112/audio_power_amplifier_power_supply",
+    "stars": 3,
+    "about": "Hardware design and schematic for audio power amplifiers power supply",
+    "licence": null,
+    "pushed": "2024-02-04"
+   }
+  ]
+ },
+ "audio PCB layout guidelines": {
+  "total": 0,
+  "top": []
+ },
+ "kicad audio preamp": {
+  "total": 15,
+  "top": [
+   {
+    "repo": "FutureSharks/preamp-two",
+    "stars": 48,
+    "about": "An digitally controlled hi fi preamplifier 🔈🎵",
+    "licence": "GPL-3.0",
+    "pushed": "2022-11-20"
+   },
+   {
+    "repo": "leicht-io/BeoGram-4002-RIAA",
+    "stars": 5,
+    "about": "Open-source RIAA phono preamp for the Bang & Olufsen BeoGram 4002/4004 turntable (KiCad)",
+    "licence": "CERN-OHL-S-2.0",
+    "pushed": "2026-10-22"
+   },
+   {
+    "repo": "flavian112/audio_preamplifier_power_supply",
+    "stars": 1,
+    "about": "Schematic and hardware design for audio preamplifiers power supply",
+    "licence": null,
+    "pushed": "2024-02-04"
+   },
+   {
+    "repo": "sibiryakov/maria-phono-preamp",
+    "stars": 0,
+    "about": "Moving magnet phono preamp Maria",
+    "licence": "MIT",
+    "pushed": "2021-01-13"
+   },
+   {
+    "repo": "Ayoub-engineering/stereo-audio-preamp-kicad",
+    "stars": 0,
+    "about": "Audioamplifier with LED indicator only IBOM",
+    "licence": null,
+    "pushed": "2026-05-01"
+   }
+  ]
+ },
+ "kicad power amplifier": {
+  "total": 45,
+  "top": [
+   {
+    "repo": "nradulovic/hw_minima",
+    "stars": 9,
+    "about": "LM1875 based audio power amplifier",
+    "licence": null,
+    "pushed": "2023-09-26"
+   },
+   {
+    "repo": "74kumi/Esp32-Poe-HA-Speaker",
+    "stars": 4,
+    "about": "ESP32 poe-powered network audio controller with dac, amplifier and sensor support -designed in kicad with ai",
+    "licence": "NOASSERTION",
+    "pushed": "2026-10-03"
+   },
+   {
+    "repo": "flavian112/audio_power_amplifier_power_supply",
+    "stars": 3,
+    "about": "Hardware design and schematic for audio power amplifiers power supply",
+    "licence": null,
+    "pushed": "2024-02-04"
+   },
+   {
+    "repo": "s59mz/kicad-lp_filter",
+    "stars": 3,
+    "about": "HF End Low Pass Filter for Linear Power Amplifier",
+    "licence": "GPL-3.0",
+    "pushed": "2023-12-17"
+   },
+   {
+    "repo": "zleffke/kicad_hfamp",
+    "stars": 2,
+    "about": "Various KiCAD designs for HF Power Amplifiers",
+    "licence": "MIT",
+    "pushed": "2020-05-25"
+   }
+  ]
+ },
+ "interactive HTML BOM": {
+  "total": 63,
+  "top": [
+   {
+    "repo": "openscopeproject/InteractiveHtmlBom",
+    "stars": 4726,
+    "about": "Interactive HTML BOM generation plugin for KiCad, EasyEDA, Eagle, Fusion360 and Allegro PCB designer",
+    "licence": "MIT",
+    "pushed": "2026-12-20"
+   },
+   {
+    "repo": "lianlian33/InteractiveHtmlBomForAD",
+    "stars": 448,
+    "about": "",
+    "licence": null,
+    "pushed": "2026-12-02"
+   },
+   {
+    "repo": "yanranxiaoxi/InteractiveHtmlBom",
+    "stars": 28,
+    "about": "简体中文版 Interactive HTML BOM，内置可嵌入式 Python 运行环境",
+    "licence": "MIT",
+    "pushed": "2022-09-22"
+   },
+   {
+    "repo": "openscopeproject/InteractiveHtmlBomDemo",
+    "stars": 8,
+    "about": "Demo pages for InteractiveHtmlBom plugin",
+    "licence": "GPL-3.0",
+    "pushed": "2025-04-08"
+   },
+   {
+    "repo": "easyeda/eext-interactive-html-bom",
+    "stars": 7,
+    "about": "嘉立创EDA专业版扩展：iBOM - 基于InteractiveHtmlBom移植的交互式BOM扩展，具有完整功能。EasyEDA Pro Extension: iBOM - An interactive BOM extension based on the migration of InteractiveHtmlBo",
+    "licence": "Apache-2.0",
+    "pushed": "2026-11-30"
+   }
+  ]
+ },
+ "kicad BOM generator": {
+  "total": 30,
+  "top": [
+   {
+    "repo": "thibaultmthh/piaf-plm",
+    "stars": 23,
+    "about": "Git-based hardware PLM with a 3D viewer, BOM and wiring checks. Includes the Piaf air quality monitor example with KiCad and FreeCAD generators.",
+    "licence": "Apache-2.0",
+    "pushed": "2026-12-18"
+   },
+   {
+    "repo": "kylemanna/kicad-utils",
+    "stars": 6,
+    "about": "Miscellaneous utilities for Kicad. Primarily Kicad XYRS BOM generator",
+    "licence": "MIT",
+    "pushed": "2018-10-16"
+   },
+   {
+    "repo": "AlexanderNickolsky/KiCad-Better-BOM",
+    "stars": 6,
+    "about": "Yet another pretty BOM generator for KiCad.",
+    "licence": "MIT",
+    "pushed": "2026-06-17"
+   },
+   {
+    "repo": "SayCV/ebomgen",
+    "stars": 6,
+    "about": "How to Create a BOM (Bill of Materials)? With eBOMGen, it's now easier than ever to create BOM in product manufacturing.",
+    "licence": "GPL-3.0",
+    "pushed": "2024-11-28"
+   },
+   {
+    "repo": "sparkfun/SparkFun_KiCad_BOM_Generator",
+    "stars": 4,
+    "about": "SparkFun BOM generator for KiCad v7/8/9.",
+    "licence": "NOASSERTION",
+    "pushed": "2026-09-28"
+   }
+  ]
+ },
+ "kicad fab documentation": {
+  "total": 3,
+  "top": [
+   {
+    "repo": "dev-campusfab/FabRice",
+    "stars": 4,
+    "about": "Documentation et code source de FabRice, le robot Autonome.",
+    "licence": "MIT",
+    "pushed": "2026-06-16"
+   },
+   {
+    "repo": "jonahsaunders/fab-computer-hackerfab",
+    "stars": 3,
+    "about": "Modular RP2350B control backplane for HackerFab equipment. KiCad hardware, shared component libraries, and design documentation.",
+    "licence": null,
+    "pushed": "2026-12-11"
+   },
+   {
+    "repo": "eshelton328/forge",
+    "stars": 1,
+    "about": "Hardware design monorepo with software-grade CI/CD. KiCad PCB projects with automated ERC/DRC, multi-fab rule validation, schematic & BOM checks, and auto-gener",
+    "licence": null,
+    "pushed": "2026-10-04"
+   }
+  ]
+ },
+ "kicad exploded view": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "Ross0907/kicad-layer-view",
+    "stars": 0,
+    "about": "Exploded 3D PCB stackup viewer for KiCad 10: live sync, KiCad-accurate stackup materials, 3D models, via inspection, GPU path tracing",
+    "licence": "GPL-3.0",
+    "pushed": "2026-12-20"
+   }
+  ]
+ },
+ "PCB render documentation": {
+  "total": 7,
+  "top": [
+   {
+    "repo": "alphaseneca/kiforge",
+    "stars": 9,
+    "about": "KiForge is a build pipeline for KiCad projects, automating export of PCB renders, BOMs, SVGs, STEP models, and release artifacts for manufacturing and documenta",
+    "licence": "MIT",
+    "pushed": "2026-10-22"
+   },
+   {
+    "repo": "AskAlice/home-automation-pcbs",
+    "stars": 1,
+    "about": "Daily Kimi-generated home automation PCB designs with KiCad sources, 3D models, and rendered documentation",
+    "licence": "MIT",
+    "pushed": "2026-09-25"
+   },
+   {
+    "repo": "piruetasxyz/kicad-visor",
+    "stars": 0,
+    "about": "Docs out of KiCad projects: schematics, PCB layers, 3D renders and looping turntable videos",
+    "licence": "MIT",
+    "pushed": "2026-12-20"
+   },
+   {
+    "repo": "umarfazilk/servo-tester-pcb",
+    "stars": 0,
+    "about": "KiCad-based servo motor tester PCB design with schematic, board layout, 3D model renders, and project documentation.",
+    "licence": null,
+    "pushed": "2026-06-22"
+   },
+   {
+    "repo": "2885karthik/PCB-Design-Portfolio",
+    "stars": 0,
+    "about": "Collection of custom PCB designs developed using KiCad for embedded systems, robotics, IoT, and motor control applications. Includes 3D models, PCB renders, and",
+    "licence": null,
+    "pushed": "2026-06-27"
+   }
+  ]
+ },
+ "assembly instructions generator": {
+  "total": 28,
+  "top": [
+   {
+    "repo": "namazso/x86",
+    "stars": 65,
+    "about": "Pretty x86 instruction reference site generator",
+    "licence": "AGPL-3.0",
+    "pushed": "2022-03-20"
+   },
+   {
+    "repo": "ShelvanLee/XFEM",
+    "stars": 60,
+    "about": " # XFEM_Fracture2D  ### Description  This is a Matlab program that can be used to solve fracture problems involving arbitrary multiple crack propagations in a 2",
+    "licence": "MIT",
+    "pushed": "2022-04-28"
+   },
+   {
+    "repo": "FZJ-JSC/jukefa-asmgen",
+    "stars": 7,
+    "about": "Generator for select AVX/AVX2/FMA/AVX512/NEON/SVE/RVV inline assembly instructions for use with C/C++",
+    "licence": "GPL-3.0",
+    "pushed": "2026-11-27"
+   },
+   {
+    "repo": "HardwareFuzz/riscv-instruction-crates",
+    "stars": 3,
+    "about": "Strongly-typed Rust RISC-V instruction model and constrained random generator derived from RISC-V Unified DB (part of RISCSmith, DAC 2026).",
+    "licence": "AGPL-3.0",
+    "pushed": "2026-12-13"
+   },
+   {
+    "repo": "leafjovial/Prefix-To-Assembly-Code-Generator",
+    "stars": 2,
+    "about": "Bridging High-Level Logic to Low-Level Instructions, aiding in understanding and implementing assembly code generation.",
+    "licence": null,
+    "pushed": "2024-04-18"
+   }
+  ]
+ },
+ "wiring harness documentation": {
+  "total": 5,
+  "top": [
+   {
+    "repo": "Dullbi/Wiring-Harness-For-CITIUM-Motors",
+    "stars": 1,
+    "about": "Designed and tested wiring harnesses for motor controller systems in an EV-focused startup. Work included connector selection, crimping, motor interfacing, and ",
+    "licence": null,
+    "pushed": "2025-07-28"
+   },
+   {
+    "repo": "ACherniske/E-C-Subteam-Bucknell-Baja",
+    "stars": 1,
+    "about": "Documentation of the Wiring Harness and Data Acquisition Devices for the Bucknell Baja Car",
+    "licence": "MIT",
+    "pushed": "2025-11-05"
+   },
+   {
+    "repo": "sca7r/Zonal-Convergence-GUI",
+    "stars": 1,
+    "about": "This is the documentation for my master thesis, which is a python based GUI tool for reducing the wiring harness of a automobile and also converging the domain ",
+    "licence": "Apache-2.0",
+    "pushed": "2026-03-10"
+   },
+   {
+    "repo": "Elitoow/harnesslab",
+    "stars": 0,
+    "about": "Experimental automotive wiring harness documentation and diagram generation toolkit.",
+    "licence": "MIT",
+    "pushed": "2026-12-17"
+   },
+   {
+    "repo": "PaulrydrickPuri/hermes-flow-pipeline",
+    "stars": 0,
+    "about": "Documentation for my personal plan-then-build pipeline (flow-decide → flow-build): wiring, the v2.4.0 wrapper update, and a re-runnable evidence harness",
+    "licence": null,
+    "pushed": "2026-11-24"
+   }
+  ]
+ },
+ "WireViz": {
+  "total": 79,
+  "top": [
+   {
+    "repo": "wireviz/WireViz",
+    "stars": 5381,
+    "about": "Easily document cables and wiring harnesses.",
+    "licence": "GPL-3.0",
+    "pushed": "2026-10-25"
+   },
+   {
+    "repo": "wireviz/wireviz-web",
+    "stars": 83,
+    "about": "WireViz-Web is a web wrapper around WireViz: Easily document cables and wiring harnesses",
+    "licence": "AGPL-3.0",
+    "pushed": "2026-03-01"
+   },
+   {
+    "repo": "slightlynybbled/wireviz-gui",
+    "stars": 43,
+    "about": "A simple GUI for wireviz",
+    "licence": null,
+    "pushed": "2026-04-14"
+   },
+   {
+    "repo": "inventree/inventree-wireviz",
+    "stars": 20,
+    "about": "Plugin for integrating wireviz into InvenTree",
+    "licence": "MIT",
+    "pushed": "2026-11-14"
+   },
+   {
+    "repo": "nanangp/vscode-wireviz-preview",
+    "stars": 9,
+    "about": "A simple extension for Visual Studio Code to preview WireViz YAML files",
+    "licence": "GPL-3.0",
+    "pushed": "2024-05-24"
+   }
+  ]
+ },
+ "block diagram as code": {
+  "total": 78,
+  "top": [
+   {
+    "repo": "Sfedfcv/redesigned-pancake",
+    "stars": 291,
+    "about": "Skip to content github / docs Code Issues 80 Pull requests 35 Discussions Actions Projects 2 Security Insights Merge branch 'main' into 1862-Add-Travis-CI-migra",
+    "licence": null,
+    "pushed": "2021-05-16"
+   },
+   {
+    "repo": "rick2785/JavaCode",
+    "stars": 63,
+    "about": "I specifically cover the following topics: Java primitive data types, declaration statements, expression statements, importing class libraries, excepting user i",
+    "licence": null,
+    "pushed": "2020-10-04"
+   },
+   {
+    "repo": "HiDeoo/astro-d2",
+    "stars": 60,
+    "about": "Astro integration and remark plugin to transform D2 Markdown code blocks into diagrams",
+    "licence": "MIT",
+    "pushed": "2026-12-23"
+   },
+   {
+    "repo": "Mdshobu/Liberty-House-Club-Whitepaper",
+    "stars": 38,
+    "about": "# Liberty House Club **A Parallel Binance Chain to Enable Smart Contracts**  _NOTE: This document is under development. Please check regularly for updates!_  ##",
+    "licence": "Apache-2.0",
+    "pushed": "2022-04-22"
+   },
+   {
+    "repo": "yonxao/yonxao-mindmap",
+    "stars": 17,
+    "about": "A feature-rich Obsidian mind map plugin that renders yxmm code blocks in Markdown documents as interactive SVG mind maps and various structural diagrams.",
+    "licence": "AGPL-3.0",
+    "pushed": "2026-07-30"
+   }
+  ]
+ },
+ "level diagram gain structure": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "TeamSazerac/TheGame",
+    "stars": 4,
+    "about": "This document describes the team work assignment for Telerik Academy students studying Object-Oriented Programming (OOP) – February 2014. Project Description De",
+    "licence": "MIT",
+    "pushed": "2014-02-16"
+   }
+  ]
+ },
+ "service manual generator": {
+  "total": 26,
+  "top": [
+   {
+    "repo": "OPTIMUM-LINKUP/Latest-Optimum-School-System",
+    "stars": 84,
+    "about": "This is the latest school management system. Available for all type of schools. will work on Phone, Laptop, Tabs, monitors - any screen size. It is available wi",
+    "licence": "GPL-3.0",
+    "pushed": "2017-08-04"
+   },
+   {
+    "repo": "iut62elec/Soccer-Highlight-Generator-with-GenAI",
+    "stars": 25,
+    "about": " Automate the creation of soccer match highlights with the power of Generative AI and AWS. This solution leverages AWS Bedrock (Anthropic’s Claude 3 Sonnet mode",
+    "licence": "MIT",
+    "pushed": "2024-04-25"
+   },
+   {
+    "repo": "jgamble77/REST-API",
+    "stars": 5,
+    "about": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <!DOCTYPE plist PUBLIC \"-//Apple Computer//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\"> <plist ve",
+    "licence": null,
+    "pushed": "2020-03-12"
+   },
+   {
+    "repo": "DanielMabadeje/laravel-dao-generator",
+    "stars": 3,
+    "about": "Manually scaffolding the Service → DAO → Repository pattern for every model is repetitive and easy to get inconsistent across a team. This package generates the",
+    "licence": null,
+    "pushed": "2026-10-04"
+   },
+   {
+    "repo": "sripriya4/Design-of-Question-paper-using-Bloom-s-Cognitive-levels-Taxonomy",
+    "stars": 3,
+    "about": "The main aim of the project Automatic question paper generator is that to  reduce the manual work and helps to create question papers in single click without re",
+    "licence": null,
+    "pushed": "2022-07-27"
+   }
+  ]
+ },
+ "technical manual generator PDF": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "YounasSaid/AssemAI",
+    "stars": 0,
+    "about": "AI-powered assembly manual generator - Analyzes technical drawings with Claude Vision AI and generates professional step-by-step assembly manuals as PDF",
+    "licence": null,
+    "pushed": "2026-05-11"
+   }
+  ]
+ },
+ "hardware documentation generator": {
+  "total": 16,
+  "top": [
+   {
+    "repo": "CARSSCenter/OpenNerve-Implantable-Pulse-Generator",
+    "stars": 27,
+    "about": "Source files for the OpenNerve implantable pulse generator (IPG), including firmware and hardware for Gen1 and Gen2 PCBAs as well as enclosure CAD and documenta",
+    "licence": "CC-BY-4.0",
+    "pushed": "2026-12-22"
+   },
+   {
+    "repo": "lsw031105guge-bit/hardware-wiki-generator",
+    "stars": 3,
+    "about": "OpenClaw skill for generating bilingual (Chinese/English) hardware product wiki documentation for Docusaurus/Seeed Studio/Adafruit platforms.",
+    "licence": "MIT",
+    "pushed": "2026-03-27"
+   },
+   {
+    "repo": "eastpeak001/MCU-LootBox",
+    "stars": 2,
+    "about": "A gamified embedded project generator for MCU beginners, with hardware lootbox animation, BOM generation, compatibility analysis, STM32 pin suggestions, and pro",
+    "licence": "MIT",
+    "pushed": "2026-05-07"
+   },
+   {
+    "repo": "idnawsi/TimecodeMaster",
+    "stars": 1,
+    "about": "Wireless SMPTE LTC timecode generator on ESP32: firmware, KiCad hardware and documentation",
+    "licence": "NOASSERTION",
+    "pushed": "2026-11-20"
+   },
+   {
+    "repo": "elegantmonark/hardware-qrng",
+    "stars": 1,
+    "about": "My journey making an experimental hardware entropy source to be used as a Quantum random number generator using an LED, LM358 amplifier and Arduino, with reprod",
+    "licence": "Apache-2.0",
+    "pushed": "2026-11-08"
+   }
+  ]
+ },
+ "electronics datasheet generator": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "KornbotDevUltimatorKraton/Automatics-part-generator-with-library-packages-",
+    "stars": 0,
+    "about": "Packages library for the electronics parts generator from datasheet of the manufacturer document",
+    "licence": null,
+    "pushed": "2022-02-11"
+   }
+  ]
+ },
+ "datasheet template latex": {
+  "total": 7,
+  "top": [
+   {
+    "repo": "PetteriAimonen/latex-datasheet-template",
+    "stars": 90,
+    "about": "LaTeX document class for electronics datasheets",
+    "licence": "LPPL-1.3c",
+    "pushed": "2020-12-16"
+   },
+   {
+    "repo": "ni-m/datasheet-template",
+    "stars": 10,
+    "about": "A LaTeX template for a datasheet",
+    "licence": "MIT",
+    "pushed": "2026-11-26"
+   },
+   {
+    "repo": "smartfpga/Latex-Datasheet-Template",
+    "stars": 4,
+    "about": "A LaTeX template for creating documentation.",
+    "licence": null,
+    "pushed": "2023-12-30"
+   },
+   {
+    "repo": "EDrTech/latexDatasheetTemplate",
+    "stars": 1,
+    "about": "LaTeX Datasheet template",
+    "licence": null,
+    "pushed": "2025-04-30"
+   },
+   {
+    "repo": "CIDARLAB/Owl_v1",
+    "stars": 0,
+    "about": "Creates a Latex PDF from a Datasheet template",
+    "licence": null,
+    "pushed": "2015-10-02"
+   }
+  ]
+ },
+ "open hardware documentation": {
+  "total": 174,
+  "top": [
+   {
+    "repo": "NVIDIA/open-gpu-doc",
+    "stars": 1386,
+    "about": "Documentation of NVIDIA chip/hardware interfaces",
+    "licence": "MIT",
+    "pushed": "2026-06-10"
+   },
+   {
+    "repo": "chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020",
+    "stars": 334,
+    "about": "NOTICE This repository contains the public FTC SDK for the SKYSTONE (2019-2020) competition season. If you are looking for the current season's FTC SDK software",
+    "licence": null,
+    "pushed": "2024-04-12"
+   },
+   {
+    "repo": "openmovementproject/openmovement",
+    "stars": 179,
+    "about": "Open Movement devices are miniature, open source sensors originally developed at Newcastle University, UK. The source code for the firmware and software is unde",
+    "licence": null,
+    "pushed": "2026-12-16"
+   },
+   {
+    "repo": "openAMRobot/openamr",
+    "stars": 172,
+    "about": "Legacy OpenAMRobot monorepo retained for historical reference. Current development is split across the platform hardware, software, firmware, UI, documentation,",
+    "licence": "MIT",
+    "pushed": "2026-11-29"
+   },
+   {
+    "repo": "Aryia-Behroziuan/neurons",
+    "stars": 103,
+    "about": "An ANN is a model based on a collection of connected units or nodes called \"artificial neurons\", which loosely model the neurons in a biological brain. Each con",
+    "licence": null,
+    "pushed": "2023-11-15"
+   }
+  ]
+ },
+ "test report generator electronics": {
+  "total": 2,
+  "top": [
+   {
+    "repo": "criscrafter/benchloom",
+    "stars": 30,
+    "about": "Open-source lab automation: control power supplies, loads, scopes and generators, and build tests as node graphs or Lua scripts. Data, waveform images and PASS/",
+    "licence": "AGPL-3.0",
+    "pushed": "2026-12-22"
+   },
+   {
+    "repo": "webertom6/applied-elec",
+    "stars": 0,
+    "about": "A compact signal generator (sinus, triangle, square) with tunable frequency project implemented in C with a custom PCB. This repo contains the firmware, PCB fil",
+    "licence": "MIT",
+    "pushed": "2025-10-23"
+   }
+  ]
+ },
+ "automated test electronics PDF report": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "Eswar5313/Codec-Technologies-Internship-Portfolio-2026",
+    "stars": 0,
+    "about": "All four Codec Technologies internship tracks in one repo — Digital Electronics & VLSI, Robotics & Automation, Electric Vehicle, Cyber Security (defensive): 50 ",
+    "licence": null,
+    "pushed": "2026-10-08"
+   }
+  ]
+ },
+ "production test audio amplifier": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "PocoF3Development/android_vendor_qcom_opensource_audio-kernel-legacy-5.15",
+    "stars": 0,
+    "about": "Archived development; NOT production ready. Done: Xiaomi legacy audio/MIUS imports and 5.15 API/UAPI integration. Missing: verified DSP, routing and amplifier b",
+    "licence": null,
+    "pushed": "2026-10-12"
+   }
+  ]
+ },
+ "calibration procedure generator": {
+  "total": 2,
+  "top": [
+   {
+    "repo": "jrocarlos/E8257D",
+    "stars": 1,
+    "about": "Procedure to automate Keysight/Agilent/HP E8257D signal generator calibration with Met / Cal Fluke software calibration",
+    "licence": null,
+    "pushed": "2022-06-01"
+   },
+   {
+    "repo": "jrocarlos/33120A",
+    "stars": 0,
+    "about": "Procedure to automate Keysight/Agilent/HP 33120A signal generator calibration with Met / Cal Fluke software calibration",
+    "licence": null,
+    "pushed": "2022-06-01"
+   }
+  ]
+ },
+ "reportlab charts": {
+  "total": 72,
+  "top": [
+   {
+    "repo": "EthanDev001/YouTube-Report",
+    "stars": 643,
+    "about": ":bar_chart: Generate a personal YouTube report from your Google Takeout data",
+    "licence": "MIT",
+    "pushed": "2023-07-23"
+   },
+   {
+    "repo": "th-rpy/jackson_job_shop_scheduling",
+    "stars": 8,
+    "about": "PyJackson:Implementation of a mathematical model in Python to solve an assignment problem in Job Shop environments. With its respective Gantt chart.",
+    "licence": "GPL-3.0",
+    "pushed": "2024-04-30"
+   },
+   {
+    "repo": "asif-visionary/AI-Powered-Vulnerability-Assessment-Platform",
+    "stars": 2,
+    "about": "AI-Powered Vulnerability Assessment Platform built with Python, Flask, Nmap, Chart.js, and ReportLab.",
+    "licence": "MIT",
+    "pushed": "2026-06-16"
+   },
+   {
+    "repo": "patricktouchette/ERP-prototype",
+    "stars": 2,
+    "about": "This is a simple ERP (Enterprise resource planning) software prototype, built in python and Tkinter. Reportlab is also used to create reports and matplotlib is ",
+    "licence": null,
+    "pushed": "2018-04-13"
+   },
+   {
+    "repo": "mbalandari/rockmass-classification-tool",
+    "stars": 2,
+    "about": "Professional rock mass classification software implementing RMR, Q-System, and GSI with full GUI, charts, and premium report generation.",
+    "licence": "MIT",
+    "pushed": "2026-08-21"
+   }
+  ]
+ },
+ "matplotlib engineering plot style": {
+  "total": 0,
+  "top": []
+ },
+ "matplotlib log frequency axis": {
+  "total": 0,
+  "top": []
+ },
+ "mplcursors datasheet plot": {
+  "total": 0,
+  "top": []
+ },
+ "plot digitizer datasheet": {
+  "total": 3,
+  "top": [
+   {
+    "repo": "elechou/PlotRedox",
+    "stars": 2,
+    "about": "Fetch plot data from datasheet, papers. An open source alternative to GetData Graph Digitizer, WebPlotDigitizer, PlotDigitizer.",
+    "licence": "MIT",
+    "pushed": "2026-05-18"
+   },
+   {
+    "repo": "lentee3104/PlotSnap",
+    "stars": 1,
+    "about": "Local-first scientific & engineering plot digitizer with Log10 affine calibration, CIELAB curve tracking, and publication-grade Python/MATLAB/C LUT export.",
+    "licence": "MIT",
+    "pushed": "2026-12-23"
+   },
+   {
+    "repo": "guicavazzana/suns",
+    "stars": 0,
+    "about": "Correct a SUNS spectrometer/telescope calibration spectrum for per-component optical losses (beamsplitters, ND filters, lens coating, dichroic, fiber) digitized",
+    "licence": "MIT",
+    "pushed": "2026-12-15"
+   }
+  ]
+ },
+ "audio frequency response graph": {
+  "total": 7,
+  "top": [
+   {
+    "repo": "DonkeyHotNew/dsp-audio-bridge",
+    "stars": 3,
+    "about": "DSP Audio Bridge routes stereo audio from Virtual Audio Cable or VB-Audio Hi-Fi Cable to an ASIO® driver on Windows 11 x64, with a VST® 3 plug-in chain and freq",
+    "licence": "GPL-3.0",
+    "pushed": "2026-12-24"
+   },
+   {
+    "repo": "tomacorp/basilsim",
+    "stars": 1,
+    "about": "Symbol simulator that reads a spice netlist, solves it symbolically, and creates a GUI to control circuit parameters and draw graphs of the response. Intended f",
+    "licence": "MIT",
+    "pushed": "2026-04-27"
+   },
+   {
+    "repo": "selli106/ATK_FrequencyCurves",
+    "stars": 0,
+    "about": "Frequency response graphs from Audio Test Kitchen microphone data.",
+    "licence": null,
+    "pushed": "2026-05-05"
+   },
+   {
+    "repo": "Harsh-iitm/3-band-audio-graphic-equalizer",
+    "stars": 0,
+    "about": "Three-band op-amp audio equalizer with measured frequency response and MATLAB audio analysis.",
+    "licence": "MIT",
+    "pushed": "2026-12-21"
+   },
+   {
+    "repo": "Veeravaagu/PulseEQ",
+    "stars": 0,
+    "about": "Browser-based parametric EQ with real-time audio processing and interactive frequency response graph.",
+    "licence": null,
+    "pushed": "2026-04-19"
+   }
+  ]
+ },
+ "decibel plot library": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "laviniadragne/Audio-Video-Python-Recorder",
+    "stars": 0,
+    "about": "An application that uses Selenium Python API and libraries such as numpy, opencv, pyautogui and pyaudio to open an Internet browser, play a video on youtube, wh",
+    "licence": null,
+    "pushed": "2021-05-28"
+   }
+  ]
+ },
+ "smith chart python": {
+  "total": 29,
+  "top": [
+   {
+    "repo": "vMeijin/pySmithPlot",
+    "stars": 138,
+    "about": "Matplotlib extension for creating Smith charts with Python",
+    "licence": null,
+    "pushed": "2024-07-22"
+   },
+   {
+    "repo": "imsaiguy/TinySA-NanoVNA-for-Windows",
+    "stars": 20,
+    "about": "Bench-style Windows front panels for tinySA Ultra and NanoVNA-F V3: live traces, markers, Smith chart, calibration, and a no-hardware simulator.",
+    "licence": "MIT",
+    "pushed": "2026-11-27"
+   },
+   {
+    "repo": "qnzy/smith.py",
+    "stars": 5,
+    "about": "minimal Smith Chart plotting for Python",
+    "licence": null,
+    "pushed": "2016-01-22"
+   },
+   {
+    "repo": "jskgautam/Ring_slot_Scikit-rf_Py",
+    "stars": 3,
+    "about": "Python library (scikit-rf) - example: Ring slot, Tee, T line- 1. Different information about the device. 2. Smith Chart.  3. Scattering parameter- frequency dom",
+    "licence": null,
+    "pushed": "2022-04-13"
+   },
+   {
+    "repo": "scottprahl/pysmithchart",
+    "stars": 2,
+    "about": "Python implementation of Smith charts",
+    "licence": "BSD-3-Clause",
+    "pushed": "2026-12-23"
+   }
+  ]
+ },
+ "scientific plot style sheet": {
+  "total": 5,
+  "top": [
+   {
+    "repo": "killiansheriff/LovelyPlots",
+    "stars": 938,
+    "about": "Matplotlib style sheets to nicely format figures for scientific papers, thesis and presentations while keeping them fully editable in Adobe Illustrator.",
+    "licence": "MIT",
+    "pushed": "2024-03-25"
+   },
+   {
+    "repo": "jiutongzhao/scientific-plotting-conventions",
+    "stars": 2,
+    "about": "A matplotlib-focused reference for publication-ready scientific figures: conventions, a ready-to-use style sheet, and to-scale per-publisher layout schematics.",
+    "licence": "MIT",
+    "pushed": "2026-12-01"
+   },
+   {
+    "repo": "wah333d/PortablePyplotStyle",
+    "stars": 2,
+    "about": "This repo contains files with all the necessary rcParams to be tweaked for creating personalized styles of pyplot. You don't need to create a separate style she",
+    "licence": null,
+    "pushed": "2020-03-18"
+   },
+   {
+    "repo": "sumeetksinha/Rplot",
+    "stars": 1,
+    "about": "Matplotlib style sheet and a function to create plots for scientific journals",
+    "licence": "Apache-2.0",
+    "pushed": "2022-06-14"
+   },
+   {
+    "repo": "LabPlot-Live-Plot/.github",
+    "stars": 0,
+    "about": "Live or imported columns on a KDE-style worksheet can be plotted, fitted, and annotated without a statistics suite. LabPlot scientific worksheet is that canvas.",
+    "licence": null,
+    "pushed": "2026-11-13"
+   }
+  ]
+ },
+ "SciencePlots": {
+  "total": 34,
+  "top": [
+   {
+    "repo": "garrettj403/SciencePlots",
+    "stars": 9492,
+    "about": "Matplotlib styles for scientific plotting",
+    "licence": "MIT",
+    "pushed": "2026-06-23"
+   },
+   {
+    "repo": "garrettj403/ThesisPlots",
+    "stars": 28,
+    "about": "Format Matplotlib for a scientific thesis (depracated! use garrettj403/SciencePlots!)",
+    "licence": null,
+    "pushed": "2019-02-18"
+   },
+   {
+    "repo": "conda-forge/scienceplots-feedstock",
+    "stars": 2,
+    "about": "A conda-smithy repository for scienceplots.",
+    "licence": "BSD-3-Clause",
+    "pushed": "2026-12-20"
+   },
+   {
+    "repo": "alyahromagnoli-create/Plota",
+    "stars": 2,
+    "about": "极简 Windows 科研绘图工具，支持 SciencePlots 风格、Python 导出与 Tavotto 衔接",
+    "licence": null,
+    "pushed": "2026-12-19"
+   },
+   {
+    "repo": "yang-zj1026/scient_plot",
+    "stars": 1,
+    "about": "Plotting using styles in SciencePlots",
+    "licence": null,
+    "pushed": "2022-11-21"
+   }
+  ]
+ },
+ "plotly bode plot": {
+  "total": 349,
+  "top": [
+   {
+    "repo": "4x1md/sds1004x_bode",
+    "stars": 97,
+    "about": "Bode plot with Siglent SDS1004X-E oscilloscopes and a non-siglent AWG.",
+    "licence": "MIT",
+    "pushed": "2024-06-28"
+   },
+   {
+    "repo": "Fyfar/openosc-panel",
+    "stars": 80,
+    "about": "Browser control panel for ZOYI ZT703S / ZT706S on OpenOSC firmware: oscilloscope, signal generator, Bode plotter and multimeter over Web Serial. No install, no ",
+    "licence": "MIT",
+    "pushed": "2026-12-23"
+   },
+   {
+    "repo": "JuliaPlots/InspectDR.jl",
+    "stars": 70,
+    "about": "Fast, interactive Julia/GTK+ plots (+Smith charts +Gtk widget +Cairo-only images)",
+    "licence": "MIT",
+    "pushed": "2025-03-20"
+   },
+   {
+    "repo": "jbtronics/DS1054_BodePlotter",
+    "stars": 37,
+    "about": "A Python program that plots Bode diagrams of a component using a Rigol DS1054Z and a JDS6600",
+    "licence": "MIT",
+    "pushed": "2020-12-15"
+   },
+   {
+    "repo": "Herwig9820/controlSystemsApp-HP-Prime",
+    "stars": 19,
+    "about": "Control Systems: HP prime app with frequency, time domain and root locus plots",
+    "licence": "GPL-3.0",
+    "pushed": "2021-11-26"
+   }
+  ]
+ },
+ "d3 frequency response": {
+  "total": 2,
+  "top": [
+   {
+    "repo": "notryanb/calculators",
+    "stars": 0,
+    "about": "Learning d3 by making frequency response calculators for amplifier work.",
+    "licence": null,
+    "pushed": "2015-08-26"
+   },
+   {
+    "repo": "SevenZ27/audiomatch",
+    "stars": 0,
+    "about": "AudioMatch: find headphones that sound alike using measured frequency-response data. Python pipeline + React/TypeScript, D3 charts, A/B EQ playback.",
+    "licence": "MIT",
+    "pushed": "2026-12-05"
+   }
+  ]
+ },
+ "svg chart audio": {
+  "total": 11,
+  "top": [
+   {
+    "repo": "NumberOneBot/dsssp",
+    "stars": 80,
+    "about": "React Library for Audio Equalizers & Filter Visualization",
+    "licence": "MIT",
+    "pushed": "2026-08-12"
+   },
+   {
+    "repo": "NumberOneBot/dsssp-demo",
+    "stars": 7,
+    "about": "Demo Project of the DSSSP: React Library for Audio Equalizers & Filter Visualization",
+    "licence": "MIT",
+    "pushed": "2026-08-12"
+   },
+   {
+    "repo": "Omar-Hosny1/vox-documentary-studio",
+    "stars": 3,
+    "about": "Broadcast-grade Vox & Johnny Harris documentary video engine built with Remotion (React + TypeScript + SVG). Includes audio-first voiceover sync, animated maps,",
+    "licence": "MIT",
+    "pushed": "2026-12-02"
+   },
+   {
+    "repo": "mjkaufer/WASup",
+    "stars": 2,
+    "about": ":globe_with_meridians: :sound: :bar_chart: WebSockets + Audio + SVG",
+    "licence": null,
+    "pushed": "2018-10-14"
+   },
+   {
+    "repo": "CommonsCraft/ChartSense",
+    "stars": 0,
+    "about": "Local-first accessible SVG chart builder, paired HTML data tables, and Web Audio sonification PWA + CLI (MIT, AS-IS, zero telemetry).",
+    "licence": "MIT",
+    "pushed": "2026-12-22"
+   }
+  ]
+ },
+ "web audio analyzer": {
+  "total": 248,
+  "top": [
+   {
+    "repo": "dlepaux/realtime-bpm-analyzer",
+    "stars": 340,
+    "about": "Tempo (BPM) detection for the browser with the Web Audio API: files, streams, the microphone or any audio node, live as the audio plays. Also runs in Node, Bun ",
+    "licence": "Apache-2.0",
+    "pushed": "2026-12-23"
+   },
+   {
+    "repo": "casantosmu/audiodeck",
+    "stars": 107,
+    "about": "A modern, self-hostable web spectrogram analyzer for your music library",
+    "licence": "AGPL-3.0",
+    "pushed": "2026-12-10"
+   },
+   {
+    "repo": "Borewit/audio-tag-analyzer",
+    "stars": 35,
+    "about": "Extracts metadata music metadata found in audio files",
+    "licence": "MIT",
+    "pushed": "2026-09-22"
+   },
+   {
+    "repo": "reverentgeek/metermaid",
+    "stars": 22,
+    "about": "Cross-platform desktop LUFS / EBU R128 loudness meter with true-peak and a real-time spectrum analyzer, built with Tauri (Rust + web UI).",
+    "licence": "MIT",
+    "pushed": "2026-12-23"
+   },
+   {
+    "repo": "airbenich/realtime-audio-analyzer",
+    "stars": 18,
+    "about": "A fullscreen audio realtime analyzer for your web browser for live-input written in javascript and based on the MDN Voice-change-o-matic demo. Powered by Web Au",
+    "licence": "NOASSERTION",
+    "pushed": "2017-10-19"
+   }
+  ]
+ },
+ "webusb oscilloscope audio": {
+  "total": 0,
+  "top": []
+ },
+ "arduino audio analyzer": {
+  "total": 45,
+  "top": [
+   {
+    "repo": "shajeebtm/Arduino-audio-spectrum-visualizer-analyzer",
+    "stars": 127,
+    "about": "32 band audio spectrum analyzer using Arduino",
+    "licence": null,
+    "pushed": "2019-10-09"
+   },
+   {
+    "repo": "upiir/arduino_audio_analyzer",
+    "stars": 19,
+    "about": "Arduino Audio Analyzer",
+    "licence": "MIT",
+    "pushed": "2023-05-24"
+   },
+   {
+    "repo": "HorstBaerbel/HubAlyzer",
+    "stars": 17,
+    "about": "A spectrum analyzer display for HUB75 RGB LED panels and I2S microphones",
+    "licence": "MIT",
+    "pushed": "2024-09-05"
+   },
+   {
+    "repo": "HAZI-TECH/32-Band-LED-Audio-Spectrum-Analyzer",
+    "stars": 16,
+    "about": "32 Band LED Audio Spectrum Analyzer | Arduino Nano + MAX 7219",
+    "licence": null,
+    "pushed": "2023-05-24"
+   },
+   {
+    "repo": "3urobeat/arduino-frequency-analyzer",
+    "stars": 13,
+    "about": "Analyzes an audio signal and displays the measured frequencies on a display",
+    "licence": null,
+    "pushed": "2024-02-09"
+   }
+  ]
+ },
+ "esp32 audio spectrum analyzer": {
+  "total": 40,
+  "top": [
+   {
+    "repo": "HorstBaerbel/HubAlyzer",
+    "stars": 17,
+    "about": "A spectrum analyzer display for HUB75 RGB LED panels and I2S microphones",
+    "licence": "MIT",
+    "pushed": "2024-09-05"
+   },
+   {
+    "repo": "RasaAudio/gSpectrumAnalyzer",
+    "stars": 8,
+    "about": "ESP32 Audio Spectrum Display With FastLED , Demos and Web interface ",
+    "licence": "MIT",
+    "pushed": "2022-09-29"
+   },
+   {
+    "repo": "JFG3rd/SpectraLab-P4",
+    "stars": 6,
+    "about": "Professional real-time audio spectrum analyzer for the ESP32-P4 Function EV Board",
+    "licence": "NOASSERTION",
+    "pushed": "2026-12-17"
+   },
+   {
+    "repo": "cubic9com/m5core2_audio_analyzer",
+    "stars": 5,
+    "about": "See sound: a spectrum analyzer that paints the frequency components of music and voice onto the M5Stack Core2's screen, using its built-in microphone.",
+    "licence": "MIT",
+    "pushed": "2026-11-07"
+   },
+   {
+    "repo": "ardo-zapp/jacktor-audio",
+    "stars": 4,
+    "about": "ESP32 and ESP32-S3 smart audio amplifier system powered by ESP-IDF and FreeRTOS. Includes KissFFT spectrum analyzer, local/network music player, and hardware sa",
+    "licence": "GPL-3.0",
+    "pushed": "2026-12-23"
+   }
+  ]
+ },
+ "raspberry pi audio measurement": {
+  "total": 7,
+  "top": [
+   {
+    "repo": "MadsRudolph/vinyl-adc",
+    "stars": 1,
+    "about": "Discrete 3rd-order delta-sigma stereo audio ADC, built from op-amps and logic gates: a four-layer Raspberry Pi HAT made by PCBWay, with KiCad files, SPICE simul",
+    "licence": null,
+    "pushed": "2026-11-22"
+   },
+   {
+    "repo": "nac62116/AudioLatencyMeasurement",
+    "stars": 0,
+    "about": "Measuring Audio Hardware Latency with a Raspberry Pi Compute Module 4 incl. IO Board",
+    "licence": "MIT",
+    "pushed": "2022-03-31"
+   },
+   {
+    "repo": "LetsBuildAndChange/DSP-Embedded-Project",
+    "stars": 0,
+    "about": "Real-time C++ audio processing system on Raspberry Pi with live microphone capture, RMS analysis, FFT-based frequency detection, and timing measurement.",
+    "licence": null,
+    "pushed": "2026-06-04"
+   },
+   {
+    "repo": "reeenatamc/feuoir-interface",
+    "stars": 0,
+    "about": "USB audio interface for guitar, built from scratch: analog input stage, board, firmware and measurement tools. Raspberry Pi Pico, PCM1808 ADC and PCM5102A DAC o",
+    "licence": "MIT",
+    "pushed": "2026-10-14"
+   },
+   {
+    "repo": "madhavgupta340/IRIS-LiDAR-Object-Detection",
+    "stars": 0,
+    "about": "IRIS: indoor navigation aid for visually impaired people. YOLOv8 object detection + TF-Luna LiDAR distance measurement on a Raspberry Pi 4, with audio feedback.",
+    "licence": null,
+    "pushed": "2026-11-13"
+   }
+  ]
+ },
+ "sound card oscilloscope": {
+  "total": 20,
+  "top": [
+   {
+    "repo": "MichaelAyles/ScopeDoom",
+    "stars": 22,
+    "about": "DOOM rendered on a hardware oscilloscope via sound card - Left channel = X, Right channel = Y",
+    "licence": null,
+    "pushed": "2025-11-26"
+   },
+   {
+    "repo": "franck-gaspoz/soundcard-signal-analyzer-generator",
+    "stars": 15,
+    "about": "sound card oscilloscope | spectrum analyzer | signal generator | web app",
+    "licence": "GPL-2.0",
+    "pushed": "2025-08-29"
+   },
+   {
+    "repo": "joemck/oscilloscope-asteroids",
+    "stars": 14,
+    "about": "Cross-platform Asteroids clone to be played on an oscilloscope connected to a sound card's stereo output.",
+    "licence": "WTFPL",
+    "pushed": "2015-06-05"
+   },
+   {
+    "repo": "kosma/bakingbread",
+    "stars": 6,
+    "about": "Analog clock on an oscilloscope using sound card output.",
+    "licence": "WTFPL",
+    "pushed": "2016-12-05"
+   },
+   {
+    "repo": "arf20/oscilloscope-terminal",
+    "stars": 6,
+    "about": "Turns your oscilloscope (+sound card) into a Linux terminal emulator",
+    "licence": "GPL-3.0",
+    "pushed": "2024-04-17"
+   }
+  ]
+ },
+ "amplifier test jig": {
+  "total": 0,
+  "top": []
+ },
+ "dummy load audio": {
+  "total": 2,
+  "top": [
+   {
+    "repo": "zszszszsz/.config",
+    "stars": 381,
+    "about": "# # Automatically generated file; DO NOT EDIT. # OpenWrt Configuration # CONFIG_MODULES=y CONFIG_HAVE_DOT_CONFIG=y # CONFIG_TARGET_sunxi is not set # CONFIG_TAR",
+    "licence": "MIT",
+    "pushed": "2023-10-05"
+   },
+   {
+    "repo": "TimBilliet/audio-dummy-load-buffer",
+    "stars": 0,
+    "about": "Circuit to monitor the sound of a passive dummy load at lower volume. Basically a class ab amplifier with gain < 1",
+    "licence": null,
+    "pushed": "2026-11-09"
+   }
+  ]
+ },
+ "audio signal generator": {
+  "total": 150,
+  "top": [
+   {
+    "repo": "UoC-Radio/JMPXRDS",
+    "stars": 44,
+    "about": "FM MPX signal generator with RDS support on top of Jack Audio Connection Kit",
+    "licence": null,
+    "pushed": "2023-01-29"
+   },
+   {
+    "repo": "ehabets/Signal-Generator",
+    "stars": 39,
+    "about": "Generate audio signals corresponding to moving sources/receivers in a shoebox-shaped room (MATLAB)",
+    "licence": "GPL-3.0",
+    "pushed": "2021-01-25"
+   },
+   {
+    "repo": "haiyaku365/StimmingSignalGenerator",
+    "stars": 24,
+    "about": "Generate real-time audio signal for E-Stim",
+    "licence": "MIT",
+    "pushed": "2023-12-01"
+   },
+   {
+    "repo": "5ocworkshop/mixed-signals",
+    "stars": 21,
+    "about": "Signal generators, easing, RNG & more Rust crate providing mathematical primitives to make TUIs, games, and creative tools feel alive and organic. Stop hardcodi",
+    "licence": "MIT",
+    "pushed": "2026-01-02"
+   },
+   {
+    "repo": "cho45/WebAudio-Signal-Generator",
+    "stars": 15,
+    "about": "Generate sine/square/sawtooth/triangle waveforms and white/pink/brown noise with WebAudio.",
+    "licence": "MIT",
+    "pushed": "2026-01-27"
+   }
+  ]
+ },
+ "multitone test audio": {
+  "total": 0,
+  "top": []
+ },
+ "intermodulation distortion measurement": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "amhenikoff/log-sweep-IMD-measurement",
+    "stars": 0,
+    "about": "A novel method for efficiently measuring intermodulation distortion",
+    "licence": null,
+    "pushed": "2024-10-13"
+   }
+  ]
+ },
+ "crosstalk measurement": {
+  "total": 9,
+  "top": [
+   {
+    "repo": "antonsidorevic-source/ZZMeter",
+    "stars": 1,
+    "about": "ZZ-crosstalk measurement in 3 lines of code",
+    "licence": "MIT",
+    "pushed": "2026-03-02"
+   },
+   {
+    "repo": "githubamin/LT-Spice-Simulation-of-FDM-readout",
+    "stars": 1,
+    "about": "LT-Spice Simulation of FDM readout, Noide modelling of Amplifier-CrossTalk-Out of band resonace model and measurement-SQUID-TES-Harness",
+    "licence": null,
+    "pushed": "2022-02-25"
+   },
+   {
+    "repo": "play32bit/dap-meter",
+    "stars": 1,
+    "about": "One-button frequency response, distortion, noise and crosstalk measurement for DAPs and portable DACs, using a PC and a USB audio interface. Made for the Play 3",
+    "licence": "MIT",
+    "pushed": "2026-12-05"
+   },
+   {
+    "repo": "HadiNaderiBeni/Crosstalk",
+    "stars": 0,
+    "about": "crosstalk measurement using Arduino",
+    "licence": null,
+    "pushed": "2026-05-31"
+   },
+   {
+    "repo": "SJayaraman-NI/audio-crosstalk",
+    "stars": 0,
+    "about": "Repository for Audio Crosstalk Measurement",
+    "licence": "MIT",
+    "pushed": "2024-02-02"
+   }
+  ]
+ },
+ "signal to noise ratio measurement audio": {
+  "total": 0,
+  "top": []
+ },
+ "PSRR measurement": {
+  "total": 2,
+  "top": [
+   {
+    "repo": "PatrickBaus/line_injector",
+    "stars": 5,
+    "about": "A line injector for PSRR measurements.",
+    "licence": "CERN-OHL-W-2.0",
+    "pushed": "2026-10-01"
+   },
+   {
+    "repo": "lhlizdabezt/ThucHanhDienTuTuongTu",
+    "stars": 0,
+    "about": "LTspice and bench studies of amplifiers, regulators, and converters. Includes LM324 common-mode rejection, flash ADC thresholds, and DAC measurements.",
+    "licence": null,
+    "pushed": "2026-12-19"
+   }
+  ]
+ },
+ "wow and flutter measurement": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "FlyingFathead/cassette-calibrator",
+    "stars": 3,
+    "about": "Generate DTMF-marked test tapes and analyze playback to measure frequency response, drift (wow/flutter), and SNR; used for cassette deck calibration & signal ch",
+    "licence": null,
+    "pushed": "2026-04-16"
+   }
+  ]
+ },
+ "python-acoustics": {
+  "total": 109,
+  "top": [
+   {
+    "repo": "python-acoustics/python-acoustics",
+    "stars": 566,
+    "about": "A Python library aimed at acousticians.",
+    "licence": "BSD-3-Clause",
+    "pushed": "2023-12-10"
+   },
+   {
+    "repo": "jmrplens/phonometry",
+    "stars": 145,
+    "about": "Standards-conformant acoustics library for Python: measurement and metrology, building, environmental and room acoustics, psychoacoustics, electroacoustics, vib",
+    "licence": "MIT",
+    "pushed": "2026-12-24"
+   },
+   {
+    "repo": "pyfar/pyfar",
+    "stars": 143,
+    "about": "python package for acoustics research",
+    "licence": "MIT",
+    "pushed": "2026-12-19"
+   },
+   {
+    "repo": "PyTTaMaster/PyTTa",
+    "stars": 112,
+    "about": "Python in Technical Acoustics and Vibration",
+    "licence": "MIT",
+    "pushed": "2024-08-14"
+   },
+   {
+    "repo": "timmahrt/pyAcoustics",
+    "stars": 109,
+    "about": "A collection of python scripts for extracting and analyzing acoustics from audio files.",
+    "licence": "NOASSERTION",
+    "pushed": "2023-07-15"
+   }
+  ]
+ },
+ "pyfar": {
+  "total": 128,
+  "top": [
+   {
+    "repo": "pyfar/pyfar",
+    "stars": 143,
+    "about": "python package for acoustics research",
+    "licence": "MIT",
+    "pushed": "2026-12-19"
+   },
+   {
+    "repo": "opalmer/pyfarm",
+    "stars": 11,
+    "about": "A Python based distributed job system which is intended to be easy to deploy and maintain. Initially developed to be used solely by the Visual Effects industry ",
+    "licence": "NOASSERTION",
+    "pushed": "2015-06-04"
+   },
+   {
+    "repo": "hecko/pyFarnell",
+    "stars": 8,
+    "about": "Access Farnell REST API using Python",
+    "licence": null,
+    "pushed": "2020-02-12"
+   },
+   {
+    "repo": "rikyiso01/pyfarmer",
+    "stars": 7,
+    "about": "A farmer for your Destructive Farm",
+    "licence": "MIT",
+    "pushed": "2023-07-22"
+   },
+   {
+    "repo": "pyfarm/pyfarm-master",
+    "stars": 5,
+    "about": "Sub-library which contains the code necessary to communicate with the database via a REST api.",
+    "licence": "NOASSERTION",
+    "pushed": "2017-12-22"
+   }
+  ]
+ },
+ "scipy audio filter design": {
+  "total": 6,
+  "top": [
+   {
+    "repo": "raphaelw/filter-design",
+    "stars": 1,
+    "about": "SciPy compatible design tools around Elliptic Filters with minimal Q-factors (EMQF)",
+    "licence": null,
+    "pushed": "2023-12-13"
+   },
+   {
+    "repo": "Vasudev2007/Frequency-Domain-Image-Fusion-and-Audio-De-Mixing",
+    "stars": 1,
+    "about": "Engineering notebook exploring 2D/1D FFT, radial ideal filters, and Butterworth filter design for image fusion and audio source isolation.",
+    "licence": "MIT",
+    "pushed": "2026-07-03"
+   },
+   {
+    "repo": "HarmoniCode/Signal_Equalizer",
+    "stars": 0,
+    "about": "Signal Equalizer is a Python-based application designed to process and analyze various types of signal data, including audio and ECG signals. It provides functi",
+    "licence": "MIT",
+    "pushed": "2025-01-19"
+   },
+   {
+    "repo": "MissingXNO/FIR-Filter-Design",
+    "stars": 0,
+    "about": "Academic project on FIR filter design, frequency analysis, and audio filtering using Python and SciPy.",
+    "licence": "MIT",
+    "pushed": "2026-09-14"
+   },
+   {
+    "repo": "egj4605/Digital-Low-pass-Filter-Design",
+    "stars": 0,
+    "about": "Python implementation of an elliptic IIR low-pass filter using bilinear transformation for audio noise reduction and signal processing.",
+    "licence": null,
+    "pushed": "2026-12-14"
+   }
+  ]
+ },
+ "biquad calculator": {
+  "total": 3,
+  "top": [
+   {
+    "repo": "ronnied/biquad-calculator",
+    "stars": 3,
+    "about": "Python Tkinter based GUI for Biquad coefficient calculation (Sigma Studio Compatible)",
+    "licence": "GPL-3.0",
+    "pushed": "2025-02-02"
+   },
+   {
+    "repo": "AndreasArvidsson/BiquadCalculator",
+    "stars": 2,
+    "about": "Create custom DSP filters",
+    "licence": "MIT",
+    "pushed": "2020-04-24"
+   },
+   {
+    "repo": "dycide/biquad-calculator",
+    "stars": 0,
+    "about": "",
+    "licence": null,
+    "pushed": "2026-09-29"
+   }
+  ]
+ },
+ "digital loudness compensation": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "houstoncuj/Educating-for-the-Large-Shop-to-make-Custom-Name-Patches",
+    "stars": 6,
+    "about": "In a needlework shop made for quantity result, an established curriculum should comply with certain principles and a timetable. The larger your embroidery proce",
+    "licence": null,
+    "pushed": "2021-04-20"
+   }
+  ]
+ },
+ "tone control DSP": {
+  "total": 8,
+  "top": [
+   {
+    "repo": "kaibs/Boombox",
+    "stars": 5,
+    "about": "3D-printed bluetooth-speaker with ADAU1401 DSP tone-control",
+    "licence": null,
+    "pushed": "2021-06-17"
+   },
+   {
+    "repo": "Joao2Pereira1/ESP32_DSP_Tone_Detector",
+    "stars": 1,
+    "about": "Real-time access control system using digital signal processing (DSP) for tone detection on the ESP32-C6.",
+    "licence": null,
+    "pushed": "2026-07-29"
+   },
+   {
+    "repo": "pongsapakl/neuraldsp-nlp-controller",
+    "stars": 1,
+    "about": "Type your guitar tone in plain English, hear it live through Neural DSP plugins",
+    "licence": "GPL-3.0",
+    "pushed": "2026-10-25"
+   },
+   {
+    "repo": "challanger2000/125A-Guitar-Tone-Matcher",
+    "stars": 0,
+    "about": "Reference-based guitar tone matching with adaptive DSP and optional ML-assisted control.",
+    "licence": null,
+    "pushed": "2026-10-05"
+   },
+   {
+    "repo": "elsensoy/ToneLink-Micro",
+    "stars": 0,
+    "about": "Reverse-engineering a $10 toy drone into an audio-reactive platform: controlling flight with pure acoustic tones, Goertzel DSP, and an Arduino.",
+    "licence": "MIT",
+    "pushed": "2026-08-31"
+   }
+  ]
+ },
+ "camilladsp": {
+  "total": 159,
+  "top": [
+   {
+    "repo": "HEnquist/camilladsp",
+    "stars": 1153,
+    "about": "A flexible cross-platform IIR and FIR engine for crossovers, room correction etc.",
+    "licence": "GPL-3.0",
+    "pushed": "2026-12-22"
+   },
+   {
+    "repo": "byrdsandbytes/beatnik-pi",
+    "stars": 509,
+    "about": "Open Source Multiroom Audio Streamer based on Raspberry Pi, Snapcast & camillaDSP",
+    "licence": "AGPL-3.0",
+    "pushed": "2026-12-21"
+   },
+   {
+    "repo": "byrdsandbytes/beatnik-controller",
+    "stars": 153,
+    "about": "Open-source, self-hosted Snapcast controller for Web, iOS, and Android. Manages clients, groups, and streams. Deploys easily via Docker.",
+    "licence": "AGPL-3.0",
+    "pushed": "2026-12-21"
+   },
+   {
+    "repo": "mdsimon2/RPi-CamillaDSP",
+    "stars": 120,
+    "about": "Guidance on implementing CamillaDSP on a Raspberry Pi",
+    "licence": "MIT",
+    "pushed": "2026-10-18"
+   },
+   {
+    "repo": "berry-audio/berryaudio",
+    "stars": 90,
+    "about": "Opensource Audiophile Spotify, Airplay, Bluetooth & Multiroom Audio Streamer for Raspberry Pi",
+    "licence": "MIT",
+    "pushed": "2026-11-14"
+   }
+  ]
+ },
+ "easyeffects loudness": {
+  "total": 4,
+  "top": [
+   {
+    "repo": "Digitalone1/EasyEffects-Presets",
+    "stars": 549,
+    "about": "Presets for EasyEffects and PulseEffects.",
+    "licence": "MIT",
+    "pushed": "2026-11-19"
+   },
+   {
+    "repo": "M0Rf30/easyeffects-presets",
+    "stars": 46,
+    "about": "Curated EasyEffects (PipeWire) audio presets — EQ, bass, loudness, immersive dynamics, and headphone virtualization (HeSuVi, EFOtech MLV, SOFA HRTF) — with a on",
+    "licence": "MIT",
+    "pushed": "2026-10-09"
+   },
+   {
+    "repo": "owlonpc/easyeffects-scroll-loudness",
+    "stars": 1,
+    "about": "Change Easy Effects LSP loudness \"volume\" settings using your scrollwheel.",
+    "licence": "Apache-2.0",
+    "pushed": "2026-01-07"
+   },
+   {
+    "repo": "devlisek/EasyEffects-Preset",
+    "stars": 0,
+    "about": "Louder and richer sound with one preset.",
+    "licence": "MIT",
+    "pushed": "2023-05-06"
+   }
+  ]
+ },
+ "equalizer APO loudness": {
+  "total": 10,
+  "top": [
+   {
+    "repo": "grisys83/APO-Loudness",
+    "stars": 10,
+    "about": "Equalizer APO Loudness control using FIR filters from FIR-Filter-Maker",
+    "licence": "GPL-3.0",
+    "pushed": "2025-06-04"
+   },
+   {
+    "repo": "fubob13013-afk/fps-audio-loudness-eq",
+    "stars": 2,
+    "about": "FPS 游戏听声辅助：Equalizer APO + ReaComp 响度均衡方案，放大脚步声、压低枪声峰值、防封号。附 AI Agent 一键复现技能与 13 条踩坑实录",
+    "licence": "MIT",
+    "pushed": "2026-09-07"
+   },
+   {
+    "repo": "mjandreas125/Evenly",
+    "stars": 1,
+    "about": "Sound on Windows you never have to think about: even loudness, automatic mode (speech, music, movies, games), FxSound effects. Free, runs locally.",
+    "licence": "AGPL-3.0",
+    "pushed": "2026-11-19"
+   },
+   {
+    "repo": "logicencoder/le-sound-normalizer-overview",
+    "stars": 1,
+    "about": "Le Sound Normalizer is a Windows audio tool for film, series and game viewers that caps loud scenes under a chosen output level and evens out quiet dialogue ins",
+    "licence": null,
+    "pushed": "2026-12-23"
+   },
+   {
+    "repo": "Nafrayu/win-loudness-eq-vst",
+    "stars": 0,
+    "about": "A Reimplementation of Windows' Loudness Equalization APO in VST2",
+    "licence": null,
+    "pushed": "2026-11-26"
+   }
+  ]
+ },
+ "circuit schematic AI generator": {
+  "total": 2,
+  "top": [
+   {
+    "repo": "Manjunath2006548/projectron-engineering-hub",
+    "stars": 1,
+    "about": "An interactive, glassmorphic Web platform and multi-tier AI blueprint generator featuring 8-point technical schematics, hardware cost analysis, circuit wiring g",
+    "licence": "MIT",
+    "pushed": "2026-08-08"
+   },
+   {
+    "repo": "Ehsan-999/AI-Circuit-Generator-Schematic-Drawer",
+    "stars": 0,
+    "about": "An intelligent **SPICE circuit generator + schematic drawer** powered by **Google Gemini AI**, voice recognition, and automatic circuit visualization.",
+    "licence": null,
+    "pushed": "2026-02-18"
+   }
+  ]
+ },
+ "netlist to schematic": {
+  "total": 69,
+  "top": [
+   {
+    "repo": "StefanSchippers/xschem",
+    "stars": 529,
+    "about": "A schematic editor for VLSI/Asic/Analog custom designs, netlist backends for VHDL, Spice and Verilog. The tool is focused on hierarchy and parametric designs, t",
+    "licence": "NOASSERTION",
+    "pushed": "2026-12-19"
+   },
+   {
+    "repo": "google/pcbdl",
+    "stars": 195,
+    "about": "PCB Design Language: A programming way to design schematics.",
+    "licence": "NOASSERTION",
+    "pushed": "2021-04-08"
+   },
+   {
+    "repo": "KwantaeKim/cdl_gen",
+    "stars": 49,
+    "about": "Python-to-schematic generator for Cadence Virtuoso. Define circuits in Python, auto-generate CDL netlists and schematics.",
+    "licence": "MIT",
+    "pushed": "2026-12-11"
+   },
+   {
+    "repo": "gamerpaddy/PCB-RevEng",
+    "stars": 45,
+    "about": "PCB RevEng stands for Reverse engineering and is a software to turn images of pcb layers into a netlist and schematic for software like KiCad.  No install, no d",
+    "licence": null,
+    "pushed": "2026-12-02"
+   },
+   {
+    "repo": "pablov55/Beginner-s-Guide-to-KiCad",
+    "stars": 38,
+    "about": "This guide will teach you all the basics of KiCad from schematic building to PCB design. It will also teach you how to add libraries, create your own symbols & ",
+    "licence": null,
+    "pushed": "2024-04-08"
+   }
+  ]
+ },
+ "schematic drawing python": {
+  "total": 14,
+  "top": [
+   {
+    "repo": "ryaskin65/orcad_capture_automation_tool",
+    "stars": 3,
+    "about": "Python GUI with TCL scripts to automate routine tasks in OrCAD Capture schematics. Automates text search/replace, connector direction changes, and cable drawing",
+    "licence": "MIT",
+    "pushed": "2026-06-16"
+   },
+   {
+    "repo": "rinsewester/SchemaViz",
+    "stars": 1,
+    "about": "A schema visualization and drawing library in python",
+    "licence": "MIT",
+    "pushed": "2018-03-02"
+   },
+   {
+    "repo": "avro1199/Python-Circuit-Drawing",
+    "stars": 1,
+    "about": "A collection of Python scripts and resources for drawing and visualizing electronic circuits, including BJT, MOSFET, JFET common configurations, and network dia",
+    "licence": "MIT",
+    "pushed": "2025-06-29"
+   },
+   {
+    "repo": "DipJotiPaul/QNN-SchemDraw",
+    "stars": 1,
+    "about": "Python package for drawing superconducting nanowire-based electronics and SNSPD schematics",
+    "licence": null,
+    "pushed": "2025-04-05"
+   },
+   {
+    "repo": "vosslab/svg-creative-tools",
+    "stars": 1,
+    "about": "Python tools for drawing editable scientific SVGs from authored data and geometry. Compose chromosomes, cells, molecular schematics, diagrams, and plots from pa",
+    "licence": "LGPL-3.0",
+    "pushed": "2026-12-23"
+   }
+  ]
+ },
+ "schemdraw": {
+  "total": 76,
+  "top": [
+   {
+    "repo": "cdelker/schemdraw",
+    "stars": 298,
+    "about": "",
+    "licence": "MIT",
+    "pushed": "2026-11-29"
+   },
+   {
+    "repo": "RonSheely/schemdraw",
+    "stars": 64,
+    "about": "",
+    "licence": "MIT",
+    "pushed": "2023-03-09"
+   },
+   {
+    "repo": "yarpose/YARPOSE.ML-Electronics",
+    "stars": 38,
+    "about": "A Full open-source/Full with Python/ interactive course for all who like to know \"What is electronics?\" from scratch to basic applications.",
+    "licence": null,
+    "pushed": "2024-01-13"
+   },
+   {
+    "repo": "yarpose/YARPOSE.ML-Communication.Circuits",
+    "stars": 12,
+    "about": "A Full open-source/Full with Python/ interactive course for all who like to know \"What are Communication Circuits?\" from scratch to basic applications.",
+    "licence": null,
+    "pushed": "2024-01-14"
+   },
+   {
+    "repo": "engineerjoe440/schemdraw-markdown",
+    "stars": 7,
+    "about": "schemdraw in markdown files",
+    "licence": "MIT",
+    "pushed": "2022-08-30"
+   }
+  ]
+ },
+ "lcapy": {
+  "total": 33,
+  "top": [
+   {
+    "repo": "mph-/lcapy",
+    "stars": 306,
+    "about": "Lcapy is a Python package for symbolic linear circuit analysis and signal processing.  It uses SymPy for symbolic mathematics.",
+    "licence": "LGPL-2.1",
+    "pushed": "2026-12-23"
+   },
+   {
+    "repo": "mph-/zfitpy",
+    "stars": 15,
+    "about": "This is a Python module for fitting impedance data to electrical models. It uses Lcapy to determine the impedance of arbitrary networks.",
+    "licence": null,
+    "pushed": "2026-11-19"
+   },
+   {
+    "repo": "ErkulOfluoglu/devre-analizi",
+    "stars": 6,
+    "about": "Elektronik öğrencileri için ücretsiz, açık kaynak ve internetsiz devre analizi programı. Devreyi çizin; düğüm, çevre, Thevenin, süperpozisyon, Millman ve geçici",
+    "licence": "MIT",
+    "pushed": "2026-12-10"
+   },
+   {
+    "repo": "stegsoph/Resonance-Circuits",
+    "stars": 4,
+    "about": "Explanation of a series RLC resonance circuit with an ideal and real capacitor. Contains an interactive notebook with lcapy and the manim source file for the co",
+    "licence": null,
+    "pushed": "2022-01-24"
+   },
+   {
+    "repo": "JHay0112/lgui",
+    "stars": 3,
+    "about": "lgui (lcapy-gui) provides a Jupyter Notebook based GUI for editing and simulating schematics with lcapy",
+    "licence": "MIT",
+    "pushed": "2023-02-07"
+   }
+  ]
+ },
+ "circuit analysis symbolic python": {
+  "total": 9,
+  "top": [
+   {
+    "repo": "mph-/lcapy",
+    "stars": 306,
+    "about": "Lcapy is a Python package for symbolic linear circuit analysis and signal processing.  It uses SymPy for symbolic mathematics.",
+    "licence": "LGPL-2.1",
+    "pushed": "2026-12-23"
+   },
+   {
+    "repo": "milanofthe/sane",
+    "stars": 5,
+    "about": "SANE: Symbolic Analog Network Engine - symbolic and numeric circuit analysis in Rust, with a Python binding",
+    "licence": "NOASSERTION",
+    "pushed": "2026-12-12"
+   },
+   {
+    "repo": "Tiburonboy/Symbolic-Modified-Nodal-Analysis-using-Python",
+    "stars": 3,
+    "about": "This website is my online book - *Symbolic Modified Nodal Analysis using Python*. Symbolic circuit analysis is a circuit analysis method that derives network eq",
+    "licence": null,
+    "pushed": "2026-11-20"
+   },
+   {
+    "repo": "p-sree-sai-pavan/Circuit-Theory",
+    "stars": 3,
+    "about": "🧮 Graph-theory-driven linear circuit solver in Python utilizing NetworkX and SymPy for symbolic s-domain and transient KCL/KVL analysis.",
+    "licence": null,
+    "pushed": "2026-06-05"
+   },
+   {
+    "repo": "martok/py-symcircuit",
+    "stars": 2,
+    "about": "Python package for symbolic circuit analysis",
+    "licence": "MIT",
+    "pushed": "2026-01-31"
+   }
+  ]
+ },
+ "symbolic circuit transfer function": {
+  "total": 7,
+  "top": [
+   {
+    "repo": "Vijetz/AutoHs",
+    "stars": 1,
+    "about": "Automated Symbolic Circuit Solver (Python/SymPy). Type KCL equations; get the exact symbolic Transfer Function, Poles, and Zeros instantly. No more manual algeb",
+    "licence": null,
+    "pushed": "2025-12-25"
+   },
+   {
+    "repo": "rodrigoschaer/transfer-functions-for-circuits",
+    "stars": 0,
+    "about": "derive symbolic transfer functions for linear circuits using python",
+    "licence": "MIT",
+    "pushed": "2025-07-08"
+   },
+   {
+    "repo": "John-Pillans/netlist-to-TF",
+    "stars": 0,
+    "about": "symbolic transfer function from circuit netlist",
+    "licence": "LGPL-2.1",
+    "pushed": "2026-08-28"
+   },
+   {
+    "repo": "anovickis/symbolic-circuit-solver",
+    "stars": 0,
+    "about": "Symbolic circuit analysis: closed-form transfer functions from SPICE-like netlists. MNA + SymPy. 14 component types, 30 examples, SVG schematics, LaTeX reports.",
+    "licence": "MIT",
+    "pushed": "2026-03-24"
+   },
+   {
+    "repo": "arcadie-cracan/CircuitInsight",
+    "stars": 0,
+    "about": "Symbolic small-signal circuit analysis from your simulator's DC operating point — textbook-form transfer functions, poles/zeros, and verified simplification. Ca",
+    "licence": "MIT",
+    "pushed": "2026-12-01"
+   }
+  ]
+ },
+ "modified nodal analysis python": {
+  "total": 28,
+  "top": [
+   {
+    "repo": "Tiburonboy/Symbolic-Modified-Nodal-Analysis-using-Python",
+    "stars": 3,
+    "about": "This website is my online book - *Symbolic Modified Nodal Analysis using Python*. Symbolic circuit analysis is a circuit analysis method that derives network eq",
+    "licence": null,
+    "pushed": "2026-11-20"
+   },
+   {
+    "repo": "pjdamian/circuit-simulator",
+    "stars": 1,
+    "about": "Python implementation of Modified Nodal Analysis (MNA). Current implementation includes Voltage Sources, Resistors, Switches, Capacitors, and Inductors.",
+    "licence": null,
+    "pushed": "2026-04-03"
+   },
+   {
+    "repo": "Tiburonboy/SymMNA",
+    "stars": 1,
+    "about": "A Python package to generate a system of equations from a circuit’s netlist using Modified Nodal Analysis (MNA).",
+    "licence": null,
+    "pushed": "2026-01-13"
+   },
+   {
+    "repo": "elycbarros/pycircuit-solver",
+    "stars": 1,
+    "about": "DC circuit analysis engine in Python using Modified Nodal Analysis (MNA) — supports resistors, independent/dependent sources, op-amps, Thévenin/Norton extractio",
+    "licence": "MIT",
+    "pushed": "2026-10-22"
+   },
+   {
+    "repo": "MarioMedhat/Basic-Circuit-Simulator",
+    "stars": 1,
+    "about": "A Python project that takes a circuit netlist (text representation of circuit) as input and then makes a DC simulation to it, this is a basic simulator that app",
+    "licence": null,
+    "pushed": "2020-08-20"
+   }
+  ]
+ },
+ "analog filter design tool": {
+  "total": 13,
+  "top": [
+   {
+    "repo": "chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020",
+    "stars": 334,
+    "about": "NOTICE This repository contains the public FTC SDK for the SKYSTONE (2019-2020) competition season. If you are looking for the current season's FTC SDK software",
+    "licence": null,
+    "pushed": "2024-04-12"
+   },
+   {
+    "repo": "Joliaus/analog-filter-models",
+    "stars": 6,
+    "about": "As part of my technical internship at Maynooth University in Ireland, I designed and simulated analog filters used in synthesizers. I used tools like MATLAB, LT",
+    "licence": null,
+    "pushed": "2025-07-02"
+   },
+   {
+    "repo": "Connor-Devitt/Active-Analog-Filter-Design-Tools",
+    "stars": 0,
+    "about": "",
+    "licence": null,
+    "pushed": "2019-10-31"
+   },
+   {
+    "repo": "chris-051/a-simple-and-intuitive-active-Analog-Filter-design-tool",
+    "stars": 0,
+    "about": "A \"vibe-coded\" tool that allows you to easily make active analog filters in Sallen-Key configuration, up to 8th order, based on specific requirements (cut-off f",
+    "licence": "GPL-3.0",
+    "pushed": "2026-09-22"
+   },
+   {
+    "repo": "Saurya-co/analog-filter-synth",
+    "stars": 0,
+    "about": "Automated analog filter design tool that calculates ideal component values, snaps them to E24/E96 commercial parts, and quantifies performance degradation. Supp",
+    "licence": "MIT",
+    "pushed": "2026-09-10"
+   }
+  ]
+ },
+ "op amp noise calculator": {
+  "total": 0,
+  "top": []
+ },
+ "johnson noise calculator": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "Lex-hub-G/physics-based-camera-simulator",
+    "stars": 0,
+    "about": "Physics-based image degradation simulator and EO/IR detection-range calculator: atmospheric extinction, diffraction, vibration and sensor noise, with a Johnson-",
+    "licence": null,
+    "pushed": "2026-08-10"
+   }
+  ]
+ },
+ "amplifier design handbook": {
+  "total": 2,
+  "top": [
+   {
+    "repo": "M4rque2/Headphone-Amplifier-Design-Handbook",
+    "stars": 1,
+    "about": "Headphone Amplifier Design Handbook",
+    "licence": "NOASSERTION",
+    "pushed": "2026-10-23"
+   },
+   {
+    "repo": "HeadAmpLab/Headphone-Amplifier-Design-Handbook-zh",
+    "stars": 0,
+    "about": "耳机放大器设计手册",
+    "licence": "GPL-2.0",
+    "pushed": "2026-05-22"
+   }
+  ]
+ },
+ "audio electronics book": {
+  "total": 2,
+  "top": [
+   {
+    "repo": "lanmarc77/esp-audio-book-player",
+    "stars": 3,
+    "about": "An ESP32 based audio book player build from existing electronics modules",
+    "licence": "GPL-3.0",
+    "pushed": "2025-05-25"
+   },
+   {
+    "repo": "Praneeth122/Informative-Web-site",
+    "stars": 2,
+    "about": "Developed a website with video, audio and text for some of the electronics and communication topics from which a quiz is  developed with touch screen facility f",
+    "licence": null,
+    "pushed": "2025-04-03"
+   }
+  ]
+ },
+ "Douglas Self amplifier": {
+  "total": 4,
+  "top": [
+   {
+    "repo": "hapasternack/hpa1",
+    "stars": 1,
+    "about": "Headphone amplifier based on Douglas Self \"Blameless\" topology.",
+    "licence": null,
+    "pushed": "2026-03-09"
+   },
+   {
+    "repo": "rshamsnejad/self-amplifiers",
+    "stars": 0,
+    "about": "Douglas Self - Audio Power Amplifier Design",
+    "licence": null,
+    "pushed": "2023-09-12"
+   },
+   {
+    "repo": "eridgraves/Audio-Power-Amplifier-Design-Notes",
+    "stars": 0,
+    "about": "My notes while reading \"Audio Power Amplifier Design\", 3rd Ed., by Douglas Self",
+    "licence": null,
+    "pushed": "2019-09-04"
+   },
+   {
+    "repo": "bencholmes/audio-power-amp-design",
+    "stars": 0,
+    "about": "DIY examples of content from the book \"Audio power amplifier design\" by Douglas Self.",
+    "licence": null,
+    "pushed": "2019-01-22"
+   }
+  ]
+ },
+ "Self blameless amplifier": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "hapasternack/hpa1",
+    "stars": 1,
+    "about": "Headphone amplifier based on Douglas Self \"Blameless\" topology.",
+    "licence": null,
+    "pushed": "2026-03-09"
+   }
+  ]
+ },
+ "Elliott Sound Products": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "mkfarrow/SMD-Balanced-Mic-Preamp",
+    "stars": 1,
+    "about": "KiCad files for a microphone preamp based on schematic by Elliott Sound Products",
+    "licence": null,
+    "pushed": "2023-02-11"
+   }
+  ]
+ },
+ "diyaudio amplifier project": {
+  "total": 0,
+  "top": []
+ },
+ "open source audio amplifier": {
+  "total": 16,
+  "top": [
+   {
+    "repo": "muvox-io/muVox",
+    "stars": 86,
+    "about": "Open Source Hardware Audio Amplifier",
+    "licence": "NOASSERTION",
+    "pushed": "2023-03-02"
+   },
+   {
+    "repo": "ohdsp/AmpOne",
+    "stars": 27,
+    "about": "Open Hardware DSP Platform - Class D Amplifier TDA7498, TDA7492 PCB design - Open Source Hardware - Untested",
+    "licence": null,
+    "pushed": "2017-02-19"
+   },
+   {
+    "repo": "hoaug-tran/CirrusAudioFixup",
+    "stars": 17,
+    "about": "An open source kernel extension enabling Cirrus Logic smart amplifiers on macOS",
+    "licence": "NOASSERTION",
+    "pushed": "2026-12-19"
+   },
+   {
+    "repo": "flubber2077/Open-Source-Bassman-Preamp",
+    "stars": 14,
+    "about": "JUCE & C++ Build of a VST3 audio plugin for emulating a guitar amplifier",
+    "licence": "GPL-3.0",
+    "pushed": "2024-11-18"
+   },
+   {
+    "repo": "eliachiarucci/DA15",
+    "stars": 11,
+    "about": "Open-source USB-C DAC and Audio Amplifier based on STM32H503. 24-bit/48kHz stereo, EQ, OLED screen UI, and DFU updates.",
+    "licence": "GPL-3.0",
+    "pushed": "2026-07-14"
+   }
+  ]
+ },
+ "open hardware headphone amplifier": {
+  "total": 2,
+  "top": [
+   {
+    "repo": "ohdsp/AmpTwo",
+    "stars": 2,
+    "about": "Open Hardware DSP Platform - Dual Independant Stereo Headphone Amplifiers  - Open Source Hardware - Untested",
+    "licence": null,
+    "pushed": "2017-03-24"
+   },
+   {
+    "repo": "godliam/hifi",
+    "stars": 2,
+    "about": "Headphone amplifier, An open source hardware device forked from hack-apollo.",
+    "licence": null,
+    "pushed": "2026-04-16"
+   }
+  ]
+ },
+ "phono preamp open hardware": {
+  "total": 0,
+  "top": []
+ },
+ "balanced line driver design": {
+  "total": 0,
+  "top": []
+ },
+ "audio input selector relay": {
+  "total": 2,
+  "top": [
+   {
+    "repo": "bretonec/arduino-audio-input-selector",
+    "stars": 1,
+    "about": "arduino two relays and 3 female 3,5 jacks",
+    "licence": "AGPL-3.0",
+    "pushed": "2022-02-21"
+   },
+   {
+    "repo": "pjwasowicz/audio-mini-esp32",
+    "stars": 0,
+    "about": "Small DIY stereo amplifier with Spotify Connect on ESP32: relay input selector (Spotify/TV/Phono), analog PT2258 volume, rotary knob, IR remote, retro 14-segmen",
+    "licence": "GPL-3.0",
+    "pushed": "2026-12-23"
+   }
+  ]
+ },
+ "volume control relay attenuator": {
+  "total": 0,
+  "top": []
+ },
+ "motorized potentiometer controller": {
+  "total": 3,
+  "top": [
+   {
+    "repo": "tttapa/Control-Surface-Motor-Fader",
+    "stars": 146,
+    "about": "Arduino motorized fader controller, and example code for integration with the Control Surface library.",
+    "licence": "GPL-3.0",
+    "pushed": "2024-03-21"
+   },
+   {
+    "repo": "Ketturi/Volume-Controller",
+    "stars": 1,
+    "about": "Amplifier volume controller that drives motorized potentiometer by rotary encoder movement",
+    "licence": null,
+    "pushed": "2015-11-04"
+   },
+   {
+    "repo": "Dejv29/arduino-esp8266-amplifier-controller",
+    "stars": 0,
+    "about": "Hybrid analog/digital amplifier controller with IR learning, motorized ALPS potentiometer feedback and ESP8266 web API.",
+    "licence": "NOASSERTION",
+    "pushed": "2026-03-18"
+   }
+  ]
+ },
+ "remote volume preamp": {
+  "total": 1,
+  "top": [
+   {
+    "repo": "EddyAtPessac/PreampControl",
+    "stars": 1,
+    "about": "micropython project for ESP32 to control volume, bass, treeble with IR remote, encoder, and neoled ring. As micropython is not fast enough to process the rotary",
+    "licence": null,
+    "pushed": "2021-10-22"
+   }
+  ]
+ },
+ "amplifier chassis design": {
+  "total": 0,
+  "top": []
+ },
+ "front panel designer": {
+  "total": 11,
+  "top": [
+   {
+    "repo": "ratpi-studio/Eurorack-Panel-Designer",
+    "stars": 50,
+    "about": "Free browser-based editor for Eurorack front panels: part holes taken from their datasheets, HP↔mm conversion, live 3D preview, and STL, SVG, PNG and KiCad Edge",
+    "licence": "MIT",
+    "pushed": "2026-12-01"
+   },
+   {
+    "repo": "forrestbaer/4U-Panels",
+    "stars": 2,
+    "about": "Design files in Affinity Designer/PDF for creating 4U LW/Serge style front-panels",
+    "licence": null,
+    "pushed": "2026-10-23"
+   },
+   {
+    "repo": "Seeagarg/CrewRentalsFrontend",
+    "stars": 2,
+    "about": "This is a React.js frontend platform that connects construction workers (painters, designers) with clients needing services like home design or painting. Built ",
+    "licence": null,
+    "pushed": "2025-01-21"
+   },
+   {
+    "repo": "designervidya/Website-Design-Company",
+    "stars": 2,
+    "about": "PHP, HTML5, Website Designer, Graphic Design  I'm a professional HTML5, PHP, Shopify, Magento, Woocommerce, WordPress developer. I worked for a web development ",
+    "licence": null,
+    "pushed": "2026-01-28"
+   },
+   {
+    "repo": "Aleluya-Git/Front-Panel-Designer",
+    "stars": 0,
+    "about": " Design and print or mecanize your Front panel",
+    "licence": "GPL-3.0",
+    "pushed": "2026-11-05"
+   }
+  ]
+ },
+ "enclosure generator laser cut": {
+  "total": 2,
+  "top": [
+   {
+    "repo": "Hokahn/Gehaeuse-Generator",
+    "stars": 1,
+    "about": "Generates 3D-printable enclosures for Raspberry Pi, Arduino and ESP32 boards. Exports STL and STEP, and SVG for laser-cut panels. Runs on your PC in the browser",
+    "licence": "MIT",
+    "pushed": "2026-12-07"
+   },
+   {
+    "repo": "shaposhnikoff/esp32-s3-5-7-box-cases",
+    "stars": 0,
+    "about": "Python generator for laser-cut 3 mm acrylic cases for the Waveshare ESP32-S3 5-inch and 7B touch displays and Raspberry Pi 4: SVG, DXF and 1:1 PDF templates",
+    "licence": null,
+    "pushed": "2026-12-01"
+   }
+  ]
+ },
+ "repair guide electronics": {
+  "total": 29,
+  "top": [
+   {
+    "repo": "kuyono530rx-droid/MFix",
+    "stars": 3,
+    "about": "MHacks 2026 final project: AI-guided electronics repair with spoken instructions, camera vision, and an ESP32-controlled laser pointer.",
+    "licence": null,
+    "pushed": "2026-12-23"
+   },
+   {
+    "repo": "CryMoarz/scrappers-guide",
+    "stars": 2,
+    "about": "Offline salvage and survival database: what's inside everyday devices, which parts to strip, where to find them and how to get them out safely. One HTML file fo",
+    "licence": "MIT",
+    "pushed": "2026-12-22"
+   },
+   {
+    "repo": "pwunkz14/SolderingToolsPicker",
+    "stars": 2,
+    "about": "This site is a simple guide for newcomers and beginners who want to get into electronics repair — soldering irons, hot air stations, FPV building,  consoles fix",
+    "licence": null,
+    "pushed": "2026-09-09"
+   },
+   {
+    "repo": "Mamboemmanuel/Mentor_Her-Electronics-Repair-Guide",
+    "stars": 0,
+    "about": "",
+    "licence": null,
+    "pushed": "2025-11-13"
+   },
+   {
+    "repo": "EvgeniyBlinov/awesome-electronics-repair",
+    "stars": 0,
+    "about": "A curated list of awesome electronics repair resources, tutorials, guides, and tools.",
+    "licence": "MIT",
+    "pushed": "2026-10-12"
+   }
+  ]
+ },
+ "troubleshooting flowchart generator": {
+  "total": 0,
+  "top": []
+ },
+ "mermaid flowchart troubleshooting": {
+  "total": 3,
+  "top": [
+   {
+    "repo": "nth-root/flowcharts",
+    "stars": 3,
+    "about": "Troubleshooting flowcharts for Kubernetes & Flux, written in Mermaid.",
+    "licence": "CC-BY-4.0",
+    "pushed": "2026-09-11"
+   },
+   {
+    "repo": "sasikalabedre/kubernetes-production-labs",
+    "stars": 1,
+    "about": "A hands-on Kubernetes project covering workloads, configuration, health probes, networking, resource management, autoscaling, persistent storage, troubleshootin",
+    "licence": null,
+    "pushed": "2026-10-22"
+   },
+   {
+    "repo": "jsphotos205/errorParser",
+    "stars": 1,
+    "about": "a python script for parsing through .tzlog files for error messages",
+    "licence": null,
+    "pushed": "2023-10-18"
+   }
+  ]
+ },
+ "fault tree electronics": {
+  "total": 0,
+  "top": []
+ },
+ "FMEA electronics tool": {
+  "total": 0,
+  "top": []
+ },
+ "MTBF calculator": {
+  "total": 20,
+  "top": [
+   {
+    "repo": "justinbalaguer/mtbframesize",
+    "stars": 4,
+    "about": "Mountain Bike (MTB) Frame Size Calculator / Guide",
+    "licence": null,
+    "pushed": "2020-12-10"
+   },
+   {
+    "repo": "pedrommone/sentry-mttr-mtbf-calculator",
+    "stars": 2,
+    "about": "Tiny and small CLI for data collection of Sentry Events. The data is used for MTTR and MTBF calculation.",
+    "licence": "MIT",
+    "pushed": "2016-10-17"
+   },
+   {
+    "repo": "i7123/semiconductor-reliability-app",
+    "stars": 1,
+    "about": "A comprehensive tool for semiconductor reliability calculations with FastAPI backend and Bootstrap frontend. Features MTBF, Duane Model, and Test Sample Size ca",
+    "licence": null,
+    "pushed": "2026-01-09"
+   },
+   {
+    "repo": "VickyMalik20/kerja",
+    "stars": 0,
+    "about": "aplikasi MTBF MTTR Calculator",
+    "licence": null,
+    "pushed": "2024-06-08"
+   },
+   {
+    "repo": "crashtechie/MTBF-Calculator",
+    "stars": 0,
+    "about": "",
+    "licence": "MIT",
+    "pushed": "2026-01-01"
+   }
+  ]
+ },
+ "component derating tool": {
+  "total": 0,
+  "top": []
+ },
+ "capacitor lifetime calculator": {
+  "total": 0,
+  "top": []
+ },
+ "safety earth amplifier mains": {
+  "total": 0,
+  "top": []
+ }
+}

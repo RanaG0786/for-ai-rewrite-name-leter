@@ -40,6 +40,8 @@ def simulate(spec, trims):
         setting = min(range(21), key=lambda k: abs(amps(sweep[k]) - 0.020)) / 20
     jobs = {("t", name, t): spice.booster(spec, trim=x, temp=t) for name, x in trims.items() for t in TEMPS}
     jobs.update({("base", t): spice.booster(spec, trim=setting, temp=t) for t in TEMPS})
+    if pot:
+        jobs.update({("rv", k, t): spice.booster(spec, trim=k / 20, temp=t) for k in range(21) for t in (25, 70)})
     jobs.update({("fault", *f): spice.booster(spec, fault=f, trim=0.5) for f in faults_of(spec)})
     jobs[("mid",)] = spice.booster(spec, trim=0.5)
     d = dict(zip(jobs, spice.run(list(jobs.values()))))
@@ -73,6 +75,15 @@ def section(m, rev, spec, trims, d):
            f"{tag}: idle current per side against temperature", "mA", "Temperature (°C)", log=False)
     m.table([["Setting", *[f"{t} °C" for t in TEMPS]],
              *[[n, *[f"{amps(d[('t', n, t)]) * 1000:.0f} mA" for t in TEMPS]] for n in trims]])
+    m.plot([(TEMPS, [12 * amps(d[("t", n, t)]) for t in TEMPS], n, "o-") for n in trims],
+           f"{tag}: idle heat in each output transistor (12 V × current)", "W", "Temperature (°C)", log=False,
+           height=2.2)
+    if pot:
+        ohms = spice.value(next(p["value"] for p in spec["parts"] if p["ref"] == "RV1"))
+        x = [ohms * k / 20 for k in range(21)]
+        m.plot([(x, [amps(d[("rv", k, t)]) * 1000 for k in range(21)], f"{t} °C", "o-") for t in (25, 70)],
+               f"{tag}: idle current against RV1 resistance in circuit", "mA per side", "RV1 (Ω)", log=False,
+               height=2.3, limits=((20, "20 mA target"),))
 
     h1("Block diagram and circuit description")
     m.blocks([("", [("LA4440", "pre-drive IC"), ("T1", "phase split"), ("BD139 ×2", "drivers"),

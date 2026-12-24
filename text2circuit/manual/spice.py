@@ -8,7 +8,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 
-# Behavioural NE5532: 100 dB open loop, 10 MHz GBW, +-13.5 V swing on +-15 V rails,
+# Behavioural NE5532: 100 dB open loop, 10 MHz GBW, soft limit near +-13.7 V (real part: about +-13 V),
 # 200 nA bias current, 0.5 mV offset. It does not model noise or distortion.
 OPAMP = """.subckt opamp inp inn out
 Voff inp a 0.5m

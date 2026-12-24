@@ -12,18 +12,25 @@ in `examples/` are unchanged. The new netlists are `examples/*_rev_b.py`.
 | Cb | 82 nF | 100 nF |
 | C_couple | 2.2 µF | 10 µF |
 | R_bias3 | 5.6 kΩ | 16 kΩ |
-| R_LB (C_LB stays 220 nF) | 68 kΩ | 2.2 kΩ |
+| R_LB | 68 kΩ | 12 kΩ |
+| C_LB | 220 nF | 150 nF |
+| R_LT | 120 kΩ | 39 kΩ |
+| C_LT | 150 pF | 470 pF |
+| R_LB2 | not fitted | 8.2 kΩ |
+| R_LB3 | not fitted | 5.6 kΩ |
 | R_psu, each rail (not in netlist) | 100 Ω | 10 Ω |
 
-Loudness wiring: VR3 wiper → C_couple.1 and SW1. The other side of SW1 goes to R_LB (then C_LB to ground) and to
-R_LT (then C_LT to U1b output).
+Loudness wiring: SW1 connects the VR3 wiper to two paths. Path 1: R_LB2 to a junction. From the junction, R_LB goes to
+the U1b output, and C_LB in series with R_LB3 goes to ground. Path 2: R_LT, then C_LT, to the U1b output.
 
-Results: bass ±7.9 dB at 50 Hz, treble ±6.4 dB at 10 kHz (±3.4 dB at 3 kHz), response −0.14 dB at 20 Hz. Loudness
-lifts 100 Hz by 6 to 7 dB relative to 1 kHz, and lowers the overall level by 7 to 10 dB.
+Results: bass ±7.9 dB at 50 Hz, treble ±6.4 dB at 10 kHz (±3.4 dB at 3 kHz), response −0.14 dB at 20 Hz. At 15 %
+volume the loudness switch adds 7.8 dB at 50 Hz, 6.7 dB at 100 Hz, 4.4 dB at 1 kHz and 6.3 dB at 10 kHz, which meets
+all four datasheet figures. At 87 % volume it changes less than 1 dB.
 
 Still short of the datasheet:
 - Tone range is below ±9.5 / ±9 dB.
-- Loudness gives less bass than the ISO 226 estimate (about 12 dB), little treble, and stays active at unity volume.
+- The datasheet loudness figures add only 3.4 dB of bass relative to 1 kHz. ISO 226 suggests more for a large drop in level
+  (see the COMPARE part of the manual).
 - A-weighted signal-to-noise at unity is 103.7 dB on paper (Rev A: 106.2), below the >110 dB claim.
 - Full bass boost and full volume clip with a 2 V RMS, 50 Hz input. Stay below about 1.7 V RMS.
 
@@ -54,4 +61,4 @@ describes Rev A.
 
 Both PDFs in `text2circuit/manual/pdf/` have three parts: **OLD** (Rev A), **NEW** (Rev B), each with its own
 schematics, charts and simulated readings, and **COMPARE** at the end. Against the datasheet, the old preamp meets
-12 claims and the new one 10: the new loudness switch lowers the level and stays active at unity volume.
+12 claims and the new one 15. The four still failing are the tone ranges; three claims need a built unit.

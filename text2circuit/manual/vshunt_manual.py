@@ -12,6 +12,7 @@ import spice
 SPEC = json.loads((doc.HERE.parent / "specs" / "vshunt.json").read_text(encoding="utf-8"))
 REV_A = json.loads((doc.HERE.parents[1] / "tool_tests" / "datasheet_check" / "vshunt_rev_a.json").read_text(encoding="utf-8"))
 AC = ".ac dec 40 10 40k"
+VOL_DB = (-40, 10)  # one scale for every volume and loudness chart
 OUT = spice.node("L_OUT")
 TEST_POINTS = [("TP1", "U1A_INP", "U1a pin 3 (buffer input)"), ("TP2", "NODE_A", "U1a pin 1 (buffer output)"),
                ("TP3", "NODE_B", "U1b pin 7 (tone output)"), ("TP4", "VOL_WIPER", "VR3 wiper"),
@@ -77,6 +78,8 @@ def simulate(spec):
     tran = ".tran 5u 404m 400m 5u"  # record after the coupling capacitors settle
     job("sine", analysis=".tran 5u 6m 2m 5u", vin="sin(0 0.1414 1k)")
     job("sq_flat", analysis=tran, vin="pulse(-0.1 0.1 0 1u 1u 499u 1m)")
+    job("sq_100", analysis=".tran 50u 440m 400m 50u", vin="pulse(-0.1 0.1 0 1u 1u 4999u 10m)")
+    job("sq_10k", analysis=".tran 0.5u 400.4m 400m 0.5u", vin="pulse(-0.1 0.1 0 1u 1u 49u 100u)")
     job("sq_boost", analysis=tran, vin="pulse(-0.1 0.1 0 1u 1u 499u 1m)", pos={"VR1": 1, "VR2": 1})
     job("clip", analysis=".tran 100u 100m 40m 100u", vin="sin(0 2.828 50)", pos={"VR1": 1, "VR3": 1})
 
@@ -224,7 +227,8 @@ def section(m, rev, spec, d):
     m.h2("Headroom")
     peak = float(np.max(abs(d["clip"][f"v({OUT})"])))
     m.p(f"Simulated: 2 V RMS at 50 Hz with bass and volume at maximum gives {peak:.1f} V peak at the output "
-        "(the op-amp swing limit is about 13 to 14 V).")
+        "(the NE5532 typically reaches only about ±13 V on ±15 V rails" +
+        (", so a real unit would clip here)." if peak > 13 else ")."))
     m.h2("IC and power wiring")
     m.table([["IC", "Half A (pins 1, 2, 3)", "Half B (pins 5, 6, 7)", "Pin 8", "Pin 4"],
              ["U1", "left buffer (U1a)", "left tone (U1b)", "+15 V", "−15 V"],
@@ -234,24 +238,59 @@ def section(m, rev, spec, d):
         "The supply network is from the datasheet and was not simulated.")
 
     h1("Waveforms")
-    t = d["sine"]["time"] * 1000
-    m.plot([(t, d["sine"][f"v({spice.node('L_IN')})"], "input"), (t, d["sine"][f"v({OUT})"], "output")],
-           "1 kHz sine, 100 mV RMS in, volume 87 %", "Volts", "Time (ms)", log=False)
-    m.plot([(d[k]["time"] * 1000, d[k][f"v({OUT})"], l) for k, l in (("sq_flat", "tones centred"), ("sq_boost", "bass and treble max"))],
-           "1 kHz square wave at the output", "Volts", "Time (ms)", log=False)
-    m.plot([(d["clip"]["time"] * 1000, d["clip"][f"v({OUT})"], "output")],
-           "Overload: 2 V RMS 50 Hz, bass and volume maximum", "Volts", "Time (ms)", log=False)
+    ms = lambda k: (d[k]["time"] - d[k]["time"][0]) * 1000  # noqa: E731
+    t, vin = ms("sine"), d["sine"][f"v({spice.node('L_IN')})"]
+    m.plot([(t, vin * 1000, "input (thick)", "C0-"), (t, d["sine"][f"v({OUT})"] * 1000, "output (dashed)", "k--")],
+           "1 kHz sine, 100 mV RMS in, volume 87 % (0 dB, so the two traces coincide)", "mV", "Time (ms)",
+           log=False, height=2.3)
+    for key, title in (("sq_100", "100 Hz square wave (sag shows the low-frequency limit)"),
+                       ("sq_flat", "1 kHz square wave"), ("sq_10k", "10 kHz square wave (rounding shows the top end)")):
+        lines = [(ms(key), d[key][f"v({spice.node('L_IN')})"] * 1000, "input", "C7:"),
+                 (ms(key), d[key][f"v({OUT})"] * 1000, "output, tones centred")]
+        if key == "sq_flat":
+            lines.append((ms("sq_boost"), d["sq_boost"][f"v({OUT})"] * 1000, "output, bass and treble max"))
+        m.plot(lines, f"{title}, ±100 mV in", "mV", "Time (ms)", log=False, height=2.0)
+    m.plot([(ms("clip"), d["clip"][f"v({OUT})"], "output")],
+           "Overload: 2 V RMS 50 Hz in, bass and volume maximum", "Volts", "Time (ms)", log=False, height=2.3,
+           limits=((13, "typical NE5532 swing on ±15 V, about ±13 V"), (-13, "_")))
+    m.p("The op-amp model limits softly at about ±13.7 V and has no slew-rate limit. A real NE5532 clips "
+        "earlier and more sharply, and may look different at fast edges.", doc.SMALL)
 
     h1("Frequency response and control curves")
     pct = {0: "min", .25: "25 %", .5: "centre", .75: "75 %", 1: "max"}
     for key, name in (("bass", "Bass"), ("treble", "Treble")):
-        m.plot([(*curve(d[(key, x)]), pct[x]) for x in pct], f"{name} control", "Gain (dB)", ylim=(-10, 10))
-    m.plot([(*curve(d[("vol", x)]), f"{int(x * 100)} %") for x in (.05, .15, .3, .5, .87, 1)], "Volume control", "Gain (dB)")
-    m.plot([(*curve(d[("loud", x, l)]), f"{int(x * 100)} % {'loud' if l else 'normal'}", ("-" if l else "--"))
-            for x in (.1, .5) for l in (False, True)], "Loudness off and on", "Gain (dB)")
-    xs = [x for x in (.05, .1, .15, .2, .25, .3, .4, .5, .6, .7, .8, .85, .87, .9, .95, 1)]
-    m.table([["Rotation", *[f"{int(x * 100)}%" for x in xs[::2]]], ["1 kHz gain (dB)", *[f"{at(d[('vol', x)], 1000):.1f}" for x in xs[::2]]]],
-            [2.4] + [1] * len(xs[::2]))
+        m.plot([(*curve(d[(key, x)]), pct[x]) for x in pct], f"{name} control, volume 87 %", "Gain (dB)", ylim=(-10, 10))
+    m.plot([(*curve(d[("vol", x)]), f"{int(x * 100)} %") for x in (.05, .15, .3, .5, .87, 1)],
+           "Volume control, tones centred", "Gain (dB)", ylim=VOL_DB)
+
+    h1("Volume law and loudness")
+    steps = (0, .05, .1, .15, .2, .25, .3, .4, .5, .6, .7, .8, .85, .87, .9, .95, 1)
+    law = [(100 * x, at(d[("vol", x)], 1000)) for x in steps[1:]]
+    m.plot([([x for x, _ in law], [y for _, y in law], "simulated", "o-")], "Volume law at 1 kHz", "Gain (dB)",
+           "Knob rotation (%)", log=False, ylim=VOL_DB,
+           marks=[(x, y, "datasheet claim") for x, y in ((15, -15.7), (50, -8.3), (87, 0), (100, 5.8))])
+    xs = (.05, .1, .15, .25, .5, .7, .87, 1)
+    m.table([["Rotation", *[f"{int(x * 100)} %" for x in xs]],
+             ["1 kHz gain (dB)", *[f"{at(d[('vol', x)], 1000):+.1f}" for x in xs]]], [2.4] + [1] * len(xs))
+    m.plot([(*curve(d[("loud", x, loud)]), f"{int(x * 100)} % {'loudness' if loud else 'normal'}",
+             f"C{k}{'-' if loud else '--'}") for k, x in enumerate((.1, .25, .5)) for loud in (False, True)],
+           "Loudness off (dashed) and on (solid)", "Gain (dB)", ylim=VOL_DB)
+    shape = []
+    for x in (.1, .15, .25, .5, .87):
+        f, on = curve(d[("loud", x, True)])
+        diff = on - curve(d[("loud", x, False)])[1]
+        shape.append((f, diff - np.interp(1000, f, diff), f"{int(x * 100)} %"))
+    m.plot(shape, "Tone shape added by the loudness switch (1 kHz set to 0 dB)", "Boost against 1 kHz (dB)")
+
+    h1("Phase and impedance")
+    f = unity["frequency"].real
+    m.plot([(f, np.degrees(np.angle(unity[f"v({OUT})"])), "output against input")], "Phase, tones centred",
+           "Degrees", height=2.2)
+    fz = d["zout"]["frequency"].real
+    m.plot([(fz, abs(d["zout"][f"v({OUT})"]), "output impedance")], "Output impedance", "Ω", height=2.2,
+           ylim=(0, None))
+    m.plot([(f, 1 / np.maximum(abs(unity["i(vin)"]), 1e-12) / 1000, "input impedance")], "Input impedance", "kΩ",
+           height=2.2, ylim=(0, None))
 
     h1("Tolerance analysis")
     rows = [["Frequency", "Nominal", "Lowest", "Highest", "Spread"]]
@@ -262,6 +301,11 @@ def section(m, rev, spec, d):
         "±2 %). Volume pot at 87 % of travel, tones centred. Two channels can differ by up to the spread. "
         "Pot taper and gang tracking errors are not included.")
     m.table(rows)
+    f = d[("mc", 0)]["frequency"].real
+    runs = np.array([curve(d[("mc", i)])[1] for i in range(200)])
+    nominal = np.interp(np.log(f), np.log(unity["frequency"].real), curve(unity)[1])
+    m.plot([(f, nominal, "nominal", "k-")], "Spread of 200 simulated builds", "Gain (dB)",
+           band=(f, runs.min(0), runs.max(0), "lowest to highest build"))
 
     h1("Adjustment and test procedure")
     m.p("There are no trimmers. Test in this order. Limits come from the simulation above; allow ±1 dB on a real unit.")
@@ -358,7 +402,7 @@ def compare(m, old, new):
 
     m.h1("COMPARE · Charts, old dashed and new solid")
 
-    def both(pairs, title, ylim=None):
+    def both(pairs, title, ylim):
         lines = []
         for k, (key, label) in enumerate(pairs):
             lines += [(*curve(old[key]), f"old {label}", f"C{k}--"), (*curve(new[key]), f"new {label}", f"C{k}-")]
@@ -367,8 +411,8 @@ def compare(m, old, new):
     both([(("bass", 1), "bass max"), (("bass", 0), "bass min")], "Bass control", (-10, 10))
     both([(("treble", 1), "treble max"), (("treble", 0), "treble min")], "Treble control", (-10, 10))
     both([(("vol", .87), "87 %")], "Response with tones centred", (-1, .5))
-    both([(("loud", .15, False), "normal"), (("loud", .15, True), "loud")], "Loudness at 15 % volume")
-    both([(("vol", .15), "15 %"), (("vol", .5), "50 %"), (("vol", 1), "max")], "Volume control")
+    both([(("loud", .15, False), "normal"), (("loud", .15, True), "loud")], "Loudness at 15 % volume", VOL_DB)
+    both([(("vol", .15), "15 %"), (("vol", .5), "50 %"), (("vol", 1), "max")], "Volume control", VOL_DB)
 
 
 def loudness_theory(m, new):
