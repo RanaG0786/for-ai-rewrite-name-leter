@@ -188,7 +188,7 @@ def troubleshooting(d):
 
 def main():
     d = simulate()
-    out = doc.HERE / "out"
+    out = doc.HERE / "pdf"
     out.mkdir(exist_ok=True)
     checks = spec_checks(d)
     fails = [r for r in checks if r[3] == "FAIL"]

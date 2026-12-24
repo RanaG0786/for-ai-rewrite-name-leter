@@ -42,7 +42,7 @@ def main():
 
     base = d[("r4", 130, 25)]
     cold, hot = amps(base), amps(d[("r4", 130, 70)])
-    out = doc.HERE / "out"
+    out = doc.HERE / "pdf"
     out.mkdir(exist_ok=True)
     m = doc.Manual(out / "LA4440-PP_service_manual.pdf", "LA4440 Push-Pull Booster — Service Manual", "LA4440-PP · Rev A")
     m.cover("LA4440 PUSH-PULL<br/>BOOSTER", "LA4440-PP", "Service Manual — transformer-coupled output stage, 12 V", [

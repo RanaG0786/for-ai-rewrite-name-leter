@@ -1,6 +1,6 @@
 # Service manual generator
 
-`./run.sh` simulates both circuits with ngspice and writes the manuals to `out/`.
+`./run.sh` simulates both circuits with ngspice and writes the manuals to `pdf/`.
 
 - `spice.py`: netlist from `../specs/*.json`, models, batch runner (`sim.mjs`).
 - `doc.py`: PDF layout; schematics go through the same drawing QA as `../build.py`.
