@@ -1,0 +1,56 @@
+{
+ "title": "LA4440 TRANSFORMER-COUPLED PUSH-PULL BOOSTER",
+ "source": "examples/la4440_pushpull.py",
+ "sheet": [164, 86],
+ "parts": [
+  {"ref": "U1", "type": "ic", "at": [12, 38], "params": {"w": 12, "h": 20, "pins": {"VCC": ["top", 0], "GND": ["bottom", 0], "OUT2": ["right", -5], "OUT1": ["right", 5]}}, "label": "U1", "value": "LA4440"},
+  {"ref": "T1", "type": "transformer", "at": [32, 38], "params": {"ct": "sec"}, "value": "CT secondary"},
+  {"ref": "R3", "type": "resistor", "at": [44, 24], "value": "1kΩ", "rot": 90},
+  {"ref": "R4", "type": "resistor", "at": [46, 50], "value": "130Ω", "rot": 90},
+  {"ref": "C2", "type": "capacitor_polar", "at": [56, 50], "value": "47µF", "rot": 90},
+  {"ref": "R1", "type": "resistor", "at": [54, 22], "value": "10Ω"},
+  {"ref": "R2", "type": "resistor", "at": [54, 62], "value": "10Ω"},
+  {"ref": "Q1_DRV", "type": "npn", "at": [70, 22], "value": "BD139"},
+  {"ref": "Q2_DRV", "type": "npn", "at": [70, 62], "value": "BD139"},
+  {"ref": "R5", "type": "resistor", "at": [86, 26], "value": "100Ω"},
+  {"ref": "R6", "type": "resistor", "at": [86, 66], "value": "100Ω"},
+  {"ref": "Q1_PWR", "type": "npn", "at": [102, 26], "value": "2SC5200"},
+  {"ref": "Q2_PWR", "type": "npn", "at": [102, 66], "value": "2SC5200"},
+  {"ref": "R7", "type": "resistor", "at": [118, 32], "value": "0.22Ω"},
+  {"ref": "R8", "type": "resistor", "at": [118, 72], "value": "0.22Ω"},
+  {"ref": "T2", "type": "transformer", "at": [134, 48], "params": {"ct": "pri"}, "value": "CT primary"},
+  {"ref": "SPK", "type": "speaker", "at": [150, 48], "value": "SPEAKER"}
+ ],
+ "flags": {"GND": "ground", "+12V": "power"},
+ "net_labels": {"BIAS": "BIAS 1.38 V"},
+ "stages": [
+  {"title": "PRE-DRIVE IC", "from": 3, "to": 24, "y": 81},
+  {"title": "PHASE SPLIT / BIAS", "from": 26, "to": 61, "y": 81},
+  {"title": "DRIVERS", "from": 63, "to": 92, "y": 81},
+  {"title": "OUTPUT / LOAD", "from": 94, "to": 158, "y": 81}
+ ],
+ "notes": [
+  "Netlist source: examples/la4440_pushpull.py. LA4440 input, bootstrap and supply capacitors are not in that netlist, so they are not drawn."
+ ],
+ "nets": {
+  "+12V": ["U1.VCC", "R3.1", "Q1_DRV.C", "Q2_DRV.C", "Q1_PWR.C", "Q2_PWR.C"],
+  "GND": ["U1.GND", "R4.2", "C2.2", "T2.CT"],
+  "LA_OUT2": ["U1.OUT2", "T1.p1"],
+  "LA_OUT1": ["U1.OUT1", "T1.p2"],
+  "T1_S1": ["T1.s1", "R1.1"],
+  "BIAS": ["T1.CT", "R3.2", "R4.1", "C2.1"],
+  "T1_S2": ["T1.s2", "R2.1"],
+  "Q1D_B": ["R1.2", "Q1_DRV.B"],
+  "Q2D_B": ["R2.2", "Q2_DRV.B"],
+  "Q1D_E": ["Q1_DRV.E", "R5.1"],
+  "Q2D_E": ["Q2_DRV.E", "R6.1"],
+  "Q1P_B": ["R5.2", "Q1_PWR.B"],
+  "Q2P_B": ["R6.2", "Q2_PWR.B"],
+  "Q1P_E": ["Q1_PWR.E", "R7.1"],
+  "Q2P_E": ["Q2_PWR.E", "R8.1"],
+  "T2_P1": ["R7.2", "T2.p1"],
+  "T2_P2": ["R8.2", "T2.p2"],
+  "SPK_1": ["T2.s1", "SPK.in1"],
+  "SPK_2": ["T2.s2", "SPK.in2"]
+ }
+}

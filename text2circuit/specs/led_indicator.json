@@ -1,0 +1,21 @@
+{
+ "title": "5 V SWITCHED LED INDICATOR",
+ "sheet": [70, 50],
+ "parts": [
+  {"ref": "J1", "type": "port", "value": "CTRL", "at": [8, 28]},
+  {"ref": "R1", "type": "resistor", "value": "4.7kΩ", "at": [20, 28]},
+  {"ref": "Q1", "type": "npn", "value": "BC547", "at": [36, 28]},
+  {"ref": "D1", "type": "led", "value": "RED", "at": [38, 18], "rot": 90},
+  {"ref": "R2", "type": "resistor", "value": "330Ω", "at": [38, 9], "rot": 90},
+  {"ref": "R3", "type": "resistor", "value": "100kΩ", "at": [28, 36], "rot": 90}
+ ],
+ "flags": {"GND": "ground", "+5V": "power"},
+ "nets": {
+  "IN": ["J1.1", "R1.1"],
+  "BASE": ["R1.2", "Q1.B", "R3.1"],
+  "+5V": ["R2.1"],
+  "LED_A": ["R2.2", "D1.A"],
+  "COLL": ["D1.K", "Q1.C"],
+  "GND": ["Q1.E", "R3.2"]
+ }
+}
