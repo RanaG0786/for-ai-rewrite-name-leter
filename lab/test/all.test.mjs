@@ -90,5 +90,5 @@ test('loop gain: Rev B keeps its margins with capacitive loads, Rev A does not',
 test('drawings are made from the circuits simulated today (node export.mjs was run)', async () => {
   const saved = JSON.parse(await fs.readFile(new URL('../../text2circuit/lab_circuits.json', import.meta.url), 'utf8'));
   const circuits = await loadCircuits(async (p) => JSON.parse(await fs.readFile(new URL(`../../${p}`, import.meta.url), 'utf8')));
-  assert.deepEqual(saved, Object.fromEntries(circuits.map((c) => [c.id, c.parts.map((p) => ({ref: p.ref, type: p.type, nodes: p.nodes, value: String(p.value)}))])));
+  assert.deepEqual(saved, JSON.parse(JSON.stringify(Object.fromEntries(circuits.map((c) => [c.id, c.parts.map((p) => ({ref: p.ref, type: p.type, nodes: p.nodes, value: String(p.value)}))])))));
 });
