@@ -119,3 +119,10 @@ ISSUE_LEDGER electrical items / right-channel sheet / more tool tests
   circuit-json, 4 traced components, pixel-verified render).
 - RESEARCH_LOG round 2: Blockpic, mufasir-fazili SPICE→journal-SVG, toolchain-rejection
   precedents recorded for future rounds.
+
+## Service manuals (2026-12-23)
+
+`./text2circuit/manual/run.sh` builds both manuals from ngspice simulation. Open engineering items:
+V-SHUNT tone range is about ±3.7 dB, not ±10 dB (proposal R1=R2=22k, not applied); loudness only raises
+level; 20 Hz is -0.4 dB. LA4440 stage idle current is 85 mA at 25 °C and 187 mA at 70 °C with no thermal
+compensation. Nothing has been measured on a built unit.
