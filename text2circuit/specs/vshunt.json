@@ -1,47 +1,47 @@
 {
  "title": "V-SHUNT ULTIMATE PREAMP — LEFT CHANNEL",
  "source": "examples/vshunt_preamp_left.py",
- "sheet": [230, 80],
+ "sheet": [236, 80],
  "parts": [
-  {"ref": "J_IN", "type": "port", "at": [6, 38], "value": "L_IN"},
-  {"ref": "C_in", "type": "capacitor", "at": [13, 38], "value": "1µF"},
-  {"ref": "R_bias1", "type": "resistor", "at": [19, 48], "value": "47kΩ", "rot": 90},
-  {"ref": "U1a", "type": "opamp", "at": [32, 40], "value": "NE5532", "flip": true},
+  {"ref": "J_IN", "type": "port", "at": [6, 36], "value": "L_IN"},
+  {"ref": "C_in", "type": "capacitor", "at": [13, 36], "value": "1µF"},
+  {"ref": "R_bias1", "type": "resistor", "at": [19, 46], "value": "47kΩ", "rot": 90},
+  {"ref": "U1a", "type": "opamp", "at": [32, 38], "value": "NE5532", "flip": true},
   {"ref": "Rs_b1", "type": "resistor", "at": [63, 18], "value": "6.8kΩ"},
   {"ref": "VR1", "type": "potentiometer", "at": [74, 18], "value": "B50K BASS", "flip": true},
   {"ref": "Rs_b2", "type": "resistor", "at": [85, 18], "value": "6.8kΩ"},
   {"ref": "Cb", "type": "capacitor", "at": [74, 8], "value": "82nF"},
   {"ref": "R1", "type": "resistor", "at": [60, 38], "value": "4.7kΩ"},
-  {"ref": "R2", "type": "resistor", "at": [84, 30], "value": "4.7kΩ"},
-  {"ref": "U1b", "type": "opamp", "at": [88, 40], "value": "NE5532"},
-  {"ref": "R_bias2", "type": "resistor", "at": [79, 50], "value": "4.7kΩ", "rot": 90},
+  {"ref": "R2", "type": "resistor", "at": [84, 28], "value": "4.7kΩ"},
+  {"ref": "U1b", "type": "opamp", "at": [86, 40], "value": "NE5532"},
+  {"ref": "R_bias2", "type": "resistor", "at": [78, 50], "value": "4.7kΩ", "rot": 90},
   {"ref": "Ct1", "type": "capacitor", "at": [52, 66], "value": "4.7nF"},
   {"ref": "Rs_t1", "type": "resistor", "at": [63, 66], "value": "6.8kΩ"},
   {"ref": "VR2", "type": "potentiometer", "at": [74, 66], "value": "B50K TREBLE"},
   {"ref": "Rs_t2", "type": "resistor", "at": [85, 66], "value": "6.8kΩ"},
   {"ref": "Ct2", "type": "capacitor", "at": [96, 66], "value": "4.7nF"},
-  {"ref": "C_LB", "type": "capacitor", "at": [112, 12], "value": "220nF"},
-  {"ref": "R_LB", "type": "resistor", "at": [126, 12], "value": "68kΩ"},
-  {"ref": "C_LT", "type": "capacitor", "at": [112, 24], "value": "150pF"},
-  {"ref": "R_LT", "type": "resistor", "at": [126, 24], "value": "120kΩ"},
-  {"ref": "SW1", "type": "switch", "at": [141, 18], "value": "LOUD"},
+  {"ref": "C_LB", "type": "capacitor", "at": [118, 12], "value": "220nF"},
+  {"ref": "R_LB", "type": "resistor", "at": [132, 12], "value": "68kΩ"},
+  {"ref": "C_LT", "type": "capacitor", "at": [118, 24], "value": "150pF"},
+  {"ref": "R_LT", "type": "resistor", "at": [132, 24], "value": "120kΩ"},
+  {"ref": "SW1", "type": "switch", "at": [148, 18], "value": "LOUD"},
   {"ref": "VR3", "type": "potentiometer", "at": [116, 46], "value": "B50K VOL", "rot": 270, "flip": true},
   {"ref": "C_couple", "type": "capacitor", "at": [137, 46], "value": "2.2µF"},
-  {"ref": "Rg", "type": "resistor", "at": [157, 46], "value": "8.2kΩ"},
-  {"ref": "Rf", "type": "resistor", "at": [178, 36], "value": "16kΩ"},
-  {"ref": "U2a", "type": "opamp", "at": [178, 48], "value": "NE5532"},
-  {"ref": "R_bias3", "type": "resistor", "at": [169, 58], "value": "5.6kΩ", "rot": 90},
-  {"ref": "R_out", "type": "resistor", "at": [196, 48], "value": "100Ω"},
-  {"ref": "C_out", "type": "capacitor", "at": [210, 48], "value": "4.7µF"},
-  {"ref": "J_OUT", "type": "port", "at": [222, 48], "value": "L_OUT", "rot": 180}
+  {"ref": "Rg", "type": "resistor", "at": [163, 46], "value": "8.2kΩ"},
+  {"ref": "Rf", "type": "resistor", "at": [184, 36], "value": "16kΩ"},
+  {"ref": "U2a", "type": "opamp", "at": [184, 48], "value": "NE5532"},
+  {"ref": "R_bias3", "type": "resistor", "at": [175, 58], "value": "5.6kΩ", "rot": 90},
+  {"ref": "R_out", "type": "resistor", "at": [202, 48], "value": "100Ω"},
+  {"ref": "C_out", "type": "capacitor", "at": [216, 48], "value": "4.7µF"},
+  {"ref": "J_OUT", "type": "port", "at": [228, 48], "value": "L_OUT", "rot": 180}
  ],
  "flags": {"GND": "ground"},
  "net_labels": {"NODE_A": "NODE_A", "NODE_B": "NODE_B"},
  "stages": [
   {"title": "1 · INPUT BUFFER", "from": 4, "to": 43, "y": 75},
   {"title": "2 · BAXANDALL TONE", "from": 45, "to": 102, "y": 75},
-  {"title": "3 · LOUDNESS / VOLUME", "from": 105, "to": 150, "y": 75},
-  {"title": "4 · OUTPUT GAIN", "from": 153, "to": 226, "y": 75}
+  {"title": "3 · LOUDNESS / VOLUME", "from": 105, "to": 156, "y": 75},
+  {"title": "4 · OUTPUT GAIN", "from": 159, "to": 232, "y": 75}
  ],
  "notes": [
   "Netlist source: examples/vshunt_preamp_left.py. Op-amp supply pins and decoupling are not in that netlist, so they are not drawn."
@@ -72,9 +72,9 @@
   "LT_MID": ["C_LT.2", "R_LT.1"]
  },
  "wires": {
-  "NODE_A": [["U1a.out", [40, 40], [46, 40], [46, 38], "R1.1"], [[40, 40], [40, 46], [22, 46], [22, 42], "U1a.in-"], [[46, 38], [46, 18], "Rs_b1.1"], [[46, 40], [46, 66], "Ct1.1"]],
-  "U1B_INN": [["R1.2", [68, 38], [74, 38], "U1b.in-"], ["VR1.2", [74, 30], "R2.1"], [[74, 30], [68, 30], [68, 38]], [[74, 38], "VR2.2"]],
-  "NODE_B": [["Rs_b2.2", [102, 18], [102, 66], "Ct2.2"], ["U1b.out", [102, 40]], ["R2.2", [98, 30], [98, 40]], [[102, 24], "C_LT.1"], [[102, 18], [102, 12], "C_LB.1"], [[102, 34], [116, 34], "VR3.3"]],
-  "RG_IN": [["C_couple.2", [148, 46], "Rg.1"], ["SW1.2", [148, 18], [148, 46]]]
+  "NODE_A": [["U1a.out", [46, 38], "R1.1"], [[39, 38], [39, 44], [22, 44], [22, 40], "U1a.in-"], [[46, 38], [46, 18], "Rs_b1.1"], [[46, 38], [46, 66], "Ct1.1"]],
+  "U1B_INN": [["R1.2", [74, 38], "U1b.in-"], ["VR1.2", [74, 38], "VR2.2"], [[74, 28], "R2.1"]],
+  "NODE_B": [["Rs_b2.2", [102, 18], [102, 66], "Ct2.2"], ["U1b.out", [102, 40]], ["R2.2", [93, 28], [93, 40]], [[102, 40], [110, 40], [110, 12], "C_LB.1"], [[110, 24], "C_LT.1"], [[110, 40], [116, 40], "VR3.3"]],
+  "RG_IN": [["C_couple.2", [154, 46], "Rg.1"], ["SW1.2", [154, 18], [154, 46]]]
  }
 }

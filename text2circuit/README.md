@@ -56,7 +56,8 @@ The build FAILS on the first three. The rest need your eyes.
 
 1. **No dogleg (jog):** line pins up so a wire runs straight, not stepping sideways.
 2. **No wire crossing** if moving a part or trunk can avoid it.
-3. **No four-way junction:** split it into two T-junctions a few cells apart.
+3. **No crowded junction dots** (closer than 7 cells). One four-way junction with a single
+   dot is better than two dots squeezed side by side.
 4. **Align** parts that belong together: a divider in one column, a pot wiper directly
    over the node it feeds, the signal chain on one row.
 5. **Mirror** symmetric circuits (tone stack, push-pull) about one axis.
@@ -82,7 +83,8 @@ drawing geometry against the sheet edge; wires through symbols; diagonal wires; 
 whether the nets traced from the drawn lines equal the spec's nets. `test_qa.py`
 injects faults to show these checks can fail. `tidy.py` applies drafting rules 1–3.
 
-**A PASS is not proof the sheet looks right.** Look at the PNG.
+**A PASS is not proof the sheet looks right.** Open every tile in `sheets/review/` (2x zoom),
+then the whole sheet. When a person finds a new kind of fault, add a check for it.
 
 ## Limits
 

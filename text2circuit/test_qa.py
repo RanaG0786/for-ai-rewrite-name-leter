@@ -33,4 +33,10 @@ cases["off-sheet symbol"] = good.replace(sym.group(0), '<g class="sym" id="Q1"><
 for kind, svg in cases.items():
     key = "margin" if kind == "off-sheet symbol" else kind
     assert svg != good and qa.check(svg, spec)[key], f"QA missed an injected {kind} fault"
+import tidy  # noqa: E402
+
+knot = ('<svg xmlns="http://www.w3.org/2000/svg">' + "".join(
+    f'<line class="wire" x1="{a}" y1="{b}" x2="{c}" y2="{d}"/>' for a, b, c, d in
+    [(0, 50, 100, 50), (100, 50, 140, 50), (140, 50, 200, 50), (100, 50, 100, 0), (140, 50, 140, 99)]) + "</svg>")
+assert tidy.check(knot)["crowded-dots"], "tidy missed two dots 40 px apart"
 print(f"QA self-test: clean sheet passes, {len(cases)}/{len(cases)} injected faults caught")

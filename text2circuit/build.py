@@ -5,6 +5,8 @@ With no arguments builds every spec in text2circuit/specs. Exit code 1 on any QA
 violation, or if a spec with "source" differs from that netlist file."""
 import ast
 import json
+import math
+import re
 import sys
 from pathlib import Path
 
@@ -42,6 +44,22 @@ def to_png(svg):
                                        font_dirs=[str(fonts.FONT_DIR)]))
 
 
+def review_tiles(svg, name, tile=(640, 440), zoom=2):
+    """Zoomed crops of the drawing area: small faults are invisible on a whole sheet."""
+    folder = HERE / "sheets" / "review"
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.glob(f"{name}_*.png"):
+        old.unlink()
+    width = int(re.search(r'width="(\d+)"', svg).group(1))
+    height = float(re.search(r'<line class="frame" x1="20" y1="([\d.]+)"', svg).group(1))  # parts list top
+    w, h = tile
+    for r in range(math.ceil(height / h)):
+        for c in range(math.ceil(width / w)):
+            crop = re.sub(r'width="\d+" height="\d+" viewBox="[^"]*"',
+                          f'width="{w * zoom}" height="{h * zoom}" viewBox="{c * w} {r * h} {w} {h}"', svg, count=1)
+            (folder / f"{name}_r{r}c{c}.png").write_bytes(to_png(crop))
+
+
 def main(paths):
     out = HERE / "sheets"
     out.mkdir(exist_ok=True)
@@ -56,6 +74,7 @@ def main(paths):
             bad["source-parity"] = parity(spec)
         (out / f"{path.stem}.svg").write_text(svg, encoding="utf-8")
         (out / f"{path.stem}.png").write_bytes(to_png(svg))
+        review_tiles(svg, path.stem)
         total = sum(map(len, bad.values()))
         failed += bool(total)
         print(f"{path.stem}: {'PASS' if not total else 'FAIL'}  " +
