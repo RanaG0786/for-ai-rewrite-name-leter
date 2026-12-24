@@ -1,0 +1,58 @@
+vshunt_c
+Cin n_l_in n_u1a_inp 0.000001
+Rbias1 n_u1a_inp 0 47000
+XU1a n_u1a_inp n_node_a n_node_a opamp
+Rsb1 n_node_a n_bass_l 6800
+RVR1a n_bass_l n_u1b_inn 25000
+RVR1b n_u1b_inn n_bass_r 25000
+Rsb2 n_bass_r n_node_b 6800
+Cb n_bass_l n_bass_r 6.8e-8
+R1 n_node_a n_u1b_inn 22000
+R2 n_u1b_inn n_node_b 22000
+XU1b n_u1b_inp n_u1b_inn n_node_b opamp
+Rbias2 n_u1b_inp 0 4700
+Ct1 n_node_a n_treb_c1 6.8e-9
+Rst1 n_treb_c1 n_treb_l 5100
+RVR2a n_treb_l n_u1b_inn 25000
+RVR2b n_u1b_inn n_treb_r 25000
+Rst2 n_treb_r n_treb_c2 5100
+Ct2 n_treb_c2 n_node_b 6.8e-9
+CLB n_lb_mid n_lb_c 1.5000000000000002e-7
+RLB2 n_lb_mid n_loud_net 8200
+RLB3 n_lb_c 0 5600
+RLB n_node_b n_lb_mid 12000
+CLT n_node_b n_lt_mid 4.7e-10
+RLT n_lt_mid n_loud_net 39000
+RSW1 n_loud_net n_vol_wiper 1000000000
+RVR3a 0 n_vol_wiper 43500
+RVR3b n_vol_wiper n_node_b 6500
+Ccouple n_vol_wiper n_rg_in 0.000009999999999999999
+Rg n_rg_in n_u2a_inn 8200
+Rf n_u2a_inn n_u2a_out 16000
+XU2a n_u2a_inp n_u2a_inn n_u2a_out opamp
+Rbias3 n_u2a_inp 0 16000
+Rout n_u2a_out n_cout_in 100
+Cout n_cout_in n_l_out 0.0000047
+Vin n_l_in 0 dc 0 ac 1
+Rload n_l_out 0 100000
+.subckt opamp inp inn out
+Rn nn 0 1.5k
+En inp a1 nn 0 1
+Voff a1 a 0.5m
+Ib1 inp 0 200n
+Ib2 inn 0 200n
+Rin a inn 300k
+B1 0 x I=0.143*tanh(v(a,inn)/0.143)
+R1 x 0 100k
+C1 x 0 15.915n
+Dp x hi dclamp
+Dn lo x dclamp
+Vh hi 0 12.3
+Vl lo 0 -12.3
+E1 y 0 x 0 1
+Ro y out 30
+.model dclamp D(N=1)
+.ends
+.options rshunt=1e12
+.op
+.end

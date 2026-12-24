@@ -1,0 +1,25 @@
+protect
+V12 n_v12 0 dc 0 pwl(0 0 0.05 12)
+Vamp n_amp 0 dc 0 sin(0 28 20)
+Rt n_v12 n_t 100000
+Ct n_t 0 0.000047
+Dz n_z n_t mZENER5V1
+Rz n_z n_bq 10000
+Rpd n_bq 0 47000
+Q1 n_coil n_bq n_e1 m2N5551
+Q2 n_coil n_e1 0 mBD139
+Rbe n_e1 0 10000
+Rcoil n_v12 n_cm 400
+Lcoil n_cm n_coil 0.1
+Dfly n_coil n_v12 m1N4148
+Rs n_amp n_s 10000
+Cs n_s 0 0.00021999999999999998
+Qpos n_t n_s 0 m2N5551
+Qneg n_t 0 n_s m2N5551
+.model mZENER5V1 D(IS=1n BV=5.1 IBV=5m RS=5)
+.model m2N5551 NPN(IS=2.511f BF=150 NF=1 VAF=100 IKF=0.2 ISE=2.5f NE=1.2 BR=4 RB=10 RC=1.6 CJE=20p CJC=6p TF=600p XTB=1.5)
+.model mBD139 NPN(IS=2.3985E-13 BF=244.9 NF=1 BR=78.11 NR=1.007 ISE=1.0471E-14 NE=1.2 ISC=1.9314E-11 NC=1.45 VAF=98.5 VAR=7.46 IKF=1.1863 IKR=0.1445 RB=2.14 RBM=0.001 IRB=0.031 RE=0.0832 RC=0.01 CJE=2.92702E-10 VJE=0.67412 MJE=0.33 CJC=4.8831E-11 VJC=0.5258 MJC=0.3928 XCJC=0.5287 XTB=1.1398 EG=1.2105 XTI=3 TF=640p)
+.model m1N4148 D(IS=4.352n N=1.906 BV=110 IBV=100u RS=0.6458 CJO=7.048e-13 TT=3.48n)
+.options rshunt=1e12
+.op
+.end

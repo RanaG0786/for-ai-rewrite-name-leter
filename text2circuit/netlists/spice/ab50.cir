@@ -1,0 +1,55 @@
+ab50
+VCC n_vp 0 dc 35
+VEE n_vn 0 dc -35
+Vin n_src 0 dc 0 ac 1
+Cin n_src n_a 0.0000047
+Rs n_a n_b1 1000
+Rbias n_b1 0 22000
+Crf n_b1 0 2.2e-10
+D1 n_vp n_d1 m1N4148
+D2 n_d1 n_ref m1N4148
+Rref n_ref 0 10000
+Q3 n_tail n_ref n_e3 m2N5401
+Re3 n_vp n_e3 150
+Q1 n_c1 n_b1 n_e1 m2N5401
+Q2 n_c2 n_fb n_e2 m2N5401
+Re1 n_tail n_e1 100
+Re2 n_tail n_e2 100
+Q4 n_c2 n_c2 n_m4 m2N5551
+Q5 n_c1 n_c2 n_m5 m2N5551
+Rm4 n_m4 n_vn 100
+Rm5 n_m5 n_vn 100
+Q6 n_vl n_c1 n_e6 mBD139
+Re6 n_e6 n_vn 100
+Cdom n_vl n_c1 1e-10
+Q7 n_vh n_ref n_e7 m2N5401
+Re7 n_vp n_e7 82
+Q8 n_vh n_bm n_vl mBD139
+Rb1 n_vh n_bm 3000
+Rb2 n_bm n_vl 1000
+Cb n_vh n_vl 1.0000000000000001e-7
+Q9 n_vp n_vh n_de1 mBD139
+Q10 n_vn n_vl n_de2 mBD140
+Rde n_de1 n_de2 220
+Rbs1 n_de1 n_g1 4.7
+Rbs2 n_de2 n_g2 4.7
+Q11 n_vp n_g1 n_o1 m2SC5200
+Q12 n_vn n_g2 n_o2 m2SA1943
+Re11 n_o1 n_out 0.22
+Re12 n_out n_o2 0.22
+Rf n_out n_fb 22000
+Rg n_fb n_g 1000
+Cg n_g 0 0.00021999999999999998
+Rz n_out n_z 10
+Cz n_z 0 1.0000000000000001e-7
+Rload n_out 0 8
+.model m1N4148 D(IS=4.352n N=1.906 BV=110 IBV=100u RS=0.6458 CJO=7.048e-13 TT=3.48n)
+.model m2N5401 PNP(IS=2.511f BF=150 NF=1 VAF=100 IKF=0.2 ISE=2.5f NE=1.2 BR=4 RB=10 RC=1.6 CJE=25p CJC=9p TF=600p XTB=1.5)
+.model m2N5551 NPN(IS=2.511f BF=150 NF=1 VAF=100 IKF=0.2 ISE=2.5f NE=1.2 BR=4 RB=10 RC=1.6 CJE=20p CJC=6p TF=600p XTB=1.5)
+.model mBD139 NPN(IS=2.3985E-13 BF=244.9 NF=1 BR=78.11 NR=1.007 ISE=1.0471E-14 NE=1.2 ISC=1.9314E-11 NC=1.45 VAF=98.5 VAR=7.46 IKF=1.1863 IKR=0.1445 RB=2.14 RBM=0.001 IRB=0.031 RE=0.0832 RC=0.01 CJE=2.92702E-10 VJE=0.67412 MJE=0.33 CJC=4.8831E-11 VJC=0.5258 MJC=0.3928 XCJC=0.5287 XTB=1.1398 EG=1.2105 XTI=3 TF=640p)
+.model mBD140 PNP(IS=2.9537E-13 BF=201.4 NF=1 BR=23.6 VAF=99 IKF=1.1 RB=3 RE=0.09 RC=0.01 CJE=2.8E-10 CJC=9E-11 XTB=1.3 EG=1.2 XTI=3 TF=640p)
+.model m2SC5200 NPN(IS=300f BF=100 NF=1 BR=8.025 NR=1 ISE=200p IKF=18 NE=2 ISC=2.01764E-10 NC=1.5 VAF=400 VAR=100 IKR=1.39087 RB=1.1 RBM=0.00011 IRB=1.51189E-6 RE=0.0032 RC=0.0183 CJE=6.1n VJE=0.711 MJE=0.304 CJC=380p VJC=0.84 MJC=0.25 TF=5n TR=3.342E-7 XTB=1.72 EG=0.78 XTI=3)
+.model m2SA1943 PNP(IS=300f BF=90 NF=1 BR=8 ISE=200p IKF=15 NE=2 VAF=350 RB=1.1 RE=0.0032 RC=0.02 CJE=6n CJC=500p VJC=0.8 MJC=0.33 TF=5n XTB=1.7 EG=0.78 XTI=3)
+.options rshunt=1e12
+.op
+.end

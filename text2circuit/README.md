@@ -120,3 +120,6 @@ then the whole sheet. When a person finds a new kind of fault, add a check for i
 
 Each sheet has grid references (letters across, numbers down) and the parts list gives the square of every
 part, as on a service manual circuit diagram.
+
+`netlists/spice/*.cir` are plain SPICE decks of the lab circuits with real values, written by
+`cd lab && node export.mjs`. Each runs a DC operating point; a lab test checks they match and run.

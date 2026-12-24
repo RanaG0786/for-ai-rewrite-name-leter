@@ -1,0 +1,19 @@
+psu35
+Va n_a 0 dc 0 sin(0 36.76955262170048 50)
+Vb 0 n_b dc 0 sin(0 36.76955262170048 50)
+Ra n_a n_a2 0.25
+Rb n_b n_b2 0.25
+D1 n_a2 n_vp m1N5408
+D2 n_b2 n_vp m1N5408
+D3 n_vn n_a2 m1N5408
+D4 n_vn n_b2 m1N5408
+C1 n_vp 0 0.01
+C2 0 n_vn 0.01
+Rbl1 n_vp 0 4700
+Rbl2 0 n_vn 4700
+BIp n_vp 0 i=1.5*tanh(v(n_vp))
+BIn 0 n_vn i=1.5*tanh(-v(n_vn))
+.model m1N5408 D(IS=63n RS=14.1m N=1.7 CJO=53p BV=1000 IBV=5u TT=4.32u)
+.options rshunt=1e12
+.op
+.end

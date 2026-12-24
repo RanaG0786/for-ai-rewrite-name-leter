@@ -147,3 +147,12 @@ test('a 5 mV cartridge reaches full power only with the higher phono gain', asyn
   assert.ok(await volts({}) < 0.863);
   assert.ok(await volts({Rg: 130, Cg: 330e-6}) > 0.863);
 });
+
+test('every exported SPICE deck matches the circuit and runs', async () => {
+  for (const c of circuits) {
+    const deck = await fs.readFile(new URL(`../../text2circuit/netlists/spice/${c.id}.cir`, import.meta.url), 'utf8');
+    assert.equal(deck, bench(c.id).text('.op'), `${c.id}: run node export.mjs`);
+    const r = await sim(deck);
+    assert.ok(Object.keys(r).some((k) => k.startsWith('v(')), c.id);
+  }
+});

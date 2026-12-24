@@ -1,0 +1,35 @@
+riaa
+Vin n_src 0 dc 0 ac 1
+Cin n_src n_inp 0.000001
+Rin n_inp 0 47000
+XU1 n_inp n_inn n_o opamp
+R1 n_o n_mid 110000
+C1 n_o n_mid 2.7e-8
+R2 n_mid n_inn 9100
+C2 n_mid n_inn 8.199999999999999e-9
+Rg n_inn n_g 200
+Cg n_g 0 0.00021999999999999998
+Co n_o n_o2 0.0000047
+Ro n_o2 n_out 100
+Rload n_out 0 47000
+.subckt opamp inp inn out
+Rn nn 0 1.5k
+En inp a1 nn 0 1
+Voff a1 a 0.5m
+Ib1 inp 0 200n
+Ib2 inn 0 200n
+Rin a inn 300k
+B1 0 x I=0.143*tanh(v(a,inn)/0.143)
+R1 x 0 100k
+C1 x 0 15.915n
+Dp x hi dclamp
+Dn lo x dclamp
+Vh hi 0 12.3
+Vl lo 0 -12.3
+E1 y 0 x 0 1
+Ro y out 30
+.model dclamp D(N=1)
+.ends
+.options rshunt=1e12
+.op
+.end

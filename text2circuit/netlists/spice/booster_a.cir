@@ -1,0 +1,33 @@
+booster_a
+R3 n_p12v n_bias 1000
+R4 n_bias 0 130
+R1 n_t1_s1 n_q1d_b 10
+R2 n_t1_s2 n_q2d_b 10
+R5 n_q1d_e n_q1p_b 100
+R6 n_q2d_e n_q2p_b 100
+R7 n_q1p_e n_t2_p1 0.22
+R8 n_q2p_e n_t2_p2 0.22
+Q1DRV n_p12v n_q1d_b n_q1d_e mBD139
+Q2DRV n_p12v n_q2d_b n_q2d_e mBD139
+Q1PWR n_p12v n_q1p_b n_q1p_e m2SC5200
+Q2PWR n_p12v n_q2p_b n_q2p_e m2SC5200
+VCC n_p12v 0 dc 12
+Vin n_sig 0 dc 0 ac 1
+E1 n_a1 n_bias n_sig 0 1
+E2 n_a2 n_bias n_sig 0 -1
+Rt1a n_a1 n_t1_s1 0.5
+Rt1b n_a2 n_t1_s2 0.5
+Rt2a n_t2_p1 n_w1 0.1
+Rt2b n_t2_p2 n_w2 0.1
+L1 n_w1 0 0.1
+L2 0 n_w2 0.1
+L3 n_out 0 0.1
+K12 L1 L2 0.9999
+K13 L1 L3 0.9999
+K23 L2 L3 0.9999
+Rload n_out 0 4
+.model mBD139 NPN(IS=2.3985E-13 BF=244.9 NF=1 BR=78.11 NR=1.007 ISE=1.0471E-14 NE=1.2 ISC=1.9314E-11 NC=1.45 VAF=98.5 VAR=7.46 IKF=1.1863 IKR=0.1445 RB=2.14 RBM=0.001 IRB=0.031 RE=0.0832 RC=0.01 CJE=2.92702E-10 VJE=0.67412 MJE=0.33 CJC=4.8831E-11 VJC=0.5258 MJC=0.3928 XCJC=0.5287 XTB=1.1398 EG=1.2105 XTI=3 TF=640p)
+.model m2SC5200 NPN(IS=300f BF=100 NF=1 BR=8.025 NR=1 ISE=200p IKF=18 NE=2 ISC=2.01764E-10 NC=1.5 VAF=400 VAR=100 IKR=1.39087 RB=1.1 RBM=0.00011 IRB=1.51189E-6 RE=0.0032 RC=0.0183 CJE=6.1n VJE=0.711 MJE=0.304 CJC=380p VJC=0.84 MJC=0.25 TF=5n TR=3.342E-7 XTB=1.72 EG=0.78 XTI=3)
+.options rshunt=1e12
+.op
+.end

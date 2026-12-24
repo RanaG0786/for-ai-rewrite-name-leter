@@ -1,0 +1,21 @@
+psu15
+Va n_a 0 dc 0 sin(0 21.213203435596427 50)
+Vb 0 n_b dc 0 sin(0 21.213203435596427 50)
+Ra n_a n_a2 0.25
+Rb n_b n_b2 0.25
+D1 n_a2 n_vp m1N5408
+D2 n_b2 n_vp m1N5408
+D3 n_vn n_a2 m1N5408
+D4 n_vn n_b2 m1N5408
+C1 n_vp 0 0.0021999999999999997
+C2 0 n_vn 0.0021999999999999997
+BUp n_vp n_op i=max(0,min(1.5,20*(min(15,v(n_vp)-2)-v(n_op))))
+BUn n_on n_vn i=max(0,min(1.5,20*(v(n_on)-max(-15,v(n_vn)+2))))
+C3 n_op 0 0.00009999999999999999
+C4 0 n_on 0.00009999999999999999
+BLp n_op 0 i=0.08*tanh(v(n_op))
+BLn 0 n_on i=0.08*tanh(-v(n_on))
+.model m1N5408 D(IS=63n RS=14.1m N=1.7 CJO=53p BV=1000 IBV=5u TT=4.32u)
+.options rshunt=1e12
+.op
+.end
