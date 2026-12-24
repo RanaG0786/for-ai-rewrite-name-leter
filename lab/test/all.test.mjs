@@ -76,3 +76,11 @@ test('50 W amplifier: Rev B limits a shorted output and is calmer into a capacit
 test('phono stage meets the RIAA curve within 0.5 dB', async () => {
   assert.ok((await targets('riaa')).riaa.value <= 0.5);
 });
+
+test('loop gain: Rev B keeps its margins with capacitive loads, Rev A does not', async () => {
+  for (const c of [0, 1e-7, 2.2e-6]) {
+    const r = await bench('ab50_b').loopGain(c);
+    assert.ok(r.pm >= 60 && r.gm >= 10, `Rev B ${c}: ${r.pm}, ${r.gm}`);
+  }
+  assert.ok((await bench('ab50').loopGain(1e-7)).gm < 3);
+});

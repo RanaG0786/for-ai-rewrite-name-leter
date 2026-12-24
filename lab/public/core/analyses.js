@@ -35,6 +35,18 @@ export const ANALYSES = {
         fmt(interp(a.f, a.gain, f) - interp(a.f, a.gain, 1000)), fmt(interp(a.f, a.phase, f), 1)])]}]};
   }},
 
+  stability: {title: 'Stability (loop gain)', async run(b) {
+    const loads = [['resistor only', 0], ['+ 100 nF', 1e-7], ['+ 2.2 µF', 2.2e-6]];
+    const res = [];
+    for (const [name, cap] of loads) res.push({name, ...(await b.loopGain(cap))});
+    return {charts: [
+      chart('Loop gain', 'Frequency (Hz)', 'dB', res.map((r) => line(r.name, r.f, r.gain)), {xLog: true, hLines: [{y: 0, label: '0 dB'}]}),
+      chart('Loop phase', 'Frequency (Hz)', 'degrees', res.map((r) => line(r.name, r.f, r.phase)), {xLog: true, hLines: [{y: -180, label: '−180°'}]}),
+    ], tables: [{title: 'Margins', rows: [['Load', 'Crossover', 'Phase margin', 'Gain margin'],
+      ...res.map((r) => [r.name, r.crossover ? formatValue(r.crossover, 'Hz') : '—', r.pm === null ? '—' : `${fmt(r.pm, 0)}°`, r.gm === null ? '—' : `${fmt(r.gm, 1)} dB`])]}],
+    notes: ['Phase margin of 60° or more and gain margin of 10 dB or more are the usual aims. A negative figure means the amplifier would oscillate. Real transistors and wiring add delay that these models do not have, so keep extra margin.']};
+  }},
+
   specsheet: {title: 'Spec sheet', run: specSheet},
 
   controls: {title: 'Control curves', async run(b) {

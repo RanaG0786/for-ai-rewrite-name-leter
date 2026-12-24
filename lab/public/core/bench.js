@@ -139,6 +139,47 @@ export class Bench {
     return out;
   }
 
+  /**
+   * Loop gain T of a feedback amplifier (Middlebrook voltage injection): a test source is put in
+   * series between the output and the feedback resistor, and T = −v(output side) / v(feedback side).
+   * circuit.loop names that resistor. Valid because the resistor is far higher than the output impedance.
+   */
+  async loopGain(capacitance = 0) {
+    const c = this.circuit;
+    const parts = c.parts.map((p) => (p.ref === c.loop.ref ? {...p, nodes: ['inj', p.nodes[1]]} : p));
+    const out = c.parts.find((p) => p.ref === c.loop.ref).nodes[0];
+    parts.push({ref: 'Vinj', type: 'V', nodes: ['inj', out], value: 'dc 0 ac 1'});
+    if (capacitance) parts.push({ref: 'Ccap', type: 'C', nodes: [c.output, '0'], value: capacitance});
+    const probe = new this.constructor(this.sim, {...c, parts}, this.state);
+    const r = await probe.run('.ac dec 60 10 100meg', {sources: {[c.input.source]: 'dc 0'}});
+    const a = r[`v(${node(out)})`], b = r[`v(${node('inj')})`];
+    const f = r.frequency.re ?? r.frequency;
+    const re = Float64Array.from(a.re, (x, i) => -(x * b.re[i] + a.im[i] * b.im[i]) / (b.re[i] ** 2 + b.im[i] ** 2));
+    const im = Float64Array.from(a.re, (x, i) => -(a.im[i] * b.re[i] - x * b.im[i]) / (b.re[i] ** 2 + b.im[i] ** 2));
+    const gain = Float64Array.from(re, (x, i) => db(Math.hypot(x, im[i])));
+    // Unwrapped phase, starting near 0° at low frequency.
+    const phase = new Float64Array(re.length);
+    for (let i = 0; i < re.length; i++) {
+      let p = Math.atan2(im[i], re[i]) * 180 / Math.PI;
+      if (i) while (p - phase[i - 1] > 180) p -= 360;
+      if (i) while (p - phase[i - 1] < -180) p += 360;
+      phase[i] = p;
+    }
+    let crossover = null, pm = null, gm = null;
+    for (let i = 1; i < f.length; i++) {
+      if (crossover === null && gain[i - 1] >= 0 && gain[i] < 0) {
+        const x = gain[i - 1] / (gain[i - 1] - gain[i]);
+        crossover = f[i - 1] * (f[i] / f[i - 1]) ** x;
+        pm = 180 + phase[i - 1] + x * (phase[i] - phase[i - 1]);
+      }
+      if (gm === null && phase[i - 1] > -180 && phase[i] <= -180) {
+        const x = (phase[i - 1] + 180) / (phase[i - 1] - phase[i]);
+        gm = -(gain[i - 1] + x * (gain[i] - gain[i - 1]));
+      }
+    }
+    return {f, gain, phase, crossover, pm, gm};
+  }
+
   async noise() {
     const r = await this.run(`.noise v(${this.out}) ${this.circuit.input.source} dec 20 10 40k`,
       {sources: {[this.circuit.input.source]: 'dc 0 ac 1'}});

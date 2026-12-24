@@ -42,8 +42,9 @@ export const poweramp = {
   ],
   supplies: [{ref: 'VCC', label: '+35 V', volts: 35}, {ref: 'VEE', label: '−35 V', volts: -35}],
   input: {source: 'Vin', node: 'src', rms: 0.5}, output: 'out', load: 'Rload', settle: 0.03,
+  loop: {ref: 'Rf'},
   soa: {refs: ['Q11', 'Q12'], limits: {imax: 15, vmax: 230, pmax: 150}},
-  analyses: ['response', 'specsheet', 'waves', 'spectrum', 'level', 'power', 'noise', 'impedance', 'soa', 'dc', 'temperature', 'tolerance', 'sweep'],
+  analyses: ['response', 'specsheet', 'stability', 'waves', 'spectrum', 'level', 'power', 'noise', 'impedance', 'soa', 'dc', 'temperature', 'tolerance', 'sweep'],
   targets: [
     {id: 'gain', label: 'Gain at 1 kHz', unit: 'dB', min: 26, max: 28, claim: '27', get: (b) => b.gain(1000)},
     {id: 'p50', label: 'Output power at 1 kHz, THD below 1 % (0.9 V in)', unit: 'W', min: 45, claim: '50', get: async (b) => {
@@ -55,6 +56,8 @@ export const poweramp = {
     {id: 'idle', label: 'Idle current per output transistor', unit: 'mA', min: 50, max: 130, claim: '60–120', get: (b) => idle(b, 'Q11')},
     {id: 'bw', label: 'Response at 20 kHz against 1 kHz', unit: 'dB', min: -0.5, max: 0.5, claim: '±0.5', get: async (b) => (await b.gain(20000)) - (await b.gain(1000))},
     {id: 'bass', label: 'Response at 20 Hz against 1 kHz', unit: 'dB', min: -0.5, max: 0.5, claim: '±0.5', get: async (b) => (await b.gain(20)) - (await b.gain(1000))},
+    {id: 'pm', label: 'Phase margin, resistor load', unit: '°', min: 60, claim: '≥60', get: async (b) => (await b.loopGain()).pm},
+    {id: 'gm', label: 'Gain margin, resistor load', unit: 'dB', min: 10, claim: '≥10', get: async (b) => (await b.loopGain()).gm},
     {id: 'cap', label: 'Square-wave overshoot at the amplifier output, 2.2 µF across the load', unit: '%', max: 45, claim: '<45', get: async (b) => (await capLoad(b, 0.2)).overCapped},
     {id: 'short', label: 'Peak output transistor current into shorted leads (0.9 V in)', unit: 'A', max: 15, claim: '<15', get: (b) => shortPeak(b, 0.9)},
   ],
