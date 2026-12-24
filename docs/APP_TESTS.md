@@ -15,3 +15,9 @@ Each row says what was actually run.
 | puppeteer-core with a packaged Chromium | screenshots of the lab | checking the interface |
 
 Earlier drawing tools are compared in [SIMILAR_PROJECTS.md](SIMILAR_PROJECTS.md).
+
+## axe-core (accessibility checker), 2026-12-23
+
+Run in headless Chromium on the lab, 1300 and 390 px wide, six views. Found two navigation bars without
+names, and research-note tables that widened the page by 200 px on a phone. Both fixed; no violations
+afterwards. It checks markup and layout rules only, not whether the lab is easy to use.

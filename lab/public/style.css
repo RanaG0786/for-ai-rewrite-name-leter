@@ -43,3 +43,8 @@ article table { border-collapse: collapse; font-size: 13px; }
 .card-less { grid-column: 1 / -1; }
 #lesson { margin-bottom: 8px; border-left: 4px solid #1668c7; }
 #lesson[hidden] { display: none; }
+/* Wide tables and long file names scroll or wrap inside the notes instead of widening the page. */
+article { overflow-wrap: anywhere; min-width: 0; }
+article table { display: block; overflow-x: auto; }
+#research { min-width: 0; }
+@media (max-width: 800px) { article table { overflow-wrap: normal; } }

@@ -46,7 +46,7 @@ the circuits already here. Do not end a turn to report progress or to ask whethe
 | 5 | Fix the structure (repository and text2circuit) | done | old generator in `legacy/`, old logs in `docs/history/`, current netlists in `text2circuit/netlists/` |
 | 6 | text2circuit: drawings of every circuit, matching the simulation | done for all 11 lab circuits | LA4440 sheets come from their own spec; one long base wire on the amplifier sheets could be neater |
 | 7 | text2circuit: service manuals, researched and improved | done for all blocks | seven manuals; still open: V-SHUNT idle/DC adjustment, maker pinout drawings, V-SHUNT Rev C, lead order of most transistors not verified |
-| 8 | Install and test more tools and take useful things from them | partly | only Lcapy used so far |
-| 9 | 1000+ service manuals or datasheets; Sony, Yamaha and others | partly | 6,705 files searched by script, but very few are Sony or Yamaha manuals; read more of them |
+| 8 | Install and test more tools and take useful things from them | partly | Lcapy, and axe-core (lab now passes it at desktop and phone width) |
+| 9 | 1000+ service manuals or datasheets; Sony, Yamaha and others | partly | 6,705 files searched by script, but very few are Sony or Yamaha manuals; read more of them. One Yamaha manual read in part; two ideas taken into ours |
 | 10 | Find what components and functions are missing | partly | functions missing from the lab, drawings and manuals. **No new circuit blocks (owner, 24 Dec)** |
 | 11 | Keep researching; look at other projects | ongoing | |
