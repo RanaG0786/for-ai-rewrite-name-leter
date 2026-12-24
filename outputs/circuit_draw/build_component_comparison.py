@@ -18,7 +18,10 @@ import PIL.Image
 import io
 
 ROOT = Path(__file__).resolve().parents[2]
-APP_LIB = ROOT / "tools" / "circuit-draw" / "projects" / "component_lib.json"
+# vendored copy first (works from a fresh clone), dev-tree export second
+LIB_CANDIDATES = [Path(__file__).resolve().parent / "component_lib.json",
+                  ROOT / "tools" / "circuit-draw" / "projects" / "component_lib.json"]
+APP_LIB = next((p for p in LIB_CANDIDATES if p.exists()), LIB_CANDIDATES[0])
 SD_DIR = Path("/tmp/sd_icons")
 OUT = Path(__file__).resolve().parent
 
@@ -62,9 +65,11 @@ def nest_svg(markup, x, y, w, h):
                .replace('font-family="Helvetica, Arial, sans-serif"',
                         'font-family="DejaVu Sans"')
                .replace("font-family=\"Helvetica\"",
-                        "font-family=\"DejaVu Sans\""))
+                        "font-family=\"DejaVu Sans\"")
+               # nested fragments lose the xlink declaration; SVG2 href works
+               .replace("xlink:href=", "href="))
     return (f'<svg x="{x}" y="{y}" width="{w}" height="{h}" '
-            f'viewBox="{vb.group(1)}" preserveAspectRatio="xMidYMid meet">{inner}</svg>')
+            f'viewBox="{vb.group(1)}" preserveAspectRatio="xMidYMid meet">{fontfix}</svg>')
 
 
 def tile(x, y, svg_markup, name, sub, accent="#0b57d0"):
@@ -107,7 +112,7 @@ def main():
     y += 14
 
     cat_order = ["Transistors", "Passives", "Power and Ports", "Sources", "Small Signal",
-                 "Switches", "Analog Blocks", "Logic Gates", "Drawing"]
+                 "Switches", "Analog", "Analog Blocks", "Logic Gates", "Drawing"]
     for cat in cat_order:
         items = by_cat.get(cat, [])
         if not items:

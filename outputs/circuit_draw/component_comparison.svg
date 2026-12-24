@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="3596" viewBox="0 0 2400 3596" font-family="DejaVu Sans"><rect width="2400" height="3596" fill="#ffffff"/><text x="40" y="62" font-size="38" font-weight="bold" fill="#111" font-family="DejaVu Sans">Component icon comparison — every symbol in one image</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="3842" viewBox="0 0 2400 3842" font-family="DejaVu Sans"><rect width="2400" height="3842" fill="#ffffff"/><text x="40" y="62" font-size="38" font-weight="bold" fill="#111" font-family="DejaVu Sans">Component icon comparison — every symbol in one image</text>
 <text x="40" y="96" font-size="20" fill="#55606b" font-family="DejaVu Sans">Circuit Draw app library (61 symbols, rendered by the app itself) · schemdraw elements used in the old chats (10) · built by build_component_comparison.py</text>
 <rect x="40" y="134" width="2320" height="44" rx="8" fill="#e8f0fe"/>
 <text x="54" y="164" font-size="26" font-weight="bold" fill="#0b57d0" font-family="DejaVu Sans">① Circuit Draw — current app library (61)</text>
@@ -53,7 +53,7 @@
 <text x="1845.0" y="634" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Var Ind</text>
 <text x="1845.0" y="658" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">var_ind · 2 pins</text>
 <rect x="2020" y="484" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="2035" y="492" width="280" height="118" viewBox="-70 -70 140 140" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-linejoin="round"><path d="M -20 -20 H -14 V -12 C -4 -12 -4 -4 -14 -4 C -4 -4 -4 4 -14 4 C -4 4 -4 12 -14 12 V 20 H -20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"></path><path d="M 20 -20 H 14 V -12 C 4 -12 4 -4 14 -4 C 4 -4 4 4 14 4 C 4 4 4 12 14 12 V 20 H 20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"></path><circle cx="-9" cy="-17" r="1.8" fill="#000" stroke="none"></circle><circle cx="9" cy="-17" r="1.8" fill="#000" stroke="none"></circle><g fill="#000" stroke="none" font-family="Times New Roman,serif" font-style="italic" text-anchor="middle"><text x="0" y="-25" font-size="10">k</text><text x="-14" y="29" font-size="9">L<tspan baseline-shift="sub" font-size="76%">p</tspan></text><text x="14" y="29" font-size="9">L<tspan baseline-shift="sub" font-size="76%">s</tspan></text></g></g></g></g></svg>
+<svg x="2035" y="492" width="280" height="118" viewBox="-70 -70 140 140" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-linejoin="round"><path d="M -20 -20 H -14 V -12 C -4 -12 -4 -4 -14 -4 C -4 -4 -4 4 -14 4 C -4 4 -4 12 -14 12 V 20 H -20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"></path><path d="M 20 -20 H 14 V -12 C 4 -12 4 -4 14 -4 C 4 -4 4 4 14 4 C 4 4 4 12 14 12 V 20 H 20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"></path><circle cx="-9" cy="-17" r="1.8" fill="#000" stroke="none"></circle><circle cx="9" cy="-17" r="1.8" fill="#000" stroke="none"></circle><g fill="#000" stroke="none" font-family="DejaVu Serif" font-style="italic" text-anchor="middle"><text x="0" y="-25" font-size="10">k</text><text x="-14" y="29" font-size="9">L<tspan baseline-shift="sub" font-size="76%">p</tspan></text><text x="14" y="29" font-size="9">L<tspan baseline-shift="sub" font-size="76%">s</tspan></text></g></g></g></g></svg>
 <text x="2175.0" y="634" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Transformer</text>
 <text x="2175.0" y="658" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">xfmr · 4 pins</text>
 <rect x="40" y="694" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
@@ -85,11 +85,11 @@
 <text x="2175.0" y="844" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Crystal</text>
 <text x="2175.0" y="868" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">xtal · 2 pins</text>
 <rect x="40" y="904" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="55" y="912" width="280" height="118" viewBox="-70 -70 140 140" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-linejoin="round"><path d="M -20 -20 H -14 V -12 C -4 -12 -4 -4 -14 -4 C -4 -4 -4 4 -14 4 C -4 4 -4 12 -14 12 V 20 H -20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"></path><path d="M 20 -20 H 14 V -12 C 4 -12 4 -4 14 -4 C 4 -4 4 4 14 4 C 4 4 4 12 14 12 V 20 H 20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"></path><line x1="-6" y1="0" x2="-20" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"></line><line x1="-2" y1="-22" x2="-2" y2="22" stroke-width="1.4"></line><line x1="2" y1="-22" x2="2" y2="22" stroke-width="1.4"></line><circle cx="-9" cy="-17" r="1.8" fill="#000" stroke="none"></circle><circle cx="9" cy="-17" r="1.8" fill="#000" stroke="none"></circle><g fill="#000" stroke="none" font-family="Times New Roman,serif" font-style="italic" text-anchor="middle"><text x="0" y="-27" font-size="10">k</text><text x="-14" y="29" font-size="9">L<tspan baseline-shift="sub" font-size="76%">p</tspan></text><text x="14" y="29" font-size="9">L<tspan baseline-shift="sub" font-size="76%">s</tspan></text></g></g></g></g></svg>
+<svg x="55" y="912" width="280" height="118" viewBox="-70 -70 140 140" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-linejoin="round"><path d="M -20 -20 H -14 V -12 C -4 -12 -4 -4 -14 -4 C -4 -4 -4 4 -14 4 C -4 4 -4 12 -14 12 V 20 H -20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"></path><path d="M 20 -20 H 14 V -12 C 4 -12 4 -4 14 -4 C 4 -4 4 4 14 4 C 4 4 4 12 14 12 V 20 H 20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"></path><line x1="-6" y1="0" x2="-20" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"></line><line x1="-2" y1="-22" x2="-2" y2="22" stroke-width="1.4"></line><line x1="2" y1="-22" x2="2" y2="22" stroke-width="1.4"></line><circle cx="-9" cy="-17" r="1.8" fill="#000" stroke="none"></circle><circle cx="9" cy="-17" r="1.8" fill="#000" stroke="none"></circle><g fill="#000" stroke="none" font-family="DejaVu Serif" font-style="italic" text-anchor="middle"><text x="0" y="-27" font-size="10">k</text><text x="-14" y="29" font-size="9">L<tspan baseline-shift="sub" font-size="76%">p</tspan></text><text x="14" y="29" font-size="9">L<tspan baseline-shift="sub" font-size="76%">s</tspan></text></g></g></g></g></svg>
 <text x="195.0" y="1054" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Xfmr CT (primary)</text>
 <text x="195.0" y="1078" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">xfmr_ct_pri · 5 pins</text>
 <rect x="370" y="904" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="385" y="912" width="280" height="118" viewBox="-70 -70 140 140" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-linejoin="round"><path d="M -20 -20 H -14 V -12 C -4 -12 -4 -4 -14 -4 C -4 -4 -4 4 -14 4 C -4 4 -4 12 -14 12 V 20 H -20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"></path><path d="M 20 -20 H 14 V -12 C 4 -12 4 -4 14 -4 C 4 -4 4 4 14 4 C 4 4 4 12 14 12 V 20 H 20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"></path><line x1="6" y1="0" x2="20" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"></line><line x1="-2" y1="-22" x2="-2" y2="22" stroke-width="1.4"></line><line x1="2" y1="-22" x2="2" y2="22" stroke-width="1.4"></line><circle cx="-9" cy="-17" r="1.8" fill="#000" stroke="none"></circle><circle cx="9" cy="-17" r="1.8" fill="#000" stroke="none"></circle><g fill="#000" stroke="none" font-family="Times New Roman,serif" font-style="italic" text-anchor="middle"><text x="0" y="-27" font-size="10">k</text><text x="-14" y="29" font-size="9">L<tspan baseline-shift="sub" font-size="76%">p</tspan></text><text x="14" y="29" font-size="9">L<tspan baseline-shift="sub" font-size="76%">s</tspan></text></g></g></g></g></svg>
+<svg x="385" y="912" width="280" height="118" viewBox="-70 -70 140 140" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-linejoin="round"><path d="M -20 -20 H -14 V -12 C -4 -12 -4 -4 -14 -4 C -4 -4 -4 4 -14 4 C -4 4 -4 12 -14 12 V 20 H -20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"></path><path d="M 20 -20 H 14 V -12 C 4 -12 4 -4 14 -4 C 4 -4 4 4 14 4 C 4 4 4 12 14 12 V 20 H 20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"></path><line x1="6" y1="0" x2="20" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"></line><line x1="-2" y1="-22" x2="-2" y2="22" stroke-width="1.4"></line><line x1="2" y1="-22" x2="2" y2="22" stroke-width="1.4"></line><circle cx="-9" cy="-17" r="1.8" fill="#000" stroke="none"></circle><circle cx="9" cy="-17" r="1.8" fill="#000" stroke="none"></circle><g fill="#000" stroke="none" font-family="DejaVu Serif" font-style="italic" text-anchor="middle"><text x="0" y="-27" font-size="10">k</text><text x="-14" y="29" font-size="9">L<tspan baseline-shift="sub" font-size="76%">p</tspan></text><text x="14" y="29" font-size="9">L<tspan baseline-shift="sub" font-size="76%">s</tspan></text></g></g></g></g></svg>
 <text x="525.0" y="1054" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Xfmr CT (secondary)</text>
 <text x="525.0" y="1078" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">xfmr_ct_sec · 5 pins</text>
 <text x="46" y="1134" font-size="23" font-weight="bold" fill="#123" font-family="DejaVu Sans">Power and Ports (4)</text>
@@ -172,125 +172,1142 @@
 <svg x="715" y="1896" width="280" height="118" viewBox="-90 -30 180 60" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-30" y1="0" x2="-12.726917" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><circle cx="-9.524128" cy="-0.020084" r="3.202789" fill="none" stroke="#000" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></circle><line x1="-6.953731" y1="-2.417959" x2="6.405579" y2="-12.806695" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><circle cx="11.201116" cy="-0.020084" r="3.202232" fill="none" stroke="#000" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></circle><line x1="14.403348" y1="0" x2="30" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
 <text x="855.0" y="2038" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Open</text>
 <text x="855.0" y="2062" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">sw_open · 2 pins</text>
-<text x="46" y="2118" font-size="23" font-weight="bold" fill="#123" font-family="DejaVu Sans">Analog Blocks (6)</text>
+<text x="46" y="2118" font-size="23" font-weight="bold" fill="#123" font-family="DejaVu Sans">Analog (1)</text>
 <rect x="40" y="2134" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="55" y="2142" width="280" height="118" viewBox="-130 -50 240 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-50" y1="-10" x2="-26.952962" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-50" y1="10" x2="-26.797909" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="23.202091" y1="0" x2="40" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -26.7979 -24.9983 L -26.7979 25 L 23.2021 0 Z" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="-18.047038" y1="8.749129" x2="-18.047038" y2="16.249129" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-21.796167" y1="12.5" x2="-14.296167" y2="12.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-21.796167" y1="-12.5" x2="-14.296167" y2="-12.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
-<text x="195.0" y="2284" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">OpAmp</text>
-<text x="195.0" y="2308" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">opamp · 3 pins</text>
-<rect x="370" y="2134" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="385" y="2142" width="280" height="118" viewBox="-130 -50 240 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-50" y1="-10" x2="-26.952962" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-50" y1="10" x2="-26.797909" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="23.202091" y1="0" x2="40" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -26.7979 -24.9983 L -26.7979 25 L 23.2021 0 Z" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="-18.047038" y1="8.749129" x2="-18.047038" y2="16.249129" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-21.796167" y1="12.5" x2="-14.296167" y2="12.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-21.796167" y1="-12.5" x2="-14.296167" y2="-12.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -8 7 L 0 7 L 0 -7 L 8 -7" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></path></g></g></g></svg>
-<text x="525.0" y="2284" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Comp</text>
-<text x="525.0" y="2308" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">comp · 3 pins</text>
-<rect x="700" y="2134" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="715" y="2142" width="280" height="118" viewBox="-130 -50 240 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-50" y1="-10" x2="-26.952962" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-50" y1="10" x2="-26.797909" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="23.202091" y1="0" x2="40" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -26.7979 -24.9983 L -26.7979 25 L 23.2021 0 Z" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="-18.047038" y1="-8.749129" x2="-18.047038" y2="-16.249129" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-21.796167" y1="-12.5" x2="-14.296167" y2="-12.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-21.796167" y1="12.5" x2="-14.296167" y2="12.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -8 7 L 0 7 L 0 -7 L 8 -7" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></path></g></g></g></svg>
-<text x="855.0" y="2284" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Comp U</text>
-<text x="855.0" y="2308" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">comp_u · 3 pins</text>
-<rect x="1030" y="2134" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="1045" y="2142" width="280" height="118" viewBox="-130 -70 180 140" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-50" y1="-20" x2="-37.9479" y2="-20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-50" y1="20" x2="-37.9479" y2="20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-13.468439157806387" y1="-20" x2="10" y2="-20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-13.461716017666415" y1="20" x2="10" y2="20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -36.7979 -29.998821 L -36.7979 30.000521 L 33.2021 0.002622 Z" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="-30.653576579339017" y1="18.391246526265867" x2="-30.653576579339017" y2="13.034150200001143" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-33.332849726715" y1="15.713321223835566" x2="-27.975754829029867" y2="15.713321223835566" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-33.33305067844888" y1="-15.713815502660013" x2="-27.97595578076375" y2="-15.713815502660013" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-20.61807623763181" y1="-15.713321223835566" x2="-15.26222563277121" y2="-15.713321223835566" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-17.93987471670441" y1="13.037135921633837" x2="-17.93987471670441" y2="18.394232247898557" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-20.618578581937502" y1="15.713815502660013" x2="-15.262727977076901" y2="15.713815502660013" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
-<text x="1185.0" y="2284" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">FD Amp</text>
-<text x="1185.0" y="2308" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">fd_amp · 4 pins</text>
-<rect x="1360" y="2134" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="1375" y="2142" width="280" height="118" viewBox="-130 -70 180 140" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-50" y1="-20" x2="-37.9479" y2="-20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-50" y1="20" x2="-37.9479" y2="20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-13.468439157806387" y1="-20" x2="10" y2="-20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-13.461716017666415" y1="20" x2="10" y2="20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -36.7979 -29.998821 L -36.7979 30.000521 L 33.2021 0.002622 Z" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="-30.653576579339017" y1="18.391246526265867" x2="-30.653576579339017" y2="13.034150200001143" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-33.332849726715" y1="15.713321223835566" x2="-27.975754829029867" y2="15.713321223835566" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-33.33305067844888" y1="-15.713815502660013" x2="-27.97595578076375" y2="-15.713815502660013" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-20.61807623763181" y1="15.713321223835566" x2="-15.26222563277121" y2="15.713321223835566" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-17.93987471670441" y1="-13.037135921633837" x2="-17.93987471670441" y2="-18.394232247898557" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-20.618578581937502" y1="-15.713815502660013" x2="-15.262727977076901" y2="-15.713815502660013" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
-<text x="1515.0" y="2284" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">FD Amp X</text>
-<text x="1515.0" y="2308" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">fd_amp_x · 4 pins</text>
-<rect x="1690" y="2134" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="1705" y="2142" width="280" height="118" viewBox="-110 -30 220 60" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-40" y1="0" x2="-23.63" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -23.63 -28.62 L -23.63 28.62 L 23.63 0 Z" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"></path><line x1="23.63" y1="0" x2="40" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
-<text x="1845.0" y="2284" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">V Amp</text>
-<text x="1845.0" y="2308" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">v_amp · 2 pins</text>
-<text x="46" y="2364" font-size="23" font-weight="bold" fill="#123" font-family="DejaVu Sans">Logic Gates (10)</text>
+<svg x="55" y="2142" width="280" height="118" viewBox="-30 -170 180 340" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-linejoin="miter"><rect x="-40" y="-50" width="80" height="100" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"></rect><path d="M -8 -50 A 8 8 0 0 0 8 -50" stroke-width="1.2"></path><line x1="0" y1="-50" x2="0" y2="-70" stroke-width="1.2"></line><line x1="0" y1="50" x2="0" y2="70" stroke-width="1.2"></line><line x1="40" y1="-30" x2="60" y2="-30" stroke-width="1.2"></line><line x1="40" y1="30" x2="60" y2="30" stroke-width="1.2"></line><g fill="#000" stroke="none" font-family="DejaVu Serif"><text x="0" y="4" font-size="11" text-anchor="middle" font-style="italic">LA4440</text><text x="6" y="-43" font-size="7" text-anchor="start">VCC</text><text x="0" y="46" font-size="7" text-anchor="middle">GND</text><text x="36" y="-26" font-size="7" text-anchor="end">OUT2</text><text x="36" y="26" font-size="7" text-anchor="end">OUT1</text></g></g></g></g></svg>
+<text x="195.0" y="2284" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">LA4440 IC</text>
+<text x="195.0" y="2308" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">ic_la4440 · 4 pins</text>
+<text x="46" y="2364" font-size="23" font-weight="bold" fill="#123" font-family="DejaVu Sans">Analog Blocks (6)</text>
 <rect x="40" y="2380" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="55" y="2388" width="280" height="118" viewBox="-90 -30 180 60" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-30" y1="0" x2="-14.727526" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M 9.023455 0.0 L -14.727526 -15.000436 L -14.727526 13.748365 L 9.023455 0.0" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><circle cx="12.794489" cy="0.009591" r="3.750109" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></circle><line x1="16.525416" y1="0" x2="30" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
-<text x="195.0" y="2530" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Inv</text>
-<text x="195.0" y="2554" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">inv · 2 pins</text>
+<svg x="55" y="2388" width="280" height="118" viewBox="-130 -50 240 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-50" y1="-10" x2="-26.952962" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-50" y1="10" x2="-26.797909" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="23.202091" y1="0" x2="40" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -26.7979 -24.9983 L -26.7979 25 L 23.2021 0 Z" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="-18.047038" y1="8.749129" x2="-18.047038" y2="16.249129" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-21.796167" y1="12.5" x2="-14.296167" y2="12.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-21.796167" y1="-12.5" x2="-14.296167" y2="-12.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
+<text x="195.0" y="2530" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">OpAmp</text>
+<text x="195.0" y="2554" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">opamp · 3 pins</text>
 <rect x="370" y="2380" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="385" y="2388" width="280" height="118" viewBox="-90 -30 160 60" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-30" y1="0" x2="-14.727526" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M 9.022751 -0.0 L -14.727526 14.998936 L -14.727526 -13.749865 L 9.022751 -0.0" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="9.022751" y1="0" x2="20" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
-<text x="525.0" y="2530" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Buffer</text>
-<text x="525.0" y="2554" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">buf · 2 pins</text>
+<svg x="385" y="2388" width="280" height="118" viewBox="-130 -50 240 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-50" y1="-10" x2="-26.952962" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-50" y1="10" x2="-26.797909" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="23.202091" y1="0" x2="40" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -26.7979 -24.9983 L -26.7979 25 L 23.2021 0 Z" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="-18.047038" y1="8.749129" x2="-18.047038" y2="16.249129" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-21.796167" y1="12.5" x2="-14.296167" y2="12.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-21.796167" y1="-12.5" x2="-14.296167" y2="-12.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -8 7 L 0 7 L 0 -7 L 8 -7" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></path></g></g></g></svg>
+<text x="525.0" y="2530" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Comp</text>
+<text x="525.0" y="2554" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">comp · 3 pins</text>
 <rect x="700" y="2380" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="715" y="2388" width="280" height="118" viewBox="-90 -50 180 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-30" y1="-10" x2="-19.218764" y2="-9.999128" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-30" y1="10" x2="-19.218764" y2="9.999128" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M 0.155201 -15.077165 L -18.906618 -15.077165 L -18.906618 14.921964 L -1.016654 14.921964" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><path d="M 0.155201 -15.234109 C 0.155201 -15.234109 0.155201 -15.234109 0.312146 -15.194001 C 0.467347 -15.155637 0.781236 -15.077165 0.936437 -15.0388 C 1.093382 -14.998692 1.093382 -14.998692 1.769989 -14.895806 C 2.446595 -14.791176 3.801552 -14.58366 5.011771 -14.231406 C 6.223734 -13.879152 7.290958 -13.385648 8.450606 -12.590461 C 9.60851 -11.797018 10.858837 -10.701892 11.821432 -9.556195 C 12.78577 -8.410498 13.462377 -7.21423 13.983782 -5.988316 C 14.505188 -4.764147 14.869649 -3.515564 15.064958 -2.212922 C 15.260267 -0.912024 15.286424 0.442933 15.155637 1.707211 C 15.02485 2.969745 14.738861 4.141599 14.205249 5.43029 C 13.671637 6.718982 12.8904 8.126253 11.992327 9.284157 C 11.094254 10.443805 10.0776 11.354085 9.244049 12.030691 C 8.410498 12.709042 7.760049 13.153719 7.069492 13.502485 C 6.378935 13.854739 5.650013 14.116314 4.999564 14.323829 C 4.347371 14.533089 3.775395 14.690034 3.26794 14.777226 C 2.758741 14.869649 2.317552 14.89755 1.860668 14.909757 C 1.405528 14.921964 0.936437 14.921964 0.442933 14.921964 C -0.052315 14.921964 -0.57372 14.921964 -0.833551 14.921964 C -1.095126 14.921964 -1.095126 14.921964 -1.095126 14.921964" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="15.781672" y1="0" x2="30" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
-<text x="855.0" y="2530" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">AND</text>
-<text x="855.0" y="2554" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">and · 3 pins</text>
+<svg x="715" y="2388" width="280" height="118" viewBox="-130 -50 240 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-50" y1="-10" x2="-26.952962" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-50" y1="10" x2="-26.797909" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="23.202091" y1="0" x2="40" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -26.7979 -24.9983 L -26.7979 25 L 23.2021 0 Z" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="-18.047038" y1="-8.749129" x2="-18.047038" y2="-16.249129" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-21.796167" y1="-12.5" x2="-14.296167" y2="-12.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-21.796167" y1="12.5" x2="-14.296167" y2="12.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -8 7 L 0 7 L 0 -7 L 8 -7" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></path></g></g></g></svg>
+<text x="855.0" y="2530" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Comp U</text>
+<text x="855.0" y="2554" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">comp_u · 3 pins</text>
 <rect x="1030" y="2380" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="1045" y="2388" width="280" height="118" viewBox="-110 -50 200 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-40" y1="-10" x2="-23.437963" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-40" y1="10" x2="-23.437963" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -4.531345 15.07978 L -23.125817 15.07978 L -23.125817 -14.921092 L -5.234109 -14.921092" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><path d="M -4.609818 15.07978 C -4.609818 15.07978 -4.609818 15.07978 -4.362194 15.06583 C -4.11457 15.051879 -3.619322 15.025722 -3.371698 15.013515 C -3.124074 15.001308 -3.124074 15.001308 -2.447467 14.894934 C -1.770861 14.792048 -0.417648 14.582788 0.792571 14.234022 C 2.004534 13.880024 3.073502 13.38652 4.23315 12.591333 C 5.391054 11.79789 6.641381 10.704508 7.603976 9.558811 C 8.566571 8.413114 9.244921 7.213358 9.766327 5.990932 C 10.285988 4.766763 10.652193 3.516436 10.847502 2.213794 C 11.041067 0.911152 11.068969 -0.442061 10.936437 -1.706339 C 10.807394 -2.968873 10.523149 -4.140727 9.986049 -5.429418 C 9.452437 -6.71811 8.671201 -8.125381 7.773128 -9.283285 C 6.875054 -10.442933 5.860145 -11.354957 5.026593 -12.031563 C 4.193042 -12.70817 3.542593 -13.151103 2.85378 -13.503357 C 2.159735 -13.853867 1.434301 -14.115442 0.780364 -14.322958 C 0.131659 -14.530473 -0.442061 -14.687418 -0.949516 -14.778097 C -1.458715 -14.870521 -1.901648 -14.894934 -2.356788 -14.908885 C -2.811928 -14.921092 -3.281018 -14.921092 -3.776266 -14.921092 C -4.269771 -14.921092 -4.791176 -14.921092 -5.052751 -14.921092 C -5.312582 -14.921092 -5.312582 -14.921092 -5.312582 -14.921092" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><circle cx="16.52716" cy="0.010463" r="3.375185" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></circle><line x1="19.531781" y1="0.000872" x2="30" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
-<text x="1185.0" y="2530" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">NAND</text>
-<text x="1185.0" y="2554" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">nand · 3 pins</text>
+<svg x="1045" y="2388" width="280" height="118" viewBox="-130 -70 180 140" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-50" y1="-20" x2="-37.9479" y2="-20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-50" y1="20" x2="-37.9479" y2="20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-13.468439157806387" y1="-20" x2="10" y2="-20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-13.461716017666415" y1="20" x2="10" y2="20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -36.7979 -29.998821 L -36.7979 30.000521 L 33.2021 0.002622 Z" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="-30.653576579339017" y1="18.391246526265867" x2="-30.653576579339017" y2="13.034150200001143" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-33.332849726715" y1="15.713321223835566" x2="-27.975754829029867" y2="15.713321223835566" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-33.33305067844888" y1="-15.713815502660013" x2="-27.97595578076375" y2="-15.713815502660013" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-20.61807623763181" y1="-15.713321223835566" x2="-15.26222563277121" y2="-15.713321223835566" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-17.93987471670441" y1="13.037135921633837" x2="-17.93987471670441" y2="18.394232247898557" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-20.618578581937502" y1="15.713815502660013" x2="-15.262727977076901" y2="15.713815502660013" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
+<text x="1185.0" y="2530" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">FD Amp</text>
+<text x="1185.0" y="2554" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">fd_amp · 4 pins</text>
 <rect x="1360" y="2380" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="1375" y="2388" width="280" height="118" viewBox="-90 -50 180 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-30" y1="-10" x2="-17.782719" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-30" y1="10" x2="-18.094864" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M 13.410934 0.002616 C 13.410934 0.002616 13.410934 0.002616 11.027117 2.213794 C 8.643299 4.426715 3.875665 8.849071 -2.083006 11.829279 C -8.043421 14.809486 -15.196617 16.345802 -18.771471 17.114831 C -22.346325 17.882117 -22.346325 17.882117 -22.346325 17.882117 C -22.346325 17.882117 -22.346325 17.882117 -20.485657 14.786817 C -18.621501 11.689772 -14.896678 5.497428 -14.896678 -0.438574 C -14.896678 -6.374575 -18.621501 -12.055977 -20.485657 -14.896678 C -22.346325 -17.735635 -22.346325 -17.735635 -22.346325 -17.735635 C -22.346325 -17.735635 -22.346325 -17.735635 -18.771471 -16.991019 C -15.196617 -16.246403 -8.043421 -14.757172 -2.083006 -11.799634 C 3.875665 -8.84384 8.643299 -4.41974 11.027117 -2.208562 C 13.410934 0.002616 13.410934 0.002616 13.410934 0.002616" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="13.410934" y1="0.002616" x2="30" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
-<text x="1515.0" y="2530" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">OR</text>
-<text x="1515.0" y="2554" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">or · 3 pins</text>
+<svg x="1375" y="2388" width="280" height="118" viewBox="-130 -70 180 140" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-50" y1="-20" x2="-37.9479" y2="-20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-50" y1="20" x2="-37.9479" y2="20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-13.468439157806387" y1="-20" x2="10" y2="-20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-13.461716017666415" y1="20" x2="10" y2="20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -36.7979 -29.998821 L -36.7979 30.000521 L 33.2021 0.002622 Z" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="-30.653576579339017" y1="18.391246526265867" x2="-30.653576579339017" y2="13.034150200001143" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-33.332849726715" y1="15.713321223835566" x2="-27.975754829029867" y2="15.713321223835566" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-33.33305067844888" y1="-15.713815502660013" x2="-27.97595578076375" y2="-15.713815502660013" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-20.61807623763181" y1="15.713321223835566" x2="-15.26222563277121" y2="15.713321223835566" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-17.93987471670441" y1="-13.037135921633837" x2="-17.93987471670441" y2="-18.394232247898557" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-20.618578581937502" y1="-15.713815502660013" x2="-15.262727977076901" y2="-15.713815502660013" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
+<text x="1515.0" y="2530" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">FD Amp X</text>
+<text x="1515.0" y="2554" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">fd_amp_x · 4 pins</text>
 <rect x="1690" y="2380" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="1705" y="2388" width="280" height="118" viewBox="-90 -50 180 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-30" y1="-10" x2="-17.782719" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-30" y1="10" x2="-18.094864" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M 13.410934 0.002616 C 13.410934 0.002616 13.410934 0.002616 11.027117 2.213794 C 8.643299 4.426715 3.875665 8.849071 -2.083006 11.829279 C -8.043421 14.809486 -15.196617 16.345802 -18.771471 17.114831 C -22.346325 17.882117 -22.346325 17.882117 -22.346325 17.882117 C -22.346325 17.882117 -22.346325 17.882117 -20.485657 14.786817 C -18.621501 11.689772 -14.896678 5.497428 -14.896678 -0.438574 C -14.896678 -6.374575 -18.621501 -12.055977 -20.485657 -14.896678 C -22.346325 -17.735635 -22.346325 -17.735635 -22.346325 -17.735635 C -22.346325 -17.735635 -22.346325 -17.735635 -18.771471 -16.991019 C -15.196617 -16.246403 -8.043421 -14.757172 -2.083006 -11.799634 C 3.875665 -8.84384 8.643299 -4.41974 11.027117 -2.208562 C 13.410934 0.002616 13.410934 0.002616 13.410934 0.002616" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><circle cx="17.617055" cy="-0.121196" r="3.374313" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></circle><line x1="20.818729" y1="0.002616" x2="30" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
-<text x="1845.0" y="2530" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">NOR</text>
-<text x="1845.0" y="2554" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">nor · 3 pins</text>
-<rect x="2020" y="2380" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="2035" y="2388" width="280" height="118" viewBox="-90 -50 200 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-30" y1="-10" x2="-14.420612" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-30" y1="10" x2="-14.106722" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M 23.63676 0.002616 C 23.63676 0.002616 23.63676 0.002616 21.252943 2.213794 C 18.869125 4.424972 14.101491 8.849071 8.141076 11.829279 C 2.182405 14.807743 -4.969047 16.344058 -8.545645 17.113087 C -12.122243 17.880373 -12.122243 17.880373 -12.122243 17.880373 C -12.122243 17.880373 -12.122243 17.880373 -10.259831 14.785073 C -8.397419 11.689772 -4.672596 5.497428 -4.672596 -0.440317 C -4.672596 -6.376319 -8.397419 -12.057721 -10.259831 -14.896678 C -12.122243 -17.737379 -12.122243 -17.737379 -12.122243 -17.737379 C -12.122243 -17.737379 -12.122243 -17.737379 -8.545645 -16.992763 C -4.969047 -16.248147 2.182405 -14.757172 8.141076 -11.801378 C 14.101491 -8.84384 18.869125 -4.421484 21.252943 -2.210306 C 23.63676 0.002616 23.63676 0.002616 23.63676 0.002616" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><path d="M -18.651147 -17.735635 C -18.651147 -17.735635 -18.651147 -17.735635 -16.828843 -14.910629 C -15.004796 -12.083878 -11.360188 -6.432121 -11.346238 -0.482169 C -11.334031 5.467783 -14.954224 11.717674 -16.762577 14.842619 C -18.572674 17.969309 -18.572674 17.969309 -18.572674 17.969309" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="23.63676" y1="0" x2="40" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
-<text x="2175.0" y="2530" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">XOR</text>
-<text x="2175.0" y="2554" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">xor · 3 pins</text>
-<rect x="40" y="2590" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="55" y="2598" width="280" height="118" viewBox="-90 -50 200 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-30" y1="-10" x2="-14.420612" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-30" y1="10" x2="-14.106722" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M 23.63676 0.002616 C 23.63676 0.002616 23.63676 0.002616 21.252943 2.213794 C 18.869125 4.424972 14.101491 8.849071 8.141076 11.829279 C 2.182405 14.807743 -4.969047 16.344058 -8.545645 17.113087 C -12.122243 17.880373 -12.122243 17.880373 -12.122243 17.880373 C -12.122243 17.880373 -12.122243 17.880373 -10.259831 14.785073 C -8.397419 11.689772 -4.672596 5.497428 -4.672596 -0.440317 C -4.672596 -6.376319 -8.397419 -12.057721 -10.259831 -14.896678 C -12.122243 -17.737379 -12.122243 -17.737379 -12.122243 -17.737379 C -12.122243 -17.737379 -12.122243 -17.737379 -8.545645 -16.992763 C -4.969047 -16.248147 2.182405 -14.757172 8.141076 -11.801378 C 14.101491 -8.84384 18.869125 -4.421484 21.252943 -2.210306 C 23.63676 0.002616 23.63676 0.002616 23.63676 0.002616" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><path d="M -18.651147 -17.735635 C -18.651147 -17.735635 -18.651147 -17.735635 -16.828843 -14.910629 C -15.004796 -12.083878 -11.360188 -6.432121 -11.346238 -0.482169 C -11.334031 5.467783 -14.954224 11.717674 -16.762577 14.842619 C -18.572674 17.969309 -18.572674 17.969309 -18.572674 17.969309" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><circle cx="27.842881" cy="0.002616" r="3.374313" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></circle><line x1="31.217194" y1="0.002616" x2="40" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
-<text x="195.0" y="2740" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">XNOR</text>
-<text x="195.0" y="2764" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">xnor · 3 pins</text>
-<rect x="370" y="2590" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="385" y="2598" width="280" height="118" viewBox="-110 -50 220 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-40" y1="-10" x2="-25.000855" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-40" y1="10" x2="-25.000855" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -25.000855 -25.0 L 25.000855 -25.0 L 25.000855 25.0 L -25.000855 25.0 Z" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="25.000855" y1="-10" x2="40" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="25.000855" y1="10" x2="40" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="13.687" y1="4.24947" x2="22.354168" y2="4.24947" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g><g fill="#000" stroke="none" style="font-family: 'DejaVu Sans', Arial, 'Helvetica Neue', Helvetica, sans-serif;"><text data-pin-name="D" x="-21" y="-6" text-anchor="start" font-size="10.28"><tspan style="font-style:italic;font-weight:700">D</tspan></text><text data-pin-name="CK" x="-21" y="14" text-anchor="start" font-size="10.28"><tspan style="font-style:italic;font-weight:700">CK</tspan></text><text data-pin-name="Q" x="21" y="-6" text-anchor="end" font-size="10.28"><tspan style="font-style:italic;font-weight:700">Q</tspan></text><text data-pin-name="QBAR" x="21" y="14" text-anchor="end" font-size="10.28"><tspan style="font-style:italic;font-weight:700">Q̅</tspan></text></g></g></g></svg>
-<text x="525.0" y="2740" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">D Flip-Flop</text>
-<text x="525.0" y="2764" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">dff · 4 pins</text>
-<rect x="700" y="2590" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="715" y="2598" width="280" height="118" viewBox="-110 -30 220 60" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-40" y1="0" x2="-24" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -24 -12 L 24 -12 L 24 12 L -24 12 Z" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="24" y1="0" x2="40" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><polygon points="-0.951005,-3.867967 -1.48366,-1.398387 -4.606953,5.332432 -5.551205,6.034567" fill="#000" stroke="none"></polygon><polygon points="-0.951005,-3.867967 3.092327,6.034567 1.300671,5.332432 -1.48366,-1.398387" fill="#000" stroke="none"></polygon><polygon points="-5.551205,6.034567 -4.606953,5.332432 1.300671,5.332432 3.092327,6.034567" fill="#000" stroke="none"></polygon><polygon points="6.610361,4.848793 4.842916,4.848793 6.319823,-2.293621 3.801819,-2.293621 4.116569,-3.722104 10.871599,-3.722104 10.581059,-2.293621 8.087267,-2.293621" fill="#000" stroke="none"></polygon></g></g></g></svg>
-<text x="855.0" y="2740" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Delay Cell</text>
-<text x="855.0" y="2764" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">delay · 2 pins</text>
-<text x="46" y="2820" font-size="23" font-weight="bold" fill="#123" font-family="DejaVu Sans">Drawing (3)</text>
+<svg x="1705" y="2388" width="280" height="118" viewBox="-110 -30 220 60" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-40" y1="0" x2="-23.63" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -23.63 -28.62 L -23.63 28.62 L 23.63 0 Z" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"></path><line x1="23.63" y1="0" x2="40" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
+<text x="1845.0" y="2530" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">V Amp</text>
+<text x="1845.0" y="2554" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">v_amp · 2 pins</text>
+<text x="46" y="2610" font-size="23" font-weight="bold" fill="#123" font-family="DejaVu Sans">Logic Gates (10)</text>
+<rect x="40" y="2626" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="55" y="2634" width="280" height="118" viewBox="-90 -30 180 60" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-30" y1="0" x2="-14.727526" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M 9.023455 0.0 L -14.727526 -15.000436 L -14.727526 13.748365 L 9.023455 0.0" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><circle cx="12.794489" cy="0.009591" r="3.750109" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></circle><line x1="16.525416" y1="0" x2="30" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
+<text x="195.0" y="2776" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Inv</text>
+<text x="195.0" y="2800" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">inv · 2 pins</text>
+<rect x="370" y="2626" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="385" y="2634" width="280" height="118" viewBox="-90 -30 160 60" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-30" y1="0" x2="-14.727526" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M 9.022751 -0.0 L -14.727526 14.998936 L -14.727526 -13.749865 L 9.022751 -0.0" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="9.022751" y1="0" x2="20" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
+<text x="525.0" y="2776" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Buffer</text>
+<text x="525.0" y="2800" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">buf · 2 pins</text>
+<rect x="700" y="2626" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="715" y="2634" width="280" height="118" viewBox="-90 -50 180 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-30" y1="-10" x2="-19.218764" y2="-9.999128" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-30" y1="10" x2="-19.218764" y2="9.999128" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M 0.155201 -15.077165 L -18.906618 -15.077165 L -18.906618 14.921964 L -1.016654 14.921964" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><path d="M 0.155201 -15.234109 C 0.155201 -15.234109 0.155201 -15.234109 0.312146 -15.194001 C 0.467347 -15.155637 0.781236 -15.077165 0.936437 -15.0388 C 1.093382 -14.998692 1.093382 -14.998692 1.769989 -14.895806 C 2.446595 -14.791176 3.801552 -14.58366 5.011771 -14.231406 C 6.223734 -13.879152 7.290958 -13.385648 8.450606 -12.590461 C 9.60851 -11.797018 10.858837 -10.701892 11.821432 -9.556195 C 12.78577 -8.410498 13.462377 -7.21423 13.983782 -5.988316 C 14.505188 -4.764147 14.869649 -3.515564 15.064958 -2.212922 C 15.260267 -0.912024 15.286424 0.442933 15.155637 1.707211 C 15.02485 2.969745 14.738861 4.141599 14.205249 5.43029 C 13.671637 6.718982 12.8904 8.126253 11.992327 9.284157 C 11.094254 10.443805 10.0776 11.354085 9.244049 12.030691 C 8.410498 12.709042 7.760049 13.153719 7.069492 13.502485 C 6.378935 13.854739 5.650013 14.116314 4.999564 14.323829 C 4.347371 14.533089 3.775395 14.690034 3.26794 14.777226 C 2.758741 14.869649 2.317552 14.89755 1.860668 14.909757 C 1.405528 14.921964 0.936437 14.921964 0.442933 14.921964 C -0.052315 14.921964 -0.57372 14.921964 -0.833551 14.921964 C -1.095126 14.921964 -1.095126 14.921964 -1.095126 14.921964" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="15.781672" y1="0" x2="30" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
+<text x="855.0" y="2776" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">AND</text>
+<text x="855.0" y="2800" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">and · 3 pins</text>
+<rect x="1030" y="2626" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="1045" y="2634" width="280" height="118" viewBox="-110 -50 200 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-40" y1="-10" x2="-23.437963" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-40" y1="10" x2="-23.437963" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -4.531345 15.07978 L -23.125817 15.07978 L -23.125817 -14.921092 L -5.234109 -14.921092" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><path d="M -4.609818 15.07978 C -4.609818 15.07978 -4.609818 15.07978 -4.362194 15.06583 C -4.11457 15.051879 -3.619322 15.025722 -3.371698 15.013515 C -3.124074 15.001308 -3.124074 15.001308 -2.447467 14.894934 C -1.770861 14.792048 -0.417648 14.582788 0.792571 14.234022 C 2.004534 13.880024 3.073502 13.38652 4.23315 12.591333 C 5.391054 11.79789 6.641381 10.704508 7.603976 9.558811 C 8.566571 8.413114 9.244921 7.213358 9.766327 5.990932 C 10.285988 4.766763 10.652193 3.516436 10.847502 2.213794 C 11.041067 0.911152 11.068969 -0.442061 10.936437 -1.706339 C 10.807394 -2.968873 10.523149 -4.140727 9.986049 -5.429418 C 9.452437 -6.71811 8.671201 -8.125381 7.773128 -9.283285 C 6.875054 -10.442933 5.860145 -11.354957 5.026593 -12.031563 C 4.193042 -12.70817 3.542593 -13.151103 2.85378 -13.503357 C 2.159735 -13.853867 1.434301 -14.115442 0.780364 -14.322958 C 0.131659 -14.530473 -0.442061 -14.687418 -0.949516 -14.778097 C -1.458715 -14.870521 -1.901648 -14.894934 -2.356788 -14.908885 C -2.811928 -14.921092 -3.281018 -14.921092 -3.776266 -14.921092 C -4.269771 -14.921092 -4.791176 -14.921092 -5.052751 -14.921092 C -5.312582 -14.921092 -5.312582 -14.921092 -5.312582 -14.921092" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><circle cx="16.52716" cy="0.010463" r="3.375185" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></circle><line x1="19.531781" y1="0.000872" x2="30" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
+<text x="1185.0" y="2776" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">NAND</text>
+<text x="1185.0" y="2800" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">nand · 3 pins</text>
+<rect x="1360" y="2626" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="1375" y="2634" width="280" height="118" viewBox="-90 -50 180 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-30" y1="-10" x2="-17.782719" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-30" y1="10" x2="-18.094864" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M 13.410934 0.002616 C 13.410934 0.002616 13.410934 0.002616 11.027117 2.213794 C 8.643299 4.426715 3.875665 8.849071 -2.083006 11.829279 C -8.043421 14.809486 -15.196617 16.345802 -18.771471 17.114831 C -22.346325 17.882117 -22.346325 17.882117 -22.346325 17.882117 C -22.346325 17.882117 -22.346325 17.882117 -20.485657 14.786817 C -18.621501 11.689772 -14.896678 5.497428 -14.896678 -0.438574 C -14.896678 -6.374575 -18.621501 -12.055977 -20.485657 -14.896678 C -22.346325 -17.735635 -22.346325 -17.735635 -22.346325 -17.735635 C -22.346325 -17.735635 -22.346325 -17.735635 -18.771471 -16.991019 C -15.196617 -16.246403 -8.043421 -14.757172 -2.083006 -11.799634 C 3.875665 -8.84384 8.643299 -4.41974 11.027117 -2.208562 C 13.410934 0.002616 13.410934 0.002616 13.410934 0.002616" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="13.410934" y1="0.002616" x2="30" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
+<text x="1515.0" y="2776" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">OR</text>
+<text x="1515.0" y="2800" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">or · 3 pins</text>
+<rect x="1690" y="2626" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="1705" y="2634" width="280" height="118" viewBox="-90 -50 180 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-30" y1="-10" x2="-17.782719" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-30" y1="10" x2="-18.094864" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M 13.410934 0.002616 C 13.410934 0.002616 13.410934 0.002616 11.027117 2.213794 C 8.643299 4.426715 3.875665 8.849071 -2.083006 11.829279 C -8.043421 14.809486 -15.196617 16.345802 -18.771471 17.114831 C -22.346325 17.882117 -22.346325 17.882117 -22.346325 17.882117 C -22.346325 17.882117 -22.346325 17.882117 -20.485657 14.786817 C -18.621501 11.689772 -14.896678 5.497428 -14.896678 -0.438574 C -14.896678 -6.374575 -18.621501 -12.055977 -20.485657 -14.896678 C -22.346325 -17.735635 -22.346325 -17.735635 -22.346325 -17.735635 C -22.346325 -17.735635 -22.346325 -17.735635 -18.771471 -16.991019 C -15.196617 -16.246403 -8.043421 -14.757172 -2.083006 -11.799634 C 3.875665 -8.84384 8.643299 -4.41974 11.027117 -2.208562 C 13.410934 0.002616 13.410934 0.002616 13.410934 0.002616" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><circle cx="17.617055" cy="-0.121196" r="3.374313" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></circle><line x1="20.818729" y1="0.002616" x2="30" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
+<text x="1845.0" y="2776" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">NOR</text>
+<text x="1845.0" y="2800" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">nor · 3 pins</text>
+<rect x="2020" y="2626" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="2035" y="2634" width="280" height="118" viewBox="-90 -50 200 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-30" y1="-10" x2="-14.420612" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-30" y1="10" x2="-14.106722" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M 23.63676 0.002616 C 23.63676 0.002616 23.63676 0.002616 21.252943 2.213794 C 18.869125 4.424972 14.101491 8.849071 8.141076 11.829279 C 2.182405 14.807743 -4.969047 16.344058 -8.545645 17.113087 C -12.122243 17.880373 -12.122243 17.880373 -12.122243 17.880373 C -12.122243 17.880373 -12.122243 17.880373 -10.259831 14.785073 C -8.397419 11.689772 -4.672596 5.497428 -4.672596 -0.440317 C -4.672596 -6.376319 -8.397419 -12.057721 -10.259831 -14.896678 C -12.122243 -17.737379 -12.122243 -17.737379 -12.122243 -17.737379 C -12.122243 -17.737379 -12.122243 -17.737379 -8.545645 -16.992763 C -4.969047 -16.248147 2.182405 -14.757172 8.141076 -11.801378 C 14.101491 -8.84384 18.869125 -4.421484 21.252943 -2.210306 C 23.63676 0.002616 23.63676 0.002616 23.63676 0.002616" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><path d="M -18.651147 -17.735635 C -18.651147 -17.735635 -18.651147 -17.735635 -16.828843 -14.910629 C -15.004796 -12.083878 -11.360188 -6.432121 -11.346238 -0.482169 C -11.334031 5.467783 -14.954224 11.717674 -16.762577 14.842619 C -18.572674 17.969309 -18.572674 17.969309 -18.572674 17.969309" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="23.63676" y1="0" x2="40" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
+<text x="2175.0" y="2776" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">XOR</text>
+<text x="2175.0" y="2800" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">xor · 3 pins</text>
 <rect x="40" y="2836" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="55" y="2844" width="280" height="118" viewBox="-54 -54 108 108" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-18" y1="0" x2="13" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><polygon points="20,0 12,-5 12,5" fill="#000" stroke="none"></polygon></g></g></g></svg>
-<text x="195.0" y="2986" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Arrow</text>
-<text x="195.0" y="3010" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">tl_arrow · no pins</text>
+<svg x="55" y="2844" width="280" height="118" viewBox="-90 -50 200 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-30" y1="-10" x2="-14.420612" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-30" y1="10" x2="-14.106722" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M 23.63676 0.002616 C 23.63676 0.002616 23.63676 0.002616 21.252943 2.213794 C 18.869125 4.424972 14.101491 8.849071 8.141076 11.829279 C 2.182405 14.807743 -4.969047 16.344058 -8.545645 17.113087 C -12.122243 17.880373 -12.122243 17.880373 -12.122243 17.880373 C -12.122243 17.880373 -12.122243 17.880373 -10.259831 14.785073 C -8.397419 11.689772 -4.672596 5.497428 -4.672596 -0.440317 C -4.672596 -6.376319 -8.397419 -12.057721 -10.259831 -14.896678 C -12.122243 -17.737379 -12.122243 -17.737379 -12.122243 -17.737379 C -12.122243 -17.737379 -12.122243 -17.737379 -8.545645 -16.992763 C -4.969047 -16.248147 2.182405 -14.757172 8.141076 -11.801378 C 14.101491 -8.84384 18.869125 -4.421484 21.252943 -2.210306 C 23.63676 0.002616 23.63676 0.002616 23.63676 0.002616" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><path d="M -18.651147 -17.735635 C -18.651147 -17.735635 -18.651147 -17.735635 -16.828843 -14.910629 C -15.004796 -12.083878 -11.360188 -6.432121 -11.346238 -0.482169 C -11.334031 5.467783 -14.954224 11.717674 -16.762577 14.842619 C -18.572674 17.969309 -18.572674 17.969309 -18.572674 17.969309" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><circle cx="27.842881" cy="0.002616" r="3.374313" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></circle><line x1="31.217194" y1="0.002616" x2="40" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g></svg>
+<text x="195.0" y="2986" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">XNOR</text>
+<text x="195.0" y="3010" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">xnor · 3 pins</text>
 <rect x="370" y="2836" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="385" y="2844" width="280" height="118" viewBox="-54 -54 108 108" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><polyline points="-18,-12 18,-12 18,12 -18,12 -18,-12" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></polyline></g></g></g></svg>
-<text x="525.0" y="2986" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Rect</text>
-<text x="525.0" y="3010" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">tl_rect · no pins</text>
+<svg x="385" y="2844" width="280" height="118" viewBox="-110 -50 220 100" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-40" y1="-10" x2="-25.000855" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-40" y1="10" x2="-25.000855" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -25.000855 -25.0 L 25.000855 -25.0 L 25.000855 25.0 L -25.000855 25.0 Z" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="25.000855" y1="-10" x2="40" y2="-10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="25.000855" y1="10" x2="40" y2="10" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="13.687" y1="4.24947" x2="22.354168" y2="4.24947" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g><g fill="#000" stroke="none" style="font-family: 'DejaVu Sans', Arial, 'Helvetica Neue', Helvetica, sans-serif;"><text data-pin-name="D" x="-21" y="-6" text-anchor="start" font-size="10.28"><tspan style="font-style:italic;font-weight:700">D</tspan></text><text data-pin-name="CK" x="-21" y="14" text-anchor="start" font-size="10.28"><tspan style="font-style:italic;font-weight:700">CK</tspan></text><text data-pin-name="Q" x="21" y="-6" text-anchor="end" font-size="10.28"><tspan style="font-style:italic;font-weight:700">Q</tspan></text><text data-pin-name="QBAR" x="21" y="14" text-anchor="end" font-size="10.28"><tspan style="font-style:italic;font-weight:700">Q̅</tspan></text></g></g></g></svg>
+<text x="525.0" y="2986" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">D Flip-Flop</text>
+<text x="525.0" y="3010" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">dff · 4 pins</text>
 <rect x="700" y="2836" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="715" y="2844" width="280" height="118" viewBox="-54 -54 108 108" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><circle cx="0" cy="0" r="14" fill="none" stroke="#000"></circle></g></g></g></svg>
-<text x="855.0" y="2986" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Circle</text>
-<text x="855.0" y="3010" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">tl_circle · no pins</text>
-<rect x="40" y="3052" width="2320" height="44" rx="8" fill="#fef3e2"/>
-<text x="54" y="3082" font-size="26" font-weight="bold" fill="#b45309" font-family="DejaVu Sans">② OLD chats — schemdraw elements actually used (10)</text>
-<rect x="40" y="3116" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="55" y="3124" width="280" height="118" viewBox="-4.6 -13.6 117.2 27.2" preserveAspectRatio="xMidYMid meet"><path d="M 0.0,-0.0 L 36,-0 L 39,-9 L 45,9 L 51,-9 L 57,9 L 63,-9 L 69,9 L 72,-0 L 108,-0" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /></svg>
-<text x="195.0" y="3266" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Resistor</text>
-<text x="195.0" y="3290" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.Resistor · used ×23</text>
-<rect x="370" y="3116" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="385" y="3124" width="280" height="118" viewBox="-4.6 -13.6 117.2 27.2" preserveAspectRatio="xMidYMid meet"><path d="M 0.0,-0.0 L 50.76,-0 M 50.76,-9 L 50.76,9 M 57.24,-9 L 57.24,9 M 57.24,-0 L 108,-0" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /></svg>
-<text x="525.0" y="3266" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Capacitor</text>
-<text x="525.0" y="3290" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.Capacitor · used ×14</text>
-<rect x="700" y="3116" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="715" y="3124" width="280" height="118" viewBox="-4.6 -35.92 117.2 49.52" preserveAspectRatio="xMidYMid meet"><path d="M 0.0,-0.0 L 36,-0 L 39,-9 L 45,9 L 51,-9 L 57,9 L 63,-9 L 69,9 L 72,-0 L 108,-0" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 54.0,-25.919999999999998 L 54,-18" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 54 -11 L 51.3 -18 L 56.7 -18 Z" style="stroke:black;fill:black;stroke-linecap:butt;stroke-linejoin:miter;" /></svg>
-<text x="855.0" y="3266" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Potentiometer</text>
-<text x="855.0" y="3290" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.Potentiometer · used ×15</text>
-<rect x="1030" y="3116" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="1045" y="3124" width="280" height="118" viewBox="-4.6 -49.6 87.14228634059947 99.2" preserveAspectRatio="xMidYMid meet"><path d="M 0.0,-0.0 L 0,-45 L 77.942,-0 L 0,45 L 0,-0 M 77.942,-0" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 6.142785792574934,-22.5 L 13.343,-22.5" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 6.142785792574934,22.5 L 13.343,22.5" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 9.742785792574933,26.099999999999998 L 9.743,18.9" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /></svg>
-<text x="1185.0" y="3266" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Opamp</text>
-<text x="1185.0" y="3290" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.Opamp · used ×16</text>
-<rect x="1360" y="3116" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="1375" y="3124" width="280" height="118" viewBox="-4.6 -29.68 48.800000000000004 59.96000000000001" preserveAspectRatio="xMidYMid meet"><circle cx="19.8" cy="-0" r="19.8" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 13.2,-0" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 13.2,-13.2 L 13.2,13.2" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 13.2,-6.6 L 27.06,-18.48 L 27.06,-25.08" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 13.2,6.6 L 27.06,18.48 L 27.06,25.08" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 13.2,6.6 L 20.227,12.623" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 25.541 17.178 L 17.884 15.356 L 22.57 9.89 Z" style="stroke:black;fill:black;stroke-linecap:butt;stroke-linejoin:miter;" /></svg>
-<text x="1515.0" y="3266" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">BjtNpn</text>
-<text x="1515.0" y="3290" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.BjtNpn · used ×8</text>
-<rect x="1690" y="3116" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="1705" y="3124" width="280" height="118" viewBox="-4.6 -20.799999999999997 117.2 29.72" preserveAspectRatio="xMidYMid meet"><path d="M 0.0,-0.0 L 36,-0 M 44.64,-3.6 L 64.8,-16.2 M 72,-0 L 108,-0" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><circle cx="40.32" cy="-0" r="4.32" style="stroke:black;fill:white;stroke-width:2.0;stroke-dasharray:-;" /><circle cx="67.68" cy="-0" r="4.32" style="stroke:black;fill:white;stroke-width:2.0;stroke-dasharray:-;" /></svg>
-<text x="1845.0" y="3266" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Switch</text>
-<text x="1845.0" y="3290" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.Switch · used ×5</text>
-<rect x="2020" y="3116" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="2035" y="3124" width="280" height="118" viewBox="-4.6000000000000005 -62.2 45.2 66.8" preserveAspectRatio="xMidYMid meet"><path d="M 0 -14.4 a 7.2 7.2 0 1 1 -0 14.4" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;" /><path d="M 0 -28.8 a 7.2 7.2 0 1 1 -0 14.4" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;" /><path d="M 0 -43.2 a 7.2 7.2 0 1 1 -0 14.4" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;" /><path d="M 0 -57.6 a 7.2 7.2 0 1 1 -0 14.4" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;" /><path d="M 36 0 a 7.2 7.2 0 1 1 0 -14.4" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;" /><path d="M 36 -14.4 a 7.2 7.2 0 1 1 0 -14.4" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;" /><path d="M 36 -28.8 a 7.2 7.2 0 1 1 0 -14.4" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;" /><path d="M 36 -43.2 a 7.2 7.2 0 1 1 0 -14.4" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;" /><path d="M 14.4,-57.6 L 14.4,-0" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 21.599999999999998,-57.6 L 21.6,-0" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /></svg>
-<text x="2175.0" y="3266" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Transformer</text>
-<text x="2175.0" y="3290" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.Transformer · used ×4</text>
-<rect x="40" y="3326" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="55" y="3334" width="280" height="118" viewBox="-4.6 -27.1 40.7 72.2" preserveAspectRatio="xMidYMid meet"><polygon points="9,-9 9,27 18,27 18,-9 " style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><polyline points="18,-9 31.5,-22.5 31.5,40.5 18,27 " style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 9,-0" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,18.0 L 9,18" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /></svg>
-<text x="195.0" y="3476" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Speaker</text>
-<text x="195.0" y="3500" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.Speaker · used ×2</text>
-<rect x="370" y="3326" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="385" y="3334" width="280" height="118" viewBox="-13.6 -4.6 27.2 32.24" preserveAspectRatio="xMidYMid meet"><path d="M 0.0,-0.0 L 0,14.4 L -9,14.4 L 9,14.4 M -6.3,18.72 L 6.3,18.72 M -1.8,23.04 L 1.8,23.04" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /></svg>
-<text x="525.0" y="3476" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Ground</text>
-<text x="525.0" y="3500" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.Ground · used ×10</text>
-<rect x="700" y="3326" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<svg x="715" y="3334" width="280" height="118" viewBox="-22.6 -112.6 135.2 135.2" preserveAspectRatio="xMidYMid meet"><path d="M 0.0,-0.0 L 90,-0 L 90,-90 L 0,-90 L 0,-0" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-45.0 L -18,-45" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 90.0,-45.0 L 108,-45" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 45.0,-90.0 L 45,-108" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 45.0,-0.0 L 45,18" style="stroke:black;fill:none;stroke-width:2.0;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="5.3999999999999995" y="-59.0" dominant-baseline="central" fill="black" font-size="14" font-family="sans" text-anchor="start"><tspan x="5.3999999999999995" dy="14">IN</tspan></text><text x="84.60000000000001" y="-59.0" dominant-baseline="central" fill="black" font-size="14" font-family="sans" text-anchor="end"><tspan x="84.60000000000001" dy="14">OUT</tspan></text><text x="45.0" y="-98.60000000000001" dominant-baseline="hanging" fill="black" font-size="14" font-family="sans" text-anchor="middle"><tspan x="45.0" dy="14">VCC</tspan></text><text x="45.0" y="-19.4" dominant-baseline="ideographic" fill="black" font-size="14" font-family="sans" text-anchor="middle"><tspan x="45.0" dy="14">GND</tspan></text></svg>
-<text x="855.0" y="3476" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Ic</text>
-<text x="855.0" y="3500" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.Ic · used ×2</text>
-<text x="40" y="3556" font-size="18" fill="#55606b" font-family="DejaVu Sans">app symbols: tools/circuit-draw/components.js (rendered via ComponentLib.renderPreview, jsdom) · old-chat symbols: schemdraw 0.23 single-element drawings · comparison built 2026-12-23</text></svg>
+<svg x="715" y="2844" width="280" height="118" viewBox="-110 -30 220 60" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-40" y1="0" x2="-24" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><path d="M -24 -12 L 24 -12 L 24 12 L -24 12 Z" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"></path><line x1="24" y1="0" x2="40" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><polygon points="-0.951005,-3.867967 -1.48366,-1.398387 -4.606953,5.332432 -5.551205,6.034567" fill="#000" stroke="none"></polygon><polygon points="-0.951005,-3.867967 3.092327,6.034567 1.300671,5.332432 -1.48366,-1.398387" fill="#000" stroke="none"></polygon><polygon points="-5.551205,6.034567 -4.606953,5.332432 1.300671,5.332432 3.092327,6.034567" fill="#000" stroke="none"></polygon><polygon points="6.610361,4.848793 4.842916,4.848793 6.319823,-2.293621 3.801819,-2.293621 4.116569,-3.722104 10.871599,-3.722104 10.581059,-2.293621 8.087267,-2.293621" fill="#000" stroke="none"></polygon></g></g></g></svg>
+<text x="855.0" y="2986" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Delay Cell</text>
+<text x="855.0" y="3010" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">delay · 2 pins</text>
+<text x="46" y="3066" font-size="23" font-weight="bold" fill="#123" font-family="DejaVu Sans">Drawing (3)</text>
+<rect x="40" y="3082" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="55" y="3090" width="280" height="118" viewBox="-54 -54 108 108" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-18" y1="0" x2="13" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><polygon points="20,0 12,-5 12,5" fill="#000" stroke="none"></polygon></g></g></g></svg>
+<text x="195.0" y="3232" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Arrow</text>
+<text x="195.0" y="3256" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">tl_arrow · no pins</text>
+<rect x="370" y="3082" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="385" y="3090" width="280" height="118" viewBox="-54 -54 108 108" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><polyline points="-18,-12 18,-12 18,12 -18,12 -18,-12" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></polyline></g></g></g></svg>
+<text x="525.0" y="3232" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Rect</text>
+<text x="525.0" y="3256" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">tl_rect · no pins</text>
+<rect x="700" y="3082" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="715" y="3090" width="280" height="118" viewBox="-54 -54 108 108" preserveAspectRatio="xMidYMid meet"><g class="dev-sym"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><circle cx="0" cy="0" r="14" fill="none" stroke="#000"></circle></g></g></g></svg>
+<text x="855.0" y="3232" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Circle</text>
+<text x="855.0" y="3256" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">tl_circle · no pins</text>
+<rect x="40" y="3298" width="2320" height="44" rx="8" fill="#fef3e2"/>
+<text x="54" y="3328" font-size="26" font-weight="bold" fill="#b45309" font-family="DejaVu Sans">② OLD chats — schemdraw elements actually used (10)</text>
+<rect x="40" y="3362" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="55" y="3370" width="280" height="118" viewBox="0 0 88.56 41.96" preserveAspectRatio="xMidYMid meet">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-24T15:07:03.061225</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 41.96 
+L 88.56 41.96 
+L 88.56 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 4.68 28.28 
+L 26.28 28.28 
+L 29.28 19.28 
+L 35.28 37.28 
+L 41.28 19.28 
+L 47.28 37.28 
+L 53.28 19.28 
+L 59.28 37.28 
+L 62.28 28.28 
+L 83.88 28.28 
+" clip-path="url(#p938e9f8cd7)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <!-- R -->
+    <g transform="translate(40.458359 14.189844) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-35" d="M 2841 2188 
+Q 3044 2119 3236 1894 
+Q 3428 1669 3622 1275 
+L 4263 0 
+L 3584 0 
+L 2988 1197 
+Q 2756 1666 2539 1819 
+Q 2322 1972 1947 1972 
+L 1259 1972 
+L 1259 0 
+L 628 0 
+L 628 4666 
+L 2053 4666 
+Q 2853 4666 3247 4331 
+Q 3641 3997 3641 3322 
+Q 3641 2881 3436 2590 
+Q 3231 2300 2841 2188 
+z
+M 1259 4147 
+L 1259 2491 
+L 2053 2491 
+Q 2509 2491 2742 2702 
+Q 2975 2913 2975 3322 
+Q 2975 3731 2742 3939 
+Q 2509 4147 2053 4147 
+L 1259 4147 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use href="#DejaVuSans-35"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p938e9f8cd7">
+   <rect x="0" y="-0" width="88.56" height="41.96"/>
+  </clipPath>
+ </defs>
+</svg>
+<text x="195.0" y="3512" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Resistor</text>
+<text x="195.0" y="3536" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.Resistor · used ×23</text>
+<rect x="370" y="3362" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="385" y="3370" width="280" height="118" viewBox="0 0 88.56 41.96" preserveAspectRatio="xMidYMid meet">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-24T15:07:03.074441</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 41.96 
+L 88.56 41.96 
+L 88.56 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 4.68 28.28 
+L 41.04 28.28 
+M 41.04 19.28 
+L 41.04 37.28 
+M 47.52 19.28 
+L 47.52 37.28 
+M 47.52 28.28 
+L 83.88 28.28 
+" clip-path="url(#p88152a84a0)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <!-- C -->
+    <g transform="translate(40.439453 14.183828) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-26" d="M 4122 4306 
+L 4122 3641 
+Q 3803 3938 3442 4084 
+Q 3081 4231 2675 4231 
+Q 1875 4231 1450 3742 
+Q 1025 3253 1025 2328 
+Q 1025 1406 1450 917 
+Q 1875 428 2675 428 
+Q 3081 428 3442 575 
+Q 3803 722 4122 1019 
+L 4122 359 
+Q 3791 134 3420 21 
+Q 3050 -91 2638 -91 
+Q 1578 -91 968 557 
+Q 359 1206 359 2328 
+Q 359 3453 968 4101 
+Q 1578 4750 2638 4750 
+Q 3056 4750 3426 4639 
+Q 3797 4528 4122 4306 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use href="#DejaVuSans-26"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p88152a84a0">
+   <rect x="0" y="-0" width="88.56" height="41.96"/>
+  </clipPath>
+ </defs>
+</svg>
+<text x="525.0" y="3512" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Capacitor</text>
+<text x="525.0" y="3536" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.Capacitor · used ×14</text>
+<rect x="700" y="3362" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="715" y="3370" width="280" height="118" viewBox="0 0 88.56 64.28" preserveAspectRatio="xMidYMid meet">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-24T15:07:03.088434</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 64.28 
+L 88.56 64.28 
+L 88.56 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 4.68 36 
+L 26.28 36 
+L 29.28 27 
+L 35.28 45 
+L 41.28 27 
+L 47.28 45 
+L 53.28 27 
+L 59.28 45 
+L 62.28 36 
+L 83.88 36 
+" clip-path="url(#p279305a14f)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 44.28 10.08 
+L 44.28 18 
+" clip-path="url(#p279305a14f)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 46.98 18 
+L 44.28 27 
+L 41.58 18 
+z
+" clip-path="url(#p279305a14f)"/>
+   </g>
+   <g id="text_1">
+    <!-- VR -->
+    <g transform="translate(36.696016 58.109844) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-39" d="M 1831 0 
+L 50 4666 
+L 709 4666 
+L 2188 738 
+L 3669 4666 
+L 4325 4666 
+L 2547 0 
+L 1831 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-35" d="M 2841 2188 
+Q 3044 2119 3236 1894 
+Q 3428 1669 3622 1275 
+L 4263 0 
+L 3584 0 
+L 2988 1197 
+Q 2756 1666 2539 1819 
+Q 2322 1972 1947 1972 
+L 1259 1972 
+L 1259 0 
+L 628 0 
+L 628 4666 
+L 2053 4666 
+Q 2853 4666 3247 4331 
+Q 3641 3997 3641 3322 
+Q 3641 2881 3436 2590 
+Q 3231 2300 2841 2188 
+z
+M 1259 4147 
+L 1259 2491 
+L 2053 2491 
+Q 2509 2491 2742 2702 
+Q 2975 2913 2975 3322 
+Q 2975 3731 2742 3939 
+Q 2509 4147 2053 4147 
+L 1259 4147 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use href="#DejaVuSans-39"/>
+     <use href="#DejaVuSans-35" transform="translate(68.40625 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p279305a14f">
+   <rect x="0" y="0" width="88.56" height="64.28"/>
+  </clipPath>
+ </defs>
+</svg>
+<text x="855.0" y="3512" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Potentiometer</text>
+<text x="855.0" y="3536" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.Potentiometer · used ×15</text>
+<rect x="1030" y="3362" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="1045" y="3370" width="280" height="118" viewBox="0 0 87.302286 113.96" preserveAspectRatio="xMidYMid meet">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-24T15:07:03.102625</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 113.96 
+L 87.302286 113.96 
+L 87.302286 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 4.68 64.28 
+L 4.68 19.28 
+L 82.622286 64.28 
+L 4.68 109.28 
+L 4.68 64.28 
+M 82.622286 64.28 
+" clip-path="url(#pab4dc37fc8)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 10.822786 41.78 
+L 18.022786 41.78 
+" clip-path="url(#pab4dc37fc8)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 10.822786 86.78 
+L 18.022786 86.78 
+" clip-path="url(#pab4dc37fc8)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 14.422786 90.38 
+L 14.422786 83.18 
+" clip-path="url(#pab4dc37fc8)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <!-- U -->
+    <g transform="translate(39.625831 14.111641) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-38" d="M 556 4666 
+L 1191 4666 
+L 1191 1831 
+Q 1191 1081 1462 751 
+Q 1734 422 2344 422 
+Q 2950 422 3222 751 
+Q 3494 1081 3494 1831 
+L 3494 4666 
+L 4128 4666 
+L 4128 1753 
+Q 4128 841 3676 375 
+Q 3225 -91 2344 -91 
+Q 1459 -91 1007 375 
+Q 556 841 556 1753 
+L 556 4666 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use href="#DejaVuSans-38"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pab4dc37fc8">
+   <rect x="0" y="0" width="87.302286" height="113.96"/>
+  </clipPath>
+ </defs>
+</svg>
+<text x="1185.0" y="3512" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Opamp</text>
+<text x="1185.0" y="3536" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.Opamp · used ×16</text>
+<rect x="1360" y="3362" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="1375" y="3370" width="280" height="118" viewBox="0 0 36.42 74.72" preserveAspectRatio="xMidYMid meet">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-24T15:07:03.116803</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 74.72 
+L 36.42 74.72 
+L 36.42 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 4.68 44.36 
+L 17.88 44.36 
+" clip-path="url(#pacf2d6dd43)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 17.88 31.16 
+L 17.88 57.56 
+" clip-path="url(#pacf2d6dd43)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 17.88 37.76 
+L 31.74 25.88 
+L 31.74 19.28 
+" clip-path="url(#pacf2d6dd43)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 17.88 50.96 
+L 31.74 62.84 
+L 31.74 69.44 
+" clip-path="url(#pacf2d6dd43)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 17.88 50.96 
+L 24.906691 56.982878 
+" clip-path="url(#pacf2d6dd43)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 27.24954 54.249554 
+L 31.74 62.84 
+L 22.563842 59.716201 
+z
+" clip-path="url(#pacf2d6dd43)"/>
+   </g>
+   <g id="text_1">
+    <!-- Q -->
+    <g transform="translate(13.880469 13.553047) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-34" d="M 2522 4238 
+Q 1834 4238 1429 3725 
+Q 1025 3213 1025 2328 
+Q 1025 1447 1429 934 
+Q 1834 422 2522 422 
+Q 3209 422 3611 934 
+Q 4013 1447 4013 2328 
+Q 4013 3213 3611 3725 
+Q 3209 4238 2522 4238 
+z
+M 3406 84 
+L 4238 -825 
+L 3475 -825 
+L 2784 -78 
+Q 2681 -84 2626 -87 
+Q 2572 -91 2522 -91 
+Q 1538 -91 948 567 
+Q 359 1225 359 2328 
+Q 359 3434 948 4092 
+Q 1538 4750 2522 4750 
+Q 3503 4750 4090 4092 
+Q 4678 3434 4678 2328 
+Q 4678 1516 4351 937 
+Q 4025 359 3406 84 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use href="#DejaVuSans-34"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pacf2d6dd43">
+   <rect x="0" y="0" width="36.42" height="74.72"/>
+  </clipPath>
+ </defs>
+</svg>
+<text x="1515.0" y="3512" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">BjtNpn</text>
+<text x="1515.0" y="3536" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.BjtNpn · used ×8</text>
+<rect x="1690" y="3362" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="1705" y="3370" width="280" height="118" viewBox="0 0 88.56 44.48" preserveAspectRatio="xMidYMid meet">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-24T15:07:08.339429</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 44.48 
+L 88.56 44.48 
+L 88.56 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 4.68 35.48 
+L 26.28 35.48 
+M 34.92 31.88 
+L 55.08 19.28 
+M 62.28 35.48 
+L 83.88 35.48 
+" clip-path="url(#p093e747639)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 30.6 39.8 
+C 31.745677 39.8 32.844585 39.344818 33.654701 38.534701 
+C 34.464818 37.724585 34.92 36.625677 34.92 35.48 
+C 34.92 34.334323 34.464818 33.235415 33.654701 32.425299 
+C 32.844585 31.615182 31.745677 31.16 30.6 31.16 
+C 29.454323 31.16 28.355415 31.615182 27.545299 32.425299 
+C 26.735182 33.235415 26.28 34.334323 26.28 35.48 
+C 26.28 36.625677 26.735182 37.724585 27.545299 38.534701 
+C 28.355415 39.344818 29.454323 39.8 30.6 39.8 
+z
+" clip-path="url(#p093e747639)" style="fill: #ffffff; stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 57.96 39.8 
+C 59.105677 39.8 60.204585 39.344818 61.014701 38.534701 
+C 61.824818 37.724585 62.28 36.625677 62.28 35.48 
+C 62.28 34.334323 61.824818 33.235415 61.014701 32.425299 
+C 60.204585 31.615182 59.105677 31.16 57.96 31.16 
+C 56.814323 31.16 55.715415 31.615182 54.905299 32.425299 
+C 54.095182 33.235415 53.64 34.334323 53.64 35.48 
+C 53.64 36.625677 54.095182 37.724585 54.905299 38.534701 
+C 55.715415 39.344818 56.814323 39.8 57.96 39.8 
+z
+" clip-path="url(#p093e747639)" style="fill: #ffffff; stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <!-- SW -->
+    <g transform="translate(35.350234 14.183828) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-36" d="M 3425 4513 
+L 3425 3897 
+Q 3066 4069 2747 4153 
+Q 2428 4238 2131 4238 
+Q 1616 4238 1336 4038 
+Q 1056 3838 1056 3469 
+Q 1056 3159 1242 3001 
+Q 1428 2844 1947 2747 
+L 2328 2669 
+Q 3034 2534 3370 2195 
+Q 3706 1856 3706 1288 
+Q 3706 609 3251 259 
+Q 2797 -91 1919 -91 
+Q 1588 -91 1214 -16 
+Q 841 59 441 206 
+L 441 856 
+Q 825 641 1194 531 
+Q 1563 422 1919 422 
+Q 2459 422 2753 634 
+Q 3047 847 3047 1241 
+Q 3047 1584 2836 1778 
+Q 2625 1972 2144 2069 
+L 1759 2144 
+Q 1053 2284 737 2584 
+Q 422 2884 422 3419 
+Q 422 4038 858 4394 
+Q 1294 4750 2059 4750 
+Q 2388 4750 2728 4690 
+Q 3069 4631 3425 4513 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-3a" d="M 213 4666 
+L 850 4666 
+L 1831 722 
+L 2809 4666 
+L 3519 4666 
+L 4500 722 
+L 5478 4666 
+L 6119 4666 
+L 4947 0 
+L 4153 0 
+L 3169 4050 
+L 2175 0 
+L 1381 0 
+L 213 4666 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use href="#DejaVuSans-36"/>
+     <use href="#DejaVuSans-3a" transform="translate(63.484375 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p093e747639">
+   <rect x="0" y="-0" width="88.56" height="44.48"/>
+  </clipPath>
+ </defs>
+</svg>
+<text x="1845.0" y="3512" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Switch</text>
+<text x="1845.0" y="3536" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.Switch · used ×5</text>
+<rect x="2020" y="3362" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="2035" y="3370" width="280" height="118" viewBox="0 0 45.36 66.96" preserveAspectRatio="xMidYMid meet">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-24T15:07:08.363578</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 66.96 
+L 45.36 66.96 
+L 45.36 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 4.68 62.28 
+C 6.588826 62.28 8.421425 61.520913 9.771169 60.171169 
+C 11.120913 58.821425 11.88 56.988826 11.88 55.08 
+C 11.88 53.171174 11.120913 51.338575 9.771169 49.988831 
+C 8.421425 48.639087 6.588826 47.88 4.68 47.88 
+" clip-path="url(#p03c3564651)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 4.68 47.88 
+C 6.588826 47.88 8.421425 47.120913 9.771169 45.771169 
+C 11.120913 44.421425 11.88 42.588826 11.88 40.68 
+C 11.88 38.771174 11.120913 36.938575 9.771169 35.588831 
+C 8.421425 34.239087 6.588826 33.48 4.68 33.48 
+" clip-path="url(#p03c3564651)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 4.68 33.48 
+C 6.588826 33.48 8.421425 32.720913 9.771169 31.371169 
+C 11.120913 30.021425 11.88 28.188826 11.88 26.28 
+C 11.88 24.371174 11.120913 22.538575 9.771169 21.188831 
+C 8.421425 19.839087 6.588826 19.08 4.68 19.08 
+" clip-path="url(#p03c3564651)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 4.68 19.08 
+C 6.588826 19.08 8.421425 18.320913 9.771169 16.971169 
+C 11.120913 15.621425 11.88 13.788826 11.88 11.88 
+C 11.88 9.971174 11.120913 8.138575 9.771169 6.788831 
+C 8.421425 5.439087 6.588826 4.68 4.68 4.68 
+" clip-path="url(#p03c3564651)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 40.68 47.88 
+C 38.771174 47.88 36.938575 48.639087 35.588831 49.988831 
+C 34.239087 51.338575 33.48 53.171174 33.48 55.08 
+C 33.48 56.988826 34.239087 58.821425 35.588831 60.171169 
+C 36.938575 61.520913 38.771174 62.28 40.68 62.28 
+" clip-path="url(#p03c3564651)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 40.68 33.48 
+C 38.771174 33.48 36.938575 34.239087 35.588831 35.588831 
+C 34.239087 36.938575 33.48 38.771174 33.48 40.68 
+C 33.48 42.588826 34.239087 44.421425 35.588831 45.771169 
+C 36.938575 47.120913 38.771174 47.88 40.68 47.88 
+" clip-path="url(#p03c3564651)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 40.68 19.08 
+C 38.771174 19.08 36.938575 19.839087 35.588831 21.188831 
+C 34.239087 22.538575 33.48 24.371174 33.48 26.28 
+C 33.48 28.188826 34.239087 30.021425 35.588831 31.371169 
+C 36.938575 32.720913 38.771174 33.48 40.68 33.48 
+" clip-path="url(#p03c3564651)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 40.68 4.68 
+C 38.771174 4.68 36.938575 5.439087 35.588831 6.788831 
+C 34.239087 8.138575 33.48 9.971174 33.48 11.88 
+C 33.48 13.788826 34.239087 15.621425 35.588831 16.971169 
+C 36.938575 18.320913 38.771174 19.08 40.68 19.08 
+" clip-path="url(#p03c3564651)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 19.08 4.68 
+L 19.08 62.28 
+" clip-path="url(#p03c3564651)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 26.28 4.68 
+L 26.28 62.28 
+" clip-path="url(#p03c3564651)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p03c3564651">
+   <rect x="0" y="0" width="45.36" height="66.96"/>
+  </clipPath>
+ </defs>
+</svg>
+<text x="2175.0" y="3512" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Transformer</text>
+<text x="2175.0" y="3536" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.Transformer · used ×4</text>
+<rect x="40" y="3572" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="55" y="3580" width="280" height="118" viewBox="0 0 40.86 86.96" preserveAspectRatio="xMidYMid meet">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-24T15:07:08.381049</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 86.96 
+L 40.86 86.96 
+L 40.86 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 13.68 32.78 
+L 13.68 68.78 
+L 22.68 68.78 
+L 22.68 32.78 
+L 13.68 32.78 
+z
+" clip-path="url(#p1f9008e242)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 22.68 32.78 
+L 36.18 19.28 
+L 36.18 82.28 
+L 22.68 68.78 
+" clip-path="url(#p1f9008e242)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 4.68 41.78 
+L 13.68 41.78 
+" clip-path="url(#p1f9008e242)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 4.68 59.78 
+L 13.68 59.78 
+" clip-path="url(#p1f9008e242)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <!-- SPK -->
+    <g transform="translate(10.015234 14.183828) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-36" d="M 3425 4513 
+L 3425 3897 
+Q 3066 4069 2747 4153 
+Q 2428 4238 2131 4238 
+Q 1616 4238 1336 4038 
+Q 1056 3838 1056 3469 
+Q 1056 3159 1242 3001 
+Q 1428 2844 1947 2747 
+L 2328 2669 
+Q 3034 2534 3370 2195 
+Q 3706 1856 3706 1288 
+Q 3706 609 3251 259 
+Q 2797 -91 1919 -91 
+Q 1588 -91 1214 -16 
+Q 841 59 441 206 
+L 441 856 
+Q 825 641 1194 531 
+Q 1563 422 1919 422 
+Q 2459 422 2753 634 
+Q 3047 847 3047 1241 
+Q 3047 1584 2836 1778 
+Q 2625 1972 2144 2069 
+L 1759 2144 
+Q 1053 2284 737 2584 
+Q 422 2884 422 3419 
+Q 422 4038 858 4394 
+Q 1294 4750 2059 4750 
+Q 2388 4750 2728 4690 
+Q 3069 4631 3425 4513 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-33" d="M 1259 4147 
+L 1259 2394 
+L 2053 2394 
+Q 2494 2394 2734 2622 
+Q 2975 2850 2975 3272 
+Q 2975 3691 2734 3919 
+Q 2494 4147 2053 4147 
+L 1259 4147 
+z
+M 628 4666 
+L 2053 4666 
+Q 2838 4666 3239 4311 
+Q 3641 3956 3641 3272 
+Q 3641 2581 3239 2228 
+Q 2838 1875 2053 1875 
+L 1259 1875 
+L 1259 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-2e" d="M 628 4666 
+L 1259 4666 
+L 1259 2694 
+L 3353 4666 
+L 4166 4666 
+L 1850 2491 
+L 4331 0 
+L 3500 0 
+L 1259 2247 
+L 1259 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use href="#DejaVuSans-36"/>
+     <use href="#DejaVuSans-33" transform="translate(63.484375 0)"/>
+     <use href="#DejaVuSans-2e" transform="translate(123.78125 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1f9008e242">
+   <rect x="0" y="0" width="40.86" height="86.96"/>
+  </clipPath>
+ </defs>
+</svg>
+<text x="195.0" y="3722" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Speaker</text>
+<text x="195.0" y="3746" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.Speaker · used ×2</text>
+<rect x="370" y="3572" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="385" y="3580" width="280" height="118" viewBox="0 0 27.36 32.4" preserveAspectRatio="xMidYMid meet">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-24T15:07:08.395159</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 32.4 
+L 27.36 32.4 
+L 27.36 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 13.68 4.68 
+L 13.68 19.08 
+L 4.68 19.08 
+L 22.68 19.08 
+M 7.38 23.4 
+L 19.98 23.4 
+M 11.88 27.72 
+L 15.48 27.72 
+" clip-path="url(#p1c04c612b6)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1c04c612b6">
+   <rect x="0" y="0" width="27.36" height="32.4"/>
+  </clipPath>
+ </defs>
+</svg>
+<text x="525.0" y="3722" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Ground</text>
+<text x="525.0" y="3746" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.Ground · used ×10</text>
+<rect x="700" y="3572" width="310" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<svg x="715" y="3580" width="280" height="118" viewBox="0 0 135.36 99.36" preserveAspectRatio="xMidYMid meet">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-24T15:07:08.410718</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 99.36 
+L 135.36 99.36 
+L 135.36 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 22.68 94.68 
+L 112.68 94.68 
+L 112.68 4.68 
+L 22.68 4.68 
+L 22.68 94.68 
+" clip-path="url(#pb3a6ee95b2)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 22.68 49.68 
+L 4.68 49.68 
+" clip-path="url(#pb3a6ee95b2)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 112.68 49.68 
+L 130.68 49.68 
+" clip-path="url(#pb3a6ee95b2)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <!-- IN -->
+    <g transform="translate(28.08 54.783437) scale(0.14 -0.14)">
+     <defs>
+      <path id="DejaVuSans-2c" d="M 628 4666 
+L 1259 4666 
+L 1259 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-31" d="M 628 4666 
+L 1478 4666 
+L 3547 763 
+L 3547 4666 
+L 4159 4666 
+L 4159 0 
+L 3309 0 
+L 1241 3903 
+L 1241 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use href="#DejaVuSans-2c"/>
+     <use href="#DejaVuSans-31" transform="translate(29.5 0)"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- OUT -->
+    <g transform="translate(77.462187 54.775781) scale(0.14 -0.14)">
+     <defs>
+      <path id="DejaVuSans-32" d="M 2522 4238 
+Q 1834 4238 1429 3725 
+Q 1025 3213 1025 2328 
+Q 1025 1447 1429 934 
+Q 1834 422 2522 422 
+Q 3209 422 3611 934 
+Q 4013 1447 4013 2328 
+Q 4013 3213 3611 3725 
+Q 3209 4238 2522 4238 
+z
+M 2522 4750 
+Q 3503 4750 4090 4092 
+Q 4678 3434 4678 2328 
+Q 4678 1225 4090 567 
+Q 3503 -91 2522 -91 
+Q 1538 -91 948 565 
+Q 359 1222 359 2328 
+Q 359 3434 948 4092 
+Q 1538 4750 2522 4750 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-38" d="M 556 4666 
+L 1191 4666 
+L 1191 1831 
+Q 1191 1081 1462 751 
+Q 1734 422 2344 422 
+Q 2950 422 3222 751 
+Q 3494 1081 3494 1831 
+L 3494 4666 
+L 4128 4666 
+L 4128 1753 
+Q 4128 841 3676 375 
+Q 3225 -91 2344 -91 
+Q 1459 -91 1007 375 
+Q 556 841 556 1753 
+L 556 4666 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-37" d="M -19 4666 
+L 3928 4666 
+L 3928 4134 
+L 2272 4134 
+L 2272 0 
+L 1638 0 
+L 1638 4134 
+L -19 4134 
+L -19 4666 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use href="#DejaVuSans-32"/>
+     <use href="#DejaVuSans-38" transform="translate(78.71875 0)"/>
+     <use href="#DejaVuSans-37" transform="translate(151.90625 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb3a6ee95b2">
+   <rect x="0" y="-0" width="135.36" height="99.36"/>
+  </clipPath>
+ </defs>
+</svg>
+<text x="855.0" y="3722" font-size="20" fill="#1a1a1a" text-anchor="middle" font-family="DejaVu Sans">Ic</text>
+<text x="855.0" y="3746" font-size="14" fill="#55606b" text-anchor="middle" font-family="DejaVu Sans">elm.Ic · used ×2</text>
+<text x="40" y="3802" font-size="18" fill="#55606b" font-family="DejaVu Sans">app symbols: tools/circuit-draw/components.js (rendered via ComponentLib.renderPreview, jsdom) · old-chat symbols: schemdraw 0.23 single-element drawings · comparison built 2026-12-23</text></svg>

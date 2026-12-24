@@ -9,6 +9,19 @@ texts=127 wire-segments=143 symbol-bboxes=35
 (a) text-text: 0  (b) text-wire: 0  (c) text-symbol: 0  (d) margin: 0
 
 **Overall: PASS — zero collisions in all four checks**
+
+gates (labels >= 26 px only): art-text overlap (<0.5 px), stacked labels (x-overlap >=90% and <6 px apart), title clearance (<12 px)
+
+## la4440.svg — PASS
+labels=26 symbol-instances-with-art-text=3
+(A) art-text: 0  (B) stacked labels: 0  (C) title: 0
+
+## vshunt.svg — PASS
+labels=38 symbol-instances-with-art-text=0
+(A) art-text: 0  (B) stacked labels: 0  (C) title: 0
+
+**Overall: PASS — no art-text overlap, no stacked label pairs, title clear**
+
 ## la4440.svg
   ortho wires: PASS (0 non-ortho)
   junctions: PASS (1 drawn, 1 expected, 0 missing, 0 stray)

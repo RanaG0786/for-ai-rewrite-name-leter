@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # One-command reproduce for circuit-draw service sheets (works from a fresh clone):
 #   bash outputs/circuit_draw/run.sh
-# Builds both projects from examples/*.py-derived netlists, runs the collision +
-# drafting QA gates, and renders standalone PNGs. Exit 0 = all gates PASS.
+# Builds both projects from examples/*.py-derived netlists, runs the collision,
+# label-placement and drafting QA gates, and renders standalone PNGs.
+# Exit 0 = all gates PASS.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -19,6 +20,9 @@ node build_projects.js
 
 echo "== collisions (text/text, text/wire, text/symbol, margin) =="
 "$PY" qa_collisions.py la4440.svg vshunt.svg
+
+echo "== label placement (symbol art text, stacked labels, title clearance) =="
+"$PY" qa_labels.py la4440.svg vshunt.svg
 
 echo "== drafting (ortho, junctions, crossings, tether) =="
 "$PY" qa_drafting.py la4440.svg vshunt.svg

@@ -127,7 +127,10 @@
         "value": "1k"
       },
       "label": "R_bias2 4.7kΩ",
-      "labelOff": null
+      "labelOff": {
+        "x": 26,
+        "y": 4
+      }
     },
     {
       "id": "GND2",
@@ -191,8 +194,8 @@
       },
       "label": "VR1 B50K (BASS)",
       "labelOff": {
-        "x": -359,
-        "y": -92
+        "x": 56,
+        "y": 48
       }
     },
     {
@@ -225,8 +228,8 @@
       },
       "label": "Cb 82nF",
       "labelOff": {
-        "x": 24,
-        "y": -94
+        "x": -90,
+        "y": 52
       }
     },
     {
@@ -494,7 +497,10 @@
         "value": "1k"
       },
       "label": "R_bias3 5.6kΩ",
-      "labelOff": null
+      "labelOff": {
+        "x": 40,
+        "y": 49
+      }
     },
     {
       "id": "GND4",
