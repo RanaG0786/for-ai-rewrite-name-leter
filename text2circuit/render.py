@@ -132,11 +132,12 @@ def render(spec):
                 kind = flags[net]
                 vy = 1 if kind == "ground" else -1
                 path = [a, (a[0] + 2 * d[0], a[1] + 2 * d[1])]
-                if d != (0, vy):
+                turn = 180 if kind == "power" and d == (0, 1) else 0   # mirrored stage
+                if d != (0, -vy if turn else vy):
                     if d[1]:
                         raise ValueError(f"{pin}: {kind} flag would double back; rotate the part")
                     path.append((path[-1][0], path[-1][1] + 2 * vy))
-                fg, _, fbb = place(kind, *path[-1])
+                fg, _, fbb = place(kind, *path[-1], turn)
                 flag_syms.append((net, kind, fg, fbb, path[-1]))
                 stubs.append((key, path))
             else:
@@ -257,9 +258,10 @@ def render(spec):
     colw = (W - 40) / ncols
     body.append(f'<line class="frame" x1="20" y1="{top}" x2="{W-20}" y2="{top}"/>')
     texts.append((24, top + 26, "PARTS LIST", 16, True, fonts.width("PARTS LIST", 16, True)))
+    kind_x = max([200] + [110 + fonts.width(r[1], 13) + 18 for r in bom if r[1]])
     for i, row in enumerate(bom):
         cx, cy = 24 + (i // per_col) * colw, top + 54 + (i % per_col) * 21
-        for dx, value, bold in ((0, row[0], True), (110, row[1], False), (200, row[2], False)):
+        for dx, value, bold in ((0, row[0], True), (110, row[1], False), (kind_x, row[2], False)):
             if value:
                 texts.append((cx + dx, cy, value, 13, bold, fonts.width(value, 13, bold)))
     y = top + 54 + per_col * 21 + 12

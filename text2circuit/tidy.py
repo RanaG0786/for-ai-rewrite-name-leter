@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 NS = "{http://www.w3.org/2000/svg}"
 JOG = 120           # px; a step this short between two parallel runs is a dogleg
 DOTS = 70           # px; junction dots closer than this read as one messy knot
+LEVEL = 60          # px; ground symbols this close in height must be level
 BUS = 90            # px; same-side upright wires closer than this should be one bus
 
 
@@ -21,7 +22,10 @@ def check(svg):
     for a, b in segs:
         ends.setdefault(a, []).append(b)
         ends.setdefault(b, []).append(a)
-    out = {"dogleg": [], "crossing": [], "crowded-dots": [], "double-bus": []}
+    out = {"dogleg": [], "crossing": [], "crowded-dots": [], "double-bus": [], "uneven-grounds": []}
+    gnd = sorted({round(float(el.get("cy"))) for el in ET.fromstring(svg).iter(NS + "circle")
+                  if el.get("data-flag") == "GND"})
+    out["uneven-grounds"] = [f"heights {a} and {b}" for a, b in zip(gnd, gnd[1:]) if b - a < LEVEL]
     for a, b in segs:
         if len(ends[a]) != 2 or len(ends[b]) != 2:
             continue

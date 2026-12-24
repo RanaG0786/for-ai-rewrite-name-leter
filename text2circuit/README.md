@@ -52,7 +52,7 @@ in this repo that the nets must match exactly).
 
 ## Drafting rules (how to make it look like a service manual)
 
-The build FAILS on rules 1-4. The rest need your eyes.
+The build FAILS on rules 1-4 and 7. The rest need your eyes.
 
 1. **No dogleg (jog):** line pins up so a wire runs straight, not stepping sideways.
 2. **No wire crossing** if moving a part or trunk can avoid it.
@@ -63,7 +63,7 @@ The build FAILS on rules 1-4. The rest need your eyes.
 5. **Align** parts that belong together: a divider in one column, a pot wiper directly
    over the node it feeds, the signal chain on one row.
 6. **Mirror** symmetric circuits (tone stack, push-pull) about one axis.
-7. Put ground symbols of neighbouring parts at the same height.
+7. Put ground symbols at the same height, or clearly apart (checked).
 8. Do not let one stage's row run straight on into the next stage's part: it reads as one
    series chain. Start the next stage from the signal output. (Eye check only.)
 
@@ -86,7 +86,7 @@ Pins left out are connected automatically.
 It reads only the finished SVG: text against text, wires, symbols and sheet edge;
 drawing geometry against the sheet edge; wires through symbols; diagonal wires; and
 whether the nets traced from the drawn lines equal the spec's nets. `test_qa.py`
-injects faults to show these checks can fail. `tidy.py` applies drafting rules 1–4.
+injects faults to show these checks can fail. `tidy.py` applies drafting rules 1–4 and 7.
 
 **A PASS is not proof the sheet looks right.** Open every tile in `sheets/review/` (2x zoom),
 then the whole sheet. When a person finds a new kind of fault, add a check for it.

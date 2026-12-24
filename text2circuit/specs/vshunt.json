@@ -5,7 +5,7 @@
  "parts": [
   {"ref": "J_IN", "type": "port", "at": [6, 36], "value": "L_IN"},
   {"ref": "C_in", "type": "capacitor", "at": [13, 36], "value": "1µF"},
-  {"ref": "R_bias1", "type": "resistor", "at": [19, 46], "value": "47kΩ", "rot": 90},
+  {"ref": "R_bias1", "type": "resistor", "at": [19, 52], "value": "47kΩ", "rot": 90},
   {"ref": "U1a", "type": "opamp", "at": [32, 38], "value": "NE5532", "flip": true},
   {"ref": "Rs_b1", "type": "resistor", "at": [63, 18], "value": "6.8kΩ"},
   {"ref": "VR1", "type": "potentiometer", "at": [74, 18], "value": "B50K BASS", "flip": true},
@@ -14,7 +14,7 @@
   {"ref": "R1", "type": "resistor", "at": [60, 38], "value": "4.7kΩ"},
   {"ref": "R2", "type": "resistor", "at": [84, 28], "value": "4.7kΩ"},
   {"ref": "U1b", "type": "opamp", "at": [86, 40], "value": "NE5532"},
-  {"ref": "R_bias2", "type": "resistor", "at": [78, 50], "value": "4.7kΩ", "rot": 90},
+  {"ref": "R_bias2", "type": "resistor", "at": [78, 52], "value": "4.7kΩ", "rot": 90},
   {"ref": "Ct1", "type": "capacitor", "at": [52, 66], "value": "4.7nF"},
   {"ref": "Rs_t1", "type": "resistor", "at": [63, 66], "value": "6.8kΩ"},
   {"ref": "VR2", "type": "potentiometer", "at": [74, 66], "value": "B50K TREBLE"},
@@ -36,7 +36,6 @@
   {"ref": "J_OUT", "type": "port", "at": [236, 54], "value": "L_OUT", "rot": 180}
  ],
  "flags": {"GND": "ground"},
- "net_labels": {"NODE_A": "NODE_A"},
  "stages": [
   {"title": "1 · INPUT BUFFER", "from": 4, "to": 43, "y": 75},
   {"title": "2 · BAXANDALL TONE", "from": 45, "to": 102, "y": 75},
