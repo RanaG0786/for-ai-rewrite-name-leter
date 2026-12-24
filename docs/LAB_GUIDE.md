@@ -14,6 +14,10 @@ open or shorted. **Show netlist** prints exactly what is simulated.
 | Tab | What you get |
 |---|---|
 | Frequency response | gain, phase, group delay |
+| Probe (meter and scope) | pick any node: DC, rms, peak, level, scope, response and spectrum there |
+| Signal levels and test points | level stage by stage, and a table of every node |
+| Heat and heatsink | junction, case and heatsink temperature against power; heatsink size needed |
+| Fault quiz | one hidden open or short; measure, compare with a healthy unit, name it |
 | Spec sheet | the figures service manuals list: rated and maximum power into 4/6/8 Ω, damping factor, noise, THD against frequency, intermodulation, slew rate, capacitive load, shorted output |
 | Stability (loop gain) | Bode plot of the feedback loop, phase and gain margin with three loads |
 | Control curves | each tone, volume and loudness setting on one chart |
@@ -36,6 +40,8 @@ open or shorted. **Show netlist** prints exactly what is simulated.
 Every chart zooms (drag; double-click to reset) and exports CSV or SVG. **Pin curves** keeps the
 current curves while you change something. **Compare revisions** runs one test on all revisions.
 
+**Lessons** (top bar) are short guided experiments; each step sets the bench up.
+
 ## Using Improve safely
 
 The search only meets the goals you tick. Afterwards open Targets and Spec sheet to see what else
@@ -50,5 +56,5 @@ revisions.
 
 ## What the lab cannot tell you
 
-Hum, earth loops, layout, crosstalk, real part distortion, heatsink behaviour, transformer limits,
+Hum, earth loops, layout, crosstalk, real part distortion, heatsink warm-up and hot spots, transformer limits,
 mains safety and sound. Transistor models are generic and the op-amp model adds no distortion.

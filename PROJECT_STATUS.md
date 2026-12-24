@@ -128,3 +128,10 @@ ISSUE_LEDGER electrical items / right-channel sheet / more tool tests
 V-SHUNT tone range is about ±3.7 dB, not ±10 dB (proposal R1=R2=22k, not applied); loudness only raises
 level; 20 Hz is -0.4 dB. LA4440 stage idle current is 85 mA at 25 °C and 187 mA at 70 °C with no thermal
 compensation. Nothing has been measured on a built unit.
+
+## Lab bench tools and lessons (2026-12-23)
+
+Added for the existing circuits (no new circuit blocks, owner's instruction): probe on any node, level
+diagram and test points, fault quiz, heat and heatsink, hot and loudspeaker-like load on the safe
+operating area chart, guided lessons. The AB50-B, PH-1, PSU and SP-1 manuals carry the level diagrams and
+heat results. `R_bias3` link confirmed in SPICE (2.9 dB less preamp noise). Simulation only.

@@ -1,5 +1,6 @@
 // Page logic. Numbers come from the worker; this file only shows them.
 import {drawChart, short} from './chart.js';
+import {LESSONS} from './lessons.js';
 import {parseValue, formatValue} from './core/netlist.js';
 
 const $ = (s) => document.querySelector(s);
@@ -161,9 +162,10 @@ async function run() {
       if (mine === token) box.replaceChildren(targetTable(rows));
       return;
     }
-    const result = await call('run', request({analysis: tab, args: {ref: $('#sweepRef').value, net: $('#probeNet').value}}));
+    const result = await call('run', request({analysis: tab, args: {ref: $('#sweepRef').value, net: wantNet ?? $('#probeNet').value}}));
     if (mine !== token) return;
     lastResult = result;
+    wantNet = undefined;
     if (result.nets) {
       $('#probeNet').replaceChildren(...result.nets.map(([n, at]) => new Option(`${n} — ${at}`, n)));
       $('#probeNet').value = result.net;
@@ -313,20 +315,50 @@ function markdown(text) {
   return out.join('\n');
 }
 
+let wantNet, lesson, step = 0;
+
+/** Puts the bench in the state one lesson step asks for. Pinned curves stay, so steps can be compared. */
+function showStep() {
+  const s = lesson.steps[step];
+  delete states[lesson.circuit];
+  const st = (states[lesson.circuit] = {values: {...s.values}, pos: {}, sw: {}, select: {}, params: {...s.params}, fault: s.fault});
+  if (!st.fault) delete st.fault;
+  tab = s.tab;
+  wantNet = s.net;
+  openView('bench');
+  const move = (label, to) => { const b = make('button', {textContent: label, disabled: to < 0 || to >= lesson.steps.length}); b.onclick = () => { step = to; showStep(); }; return b; };
+  const stop = make('button', {textContent: 'End lesson'});
+  stop.onclick = () => { $('#lesson').hidden = true; delete states[lesson.circuit]; selectCircuit(lesson.circuit); };
+  $('#lesson').replaceChildren(make('strong', {textContent: `${lesson.title}: step ${step + 1} of ${lesson.steps.length}`}),
+    make('p', {textContent: s.text}), make('div', {className: 'row'}, move('Back', step - 1), move('Next', step + 1), stop));
+  $('#lesson').hidden = false;
+  selectCircuit(lesson.circuit);
+}
+
+function openView(view) {
+  document.querySelectorAll('#views button').forEach((x) => x.classList.toggle('on', x.dataset.view === view));
+  document.querySelectorAll('.view').forEach((v) => (v.hidden = v.id !== view));
+}
+
+$('#lessonList').replaceChildren(...LESSONS.map((l) => {
+  const go = make('button', {textContent: 'Start'});
+  go.onclick = () => { if (!circuits.length) return; lesson = l; step = 0; pins = []; $('#pins').textContent = ''; showStep(); };
+  return make('div', {className: 'card'}, make('div', {className: 'row'}, make('strong', {textContent: l.title}), go));
+}));
+
 async function research() {
-  const names = ['LAB_GUIDE.md', 'LAB_RESEARCH.md', 'SERVICE_MANUAL_SURVEY.md', 'APP_TESTS.md', 'AMPLIFIER_RESEARCH.md'];
+  const names = ['LAB_GUIDE.md', 'LAB_RESEARCH.md', 'SERVICE_MANUAL_SURVEY.md', 'APP_TESTS.md', 'AMPLIFIER_RESEARCH.md', 'V-SHUNT_NOISE.md'];
   const texts = await Promise.all(names.map(async (n) => { const r = await fetch(`/docs/${n}`); return r.ok ? r.text() : ''; }));
   $('#doc').innerHTML = texts.filter(Boolean).map(markdown).join('<hr>') || 'No notes yet.';
 }
 
 for (const b of document.querySelectorAll('#views button')) {
   b.onclick = () => {
-    document.querySelectorAll('#views button').forEach((x) => x.classList.toggle('on', x === b));
-    document.querySelectorAll('.view').forEach((v) => (v.hidden = v.id !== b.dataset.view));
+    openView(b.dataset.view);
     if (b.dataset.view === 'research') research();
   };
 }
-$('#circuit').onchange = () => selectCircuit($('#circuit').value);
+$('#circuit').onchange = () => { $('#lesson').hidden = true; selectCircuit($('#circuit').value); };
 $('#sweepRef').onchange = run;
 $('#probeNet').onchange = run;
 $('#reset').onclick = () => { delete states[current.id]; selectCircuit(current.id); };

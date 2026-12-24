@@ -10,7 +10,7 @@
 <header>
   <h1>Virtual audio lab</h1>
   <span id="status">Starting the simulator…</span>
-  <nav id="views"><button data-view="bench" class="on">Bench</button><button data-view="compare">Compare revisions</button><button data-view="research">Research notes</button></nav>
+  <nav id="views"><button data-view="bench" class="on">Bench</button><button data-view="lessons">Lessons</button><button data-view="compare">Compare revisions</button><button data-view="research">Research notes</button></nav>
 </header>
 <main>
   <aside>
@@ -24,6 +24,7 @@
     <div class="row"><button id="reset">Reset bench</button><button id="netlistBtn">Show netlist</button></div>
   </aside>
   <section id="bench" class="view">
+    <div id="lesson" class="card" hidden></div>
     <nav id="tabs"></nav>
     <div id="toolbar">
       <button id="pin" title="Keep these curves and draw them behind the next results">Pin curves</button>
@@ -33,6 +34,10 @@
       <label id="probeBox" hidden>Probe on <select id="probeNet"></select></label>
     </div>
     <div id="output"></div>
+  </section>
+  <section id="lessons" class="view" hidden>
+    <p>Short experiments. Each step sets the bench up for you.</p>
+    <div id="lessonList" class="grid"></div>
   </section>
   <section id="compare" class="view" hidden>
     <p>Runs the same test on every revision of this circuit and draws the curves together.</p>

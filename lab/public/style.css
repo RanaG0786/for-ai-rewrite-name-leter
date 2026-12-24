@@ -41,3 +41,5 @@ article { background: #fff; border-radius: 10px; padding: 18px 24px; max-width: 
 article table { border-collapse: collapse; font-size: 13px; }
 @media (max-width: 800px) { main { flex-direction: column; } aside, .view { width: 100%; } }
 .card-less { grid-column: 1 / -1; }
+#lesson { margin-bottom: 8px; border-left: 4px solid #1668c7; }
+#lesson[hidden] { display: none; }

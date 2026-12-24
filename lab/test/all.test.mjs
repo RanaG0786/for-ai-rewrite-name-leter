@@ -10,7 +10,8 @@ import {stock, E24} from '../public/core/optimize.js';
 import {parseValue} from '../public/core/netlist.js';
 import {harmonics} from '../public/core/measure.js';
 import {Bench} from '../public/core/bench.js';
-import {readNodes, sameReadings} from '../public/core/probe.js';
+import {readNodes, sameReadings, netsOf} from '../public/core/probe.js';
+import {LESSONS} from '../public/lessons.js';
 import {faultList, withFault} from '../public/core/faults.js';
 
 const {sim, bench, circuits} = await setup();
@@ -126,4 +127,16 @@ test('linking R_bias3 lowers preamp noise by about 3 dB and leaves the gain alon
   const uv = async (x) => parseFloat((await ANALYSES.noise.run(x)).tables[0].rows[2][1]);
   near(20 * Math.log10(await uv(b) / await uv(linked)), 2.9, 0.3, 'dB');
   near(await linked.gain(1000), await b.gain(1000), 0.01, 'gain');
+});
+
+test('every lesson step names a real circuit, test, part and node', () => {
+  for (const l of LESSONS) {
+    const c = circuits.find((x) => x.id === l.circuit);
+    assert.ok(c, l.title);
+    for (const s of l.steps) {
+      assert.ok(c.analyses.includes(s.tab), `${l.title}: ${s.tab}`);
+      for (const ref of [...Object.keys(s.values ?? {}), ...(s.fault ? [s.fault.ref] : [])]) assert.ok(c.parts.some((p) => p.ref === ref), `${l.title}: ${ref}`);
+      if (s.net) assert.ok(netsOf(c).includes(s.net), `${l.title}: ${s.net}`);
+    }
+  }
 });
