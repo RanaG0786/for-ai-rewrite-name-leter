@@ -1,0 +1,13 @@
+{
+ "circuit": "riaa",
+ "title": "PHONO (RIAA) STAGE — ONE CHANNEL",
+ "sheet": [110, 76],
+ "drop": ["Vin", "Rload"],
+ "values": {"U1": "NE5532", "Cin": "1µF", "Cg": "220µF", "Co": "4.7µF", "C1": "27nF", "C2": "8.2nF"},
+ "at": {"Cin": [18, 18], "Rin": [26, 26, 90], "U1": [42, 20, 0, true], "R1": [62, 40, 180], "C1": [62, 49, 180],
+        "R2": [46, 40, 180], "C2": [46, 49, 180], "Rg": [30, 52, 90], "Cg": [30, 65, 90],
+        "Co": [80, 20], "Ro": [92, 20]},
+ "ports": {"J_IN": ["src", 7, 18, 0, "PHONO IN"], "J_OUT": ["out", 103, 20, 180, "OUT"]},
+ "notes": ["Simulated only. Within 0.33 dB of the RIAA curve from 20 Hz to 20 kHz (lab result).",
+           "Op-amp supply ±15 V, pins 8 and 4, with 100 nF to ground at each pin."]
+}

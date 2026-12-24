@@ -1,0 +1,191 @@
+{
+ "title": "PHONO (RIAA) STAGE — ONE CHANNEL",
+ "sheet": [
+  110,
+  76
+ ],
+ "parts": [
+  {
+   "ref": "Cin",
+   "type": "capacitor",
+   "value": "1µF",
+   "at": [
+    18,
+    18
+   ]
+  },
+  {
+   "ref": "Rin",
+   "type": "resistor",
+   "value": "47kΩ",
+   "at": [
+    26,
+    26
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "U1",
+   "type": "opamp",
+   "value": "NE5532",
+   "at": [
+    42,
+    20
+   ],
+   "flip": true
+  },
+  {
+   "ref": "R1",
+   "type": "resistor",
+   "value": "110kΩ",
+   "at": [
+    62,
+    40
+   ],
+   "rot": 180
+  },
+  {
+   "ref": "C1",
+   "type": "capacitor",
+   "value": "27nF",
+   "at": [
+    62,
+    49
+   ],
+   "rot": 180
+  },
+  {
+   "ref": "R2",
+   "type": "resistor",
+   "value": "9.1kΩ",
+   "at": [
+    46,
+    40
+   ],
+   "rot": 180
+  },
+  {
+   "ref": "C2",
+   "type": "capacitor",
+   "value": "8.2nF",
+   "at": [
+    46,
+    49
+   ],
+   "rot": 180
+  },
+  {
+   "ref": "Rg",
+   "type": "resistor",
+   "value": "200Ω",
+   "at": [
+    30,
+    52
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Cg",
+   "type": "capacitor_polar",
+   "value": "220µF",
+   "at": [
+    30,
+    65
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Co",
+   "type": "capacitor_polar",
+   "value": "4.7µF",
+   "at": [
+    80,
+    20
+   ]
+  },
+  {
+   "ref": "Ro",
+   "type": "resistor",
+   "value": "100Ω",
+   "at": [
+    92,
+    20
+   ]
+  },
+  {
+   "ref": "J_IN",
+   "type": "port",
+   "value": "PHONO IN",
+   "at": [
+    7,
+    18
+   ],
+   "rot": 0,
+   "label": " "
+  },
+  {
+   "ref": "J_OUT",
+   "type": "port",
+   "value": "OUT",
+   "at": [
+    103,
+    20
+   ],
+   "rot": 180,
+   "label": " "
+  }
+ ],
+ "flags": {
+  "GND": "ground"
+ },
+ "nets": {
+  "src": [
+   "Cin.1",
+   "J_IN.1"
+  ],
+  "inp": [
+   "Cin.2",
+   "Rin.1",
+   "U1.in+"
+  ],
+  "GND": [
+   "Rin.2",
+   "Cg.2"
+  ],
+  "inn": [
+   "U1.in-",
+   "R2.2",
+   "C2.2",
+   "Rg.1"
+  ],
+  "o": [
+   "U1.out",
+   "R1.1",
+   "C1.1",
+   "Co.1"
+  ],
+  "mid": [
+   "R1.2",
+   "C1.2",
+   "R2.1",
+   "C2.1"
+  ],
+  "g": [
+   "Rg.2",
+   "Cg.1"
+  ],
+  "o2": [
+   "Co.2",
+   "Ro.1"
+  ],
+  "out": [
+   "Ro.2",
+   "J_OUT.1"
+  ]
+ },
+ "notes": [
+  "Simulated only. Within 0.33 dB of the RIAA curve from 20 Hz to 20 kHz (lab result).",
+  "Op-amp supply ±15 V, pins 8 and 4, with 100 nF to ground at each pin."
+ ],
+ "lab": "riaa"
+}

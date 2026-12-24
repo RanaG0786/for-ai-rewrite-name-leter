@@ -1,0 +1,218 @@
+{
+ "title": "SPEAKER TURN-ON DELAY AND DC PROTECTION",
+ "sheet": [
+  126,
+  88
+ ],
+ "parts": [
+  {
+   "ref": "Rt",
+   "type": "resistor",
+   "value": "100kΩ",
+   "at": [
+    30,
+    20
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Ct",
+   "type": "capacitor_polar",
+   "value": "47µF",
+   "at": [
+    30,
+    34
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Dz",
+   "type": "zener",
+   "value": "5.1 V zener",
+   "at": [
+    42,
+    27
+   ],
+   "rot": 180
+  },
+  {
+   "ref": "Rz",
+   "type": "resistor",
+   "value": "10kΩ",
+   "at": [
+    55,
+    27
+   ]
+  },
+  {
+   "ref": "Rpd",
+   "type": "resistor",
+   "value": "47kΩ",
+   "at": [
+    62,
+    36
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Q1",
+   "type": "npn",
+   "value": "2N5551",
+   "at": [
+    72,
+    27
+   ]
+  },
+  {
+   "ref": "Q2",
+   "type": "npn",
+   "value": "BD139",
+   "at": [
+    84,
+    37
+   ]
+  },
+  {
+   "ref": "Rbe",
+   "type": "resistor",
+   "value": "10kΩ",
+   "at": [
+    76,
+    46
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Dfly",
+   "type": "diode",
+   "value": "1N4148",
+   "at": [
+    114,
+    16
+   ],
+   "rot": 270
+  },
+  {
+   "ref": "Rs",
+   "type": "resistor",
+   "value": "10kΩ",
+   "at": [
+    20,
+    56
+   ]
+  },
+  {
+   "ref": "Qpos",
+   "type": "npn",
+   "value": "2N5551",
+   "at": [
+    48,
+    56
+   ]
+  },
+  {
+   "ref": "Qneg",
+   "type": "npn",
+   "value": "2N5551",
+   "at": [
+    70,
+    56
+   ]
+  },
+  {
+   "ref": "K1",
+   "type": "inductor",
+   "value": "relay coil 12 V 400 Ω",
+   "at": [
+    100,
+    16
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Cs",
+   "type": "capacitor",
+   "value": "220µF bipolar",
+   "at": [
+    30,
+    66
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "J_AMP",
+   "type": "port",
+   "value": "AMP OUT",
+   "at": [
+    7,
+    56
+   ],
+   "rot": 0,
+   "label": " "
+  }
+ ],
+ "flags": {
+  "+12V": "power",
+  "GND": "ground"
+ },
+ "nets": {
+  "+12V": [
+   "Rt.1",
+   "Dfly.K",
+   "K1.1"
+  ],
+  "t": [
+   "Rt.2",
+   "Ct.1",
+   "Dz.K",
+   "Qpos.C",
+   "Qneg.C"
+  ],
+  "GND": [
+   "Ct.2",
+   "Rpd.2",
+   "Q2.E",
+   "Rbe.2",
+   "Qpos.E",
+   "Qneg.B",
+   "Cs.2"
+  ],
+  "z": [
+   "Dz.A",
+   "Rz.1"
+  ],
+  "bq": [
+   "Rz.2",
+   "Rpd.1",
+   "Q1.B"
+  ],
+  "coil": [
+   "Q1.C",
+   "Q2.C",
+   "Dfly.A",
+   "K1.2"
+  ],
+  "e1": [
+   "Q1.E",
+   "Q2.B",
+   "Rbe.1"
+  ],
+  "amp": [
+   "Rs.1",
+   "J_AMP.1"
+  ],
+  "s": [
+   "Rs.2",
+   "Qpos.B",
+   "Qneg.E",
+   "Cs.1"
+  ]
+ },
+ "notes": [
+  "Relay contacts (not drawn) sit between the amplifier output and the speaker.",
+  "Simulation: 4.3 s turn-on delay; trips 0.16–0.17 s after a ±10 V DC fault. Not built.",
+  "K1 is the relay coil. A relay rated for the speaker DC current is needed."
+ ],
+ "large": true,
+ "lab": "protect"
+}

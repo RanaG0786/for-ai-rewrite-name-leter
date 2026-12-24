@@ -1,0 +1,149 @@
+{
+ "circuit": "ab50_b",
+ "title": "50 W CLASS AB AMPLIFIER, REV B (PROTECTED) — ONE CHANNEL",
+ "sheet": [
+  252,
+  108
+ ],
+ "large": true,
+ "drop": [
+  "VCC",
+  "VEE",
+  "Vin",
+  "Rload"
+ ],
+ "replace": {
+  "LS1": {
+   "type": "speaker",
+   "value": "8 Ω",
+   "pins": {
+    "in1": "spk",
+    "in2": "0"
+   }
+  }
+ },
+ "values": {
+  "Cin": "4.7µF",
+  "Cg": "220µF",
+  "Lout": "1.5µH",
+  "D1": "1N4148",
+  "D2": "1N4148",
+  "D3": "1N4148",
+  "D4": "1N4148"
+ },
+ "rails": {
+  "vp": [
+   "+35V",
+   "power"
+  ],
+  "vn": [
+   "−35V",
+   "negative"
+  ]
+ },
+ "tags": {
+  "out": [
+   [
+    "Rf.1"
+   ],
+   [
+    "Re11.2",
+    "Re12.1",
+    "Q13.E",
+    "Q14.E",
+    "Rl2.2",
+    "Rl5.2",
+    "Lout.1",
+    "Rl.1",
+    "Rz.1"
+   ]
+  ]
+ },
+ "ports": {
+  "J_IN": [
+   "src",
+   4,
+   56,
+   0,
+   "IN"
+  ],
+  "T_FB": [
+   "out~0",
+   100,
+   52,
+   180,
+   "FROM OUTPUT"
+  ],
+  "T_OUT": [
+   "out~1",
+   224,
+   16,
+   180,
+   "TO Rf"
+  ]
+ },
+ "net_labels": {},
+ "notes": [
+  "Simulated only, with generic transistor models. Not built or tested. Output transistors need a heatsink.",
+  "Q8 mounts on the output heatsink so the idle current follows temperature. Idle about 52 mA per device.",
+  "The limiter (Q13, Q14, Q15) protects for a short time only; fuses or the protection relay must cut a lasting fault."
+ ],
+ "at": {
+  "Cin": [15, 56],
+  "Rs": [34, 56],
+  "Rbias": [36, 68, 90],
+  "Crf": [40, 76, 90],
+  "D1": [20, 15, 90],
+  "D2": [20, 25, 90],
+  "Rref": [20, 42, 90],
+  "Re3": [48, 18, 90],
+  "Q3": [46, 29, 0, true],
+  "Re1": [48, 39, 90],
+  "Re2": [64, 42, 90],
+  "Q1": [46, 56, 0, true],
+  "Q2": [66, 55, 180],
+  "Q5": [50, 76, 180, true],
+  "Q4": [62, 76],
+  "Rm5": [48, 94, 90],
+  "Rm4": [64, 89, 90],
+  "Rf": [85, 52, 180],
+  "Rg": [74, 62, 90],
+  "Cg": [74, 79, 90],
+  "Re7": [96, 17, 90],
+  "Q7": [94, 28, 0, true],
+  "Q6": [94, 68],
+  "Re6": [96, 88, 90],
+  "Q15": [83, 81, 180, true],
+  "Cdom": [88, 59, 90],
+  "Q8": [111, 48],
+  "Rb1": [106, 42, 90],
+  "Rb2": [106, 55, 90],
+  "Cb": [120, 56, 90],
+  "Rst1": [128, 32],
+  "Rst2": [138, 62],
+  "Q9": [138, 32],
+  "Q10": [148, 62, 0, true],
+  "Rde": [157, 45, 90],
+  "Rbs1": [166, 24],
+  "Rbs2": [162, 75],
+  "Q11": [176, 24],
+  "Q12": [176, 75, 0, true],
+  "Re11": [178, 34, 90],
+  "Re12": [178, 58, 90],
+  "Rl1": [194, 34, 90],
+  "Rl2": [190, 45, 90],
+  "Rl3": [198, 33, 90],
+  "Q13": [206, 44],
+  "D3": [197, 12],
+  "Rl4": [188, 69, 0],
+  "Rl5": [190, 55, 270],
+  "Rl6": [192, 64, 0],
+  "Q14": [206, 60, 0, true],
+  "D4": [192, 86, 180],
+  "Rl": [224, 32],
+  "Lout": [224, 50],
+  "Rz": [218, 66, 90],
+  "Cz": [218, 92, 90],
+  "LS1": [240, 52]
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "circuit": "psu35",
+ "title": "±35 V SUPPLY FOR THE POWER AMPLIFIER",
+ "sheet": [124, 84],
+ "large": true,
+ "drop": ["Va", "Vb", "Ra", "Rb", "Ip", "In"],
+ "replace": {
+  "F1": {"type": "fuse", "value": "T2A", "pins": {"1": "live", "2": "pri"}},
+  "T1": {"type": "transformer", "value": "2 × 26 V AC", "params": {"ct": "sec"}, "pins": {"p1": "pri", "p2": "neutral", "s1": "a2", "CT": "0", "s2": "b2"}}
+ },
+ "values": {"C1": "10000µF 50V", "C2": "10000µF 50V", "D1": "1N5408", "D2": "1N5408", "D3": "1N5408", "D4": "1N5408"},
+ "rails": {"0": null, "vp": ["+35V", "power"], "vn": ["−35V", "negative"]},
+ "at": {"F1": [20, 35], "T1": [32, 40], "D1": [52, 24, 270], "D3": [52, 58, 270], "D2": [64, 24, 270], "D4": [64, 58, 270],
+        "C1": [78, 27, 90], "C2": [78, 57, 90], "Rbl1": [90, 27, 90], "Rbl2": [90, 57, 90]},
+ "ports": {"J_L": ["live", 8, 35, 0, "AC L"], "J_N": ["neutral", 8, 45, 0, "AC N"],
+           "J_P": ["vp", 108, 16, 180, "+35 V"], "J_0": ["0", 108, 42, 180, "0 V"], "J_M": ["vn", 108, 68, 180, "−35 V"]},
+ "notes": ["DANGER: mains voltage. Fused, insulated, earthed metal case. Not built or tested; simulated only.",
+           "Simulation: 1.16 V p-p ripple at 1.5 A per rail, rails 32.8 V lowest. First inrush about 64 A.",
+           "Transformer resistance (0.25 Ω per half) is an assumption of the simulation."]
+}

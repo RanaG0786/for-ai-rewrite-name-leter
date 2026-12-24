@@ -1,0 +1,2920 @@
+{
+ "vshunt_a": [
+  {
+   "ref": "C_in",
+   "type": "C",
+   "nodes": [
+    "L_IN",
+    "U1A_INP"
+   ],
+   "value": "0.000001"
+  },
+  {
+   "ref": "R_bias1",
+   "type": "R",
+   "nodes": [
+    "U1A_INP",
+    "GND"
+   ],
+   "value": "47000"
+  },
+  {
+   "ref": "U1a",
+   "type": "OPAMP",
+   "nodes": [
+    "U1A_INP",
+    "NODE_A",
+    "NODE_A"
+   ],
+   "value": "NE5532"
+  },
+  {
+   "ref": "Rs_b1",
+   "type": "R",
+   "nodes": [
+    "NODE_A",
+    "BASS_L"
+   ],
+   "value": "6800"
+  },
+  {
+   "ref": "VR1",
+   "type": "POT",
+   "nodes": [
+    "BASS_L",
+    "U1B_INN",
+    "BASS_R"
+   ],
+   "value": "50000"
+  },
+  {
+   "ref": "Rs_b2",
+   "type": "R",
+   "nodes": [
+    "BASS_R",
+    "NODE_B"
+   ],
+   "value": "6800"
+  },
+  {
+   "ref": "Cb",
+   "type": "C",
+   "nodes": [
+    "BASS_L",
+    "BASS_R"
+   ],
+   "value": "8.2e-8"
+  },
+  {
+   "ref": "R1",
+   "type": "R",
+   "nodes": [
+    "NODE_A",
+    "U1B_INN"
+   ],
+   "value": "4700"
+  },
+  {
+   "ref": "R2",
+   "type": "R",
+   "nodes": [
+    "U1B_INN",
+    "NODE_B"
+   ],
+   "value": "4700"
+  },
+  {
+   "ref": "U1b",
+   "type": "OPAMP",
+   "nodes": [
+    "U1B_INP",
+    "U1B_INN",
+    "NODE_B"
+   ],
+   "value": "NE5532"
+  },
+  {
+   "ref": "R_bias2",
+   "type": "R",
+   "nodes": [
+    "U1B_INP",
+    "GND"
+   ],
+   "value": "4700"
+  },
+  {
+   "ref": "Ct1",
+   "type": "C",
+   "nodes": [
+    "NODE_A",
+    "TREB_C1"
+   ],
+   "value": "4.700000000000001e-9"
+  },
+  {
+   "ref": "Rs_t1",
+   "type": "R",
+   "nodes": [
+    "TREB_C1",
+    "TREB_L"
+   ],
+   "value": "6800"
+  },
+  {
+   "ref": "VR2",
+   "type": "POT",
+   "nodes": [
+    "TREB_L",
+    "U1B_INN",
+    "TREB_R"
+   ],
+   "value": "50000"
+  },
+  {
+   "ref": "Rs_t2",
+   "type": "R",
+   "nodes": [
+    "TREB_R",
+    "TREB_C2"
+   ],
+   "value": "6800"
+  },
+  {
+   "ref": "Ct2",
+   "type": "C",
+   "nodes": [
+    "TREB_C2",
+    "NODE_B"
+   ],
+   "value": "4.700000000000001e-9"
+  },
+  {
+   "ref": "C_LB",
+   "type": "C",
+   "nodes": [
+    "NODE_B",
+    "LB_MID"
+   ],
+   "value": "2.2e-7"
+  },
+  {
+   "ref": "R_LB",
+   "type": "R",
+   "nodes": [
+    "LB_MID",
+    "LOUD_NET"
+   ],
+   "value": "68000"
+  },
+  {
+   "ref": "C_LT",
+   "type": "C",
+   "nodes": [
+    "NODE_B",
+    "LT_MID"
+   ],
+   "value": "1.5e-10"
+  },
+  {
+   "ref": "R_LT",
+   "type": "R",
+   "nodes": [
+    "LT_MID",
+    "LOUD_NET"
+   ],
+   "value": "120000"
+  },
+  {
+   "ref": "SW1",
+   "type": "SW",
+   "nodes": [
+    "LOUD_NET",
+    "RG_IN"
+   ],
+   "value": "off"
+  },
+  {
+   "ref": "VR3",
+   "type": "POT",
+   "nodes": [
+    "GND",
+    "VOL_WIPER",
+    "NODE_B"
+   ],
+   "value": "50000"
+  },
+  {
+   "ref": "C_couple",
+   "type": "C",
+   "nodes": [
+    "VOL_WIPER",
+    "RG_IN"
+   ],
+   "value": "0.0000022"
+  },
+  {
+   "ref": "Rg",
+   "type": "R",
+   "nodes": [
+    "RG_IN",
+    "U2A_INN"
+   ],
+   "value": "8200"
+  },
+  {
+   "ref": "Rf",
+   "type": "R",
+   "nodes": [
+    "U2A_INN",
+    "U2A_OUT"
+   ],
+   "value": "16000"
+  },
+  {
+   "ref": "U2a",
+   "type": "OPAMP",
+   "nodes": [
+    "U2A_INP",
+    "U2A_INN",
+    "U2A_OUT"
+   ],
+   "value": "NE5532"
+  },
+  {
+   "ref": "R_bias3",
+   "type": "R",
+   "nodes": [
+    "U2A_INP",
+    "GND"
+   ],
+   "value": "5600"
+  },
+  {
+   "ref": "R_out",
+   "type": "R",
+   "nodes": [
+    "U2A_OUT",
+    "COUT_IN"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "C_out",
+   "type": "C",
+   "nodes": [
+    "COUT_IN",
+    "L_OUT"
+   ],
+   "value": "0.0000047"
+  },
+  {
+   "ref": "Vin",
+   "type": "V",
+   "nodes": [
+    "L_IN",
+    "0"
+   ],
+   "value": "dc 0 ac 1"
+  },
+  {
+   "ref": "Rload",
+   "type": "R",
+   "nodes": [
+    "L_OUT",
+    "0"
+   ],
+   "value": "100000"
+  }
+ ],
+ "vshunt_b": [
+  {
+   "ref": "C_in",
+   "type": "C",
+   "nodes": [
+    "L_IN",
+    "U1A_INP"
+   ],
+   "value": "0.000001"
+  },
+  {
+   "ref": "R_bias1",
+   "type": "R",
+   "nodes": [
+    "U1A_INP",
+    "GND"
+   ],
+   "value": "47000"
+  },
+  {
+   "ref": "U1a",
+   "type": "OPAMP",
+   "nodes": [
+    "U1A_INP",
+    "NODE_A",
+    "NODE_A"
+   ],
+   "value": "NE5532"
+  },
+  {
+   "ref": "Rs_b1",
+   "type": "R",
+   "nodes": [
+    "NODE_A",
+    "BASS_L"
+   ],
+   "value": "6800"
+  },
+  {
+   "ref": "VR1",
+   "type": "POT",
+   "nodes": [
+    "BASS_L",
+    "U1B_INN",
+    "BASS_R"
+   ],
+   "value": "50000"
+  },
+  {
+   "ref": "Rs_b2",
+   "type": "R",
+   "nodes": [
+    "BASS_R",
+    "NODE_B"
+   ],
+   "value": "6800"
+  },
+  {
+   "ref": "Cb",
+   "type": "C",
+   "nodes": [
+    "BASS_L",
+    "BASS_R"
+   ],
+   "value": "1.0000000000000001e-7"
+  },
+  {
+   "ref": "R1",
+   "type": "R",
+   "nodes": [
+    "NODE_A",
+    "U1B_INN"
+   ],
+   "value": "18000"
+  },
+  {
+   "ref": "R2",
+   "type": "R",
+   "nodes": [
+    "U1B_INN",
+    "NODE_B"
+   ],
+   "value": "18000"
+  },
+  {
+   "ref": "U1b",
+   "type": "OPAMP",
+   "nodes": [
+    "U1B_INP",
+    "U1B_INN",
+    "NODE_B"
+   ],
+   "value": "NE5532"
+  },
+  {
+   "ref": "R_bias2",
+   "type": "R",
+   "nodes": [
+    "U1B_INP",
+    "GND"
+   ],
+   "value": "4700"
+  },
+  {
+   "ref": "Ct1",
+   "type": "C",
+   "nodes": [
+    "NODE_A",
+    "TREB_C1"
+   ],
+   "value": "5.6e-9"
+  },
+  {
+   "ref": "Rs_t1",
+   "type": "R",
+   "nodes": [
+    "TREB_C1",
+    "TREB_L"
+   ],
+   "value": "6800"
+  },
+  {
+   "ref": "VR2",
+   "type": "POT",
+   "nodes": [
+    "TREB_L",
+    "U1B_INN",
+    "TREB_R"
+   ],
+   "value": "50000"
+  },
+  {
+   "ref": "Rs_t2",
+   "type": "R",
+   "nodes": [
+    "TREB_R",
+    "TREB_C2"
+   ],
+   "value": "6800"
+  },
+  {
+   "ref": "Ct2",
+   "type": "C",
+   "nodes": [
+    "TREB_C2",
+    "NODE_B"
+   ],
+   "value": "5.6e-9"
+  },
+  {
+   "ref": "C_LB",
+   "type": "C",
+   "nodes": [
+    "LB_MID",
+    "LB_C"
+   ],
+   "value": "1.5000000000000002e-7"
+  },
+  {
+   "ref": "R_LB2",
+   "type": "R",
+   "nodes": [
+    "LB_MID",
+    "LOUD_NET"
+   ],
+   "value": "8200"
+  },
+  {
+   "ref": "R_LB3",
+   "type": "R",
+   "nodes": [
+    "LB_C",
+    "GND"
+   ],
+   "value": "5600"
+  },
+  {
+   "ref": "R_LB",
+   "type": "R",
+   "nodes": [
+    "NODE_B",
+    "LB_MID"
+   ],
+   "value": "12000"
+  },
+  {
+   "ref": "C_LT",
+   "type": "C",
+   "nodes": [
+    "NODE_B",
+    "LT_MID"
+   ],
+   "value": "4.7e-10"
+  },
+  {
+   "ref": "R_LT",
+   "type": "R",
+   "nodes": [
+    "LT_MID",
+    "LOUD_NET"
+   ],
+   "value": "39000"
+  },
+  {
+   "ref": "SW1",
+   "type": "SW",
+   "nodes": [
+    "LOUD_NET",
+    "VOL_WIPER"
+   ],
+   "value": "off"
+  },
+  {
+   "ref": "VR3",
+   "type": "POT",
+   "nodes": [
+    "GND",
+    "VOL_WIPER",
+    "NODE_B"
+   ],
+   "value": "50000"
+  },
+  {
+   "ref": "C_couple",
+   "type": "C",
+   "nodes": [
+    "VOL_WIPER",
+    "RG_IN"
+   ],
+   "value": "0.000009999999999999999"
+  },
+  {
+   "ref": "Rg",
+   "type": "R",
+   "nodes": [
+    "RG_IN",
+    "U2A_INN"
+   ],
+   "value": "8200"
+  },
+  {
+   "ref": "Rf",
+   "type": "R",
+   "nodes": [
+    "U2A_INN",
+    "U2A_OUT"
+   ],
+   "value": "16000"
+  },
+  {
+   "ref": "U2a",
+   "type": "OPAMP",
+   "nodes": [
+    "U2A_INP",
+    "U2A_INN",
+    "U2A_OUT"
+   ],
+   "value": "NE5532"
+  },
+  {
+   "ref": "R_bias3",
+   "type": "R",
+   "nodes": [
+    "U2A_INP",
+    "GND"
+   ],
+   "value": "16000"
+  },
+  {
+   "ref": "R_out",
+   "type": "R",
+   "nodes": [
+    "U2A_OUT",
+    "COUT_IN"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "C_out",
+   "type": "C",
+   "nodes": [
+    "COUT_IN",
+    "L_OUT"
+   ],
+   "value": "0.0000047"
+  },
+  {
+   "ref": "Vin",
+   "type": "V",
+   "nodes": [
+    "L_IN",
+    "0"
+   ],
+   "value": "dc 0 ac 1"
+  },
+  {
+   "ref": "Rload",
+   "type": "R",
+   "nodes": [
+    "L_OUT",
+    "0"
+   ],
+   "value": "100000"
+  }
+ ],
+ "vshunt_c": [
+  {
+   "ref": "C_in",
+   "type": "C",
+   "nodes": [
+    "L_IN",
+    "U1A_INP"
+   ],
+   "value": "0.000001"
+  },
+  {
+   "ref": "R_bias1",
+   "type": "R",
+   "nodes": [
+    "U1A_INP",
+    "GND"
+   ],
+   "value": "47000"
+  },
+  {
+   "ref": "U1a",
+   "type": "OPAMP",
+   "nodes": [
+    "U1A_INP",
+    "NODE_A",
+    "NODE_A"
+   ],
+   "value": "NE5532"
+  },
+  {
+   "ref": "Rs_b1",
+   "type": "R",
+   "nodes": [
+    "NODE_A",
+    "BASS_L"
+   ],
+   "value": "6800"
+  },
+  {
+   "ref": "VR1",
+   "type": "POT",
+   "nodes": [
+    "BASS_L",
+    "U1B_INN",
+    "BASS_R"
+   ],
+   "value": "50000"
+  },
+  {
+   "ref": "Rs_b2",
+   "type": "R",
+   "nodes": [
+    "BASS_R",
+    "NODE_B"
+   ],
+   "value": "6800"
+  },
+  {
+   "ref": "Cb",
+   "type": "C",
+   "nodes": [
+    "BASS_L",
+    "BASS_R"
+   ],
+   "value": "6.8e-8"
+  },
+  {
+   "ref": "R1",
+   "type": "R",
+   "nodes": [
+    "NODE_A",
+    "U1B_INN"
+   ],
+   "value": "22000"
+  },
+  {
+   "ref": "R2",
+   "type": "R",
+   "nodes": [
+    "U1B_INN",
+    "NODE_B"
+   ],
+   "value": "22000"
+  },
+  {
+   "ref": "U1b",
+   "type": "OPAMP",
+   "nodes": [
+    "U1B_INP",
+    "U1B_INN",
+    "NODE_B"
+   ],
+   "value": "NE5532"
+  },
+  {
+   "ref": "R_bias2",
+   "type": "R",
+   "nodes": [
+    "U1B_INP",
+    "GND"
+   ],
+   "value": "4700"
+  },
+  {
+   "ref": "Ct1",
+   "type": "C",
+   "nodes": [
+    "NODE_A",
+    "TREB_C1"
+   ],
+   "value": "6.8e-9"
+  },
+  {
+   "ref": "Rs_t1",
+   "type": "R",
+   "nodes": [
+    "TREB_C1",
+    "TREB_L"
+   ],
+   "value": "5100"
+  },
+  {
+   "ref": "VR2",
+   "type": "POT",
+   "nodes": [
+    "TREB_L",
+    "U1B_INN",
+    "TREB_R"
+   ],
+   "value": "50000"
+  },
+  {
+   "ref": "Rs_t2",
+   "type": "R",
+   "nodes": [
+    "TREB_R",
+    "TREB_C2"
+   ],
+   "value": "5100"
+  },
+  {
+   "ref": "Ct2",
+   "type": "C",
+   "nodes": [
+    "TREB_C2",
+    "NODE_B"
+   ],
+   "value": "6.8e-9"
+  },
+  {
+   "ref": "C_LB",
+   "type": "C",
+   "nodes": [
+    "LB_MID",
+    "LB_C"
+   ],
+   "value": "1.5000000000000002e-7"
+  },
+  {
+   "ref": "R_LB2",
+   "type": "R",
+   "nodes": [
+    "LB_MID",
+    "LOUD_NET"
+   ],
+   "value": "8200"
+  },
+  {
+   "ref": "R_LB3",
+   "type": "R",
+   "nodes": [
+    "LB_C",
+    "GND"
+   ],
+   "value": "5600"
+  },
+  {
+   "ref": "R_LB",
+   "type": "R",
+   "nodes": [
+    "NODE_B",
+    "LB_MID"
+   ],
+   "value": "12000"
+  },
+  {
+   "ref": "C_LT",
+   "type": "C",
+   "nodes": [
+    "NODE_B",
+    "LT_MID"
+   ],
+   "value": "4.7e-10"
+  },
+  {
+   "ref": "R_LT",
+   "type": "R",
+   "nodes": [
+    "LT_MID",
+    "LOUD_NET"
+   ],
+   "value": "39000"
+  },
+  {
+   "ref": "SW1",
+   "type": "SW",
+   "nodes": [
+    "LOUD_NET",
+    "VOL_WIPER"
+   ],
+   "value": "off"
+  },
+  {
+   "ref": "VR3",
+   "type": "POT",
+   "nodes": [
+    "GND",
+    "VOL_WIPER",
+    "NODE_B"
+   ],
+   "value": "50000"
+  },
+  {
+   "ref": "C_couple",
+   "type": "C",
+   "nodes": [
+    "VOL_WIPER",
+    "RG_IN"
+   ],
+   "value": "0.000009999999999999999"
+  },
+  {
+   "ref": "Rg",
+   "type": "R",
+   "nodes": [
+    "RG_IN",
+    "U2A_INN"
+   ],
+   "value": "8200"
+  },
+  {
+   "ref": "Rf",
+   "type": "R",
+   "nodes": [
+    "U2A_INN",
+    "U2A_OUT"
+   ],
+   "value": "16000"
+  },
+  {
+   "ref": "U2a",
+   "type": "OPAMP",
+   "nodes": [
+    "U2A_INP",
+    "U2A_INN",
+    "U2A_OUT"
+   ],
+   "value": "NE5532"
+  },
+  {
+   "ref": "R_bias3",
+   "type": "R",
+   "nodes": [
+    "U2A_INP",
+    "GND"
+   ],
+   "value": "16000"
+  },
+  {
+   "ref": "R_out",
+   "type": "R",
+   "nodes": [
+    "U2A_OUT",
+    "COUT_IN"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "C_out",
+   "type": "C",
+   "nodes": [
+    "COUT_IN",
+    "L_OUT"
+   ],
+   "value": "0.0000047"
+  },
+  {
+   "ref": "Vin",
+   "type": "V",
+   "nodes": [
+    "L_IN",
+    "0"
+   ],
+   "value": "dc 0 ac 1"
+  },
+  {
+   "ref": "Rload",
+   "type": "R",
+   "nodes": [
+    "L_OUT",
+    "0"
+   ],
+   "value": "100000"
+  }
+ ],
+ "riaa": [
+  {
+   "ref": "Vin",
+   "type": "V",
+   "nodes": [
+    "src",
+    "0"
+   ],
+   "value": "dc 0 ac 1"
+  },
+  {
+   "ref": "Cin",
+   "type": "C",
+   "nodes": [
+    "src",
+    "inp"
+   ],
+   "value": "1u"
+  },
+  {
+   "ref": "Rin",
+   "type": "R",
+   "nodes": [
+    "inp",
+    "0"
+   ],
+   "value": "47k"
+  },
+  {
+   "ref": "U1",
+   "type": "OPAMP",
+   "nodes": [
+    "inp",
+    "inn",
+    "o"
+   ],
+   "value": "NE5532"
+  },
+  {
+   "ref": "R1",
+   "type": "R",
+   "nodes": [
+    "o",
+    "mid"
+   ],
+   "value": "110k"
+  },
+  {
+   "ref": "C1",
+   "type": "C",
+   "nodes": [
+    "o",
+    "mid"
+   ],
+   "value": "27n"
+  },
+  {
+   "ref": "R2",
+   "type": "R",
+   "nodes": [
+    "mid",
+    "inn"
+   ],
+   "value": "9.1k"
+  },
+  {
+   "ref": "C2",
+   "type": "C",
+   "nodes": [
+    "mid",
+    "inn"
+   ],
+   "value": "8.2n"
+  },
+  {
+   "ref": "Rg",
+   "type": "R",
+   "nodes": [
+    "inn",
+    "g"
+   ],
+   "value": "200"
+  },
+  {
+   "ref": "Cg",
+   "type": "C",
+   "nodes": [
+    "g",
+    "0"
+   ],
+   "value": "220u"
+  },
+  {
+   "ref": "Co",
+   "type": "C",
+   "nodes": [
+    "o",
+    "o2"
+   ],
+   "value": "4.7u"
+  },
+  {
+   "ref": "Ro",
+   "type": "R",
+   "nodes": [
+    "o2",
+    "out"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "Rload",
+   "type": "R",
+   "nodes": [
+    "out",
+    "0"
+   ],
+   "value": "47k"
+  }
+ ],
+ "ab50": [
+  {
+   "ref": "VCC",
+   "type": "V",
+   "nodes": [
+    "vp",
+    "0"
+   ],
+   "value": "dc 35"
+  },
+  {
+   "ref": "VEE",
+   "type": "V",
+   "nodes": [
+    "vn",
+    "0"
+   ],
+   "value": "dc -35"
+  },
+  {
+   "ref": "Vin",
+   "type": "V",
+   "nodes": [
+    "src",
+    "0"
+   ],
+   "value": "dc 0 ac 1"
+  },
+  {
+   "ref": "Cin",
+   "type": "C",
+   "nodes": [
+    "src",
+    "a"
+   ],
+   "value": "4.7u"
+  },
+  {
+   "ref": "Rs",
+   "type": "R",
+   "nodes": [
+    "a",
+    "b1"
+   ],
+   "value": "1k"
+  },
+  {
+   "ref": "Rbias",
+   "type": "R",
+   "nodes": [
+    "b1",
+    "0"
+   ],
+   "value": "22k"
+  },
+  {
+   "ref": "Crf",
+   "type": "C",
+   "nodes": [
+    "b1",
+    "0"
+   ],
+   "value": "220p"
+  },
+  {
+   "ref": "D1",
+   "type": "D",
+   "nodes": [
+    "vp",
+    "d1"
+   ],
+   "value": "1N4148"
+  },
+  {
+   "ref": "D2",
+   "type": "D",
+   "nodes": [
+    "d1",
+    "ref"
+   ],
+   "value": "1N4148"
+  },
+  {
+   "ref": "Rref",
+   "type": "R",
+   "nodes": [
+    "ref",
+    "0"
+   ],
+   "value": "10k"
+  },
+  {
+   "ref": "Q3",
+   "type": "Q",
+   "nodes": [
+    "tail",
+    "ref",
+    "e3"
+   ],
+   "value": "2N5401"
+  },
+  {
+   "ref": "Re3",
+   "type": "R",
+   "nodes": [
+    "vp",
+    "e3"
+   ],
+   "value": "150"
+  },
+  {
+   "ref": "Q1",
+   "type": "Q",
+   "nodes": [
+    "c1",
+    "b1",
+    "e1"
+   ],
+   "value": "2N5401"
+  },
+  {
+   "ref": "Q2",
+   "type": "Q",
+   "nodes": [
+    "c2",
+    "fb",
+    "e2"
+   ],
+   "value": "2N5401"
+  },
+  {
+   "ref": "Re1",
+   "type": "R",
+   "nodes": [
+    "tail",
+    "e1"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "Re2",
+   "type": "R",
+   "nodes": [
+    "tail",
+    "e2"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "Q4",
+   "type": "Q",
+   "nodes": [
+    "c2",
+    "c2",
+    "m4"
+   ],
+   "value": "2N5551"
+  },
+  {
+   "ref": "Q5",
+   "type": "Q",
+   "nodes": [
+    "c1",
+    "c2",
+    "m5"
+   ],
+   "value": "2N5551"
+  },
+  {
+   "ref": "Rm4",
+   "type": "R",
+   "nodes": [
+    "m4",
+    "vn"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "Rm5",
+   "type": "R",
+   "nodes": [
+    "m5",
+    "vn"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "Q6",
+   "type": "Q",
+   "nodes": [
+    "vl",
+    "c1",
+    "e6"
+   ],
+   "value": "BD139"
+  },
+  {
+   "ref": "Re6",
+   "type": "R",
+   "nodes": [
+    "e6",
+    "vn"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "Cdom",
+   "type": "C",
+   "nodes": [
+    "vl",
+    "c1"
+   ],
+   "value": "100p"
+  },
+  {
+   "ref": "Q7",
+   "type": "Q",
+   "nodes": [
+    "vh",
+    "ref",
+    "e7"
+   ],
+   "value": "2N5401"
+  },
+  {
+   "ref": "Re7",
+   "type": "R",
+   "nodes": [
+    "vp",
+    "e7"
+   ],
+   "value": "82"
+  },
+  {
+   "ref": "Q8",
+   "type": "Q",
+   "nodes": [
+    "vh",
+    "bm",
+    "vl"
+   ],
+   "value": "BD139"
+  },
+  {
+   "ref": "Rb1",
+   "type": "R",
+   "nodes": [
+    "vh",
+    "bm"
+   ],
+   "value": "3k"
+  },
+  {
+   "ref": "Rb2",
+   "type": "R",
+   "nodes": [
+    "bm",
+    "vl"
+   ],
+   "value": "1k"
+  },
+  {
+   "ref": "Cb",
+   "type": "C",
+   "nodes": [
+    "vh",
+    "vl"
+   ],
+   "value": "100n"
+  },
+  {
+   "ref": "Q9",
+   "type": "Q",
+   "nodes": [
+    "vp",
+    "vh",
+    "de1"
+   ],
+   "value": "BD139"
+  },
+  {
+   "ref": "Q10",
+   "type": "Q",
+   "nodes": [
+    "vn",
+    "vl",
+    "de2"
+   ],
+   "value": "BD140"
+  },
+  {
+   "ref": "Rde",
+   "type": "R",
+   "nodes": [
+    "de1",
+    "de2"
+   ],
+   "value": "220"
+  },
+  {
+   "ref": "Rbs1",
+   "type": "R",
+   "nodes": [
+    "de1",
+    "g1"
+   ],
+   "value": "4.7"
+  },
+  {
+   "ref": "Rbs2",
+   "type": "R",
+   "nodes": [
+    "de2",
+    "g2"
+   ],
+   "value": "4.7"
+  },
+  {
+   "ref": "Q11",
+   "type": "Q",
+   "nodes": [
+    "vp",
+    "g1",
+    "o1"
+   ],
+   "value": "2SC5200"
+  },
+  {
+   "ref": "Q12",
+   "type": "Q",
+   "nodes": [
+    "vn",
+    "g2",
+    "o2"
+   ],
+   "value": "2SA1943"
+  },
+  {
+   "ref": "Re11",
+   "type": "R",
+   "nodes": [
+    "o1",
+    "out"
+   ],
+   "value": "0.22"
+  },
+  {
+   "ref": "Re12",
+   "type": "R",
+   "nodes": [
+    "out",
+    "o2"
+   ],
+   "value": "0.22"
+  },
+  {
+   "ref": "Rf",
+   "type": "R",
+   "nodes": [
+    "out",
+    "fb"
+   ],
+   "value": "22k"
+  },
+  {
+   "ref": "Rg",
+   "type": "R",
+   "nodes": [
+    "fb",
+    "g"
+   ],
+   "value": "1k"
+  },
+  {
+   "ref": "Cg",
+   "type": "C",
+   "nodes": [
+    "g",
+    "0"
+   ],
+   "value": "220u"
+  },
+  {
+   "ref": "Rz",
+   "type": "R",
+   "nodes": [
+    "out",
+    "z"
+   ],
+   "value": "10"
+  },
+  {
+   "ref": "Cz",
+   "type": "C",
+   "nodes": [
+    "z",
+    "0"
+   ],
+   "value": "100n"
+  },
+  {
+   "ref": "Rload",
+   "type": "R",
+   "nodes": [
+    "out",
+    "0"
+   ],
+   "value": "8"
+  }
+ ],
+ "ab50_b": [
+  {
+   "ref": "VCC",
+   "type": "V",
+   "nodes": [
+    "vp",
+    "0"
+   ],
+   "value": "dc 35"
+  },
+  {
+   "ref": "VEE",
+   "type": "V",
+   "nodes": [
+    "vn",
+    "0"
+   ],
+   "value": "dc -35"
+  },
+  {
+   "ref": "Vin",
+   "type": "V",
+   "nodes": [
+    "src",
+    "0"
+   ],
+   "value": "dc 0 ac 1"
+  },
+  {
+   "ref": "Cin",
+   "type": "C",
+   "nodes": [
+    "src",
+    "a"
+   ],
+   "value": "4.7u"
+  },
+  {
+   "ref": "Rs",
+   "type": "R",
+   "nodes": [
+    "a",
+    "b1"
+   ],
+   "value": "1k"
+  },
+  {
+   "ref": "Rbias",
+   "type": "R",
+   "nodes": [
+    "b1",
+    "0"
+   ],
+   "value": "22k"
+  },
+  {
+   "ref": "Crf",
+   "type": "C",
+   "nodes": [
+    "b1",
+    "0"
+   ],
+   "value": "220p"
+  },
+  {
+   "ref": "D1",
+   "type": "D",
+   "nodes": [
+    "vp",
+    "d1"
+   ],
+   "value": "1N4148"
+  },
+  {
+   "ref": "D2",
+   "type": "D",
+   "nodes": [
+    "d1",
+    "ref"
+   ],
+   "value": "1N4148"
+  },
+  {
+   "ref": "Rref",
+   "type": "R",
+   "nodes": [
+    "ref",
+    "0"
+   ],
+   "value": "10k"
+  },
+  {
+   "ref": "Q3",
+   "type": "Q",
+   "nodes": [
+    "tail",
+    "ref",
+    "e3"
+   ],
+   "value": "2N5401"
+  },
+  {
+   "ref": "Re3",
+   "type": "R",
+   "nodes": [
+    "vp",
+    "e3"
+   ],
+   "value": "150"
+  },
+  {
+   "ref": "Q1",
+   "type": "Q",
+   "nodes": [
+    "c1",
+    "b1",
+    "e1"
+   ],
+   "value": "2N5401"
+  },
+  {
+   "ref": "Q2",
+   "type": "Q",
+   "nodes": [
+    "c2",
+    "fb",
+    "e2"
+   ],
+   "value": "2N5401"
+  },
+  {
+   "ref": "Re1",
+   "type": "R",
+   "nodes": [
+    "tail",
+    "e1"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "Re2",
+   "type": "R",
+   "nodes": [
+    "tail",
+    "e2"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "Q4",
+   "type": "Q",
+   "nodes": [
+    "c2",
+    "c2",
+    "m4"
+   ],
+   "value": "2N5551"
+  },
+  {
+   "ref": "Q5",
+   "type": "Q",
+   "nodes": [
+    "c1",
+    "c2",
+    "m5"
+   ],
+   "value": "2N5551"
+  },
+  {
+   "ref": "Rm4",
+   "type": "R",
+   "nodes": [
+    "m4",
+    "vn"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "Rm5",
+   "type": "R",
+   "nodes": [
+    "m5",
+    "vn"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "Q6",
+   "type": "Q",
+   "nodes": [
+    "vl",
+    "c1",
+    "e6"
+   ],
+   "value": "BD139"
+  },
+  {
+   "ref": "Cdom",
+   "type": "C",
+   "nodes": [
+    "vl",
+    "c1"
+   ],
+   "value": "100p"
+  },
+  {
+   "ref": "Q7",
+   "type": "Q",
+   "nodes": [
+    "vh",
+    "ref",
+    "e7"
+   ],
+   "value": "2N5401"
+  },
+  {
+   "ref": "Re7",
+   "type": "R",
+   "nodes": [
+    "vp",
+    "e7"
+   ],
+   "value": "82"
+  },
+  {
+   "ref": "Q8",
+   "type": "Q",
+   "nodes": [
+    "vh",
+    "bm",
+    "vl"
+   ],
+   "value": "BD139"
+  },
+  {
+   "ref": "Rb1",
+   "type": "R",
+   "nodes": [
+    "vh",
+    "bm"
+   ],
+   "value": "3k"
+  },
+  {
+   "ref": "Rb2",
+   "type": "R",
+   "nodes": [
+    "bm",
+    "vl"
+   ],
+   "value": "1k"
+  },
+  {
+   "ref": "Cb",
+   "type": "C",
+   "nodes": [
+    "vh",
+    "vl"
+   ],
+   "value": "100n"
+  },
+  {
+   "ref": "Rde",
+   "type": "R",
+   "nodes": [
+    "de1",
+    "de2"
+   ],
+   "value": "220"
+  },
+  {
+   "ref": "Rbs1",
+   "type": "R",
+   "nodes": [
+    "de1",
+    "g1"
+   ],
+   "value": "4.7"
+  },
+  {
+   "ref": "Rbs2",
+   "type": "R",
+   "nodes": [
+    "de2",
+    "g2"
+   ],
+   "value": "4.7"
+  },
+  {
+   "ref": "Q11",
+   "type": "Q",
+   "nodes": [
+    "vp",
+    "g1",
+    "o1"
+   ],
+   "value": "2SC5200"
+  },
+  {
+   "ref": "Q12",
+   "type": "Q",
+   "nodes": [
+    "vn",
+    "g2",
+    "o2"
+   ],
+   "value": "2SA1943"
+  },
+  {
+   "ref": "Re11",
+   "type": "R",
+   "nodes": [
+    "o1",
+    "out"
+   ],
+   "value": "0.22"
+  },
+  {
+   "ref": "Re12",
+   "type": "R",
+   "nodes": [
+    "out",
+    "o2"
+   ],
+   "value": "0.22"
+  },
+  {
+   "ref": "Rf",
+   "type": "R",
+   "nodes": [
+    "out",
+    "fb"
+   ],
+   "value": "22k"
+  },
+  {
+   "ref": "Rg",
+   "type": "R",
+   "nodes": [
+    "fb",
+    "g"
+   ],
+   "value": "1k"
+  },
+  {
+   "ref": "Cg",
+   "type": "C",
+   "nodes": [
+    "g",
+    "0"
+   ],
+   "value": "220u"
+  },
+  {
+   "ref": "Rz",
+   "type": "R",
+   "nodes": [
+    "out",
+    "z"
+   ],
+   "value": "10"
+  },
+  {
+   "ref": "Cz",
+   "type": "C",
+   "nodes": [
+    "z",
+    "0"
+   ],
+   "value": "100n"
+  },
+  {
+   "ref": "Re6",
+   "type": "R",
+   "nodes": [
+    "e6",
+    "vn"
+   ],
+   "value": "33"
+  },
+  {
+   "ref": "Rst1",
+   "type": "R",
+   "nodes": [
+    "vh",
+    "b9"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "Rst2",
+   "type": "R",
+   "nodes": [
+    "vl",
+    "b10"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "Q9",
+   "type": "Q",
+   "nodes": [
+    "vp",
+    "b9",
+    "de1"
+   ],
+   "value": "BD139"
+  },
+  {
+   "ref": "Q10",
+   "type": "Q",
+   "nodes": [
+    "vn",
+    "b10",
+    "de2"
+   ],
+   "value": "BD140"
+  },
+  {
+   "ref": "Q13",
+   "type": "Q",
+   "nodes": [
+    "k13",
+    "s13",
+    "out"
+   ],
+   "value": "2N5551"
+  },
+  {
+   "ref": "D3",
+   "type": "D",
+   "nodes": [
+    "b9",
+    "k13"
+   ],
+   "value": "1N4148"
+  },
+  {
+   "ref": "Rl1",
+   "type": "R",
+   "nodes": [
+    "o1",
+    "s13"
+   ],
+   "value": "470"
+  },
+  {
+   "ref": "Rl2",
+   "type": "R",
+   "nodes": [
+    "s13",
+    "out"
+   ],
+   "value": "750"
+  },
+  {
+   "ref": "Rl3",
+   "type": "R",
+   "nodes": [
+    "s13",
+    "0"
+   ],
+   "value": "10k"
+  },
+  {
+   "ref": "Q14",
+   "type": "Q",
+   "nodes": [
+    "k14",
+    "s14",
+    "out"
+   ],
+   "value": "2N5401"
+  },
+  {
+   "ref": "D4",
+   "type": "D",
+   "nodes": [
+    "k14",
+    "b10"
+   ],
+   "value": "1N4148"
+  },
+  {
+   "ref": "Rl4",
+   "type": "R",
+   "nodes": [
+    "o2",
+    "s14"
+   ],
+   "value": "470"
+  },
+  {
+   "ref": "Rl5",
+   "type": "R",
+   "nodes": [
+    "s14",
+    "out"
+   ],
+   "value": "750"
+  },
+  {
+   "ref": "Rl6",
+   "type": "R",
+   "nodes": [
+    "s14",
+    "0"
+   ],
+   "value": "10k"
+  },
+  {
+   "ref": "Q15",
+   "type": "Q",
+   "nodes": [
+    "c1",
+    "e6",
+    "vn"
+   ],
+   "value": "2N5551"
+  },
+  {
+   "ref": "Lout",
+   "type": "L",
+   "nodes": [
+    "out",
+    "spk"
+   ],
+   "value": "1.5u"
+  },
+  {
+   "ref": "Rl",
+   "type": "R",
+   "nodes": [
+    "out",
+    "spk"
+   ],
+   "value": "10"
+  },
+  {
+   "ref": "Rload",
+   "type": "R",
+   "nodes": [
+    "spk",
+    "0"
+   ],
+   "value": "8"
+  }
+ ],
+ "booster_a": [
+  {
+   "ref": "R3",
+   "type": "R",
+   "nodes": [
+    "+12V",
+    "BIAS"
+   ],
+   "value": "1000"
+  },
+  {
+   "ref": "R4",
+   "type": "R",
+   "nodes": [
+    "BIAS",
+    "GND"
+   ],
+   "value": "130"
+  },
+  {
+   "ref": "R1",
+   "type": "R",
+   "nodes": [
+    "T1_S1",
+    "Q1D_B"
+   ],
+   "value": "10"
+  },
+  {
+   "ref": "R2",
+   "type": "R",
+   "nodes": [
+    "T1_S2",
+    "Q2D_B"
+   ],
+   "value": "10"
+  },
+  {
+   "ref": "R5",
+   "type": "R",
+   "nodes": [
+    "Q1D_E",
+    "Q1P_B"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "R6",
+   "type": "R",
+   "nodes": [
+    "Q2D_E",
+    "Q2P_B"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "R7",
+   "type": "R",
+   "nodes": [
+    "Q1P_E",
+    "T2_P1"
+   ],
+   "value": "0.22"
+  },
+  {
+   "ref": "R8",
+   "type": "R",
+   "nodes": [
+    "Q2P_E",
+    "T2_P2"
+   ],
+   "value": "0.22"
+  },
+  {
+   "ref": "Q1_DRV",
+   "type": "Q",
+   "nodes": [
+    "+12V",
+    "Q1D_B",
+    "Q1D_E"
+   ],
+   "value": "BD139"
+  },
+  {
+   "ref": "Q2_DRV",
+   "type": "Q",
+   "nodes": [
+    "+12V",
+    "Q2D_B",
+    "Q2D_E"
+   ],
+   "value": "BD139"
+  },
+  {
+   "ref": "Q1_PWR",
+   "type": "Q",
+   "nodes": [
+    "+12V",
+    "Q1P_B",
+    "Q1P_E"
+   ],
+   "value": "2SC5200"
+  },
+  {
+   "ref": "Q2_PWR",
+   "type": "Q",
+   "nodes": [
+    "+12V",
+    "Q2P_B",
+    "Q2P_E"
+   ],
+   "value": "2SC5200"
+  },
+  {
+   "ref": "VCC",
+   "type": "V",
+   "nodes": [
+    "+12V",
+    "0"
+   ],
+   "value": "dc 12"
+  },
+  {
+   "ref": "Vin",
+   "type": "V",
+   "nodes": [
+    "sig",
+    "0"
+   ],
+   "value": "dc 0 ac 1"
+  },
+  {
+   "ref": "E1",
+   "type": "E",
+   "nodes": [
+    "a1",
+    "BIAS",
+    "sig",
+    "0"
+   ],
+   "value": "1"
+  },
+  {
+   "ref": "E2",
+   "type": "E",
+   "nodes": [
+    "a2",
+    "BIAS",
+    "sig",
+    "0"
+   ],
+   "value": "-1"
+  },
+  {
+   "ref": "Rt1a",
+   "type": "R",
+   "nodes": [
+    "a1",
+    "T1_S1"
+   ],
+   "value": "0.5"
+  },
+  {
+   "ref": "Rt1b",
+   "type": "R",
+   "nodes": [
+    "a2",
+    "T1_S2"
+   ],
+   "value": "0.5"
+  },
+  {
+   "ref": "Rt2a",
+   "type": "R",
+   "nodes": [
+    "T2_P1",
+    "w1"
+   ],
+   "value": "0.1"
+  },
+  {
+   "ref": "Rt2b",
+   "type": "R",
+   "nodes": [
+    "T2_P2",
+    "w2"
+   ],
+   "value": "0.1"
+  },
+  {
+   "ref": "L1",
+   "type": "L",
+   "nodes": [
+    "w1",
+    "0"
+   ],
+   "value": "100m"
+  },
+  {
+   "ref": "L2",
+   "type": "L",
+   "nodes": [
+    "0",
+    "w2"
+   ],
+   "value": "100m"
+  },
+  {
+   "ref": "L3",
+   "type": "L",
+   "nodes": [
+    "out",
+    "0"
+   ],
+   "value": "100m"
+  },
+  {
+   "ref": "K12",
+   "type": "K",
+   "value": "0.9999"
+  },
+  {
+   "ref": "K13",
+   "type": "K",
+   "value": "0.9999"
+  },
+  {
+   "ref": "K23",
+   "type": "K",
+   "value": "0.9999"
+  },
+  {
+   "ref": "Rload",
+   "type": "R",
+   "nodes": [
+    "out",
+    "0"
+   ],
+   "value": "4"
+  }
+ ],
+ "booster_b": [
+  {
+   "ref": "R3",
+   "type": "R",
+   "nodes": [
+    "+12V",
+    "BIAS"
+   ],
+   "value": "1000"
+  },
+  {
+   "ref": "R1",
+   "type": "R",
+   "nodes": [
+    "T1_S1",
+    "Q1D_B"
+   ],
+   "value": "10"
+  },
+  {
+   "ref": "R2",
+   "type": "R",
+   "nodes": [
+    "T1_S2",
+    "Q2D_B"
+   ],
+   "value": "10"
+  },
+  {
+   "ref": "R5",
+   "type": "R",
+   "nodes": [
+    "Q1D_E",
+    "Q1P_B"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "R6",
+   "type": "R",
+   "nodes": [
+    "Q2D_E",
+    "Q2P_B"
+   ],
+   "value": "100"
+  },
+  {
+   "ref": "R7",
+   "type": "R",
+   "nodes": [
+    "Q1P_E",
+    "T2_P1"
+   ],
+   "value": "0.22"
+  },
+  {
+   "ref": "R8",
+   "type": "R",
+   "nodes": [
+    "Q2P_E",
+    "T2_P2"
+   ],
+   "value": "0.22"
+  },
+  {
+   "ref": "R9",
+   "type": "R",
+   "nodes": [
+    "BIAS",
+    "BIAS_B"
+   ],
+   "value": "4700"
+  },
+  {
+   "ref": "R10",
+   "type": "R",
+   "nodes": [
+    "BIAS_B",
+    "BIAS_R"
+   ],
+   "value": "8200"
+  },
+  {
+   "ref": "Q1_DRV",
+   "type": "Q",
+   "nodes": [
+    "+12V",
+    "Q1D_B",
+    "Q1D_E"
+   ],
+   "value": "BD139"
+  },
+  {
+   "ref": "Q2_DRV",
+   "type": "Q",
+   "nodes": [
+    "+12V",
+    "Q2D_B",
+    "Q2D_E"
+   ],
+   "value": "BD139"
+  },
+  {
+   "ref": "Q1_PWR",
+   "type": "Q",
+   "nodes": [
+    "+12V",
+    "Q1P_B",
+    "Q1P_E"
+   ],
+   "value": "2SC5200"
+  },
+  {
+   "ref": "Q2_PWR",
+   "type": "Q",
+   "nodes": [
+    "+12V",
+    "Q2P_B",
+    "Q2P_E"
+   ],
+   "value": "2SC5200"
+  },
+  {
+   "ref": "Q3_BIAS",
+   "type": "Q",
+   "nodes": [
+    "BIAS",
+    "BIAS_B",
+    "GND"
+   ],
+   "value": "BD139"
+  },
+  {
+   "ref": "RV1",
+   "type": "R",
+   "nodes": [
+    "BIAS_R",
+    "GND"
+   ],
+   "value": "1.5k"
+  },
+  {
+   "ref": "VCC",
+   "type": "V",
+   "nodes": [
+    "+12V",
+    "0"
+   ],
+   "value": "dc 12"
+  },
+  {
+   "ref": "Vin",
+   "type": "V",
+   "nodes": [
+    "sig",
+    "0"
+   ],
+   "value": "dc 0 ac 1"
+  },
+  {
+   "ref": "E1",
+   "type": "E",
+   "nodes": [
+    "a1",
+    "BIAS",
+    "sig",
+    "0"
+   ],
+   "value": "1"
+  },
+  {
+   "ref": "E2",
+   "type": "E",
+   "nodes": [
+    "a2",
+    "BIAS",
+    "sig",
+    "0"
+   ],
+   "value": "-1"
+  },
+  {
+   "ref": "Rt1a",
+   "type": "R",
+   "nodes": [
+    "a1",
+    "T1_S1"
+   ],
+   "value": "0.5"
+  },
+  {
+   "ref": "Rt1b",
+   "type": "R",
+   "nodes": [
+    "a2",
+    "T1_S2"
+   ],
+   "value": "0.5"
+  },
+  {
+   "ref": "Rt2a",
+   "type": "R",
+   "nodes": [
+    "T2_P1",
+    "w1"
+   ],
+   "value": "0.1"
+  },
+  {
+   "ref": "Rt2b",
+   "type": "R",
+   "nodes": [
+    "T2_P2",
+    "w2"
+   ],
+   "value": "0.1"
+  },
+  {
+   "ref": "L1",
+   "type": "L",
+   "nodes": [
+    "w1",
+    "0"
+   ],
+   "value": "100m"
+  },
+  {
+   "ref": "L2",
+   "type": "L",
+   "nodes": [
+    "0",
+    "w2"
+   ],
+   "value": "100m"
+  },
+  {
+   "ref": "L3",
+   "type": "L",
+   "nodes": [
+    "out",
+    "0"
+   ],
+   "value": "100m"
+  },
+  {
+   "ref": "K12",
+   "type": "K",
+   "value": "0.9999"
+  },
+  {
+   "ref": "K13",
+   "type": "K",
+   "value": "0.9999"
+  },
+  {
+   "ref": "K23",
+   "type": "K",
+   "value": "0.9999"
+  },
+  {
+   "ref": "Rload",
+   "type": "R",
+   "nodes": [
+    "out",
+    "0"
+   ],
+   "value": "4"
+  }
+ ],
+ "psu35": [
+  {
+   "ref": "Va",
+   "type": "V",
+   "nodes": [
+    "a",
+    "0"
+   ],
+   "value": "dc 0"
+  },
+  {
+   "ref": "Vb",
+   "type": "V",
+   "nodes": [
+    "0",
+    "b"
+   ],
+   "value": "dc 0"
+  },
+  {
+   "ref": "Ra",
+   "type": "R",
+   "nodes": [
+    "a",
+    "a2"
+   ],
+   "value": "0.25"
+  },
+  {
+   "ref": "Rb",
+   "type": "R",
+   "nodes": [
+    "b",
+    "b2"
+   ],
+   "value": "0.25"
+  },
+  {
+   "ref": "D1",
+   "type": "D",
+   "nodes": [
+    "a2",
+    "vp"
+   ],
+   "value": "1N5408"
+  },
+  {
+   "ref": "D2",
+   "type": "D",
+   "nodes": [
+    "b2",
+    "vp"
+   ],
+   "value": "1N5408"
+  },
+  {
+   "ref": "D3",
+   "type": "D",
+   "nodes": [
+    "vn",
+    "a2"
+   ],
+   "value": "1N5408"
+  },
+  {
+   "ref": "D4",
+   "type": "D",
+   "nodes": [
+    "vn",
+    "b2"
+   ],
+   "value": "1N5408"
+  },
+  {
+   "ref": "C1",
+   "type": "C",
+   "nodes": [
+    "vp",
+    "0"
+   ],
+   "value": "10000u"
+  },
+  {
+   "ref": "C2",
+   "type": "C",
+   "nodes": [
+    "0",
+    "vn"
+   ],
+   "value": "10000u"
+  },
+  {
+   "ref": "Rbl1",
+   "type": "R",
+   "nodes": [
+    "vp",
+    "0"
+   ],
+   "value": "4.7k"
+  },
+  {
+   "ref": "Rbl2",
+   "type": "R",
+   "nodes": [
+    "0",
+    "vn"
+   ],
+   "value": "4.7k"
+  },
+  {
+   "ref": "Ip",
+   "type": "B",
+   "nodes": [
+    "vp",
+    "0"
+   ],
+   "value": "i=0"
+  },
+  {
+   "ref": "In",
+   "type": "B",
+   "nodes": [
+    "0",
+    "vn"
+   ],
+   "value": "i=0"
+  }
+ ],
+ "psu15": [
+  {
+   "ref": "Va",
+   "type": "V",
+   "nodes": [
+    "a",
+    "0"
+   ],
+   "value": "dc 0"
+  },
+  {
+   "ref": "Vb",
+   "type": "V",
+   "nodes": [
+    "0",
+    "b"
+   ],
+   "value": "dc 0"
+  },
+  {
+   "ref": "Ra",
+   "type": "R",
+   "nodes": [
+    "a",
+    "a2"
+   ],
+   "value": "0.25"
+  },
+  {
+   "ref": "Rb",
+   "type": "R",
+   "nodes": [
+    "b",
+    "b2"
+   ],
+   "value": "0.25"
+  },
+  {
+   "ref": "D1",
+   "type": "D",
+   "nodes": [
+    "a2",
+    "vp"
+   ],
+   "value": "1N5408"
+  },
+  {
+   "ref": "D2",
+   "type": "D",
+   "nodes": [
+    "b2",
+    "vp"
+   ],
+   "value": "1N5408"
+  },
+  {
+   "ref": "D3",
+   "type": "D",
+   "nodes": [
+    "vn",
+    "a2"
+   ],
+   "value": "1N5408"
+  },
+  {
+   "ref": "D4",
+   "type": "D",
+   "nodes": [
+    "vn",
+    "b2"
+   ],
+   "value": "1N5408"
+  },
+  {
+   "ref": "C1",
+   "type": "C",
+   "nodes": [
+    "vp",
+    "0"
+   ],
+   "value": "2200u"
+  },
+  {
+   "ref": "C2",
+   "type": "C",
+   "nodes": [
+    "0",
+    "vn"
+   ],
+   "value": "2200u"
+  },
+  {
+   "ref": "Up",
+   "type": "B",
+   "nodes": [
+    "vp",
+    "op"
+   ],
+   "value": "i=max(0,min(1.5,20*(min(15,v({vp})-2)-v({op}))))"
+  },
+  {
+   "ref": "Un",
+   "type": "B",
+   "nodes": [
+    "on",
+    "vn"
+   ],
+   "value": "i=max(0,min(1.5,20*(v({on})-max(-15,v({vn})+2))))"
+  },
+  {
+   "ref": "C3",
+   "type": "C",
+   "nodes": [
+    "op",
+    "0"
+   ],
+   "value": "100u"
+  },
+  {
+   "ref": "C4",
+   "type": "C",
+   "nodes": [
+    "0",
+    "on"
+   ],
+   "value": "100u"
+  },
+  {
+   "ref": "Lp",
+   "type": "B",
+   "nodes": [
+    "op",
+    "0"
+   ],
+   "value": "i=0"
+  },
+  {
+   "ref": "Ln",
+   "type": "B",
+   "nodes": [
+    "0",
+    "on"
+   ],
+   "value": "i=0"
+  }
+ ],
+ "protect": [
+  {
+   "ref": "V12",
+   "type": "V",
+   "nodes": [
+    "v12",
+    "0"
+   ],
+   "value": "dc 0"
+  },
+  {
+   "ref": "Vamp",
+   "type": "V",
+   "nodes": [
+    "amp",
+    "0"
+   ],
+   "value": "dc 0"
+  },
+  {
+   "ref": "Rt",
+   "type": "R",
+   "nodes": [
+    "v12",
+    "t"
+   ],
+   "value": "100k"
+  },
+  {
+   "ref": "Ct",
+   "type": "C",
+   "nodes": [
+    "t",
+    "0"
+   ],
+   "value": "47u"
+  },
+  {
+   "ref": "Dz",
+   "type": "D",
+   "nodes": [
+    "z",
+    "t"
+   ],
+   "value": "ZENER5V1"
+  },
+  {
+   "ref": "Rz",
+   "type": "R",
+   "nodes": [
+    "z",
+    "bq"
+   ],
+   "value": "10k"
+  },
+  {
+   "ref": "Rpd",
+   "type": "R",
+   "nodes": [
+    "bq",
+    "0"
+   ],
+   "value": "47k"
+  },
+  {
+   "ref": "Q1",
+   "type": "Q",
+   "nodes": [
+    "coil",
+    "bq",
+    "e1"
+   ],
+   "value": "2N5551"
+  },
+  {
+   "ref": "Q2",
+   "type": "Q",
+   "nodes": [
+    "coil",
+    "e1",
+    "0"
+   ],
+   "value": "BD139"
+  },
+  {
+   "ref": "Rbe",
+   "type": "R",
+   "nodes": [
+    "e1",
+    "0"
+   ],
+   "value": "10k"
+  },
+  {
+   "ref": "Rcoil",
+   "type": "R",
+   "nodes": [
+    "v12",
+    "cm"
+   ],
+   "value": "400"
+  },
+  {
+   "ref": "Lcoil",
+   "type": "L",
+   "nodes": [
+    "cm",
+    "coil"
+   ],
+   "value": "100m"
+  },
+  {
+   "ref": "Dfly",
+   "type": "D",
+   "nodes": [
+    "coil",
+    "v12"
+   ],
+   "value": "1N4148"
+  },
+  {
+   "ref": "Rs",
+   "type": "R",
+   "nodes": [
+    "amp",
+    "s"
+   ],
+   "value": "10k"
+  },
+  {
+   "ref": "Cs",
+   "type": "C",
+   "nodes": [
+    "s",
+    "0"
+   ],
+   "value": "220u"
+  },
+  {
+   "ref": "Qpos",
+   "type": "Q",
+   "nodes": [
+    "t",
+    "s",
+    "0"
+   ],
+   "value": "2N5551"
+  },
+  {
+   "ref": "Qneg",
+   "type": "Q",
+   "nodes": [
+    "t",
+    "0",
+    "s"
+   ],
+   "value": "2N5551"
+  }
+ ]
+}

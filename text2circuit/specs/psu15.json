@@ -1,0 +1,298 @@
+{
+ "title": "±15 V REGULATED SUPPLY FOR THE PREAMP",
+ "sheet": [
+  160,
+  84
+ ],
+ "parts": [
+  {
+   "ref": "D1",
+   "type": "diode",
+   "value": "1N5408",
+   "at": [
+    52,
+    24
+   ],
+   "rot": 270
+  },
+  {
+   "ref": "D2",
+   "type": "diode",
+   "value": "1N5408",
+   "at": [
+    64,
+    25
+   ],
+   "rot": 270
+  },
+  {
+   "ref": "D3",
+   "type": "diode",
+   "value": "1N5408",
+   "at": [
+    52,
+    57
+   ],
+   "rot": 270
+  },
+  {
+   "ref": "D4",
+   "type": "diode",
+   "value": "1N5408",
+   "at": [
+    64,
+    61
+   ],
+   "rot": 270
+  },
+  {
+   "ref": "C1",
+   "type": "capacitor_polar",
+   "value": "2200µF 35V",
+   "at": [
+    72,
+    24
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "C2",
+   "type": "capacitor_polar",
+   "value": "2200µF 35V",
+   "at": [
+    78,
+    56
+   ],
+   "rot": 270
+  },
+  {
+   "ref": "C3",
+   "type": "capacitor_polar",
+   "value": "100µF 25V",
+   "at": [
+    133,
+    24
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "C4",
+   "type": "capacitor_polar",
+   "value": "100µF 25V",
+   "at": [
+    133,
+    60
+   ],
+   "rot": 270
+  },
+  {
+   "ref": "F1",
+   "type": "fuse",
+   "value": "T500mA",
+   "at": [
+    16,
+    39
+   ]
+  },
+  {
+   "ref": "T1",
+   "type": "transformer",
+   "value": "2 × 15 V AC",
+   "params": {
+    "ct": "sec"
+   },
+   "at": [
+    28,
+    44
+   ]
+  },
+  {
+   "ref": "IC1",
+   "type": "ic",
+   "value": "7815",
+   "params": {
+    "w": 10,
+    "h": 12,
+    "pins": {
+     "IN": [
+      "left",
+      0
+     ],
+     "OUT": [
+      "right",
+      0
+     ],
+     "GND": [
+      "bottom",
+      0
+     ]
+    }
+   },
+   "label": "IC1",
+   "at": [
+    110,
+    16
+   ]
+  },
+  {
+   "ref": "IC2",
+   "type": "ic",
+   "value": "7915",
+   "params": {
+    "w": 10,
+    "h": 12,
+    "pins": {
+     "IN": [
+      "left",
+      0
+     ],
+     "OUT": [
+      "right",
+      0
+     ],
+     "GND": [
+      "bottom",
+      0
+     ]
+    }
+   },
+   "label": "IC2",
+   "at": [
+    111,
+    68
+   ]
+  },
+  {
+   "ref": "C5",
+   "type": "capacitor",
+   "value": "100nF",
+   "at": [
+    88,
+    24
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "C6",
+   "type": "capacitor",
+   "value": "100nF",
+   "at": [
+    88,
+    60
+   ],
+   "rot": 270
+  },
+  {
+   "ref": "J_L",
+   "type": "port",
+   "value": "AC L",
+   "at": [
+    8,
+    39
+   ],
+   "rot": 0,
+   "label": " "
+  },
+  {
+   "ref": "J_N",
+   "type": "port",
+   "value": "AC N",
+   "at": [
+    8,
+    49
+   ],
+   "rot": 0,
+   "label": " "
+  },
+  {
+   "ref": "J_P",
+   "type": "port",
+   "value": "+15 V",
+   "at": [
+    148,
+    16
+   ],
+   "rot": 180,
+   "label": " "
+  },
+  {
+   "ref": "J_M",
+   "type": "port",
+   "value": "−15 V",
+   "at": [
+    148,
+    68
+   ],
+   "rot": 180,
+   "label": " "
+  }
+ ],
+ "flags": {
+  "GND": "ground"
+ },
+ "nets": {
+  "a2": [
+   "D1.A",
+   "D3.K",
+   "T1.s1"
+  ],
+  "vp": [
+   "D1.K",
+   "D2.K",
+   "C1.1",
+   "IC1.IN",
+   "C5.1"
+  ],
+  "b2": [
+   "D2.A",
+   "D4.K",
+   "T1.s2"
+  ],
+  "vn": [
+   "D3.A",
+   "D4.A",
+   "C2.2",
+   "IC2.IN",
+   "C6.2"
+  ],
+  "GND": [
+   "C1.2",
+   "C2.1",
+   "C3.2",
+   "C4.1",
+   "T1.CT",
+   "IC1.GND",
+   "IC2.GND",
+   "C5.2",
+   "C6.1"
+  ],
+  "op": [
+   "C3.1",
+   "IC1.OUT",
+   "J_P.1"
+  ],
+  "on": [
+   "C4.2",
+   "IC2.OUT",
+   "J_M.1"
+  ],
+  "live": [
+   "F1.1",
+   "J_L.1"
+  ],
+  "pri": [
+   "F1.2",
+   "T1.p1"
+  ],
+  "neutral": [
+   "T1.p2",
+   "J_N.1"
+  ]
+ },
+ "notes": [
+  "DANGER: mains voltage. Fused, insulated, earthed metal case. Not built or tested; simulated only.",
+  "The regulators were simulated as simple behavioural models. Check pin order in the 7815/7915 datasheets: they differ."
+ ],
+ "large": true,
+ "lab": "psu15"
+}

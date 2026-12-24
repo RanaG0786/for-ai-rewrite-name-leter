@@ -134,11 +134,13 @@ def render(spec):
                 n = spec.get("leads", {}).get(pin, 2)
                 path = [a, (a[0] + n * d[0], a[1] + n * d[1])]
                 turn = 180 if kind == "power" and d == (0, 1) else 0   # mirrored stage
-                if d != (0, -vy if turn else vy):
+                if kind == "negative":                                  # supply arrow pointing down
+                    vy, turn = (-1, 0) if d == (0, -1) else (1, 180)
+                if d != (0, -vy if turn and kind == "power" else vy):
                     if d[1]:
                         raise ValueError(f"{pin}: {kind} flag would double back; rotate the part")
                     path.append((path[-1][0], path[-1][1] + 2 * vy))
-                fg, _, fbb = place(kind, *path[-1], turn)
+                fg, _, fbb = place("power" if kind == "negative" else kind, *path[-1], turn)
                 flag_syms.append((net, kind, fg, fbb, path[-1]))
                 stubs.append((key, path))
             else:

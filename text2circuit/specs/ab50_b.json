@@ -1,0 +1,809 @@
+{
+ "title": "50 W CLASS AB AMPLIFIER, REV B (PROTECTED) — ONE CHANNEL",
+ "sheet": [
+  252,
+  108
+ ],
+ "parts": [
+  {
+   "ref": "Cin",
+   "type": "capacitor_polar",
+   "value": "4.7µF",
+   "at": [
+    15,
+    56
+   ]
+  },
+  {
+   "ref": "Rs",
+   "type": "resistor",
+   "value": "1kΩ",
+   "at": [
+    34,
+    56
+   ]
+  },
+  {
+   "ref": "Rbias",
+   "type": "resistor",
+   "value": "22kΩ",
+   "at": [
+    36,
+    68
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Crf",
+   "type": "capacitor",
+   "value": "220pF",
+   "at": [
+    40,
+    76
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "D1",
+   "type": "diode",
+   "value": "1N4148",
+   "at": [
+    20,
+    15
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "D2",
+   "type": "diode",
+   "value": "1N4148",
+   "at": [
+    20,
+    25
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Rref",
+   "type": "resistor",
+   "value": "10kΩ",
+   "at": [
+    20,
+    42
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Q3",
+   "type": "pnp",
+   "value": "2N5401",
+   "at": [
+    46,
+    29
+   ],
+   "flip": true
+  },
+  {
+   "ref": "Re3",
+   "type": "resistor",
+   "value": "150Ω",
+   "at": [
+    48,
+    18
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Q1",
+   "type": "pnp",
+   "value": "2N5401",
+   "at": [
+    46,
+    56
+   ],
+   "flip": true
+  },
+  {
+   "ref": "Q2",
+   "type": "pnp",
+   "value": "2N5401",
+   "at": [
+    66,
+    55
+   ],
+   "rot": 180
+  },
+  {
+   "ref": "Re1",
+   "type": "resistor",
+   "value": "100Ω",
+   "at": [
+    48,
+    39
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Re2",
+   "type": "resistor",
+   "value": "100Ω",
+   "at": [
+    64,
+    42
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Q4",
+   "type": "npn",
+   "value": "2N5551",
+   "at": [
+    62,
+    76
+   ]
+  },
+  {
+   "ref": "Q5",
+   "type": "npn",
+   "value": "2N5551",
+   "at": [
+    50,
+    76
+   ],
+   "rot": 180,
+   "flip": true
+  },
+  {
+   "ref": "Rm4",
+   "type": "resistor",
+   "value": "100Ω",
+   "at": [
+    64,
+    89
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Rm5",
+   "type": "resistor",
+   "value": "100Ω",
+   "at": [
+    48,
+    94
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Q6",
+   "type": "npn",
+   "value": "BD139",
+   "at": [
+    94,
+    68
+   ]
+  },
+  {
+   "ref": "Cdom",
+   "type": "capacitor",
+   "value": "100pF",
+   "at": [
+    88,
+    59
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Q7",
+   "type": "pnp",
+   "value": "2N5401",
+   "at": [
+    94,
+    28
+   ],
+   "flip": true
+  },
+  {
+   "ref": "Re7",
+   "type": "resistor",
+   "value": "82Ω",
+   "at": [
+    96,
+    17
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Q8",
+   "type": "npn",
+   "value": "BD139",
+   "at": [
+    111,
+    48
+   ]
+  },
+  {
+   "ref": "Rb1",
+   "type": "resistor",
+   "value": "3kΩ",
+   "at": [
+    106,
+    42
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Rb2",
+   "type": "resistor",
+   "value": "1kΩ",
+   "at": [
+    106,
+    55
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Cb",
+   "type": "capacitor",
+   "value": "100nF",
+   "at": [
+    120,
+    56
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Rde",
+   "type": "resistor",
+   "value": "220Ω",
+   "at": [
+    157,
+    45
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Rbs1",
+   "type": "resistor",
+   "value": "4.7Ω",
+   "at": [
+    166,
+    24
+   ]
+  },
+  {
+   "ref": "Rbs2",
+   "type": "resistor",
+   "value": "4.7Ω",
+   "at": [
+    162,
+    75
+   ]
+  },
+  {
+   "ref": "Q11",
+   "type": "npn",
+   "value": "2SC5200",
+   "at": [
+    176,
+    24
+   ]
+  },
+  {
+   "ref": "Q12",
+   "type": "pnp",
+   "value": "2SA1943",
+   "at": [
+    176,
+    75
+   ],
+   "flip": true
+  },
+  {
+   "ref": "Re11",
+   "type": "resistor",
+   "value": "0.22Ω",
+   "at": [
+    178,
+    34
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Re12",
+   "type": "resistor",
+   "value": "0.22Ω",
+   "at": [
+    178,
+    58
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Rf",
+   "type": "resistor",
+   "value": "22kΩ",
+   "at": [
+    85,
+    52
+   ],
+   "rot": 180
+  },
+  {
+   "ref": "Rg",
+   "type": "resistor",
+   "value": "1kΩ",
+   "at": [
+    74,
+    62
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Cg",
+   "type": "capacitor_polar",
+   "value": "220µF",
+   "at": [
+    74,
+    79
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Rz",
+   "type": "resistor",
+   "value": "10Ω",
+   "at": [
+    218,
+    66
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Cz",
+   "type": "capacitor",
+   "value": "100nF",
+   "at": [
+    218,
+    92
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Re6",
+   "type": "resistor",
+   "value": "33Ω",
+   "at": [
+    96,
+    88
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Rst1",
+   "type": "resistor",
+   "value": "100Ω",
+   "at": [
+    128,
+    32
+   ]
+  },
+  {
+   "ref": "Rst2",
+   "type": "resistor",
+   "value": "100Ω",
+   "at": [
+    138,
+    62
+   ]
+  },
+  {
+   "ref": "Q9",
+   "type": "npn",
+   "value": "BD139",
+   "at": [
+    138,
+    32
+   ]
+  },
+  {
+   "ref": "Q10",
+   "type": "pnp",
+   "value": "BD140",
+   "at": [
+    148,
+    62
+   ],
+   "flip": true
+  },
+  {
+   "ref": "Q13",
+   "type": "npn",
+   "value": "2N5551",
+   "at": [
+    206,
+    44
+   ]
+  },
+  {
+   "ref": "D3",
+   "type": "diode",
+   "value": "1N4148",
+   "at": [
+    197,
+    12
+   ]
+  },
+  {
+   "ref": "Rl1",
+   "type": "resistor",
+   "value": "470Ω",
+   "at": [
+    194,
+    34
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Rl2",
+   "type": "resistor",
+   "value": "750Ω",
+   "at": [
+    190,
+    45
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Rl3",
+   "type": "resistor",
+   "value": "10kΩ",
+   "at": [
+    198,
+    33
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Q14",
+   "type": "pnp",
+   "value": "2N5401",
+   "at": [
+    206,
+    60
+   ],
+   "flip": true
+  },
+  {
+   "ref": "D4",
+   "type": "diode",
+   "value": "1N4148",
+   "at": [
+    192,
+    86
+   ],
+   "rot": 180
+  },
+  {
+   "ref": "Rl4",
+   "type": "resistor",
+   "value": "470Ω",
+   "at": [
+    188,
+    69
+   ]
+  },
+  {
+   "ref": "Rl5",
+   "type": "resistor",
+   "value": "750Ω",
+   "at": [
+    190,
+    55
+   ],
+   "rot": 270
+  },
+  {
+   "ref": "Rl6",
+   "type": "resistor",
+   "value": "10kΩ",
+   "at": [
+    192,
+    64
+   ]
+  },
+  {
+   "ref": "Q15",
+   "type": "npn",
+   "value": "2N5551",
+   "at": [
+    83,
+    81
+   ],
+   "rot": 180,
+   "flip": true
+  },
+  {
+   "ref": "Lout",
+   "type": "inductor",
+   "value": "1.5µH",
+   "at": [
+    224,
+    50
+   ]
+  },
+  {
+   "ref": "Rl",
+   "type": "resistor",
+   "value": "10Ω",
+   "at": [
+    224,
+    32
+   ]
+  },
+  {
+   "ref": "LS1",
+   "type": "speaker",
+   "value": "8 Ω",
+   "at": [
+    240,
+    52
+   ]
+  },
+  {
+   "ref": "J_IN",
+   "type": "port",
+   "value": "IN",
+   "at": [
+    4,
+    56
+   ],
+   "rot": 0,
+   "label": " "
+  },
+  {
+   "ref": "T_FB",
+   "type": "port",
+   "value": "FROM OUTPUT",
+   "at": [
+    100,
+    52
+   ],
+   "rot": 180,
+   "label": " "
+  },
+  {
+   "ref": "T_OUT",
+   "type": "port",
+   "value": "TO Rf",
+   "at": [
+    224,
+    16
+   ],
+   "rot": 180,
+   "label": " "
+  }
+ ],
+ "flags": {
+  "GND": "ground",
+  "+35V": "power",
+  "−35V": "negative"
+ },
+ "nets": {
+  "src": [
+   "Cin.1",
+   "J_IN.1"
+  ],
+  "a": [
+   "Cin.2",
+   "Rs.1"
+  ],
+  "b1": [
+   "Rs.2",
+   "Rbias.1",
+   "Crf.1",
+   "Q1.B"
+  ],
+  "GND": [
+   "Rbias.2",
+   "Crf.2",
+   "Rref.2",
+   "Cg.2",
+   "Cz.2",
+   "Rl3.2",
+   "Rl6.2",
+   "LS1.in2"
+  ],
+  "+35V": [
+   "D1.A",
+   "Re3.1",
+   "Re7.1",
+   "Q11.C",
+   "Q9.C"
+  ],
+  "d1": [
+   "D1.K",
+   "D2.A"
+  ],
+  "ref": [
+   "D2.K",
+   "Rref.1",
+   "Q3.B",
+   "Q7.B"
+  ],
+  "tail": [
+   "Q3.C",
+   "Re1.1",
+   "Re2.1"
+  ],
+  "e3": [
+   "Q3.E",
+   "Re3.2"
+  ],
+  "c1": [
+   "Q1.C",
+   "Q5.C",
+   "Q6.B",
+   "Cdom.2",
+   "Q15.C"
+  ],
+  "e1": [
+   "Q1.E",
+   "Re1.2"
+  ],
+  "c2": [
+   "Q2.C",
+   "Q4.C",
+   "Q4.B",
+   "Q5.B"
+  ],
+  "fb": [
+   "Q2.B",
+   "Rf.2",
+   "Rg.1"
+  ],
+  "e2": [
+   "Q2.E",
+   "Re2.2"
+  ],
+  "m4": [
+   "Q4.E",
+   "Rm4.1"
+  ],
+  "m5": [
+   "Q5.E",
+   "Rm5.1"
+  ],
+  "−35V": [
+   "Rm4.2",
+   "Rm5.2",
+   "Q12.C",
+   "Re6.2",
+   "Q10.C",
+   "Q15.E"
+  ],
+  "vl": [
+   "Q6.C",
+   "Cdom.1",
+   "Q8.E",
+   "Rb2.2",
+   "Cb.2",
+   "Rst2.1"
+  ],
+  "e6": [
+   "Q6.E",
+   "Re6.1",
+   "Q15.B"
+  ],
+  "vh": [
+   "Q7.C",
+   "Q8.C",
+   "Rb1.1",
+   "Cb.1",
+   "Rst1.1"
+  ],
+  "e7": [
+   "Q7.E",
+   "Re7.2"
+  ],
+  "bm": [
+   "Q8.B",
+   "Rb1.2",
+   "Rb2.1"
+  ],
+  "de1": [
+   "Rde.1",
+   "Rbs1.1",
+   "Q9.E"
+  ],
+  "de2": [
+   "Rde.2",
+   "Rbs2.1",
+   "Q10.E"
+  ],
+  "g1": [
+   "Rbs1.2",
+   "Q11.B"
+  ],
+  "g2": [
+   "Rbs2.2",
+   "Q12.B"
+  ],
+  "o1": [
+   "Q11.E",
+   "Re11.1",
+   "Rl1.1"
+  ],
+  "o2": [
+   "Q12.E",
+   "Re12.2",
+   "Rl4.1"
+  ],
+  "out~1": [
+   "Re11.2",
+   "Re12.1",
+   "Rz.1",
+   "Q13.E",
+   "Rl2.2",
+   "Q14.E",
+   "Rl5.2",
+   "Lout.1",
+   "Rl.1",
+   "T_OUT.1"
+  ],
+  "out~0": [
+   "Rf.1",
+   "T_FB.1"
+  ],
+  "g": [
+   "Rg.2",
+   "Cg.1"
+  ],
+  "z": [
+   "Rz.2",
+   "Cz.1"
+  ],
+  "b9": [
+   "Rst1.2",
+   "Q9.B",
+   "D3.A"
+  ],
+  "b10": [
+   "Rst2.2",
+   "Q10.B",
+   "D4.K"
+  ],
+  "k13": [
+   "Q13.C",
+   "D3.K"
+  ],
+  "s13": [
+   "Q13.B",
+   "Rl1.2",
+   "Rl2.1",
+   "Rl3.1"
+  ],
+  "k14": [
+   "Q14.C",
+   "D4.A"
+  ],
+  "s14": [
+   "Q14.B",
+   "Rl4.2",
+   "Rl5.1",
+   "Rl6.1"
+  ],
+  "spk": [
+   "Lout.2",
+   "Rl.2",
+   "LS1.in1"
+  ]
+ },
+ "notes": [
+  "Simulated only, with generic transistor models. Not built or tested. Output transistors need a heatsink.",
+  "Q8 mounts on the output heatsink so the idle current follows temperature. Idle about 52 mA per device.",
+  "The limiter (Q13, Q14, Q15) protects for a short time only; fuses or the protection relay must cut a lasting fault."
+ ],
+ "net_labels": {},
+ "large": true,
+ "lab": "ab50_b"
+}

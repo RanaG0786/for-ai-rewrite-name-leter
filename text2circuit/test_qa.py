@@ -30,6 +30,8 @@ cases = {
     "connectivity": good.replace(wire.group(0), '<line class="wire" x1="3" y1="3"', 1),
 }
 cases["off-sheet symbol"] = good.replace(sym.group(0), '<g class="sym" id="Q1"><circle cx="2" cy="2"', 1)
+block = re.search(r'<g class="sym" id="Q1">.*?</g>', good).group(0)
+cases["symbol-overlap"] = good.replace(block, block + block.replace('id="Q1"', 'id="Q1copy"'), 1)
 for kind, svg in cases.items():
     key = "margin" if kind == "off-sheet symbol" else kind
     assert svg != good and qa.check(svg, spec)[key], f"QA missed an injected {kind} fault"

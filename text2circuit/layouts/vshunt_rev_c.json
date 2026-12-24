@@ -1,0 +1,8 @@
+{
+ "circuit": "vshunt_c",
+ "from": "vshunt_b",
+ "base": "vshunt",
+ "title": "V-SHUNT ULTIMATE PREAMP — LEFT CHANNEL, REV C CANDIDATE",
+ "notes": ["Rev C candidate: Rev B with new tone-network values. Simulated only; not built. Rev B remains the released drawing.",
+           "SW1 connects the loudness paths to the volume wiper. Supply pins and decoupling are not drawn."]
+}

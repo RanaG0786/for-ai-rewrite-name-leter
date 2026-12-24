@@ -1,0 +1,222 @@
+{
+ "title": "±35 V SUPPLY FOR THE POWER AMPLIFIER",
+ "sheet": [
+  124,
+  84
+ ],
+ "parts": [
+  {
+   "ref": "D1",
+   "type": "diode",
+   "value": "1N5408",
+   "at": [
+    52,
+    24
+   ],
+   "rot": 270
+  },
+  {
+   "ref": "D2",
+   "type": "diode",
+   "value": "1N5408",
+   "at": [
+    64,
+    24
+   ],
+   "rot": 270
+  },
+  {
+   "ref": "D3",
+   "type": "diode",
+   "value": "1N5408",
+   "at": [
+    52,
+    58
+   ],
+   "rot": 270
+  },
+  {
+   "ref": "D4",
+   "type": "diode",
+   "value": "1N5408",
+   "at": [
+    64,
+    58
+   ],
+   "rot": 270
+  },
+  {
+   "ref": "C1",
+   "type": "capacitor_polar",
+   "value": "10000µF 50V",
+   "at": [
+    78,
+    27
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "C2",
+   "type": "capacitor_polar",
+   "value": "10000µF 50V",
+   "at": [
+    78,
+    57
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Rbl1",
+   "type": "resistor",
+   "value": "4.7kΩ",
+   "at": [
+    90,
+    27
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "Rbl2",
+   "type": "resistor",
+   "value": "4.7kΩ",
+   "at": [
+    90,
+    57
+   ],
+   "rot": 90
+  },
+  {
+   "ref": "F1",
+   "type": "fuse",
+   "value": "T2A",
+   "at": [
+    20,
+    35
+   ]
+  },
+  {
+   "ref": "T1",
+   "type": "transformer",
+   "value": "2 × 26 V AC",
+   "params": {
+    "ct": "sec"
+   },
+   "at": [
+    32,
+    40
+   ]
+  },
+  {
+   "ref": "J_L",
+   "type": "port",
+   "value": "AC L",
+   "at": [
+    8,
+    35
+   ],
+   "rot": 0,
+   "label": " "
+  },
+  {
+   "ref": "J_N",
+   "type": "port",
+   "value": "AC N",
+   "at": [
+    8,
+    45
+   ],
+   "rot": 0,
+   "label": " "
+  },
+  {
+   "ref": "J_P",
+   "type": "port",
+   "value": "+35 V",
+   "at": [
+    108,
+    16
+   ],
+   "rot": 180,
+   "label": " "
+  },
+  {
+   "ref": "J_0",
+   "type": "port",
+   "value": "0 V",
+   "at": [
+    108,
+    42
+   ],
+   "rot": 180,
+   "label": " "
+  },
+  {
+   "ref": "J_M",
+   "type": "port",
+   "value": "−35 V",
+   "at": [
+    108,
+    68
+   ],
+   "rot": 180,
+   "label": " "
+  }
+ ],
+ "flags": {
+  "+35V": "power",
+  "−35V": "negative"
+ },
+ "nets": {
+  "a2": [
+   "D1.A",
+   "D3.K",
+   "T1.s1"
+  ],
+  "+35V": [
+   "D1.K",
+   "D2.K",
+   "C1.1",
+   "Rbl1.1",
+   "J_P.1"
+  ],
+  "b2": [
+   "D2.A",
+   "D4.K",
+   "T1.s2"
+  ],
+  "−35V": [
+   "D3.A",
+   "D4.A",
+   "C2.2",
+   "Rbl2.2",
+   "J_M.1"
+  ],
+  "0": [
+   "C1.2",
+   "C2.1",
+   "Rbl1.2",
+   "Rbl2.1",
+   "T1.CT",
+   "J_0.1"
+  ],
+  "live": [
+   "F1.1",
+   "J_L.1"
+  ],
+  "pri": [
+   "F1.2",
+   "T1.p1"
+  ],
+  "neutral": [
+   "T1.p2",
+   "J_N.1"
+  ]
+ },
+ "notes": [
+  "DANGER: mains voltage. Fused, insulated, earthed metal case. Not built or tested; simulated only.",
+  "Simulation: 1.16 V p-p ripple at 1.5 A per rail, rails 32.8 V lowest. First inrush about 64 A.",
+  "Transformer resistance (0.25 Ω per half) is an assumption of the simulation."
+ ],
+ "large": true,
+ "lab": "psu35"
+}

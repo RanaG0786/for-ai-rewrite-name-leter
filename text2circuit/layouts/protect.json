@@ -1,0 +1,20 @@
+{
+ "circuit": "protect",
+ "title": "SPEAKER TURN-ON DELAY AND DC PROTECTION",
+ "sheet": [126, 88],
+ "large": true,
+ "drop": ["V12", "Vamp", "Rcoil", "Lcoil"],
+ "replace": {
+  "K1": {"type": "inductor", "value": "relay coil 12 V 400 Ω", "pins": {"1": "v12", "2": "coil"}},
+  "Cs": {"type": "capacitor", "value": "220µF bipolar", "pins": {"1": "s", "2": "0"}}
+ },
+ "values": {"Dz": "5.1 V zener", "Ct": "47µF", "Dfly": "1N4148"},
+ "rails": {"v12": ["+12V", "power"]},
+ "at": {"Rt": [30, 20, 90], "Ct": [30, 34, 90], "Dz": [42, 27, 180], "Rz": [55, 27], "Rpd": [62, 36, 90],
+        "Q1": [72, 27], "Q2": [84, 37], "Rbe": [76, 46, 90], "K1": [100, 16, 90], "Dfly": [114, 16, 270],
+        "Rs": [20, 56], "Cs": [30, 66, 90], "Qpos": [48, 56], "Qneg": [70, 56]},
+ "ports": {"J_AMP": ["amp", 7, 56, 0, "AMP OUT"]},
+ "notes": ["Relay contacts (not drawn) sit between the amplifier output and the speaker.",
+           "Simulation: 4.3 s turn-on delay; trips 0.16–0.17 s after a ±10 V DC fault. Not built.",
+           "K1 is the relay coil. A relay rated for the speaker DC current is needed."]
+}

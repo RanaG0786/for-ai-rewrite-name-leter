@@ -1,6 +1,6 @@
 """Independent QA: reads only the finished SVG (never the layout code's state).
 
-Checks: text/text, text/wire, text/symbol, text/margin, wire-through-symbol, and a
+Checks: text/text, text/wire, text/symbol, text/margin, wire-through-symbol, symbol/symbol overlap, and a
 connectivity round trip (nets re-extracted from the drawn lines == spec nets)."""
 import re
 import xml.etree.ElementTree as ET
@@ -76,7 +76,9 @@ def check(svg, spec):
                 wires.append((p[0], p[1]))
 
     bad = {k: [] for k in ("text-text", "text-wire", "text-symbol", "margin",
-                           "wire-through-symbol", "connectivity")}
+                           "wire-through-symbol", "connectivity", "symbol-overlap")}
+    bad["symbol-overlap"] = [f"{a} on {b}" for i, (a, sa) in enumerate(symbols)
+                             for b, sb in symbols[i + 1:] if _hit(sa, sb, -1.0)]
     for i, (s, b, owner) in enumerate(texts):
         bad["text-text"] += [f"{s} x {t}" for t, c, _ in texts[i + 1:] if _hit(b, c)]
         if any(_hit(b, _bbox(seg), 2.0) for seg in lines) or any(_hit(b, j) for j in junctions):

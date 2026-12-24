@@ -83,6 +83,34 @@ def npn(p):
     return g, pins, (-4, -4, 4, 4)
 
 
+def pnp(p):
+    """Same pins as npn (C top, E bottom; use flip for emitter up); the emitter arrow points in."""
+    g = [C(0.6, 0, 2.8), L((-4, 0), (-0.6, 0)), L((-0.6, -1.8), (-0.6, 1.8)),
+         L((-0.6, -0.8), (2, -2.6), (2, -4)), L((-0.6, 0.8), (2, 2.6), (2, 4)),
+         P((-0.4, 0.95), (0.8, 1.15), (0.1, 2.1))]
+    pins = {"B": (-4, 0, (-1, 0)), "C": (2, -4, (0, -1)), "E": (2, 4, (0, 1))}
+    return g, pins, (-4, -4, 4, 4)
+
+
+def inductor(p):
+    g = [L((-4, 0), (-3, 0)), L((3, 0), (4, 0))]
+    for k in range(4):
+        x0 = -3 + 1.5 * k
+        g.append(L(*[(x0 + 0.75 - 0.75 * math.cos(math.pi * i / 8), -math.sin(math.pi * i / 8)) for i in range(9)]))
+    return g, {"1": (-4, 0, (-1, 0)), "2": (4, 0, (1, 0))}, (-4, -1, 4, 1)
+
+
+def zener(p):
+    g, pins, _ = diode(p)
+    g += [L((1, -1.4), (0.3, -1.4)), L((1, 1.4), (1.7, 1.4))]
+    return g, pins, (-3, -1.4, 3, 1.4)
+
+
+def fuse(p):
+    g = [L((-4, 0), (4, 0)), L((-2.5, -0.9), (2.5, -0.9), (2.5, 0.9), (-2.5, 0.9), (-2.5, -0.9))]
+    return g, {"1": (-4, 0, (-1, 0)), "2": (4, 0, (1, 0))}, (-4, -0.9, 4, 0.9)
+
+
 def transformer(p):
     """Iron-core transformer. params ct: 'pri' or 'sec' adds pin CT on that side.
     params step_down: short secondary winding with pins 2 cells from centre."""
@@ -150,7 +178,7 @@ def power(p):
 
 REGISTRY = {f.__name__: f for f in (resistor, capacitor, capacitor_polar, potentiometer,
                                     diode, led,
-                                    switch, opamp, npn, transformer, speaker, ic, port,
+                                    switch, opamp, npn, pnp, inductor, zener, fuse, transformer, speaker, ic, port,
                                     ground, power)}
 
 

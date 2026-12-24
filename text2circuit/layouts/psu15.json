@@ -1,0 +1,177 @@
+{
+ "circuit": "psu15",
+ "title": "±15 V REGULATED SUPPLY FOR THE PREAMP",
+ "sheet": [
+  160,
+  84
+ ],
+ "large": true,
+ "drop": [
+  "Va",
+  "Vb",
+  "Ra",
+  "Rb",
+  "Up",
+  "Un",
+  "Lp",
+  "Ln"
+ ],
+ "replace": {
+  "F1": {
+   "type": "fuse",
+   "value": "T500mA",
+   "pins": {
+    "1": "live",
+    "2": "pri"
+   }
+  },
+  "T1": {
+   "type": "transformer",
+   "value": "2 × 15 V AC",
+   "params": {
+    "ct": "sec"
+   },
+   "pins": {
+    "p1": "pri",
+    "p2": "neutral",
+    "s1": "a2",
+    "CT": "0",
+    "s2": "b2"
+   }
+  },
+  "IC1": {
+   "type": "ic",
+   "label": "IC1",
+   "value": "7815",
+   "params": {
+    "w": 10,
+    "h": 12,
+    "pins": {
+     "IN": [
+      "left",
+      0
+     ],
+     "OUT": [
+      "right",
+      0
+     ],
+     "GND": [
+      "bottom",
+      0
+     ]
+    }
+   },
+   "pins": {
+    "IN": "vp",
+    "OUT": "op",
+    "GND": "0"
+   }
+  },
+  "IC2": {
+   "type": "ic",
+   "label": "IC2",
+   "value": "7915",
+   "params": {
+    "w": 10,
+    "h": 12,
+    "pins": {
+     "IN": [
+      "left",
+      0
+     ],
+     "OUT": [
+      "right",
+      0
+     ],
+     "GND": [
+      "bottom",
+      0
+     ]
+    }
+   },
+   "pins": {
+    "IN": "vn",
+    "OUT": "on",
+    "GND": "0"
+   }
+  },
+  "C5": {
+   "type": "capacitor",
+   "value": "100nF",
+   "pins": {
+    "1": "vp",
+    "2": "0"
+   }
+  },
+  "C6": {
+   "type": "capacitor",
+   "value": "100nF",
+   "pins": {
+    "1": "0",
+    "2": "vn"
+   }
+  }
+ },
+ "values": {
+  "C1": "2200µF 35V",
+  "C2": "2200µF 35V",
+  "C3": "100µF 25V",
+  "C4": "100µF 25V"
+ },
+ "rails": {
+  "0": [
+   "GND",
+   "ground"
+  ]
+ },
+ "ports": {
+  "J_L": [
+   "live",
+   8,
+   39,
+   0,
+   "AC L"
+  ],
+  "J_N": [
+   "neutral",
+   8,
+   49,
+   0,
+   "AC N"
+  ],
+  "J_P": [
+   "op",
+   148,
+   16,
+   180,
+   "+15 V"
+  ],
+  "J_M": [
+   "on",
+   148,
+   68,
+   180,
+   "−15 V"
+  ]
+ },
+ "notes": [
+  "DANGER: mains voltage. Fused, insulated, earthed metal case. Not built or tested; simulated only.",
+  "The regulators were simulated as simple behavioural models. Check pin order in the 7815/7915 datasheets: they differ."
+ ],
+ "at": {
+  "F1": [16, 39],
+  "T1": [28, 44],
+  "D1": [52, 24, 270],
+  "D3": [52, 57, 270],
+  "D2": [64, 25, 270],
+  "D4": [64, 61, 270],
+  "C1": [72, 24, 90],
+  "C2": [78, 56, 270],
+  "C5": [88, 24, 90],
+  "C6": [88, 60, 270],
+  "IC1": [110, 16],
+  "IC2": [111, 68],
+  "C3": [133, 24, 90],
+  "C4": [133, 60, 270]
+ }
+}

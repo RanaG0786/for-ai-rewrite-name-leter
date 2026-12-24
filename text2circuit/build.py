@@ -16,6 +16,7 @@ sys.path.insert(0, str(HERE))
 import resvg_py  # noqa: E402
 
 import fonts  # noqa: E402
+import from_lab  # noqa: E402
 import qa  # noqa: E402
 import tidy  # noqa: E402
 from render import render  # noqa: E402
@@ -37,6 +38,12 @@ def parity(spec):
     got = {n: set(p) for n, p in spec["nets"].items()}
     return [f"{n}: source {sorted(want.get(n, []))} != spec {sorted(got.get(n, []))}"
             for n in sorted(set(want) | set(got)) if want.get(n) != got.get(n)]
+
+
+def lab_parity(name, spec):
+    """A spec made from a lab circuit must still be what from_lab.py makes today."""
+    want = dict(from_lab.specs()).get(name)
+    return [] if want == spec else [f"specs/{name}.json is stale: run from_lab.py"]
 
 
 def to_png(svg):
@@ -70,6 +77,11 @@ def main(paths):
         svg = render(spec)
         bad = qa.check(svg, spec)
         bad.update(tidy.check(svg))
+        if spec.get("large"):                # many stages: plain crossings (no dot) and grounds at
+            bad.pop("crossing")              # different heights are normal drafting
+            bad.pop("uneven-grounds")
+        if "lab" in spec:
+            bad["lab-parity"] = lab_parity(path.stem, spec)
         if "source" in spec:
             bad["source-parity"] = parity(spec)
         (out / f"{path.stem}.svg").write_text(svg, encoding="utf-8")
