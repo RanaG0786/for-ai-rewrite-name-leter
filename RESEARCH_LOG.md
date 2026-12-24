@@ -184,3 +184,34 @@ local clone, not redistributed):
 Fresh-clone reproducibility (review point 3): engine vendored to
 `outputs/circuit_draw/app_src/` (runtime resolves it when `tools/` is absent),
 `run.sh` + `requirements.txt` added; validated by detached `git worktree` run.
+
+## Round 5 — reviewer comparison verdict (2026-12-23): drafting-quality gap vs text2circuit
+
+User pasted a side-by-side verdict: text2circuit (`f75bf1b`, Rev B) beat
+circuit-draw (Rev A) — la4440 **9.5 vs 6.5**, vshunt **9.5 vs 7**. Named
+defects (both sheets): R3 label drifted next to the title, C2 label far from
+its cap, `Q2_PWR` lost its value to fit, U1 `VCC` text grazing the notch,
+PARTS LIST one long left column; vshunt: `R_bias2/3` hugging zigzags,
+`SW1 (LOUD)`+`Rf` crowded above U2a, `NODE B`/`C_couple`/`Rg` packed.
+
+| Change | Detail |
+|---|---|
+| **Tether redefined (both QA + fixer)** | label BOX → pin-field bbox **gap ≤ 60 px** (was anchor half-diagonal + 90). Unblocked legal west placements (R3 off(−146,−6), gap 7 px) that the old metric forced across the sheet. `qa_drafting` merges overrides before checking; both use `qa_collisions.text_box` so QA and fixer can never disagree. |
+| **Fixer airiness** | two-stage candidate search: +6 px clearance airings first, fallback to clearance-minimum landings. |
+| **IC art text nudges** | `SVG_IC_LA4440` VCC x5→14 (off the notch), OUT2 y−34→−38, OUT1 y26→24 (off the OUT leads). |
+| **Value labels restored** | `Q2_PWR 2SC5200` back on-sheet (west-south pocket, gap 6 px); full labels kept for Q1_DRV/C2/VR1/C_couple by opening bands: R5 label +60 east, R2 label south, VDD2 label below its symbol, VDD3 moved north with its lead rerouted ortho around the Q1 label band, title shifted up-left, C2 above the cap. |
+| **Free text** | `NODE B` re-anchored into the clear pocket south of the Rg trunk (source moved with it, drift 0). |
+| **PARTS LIST multi-column** | `serviceSheet()` now lays rows out in `ceil(rows/10)` columns (max 3), each with QTY/REFDES/VALUE/DEVICE headers — the reviewer's "empty right side" is filled. |
+| **Seeds over search** | every hard pocket was solved by a targeted sweep (gap-constrained candidate enumeration with per-candidate blocker reports), then written into `build_projects.js` as `labelOff` — the fixer only polishes. |
+
+Gates after the round: collisions **0/0/0/0**, drafting **PASS** (gap tether
+0/0, junctions 1/1 + 18/18), netlist verify PASS ×2, geometry round-trip
+23/23 + 19/19, `run.sh` → `ALL GATES PASS` exit 0, npm **fail 0**.
+
+Operational note: `qa_collisions.py --report <path>` consumes its argument —
+a debug typo `--report la4440.svg` clobbered the sheet; regenerate SVGs from
+`node projects/build_projects.js` (deterministic) instead of trusting backups.
+
+Scope kept: engineering completeness (text2circuit Rev B thermal stage /
+SW1 rewiring) NOT adopted — netlist remains `examples/*.py` Rev A; would
+need explicit user go-ahead.

@@ -162,8 +162,12 @@ For each label, in document order:
    = ∅, box ∩ every foreign symbol bbox+keep-out = ∅, box ∩ every earlier-placed label = ∅,
    box ⊂ sheet minus margin, and **clearance ≥ 1 px** to all of the above (near-contact counts,
    per tscircuit trace-solver).
-3. First clearing candidate wins (deterministic order).
-4. If none clears → place at fewest-violations candidate and emit a **named violation**
+3. A clearing candidate must also pass the **tether** (round 5): the label box stays
+   within **60 px** (euclidean box-to-bbox gap) of its device's pin-field bbox, and free
+   text within 60 px of its source anchor — clearing but drifting is still a violation.
+4. First clearing candidate wins (deterministic order); the circuit-draw fixer prefers
+   landings with +6 px air before falling back to the clearance minimum.
+5. If none clears → place at fewest-violations candidate and emit a **named violation**
    (`label "BIAS" hits wire W12`), which fails QA. `pinned: true` labels are exempt from
    moving but still counted.
 

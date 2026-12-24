@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="2959" height="1169" viewBox="-193 7 2959 1169">
+<svg xmlns="http://www.w3.org/2000/svg" width="2861" height="1100" viewBox="-95 -50 2861 1100">
 <title>LA4440 Transformer-Coupled Push-Pull Booster — circuit-draw</title><style>.wire{fill:none;stroke:#000;stroke-width:3.2;stroke-linecap:butt;stroke-linejoin:miter}.label{font-family:'Times New Roman','SimSun',serif;font-style:italic;fill:#000}</style>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
-<rect x="-167" y="33" width="2907" height="779" fill="white"/><path d="M 260 280 L 260 240" class="wire"/>
+<rect x="-69" y="-24" width="2809" height="836" fill="white"/><path d="M 260 280 L 260 240" class="wire"/>
 <path d="M 260 560 L 260 580" class="wire"/>
 <path d="M 380 360 L 480 360" class="wire"/>
 <path d="M 380 480 L 440 480 L 440 440 L 480 440" class="wire"/>
@@ -13,7 +13,7 @@
 <path d="M 720 520 L 720 540" class="wire"/>
 <path d="M 720 400 L 800 400 L 800 440" class="wire"/>
 <path d="M 800 520 L 800 540" class="wire"/>
-<path d="M 880 220 L 880 240" class="wire"/>
+<path d="M 880 120 L 1014 120 L 1014 240 L 880 240" class="wire"/>
 <path d="M 880 480 L 880 500" class="wire"/>
 <path d="M 560 360 L 600 360" class="wire"/>
 <path d="M 680 360 L 760 360 L 760 300 L 800 300" class="wire"/>
@@ -32,113 +32,118 @@
 <path d="M 1380 540 L 1340 540" class="wire"/>
 <path d="M 1460 500 L 1540 500 L 1540 540 L 1560 540" class="wire"/>
 <path d="M 1460 580 L 1660 580 L 1660 540 L 1640 540" class="wire"/>
-<g transform="translate(260,420) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-linejoin="miter"><rect x="-40" y="-50" width="80" height="100" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"/><path d="M -8 -50 A 8 8 0 0 0 8 -50" stroke-width="1.2"/><line x1="0" y1="-50" x2="0" y2="-70" stroke-width="1.2"/><line x1="0" y1="50" x2="0" y2="70" stroke-width="1.2"/><line x1="40" y1="-30" x2="60" y2="-30" stroke-width="1.2"/><line x1="40" y1="30" x2="60" y2="30" stroke-width="1.2"/><g fill="#000" stroke="none" font-family="Times New Roman,serif"><text x="0" y="4" font-size="11" text-anchor="middle" font-style="italic">LA4440</text><text x="5" y="-42" font-size="7" text-anchor="start">VCC</text><text x="5" y="46" font-size="7" text-anchor="start">GND</text><text x="37" y="-34" font-size="7" text-anchor="end">OUT2</text><text x="37" y="26" font-size="7" text-anchor="end">OUT1</text></g></g></g></g>
-<text x="35" y="420" font-size="30" text-anchor="middle" class="label">U1 LA4440</text>
+<g transform="translate(260,420) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-linejoin="miter"><rect x="-40" y="-50" width="80" height="100" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"/><path d="M -8 -50 A 8 8 0 0 0 8 -50" stroke-width="1.2"/><line x1="0" y1="-50" x2="0" y2="-70" stroke-width="1.2"/><line x1="0" y1="50" x2="0" y2="70" stroke-width="1.2"/><line x1="40" y1="-30" x2="60" y2="-30" stroke-width="1.2"/><line x1="40" y1="30" x2="60" y2="30" stroke-width="1.2"/><g fill="#000" stroke="none" font-family="Times New Roman,serif"><text x="0" y="4" font-size="11" text-anchor="middle" font-style="italic">LA4440</text><text x="14" y="-42" font-size="7" text-anchor="start">VCC</text><text x="5" y="46" font-size="7" text-anchor="start">GND</text><text x="37" y="-38" font-size="7" text-anchor="end">OUT2</text><text x="37" y="24" font-size="7" text-anchor="end">OUT1</text></g></g></g></g>
+<text x="133" y="260" font-size="30" text-anchor="middle" class="label">U1 LA4440</text>
 <g transform="translate(260,200) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="20" x2="0" y2="1.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><polygon points="-10,-0.88 10,-0.88 10,2.36 -10,2.36" fill="#000" stroke="none"></polygon></g></g></g>
 <text x="300" y="205" font-size="30" text-anchor="start" class="label">+12V</text>
 <g transform="translate(260,600) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="-10" x2="0" y2="-2" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-8" y1="-2" x2="8" y2="-2" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-5.2" y1="2" x2="5.2" y2="2" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-2.8" y1="6" x2="2.8" y2="6" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g>
 <g transform="translate(520,400) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-linejoin="round"><path d="M -20 -20 H -14 V -12 C -4 -12 -4 -4 -14 -4 C -4 -4 -4 4 -14 4 C -4 4 -4 12 -14 12 V 20 H -20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"/><path d="M 20 -20 H 14 V -12 C 4 -12 4 -4 14 -4 C 4 -4 4 4 14 4 C 4 4 4 12 14 12 V 20 H 20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"/><line x1="6" y1="0" x2="20" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"/><line x1="-2" y1="-22" x2="-2" y2="22" stroke-width="1.4"/><line x1="2" y1="-22" x2="2" y2="22" stroke-width="1.4"/><circle cx="-9" cy="-17" r="1.8" fill="#000" stroke="none"/><circle cx="9" cy="-17" r="1.8" fill="#000" stroke="none"/><g fill="#000" stroke="none" font-family="Times New Roman,serif" font-style="italic" text-anchor="middle"><text x="0" y="-27" font-size="10">k</text><text x="-14" y="29" font-size="9">L<tspan baseline-shift="sub" font-size="76%">p</tspan></text><text x="14" y="29" font-size="9">L<tspan baseline-shift="sub" font-size="76%">s</tspan></text></g></g></g></g>
-<text x="448" y="348" font-size="30" text-anchor="middle" class="label">T1</text>
+<text x="442" y="342" font-size="30" text-anchor="middle" class="label">T1</text>
 <g transform="translate(720,280) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><path d="M 0 -20 L 0 -8.72093 L 5.372093 -6.395349 L -4.604651 -4.069767 L 5.372093 -1.162791 L -4.988372 1.744186 L 5.372093 4.651163 L -4.604651 7.55814 L 0 8.72093 L 0 20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12"></path></g></g></g>
-<text x="720" y="150" font-size="30" text-anchor="start" class="label">R3 1kΩ</text>
+<text x="574" y="274" font-size="30" text-anchor="start" class="label">R3 1kΩ</text>
 <g transform="translate(720,180) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="20" x2="0" y2="1.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><polygon points="-10,-0.88 10,-0.88 10,2.36 -10,2.36" fill="#000" stroke="none"></polygon></g></g></g>
-<text x="596" y="185" font-size="30" text-anchor="start" class="label">+12V</text>
+<text x="760" y="220" font-size="30" text-anchor="start" class="label">+12V</text>
 <g transform="translate(720,480) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><path d="M 0 -20 L 0 -8.72093 L 5.372093 -6.395349 L -4.604651 -4.069767 L 5.372093 -1.162791 L -4.988372 1.744186 L 5.372093 4.651163 L -4.604651 7.55814 L 0 8.72093 L 0 20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12"></path></g></g></g>
-<text x="650" y="472" font-size="30" text-anchor="start" class="label">R4</text>
+<text x="616" y="570" font-size="30" text-anchor="start" class="label">R4</text>
 <g transform="translate(720,560) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="-10" x2="0" y2="-2" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-8" y1="-2" x2="8" y2="-2" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-5.2" y1="2" x2="5.2" y2="2" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-2.8" y1="6" x2="2.8" y2="6" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g>
 <g transform="translate(800,480) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="8.05064" y1="-3.233605" x2="-8.05064" y2="-3.233605" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="8.05064" y1="3.233605" x2="-8.05064" y2="3.233605" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="0" y1="-3.233605" x2="0" y2="-20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="0" y1="3.233605" x2="0" y2="20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g>
-<text x="906" y="486" font-size="30" text-anchor="start" class="label">C2 47µF</text>
+<text x="807" y="406" font-size="30" text-anchor="start" class="label">C2 47µF</text>
 <g transform="translate(800,560) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="-10" x2="0" y2="-2" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-8" y1="-2" x2="8" y2="-2" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-5.2" y1="2" x2="5.2" y2="2" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-2.8" y1="6" x2="2.8" y2="6" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g>
 <g transform="translate(880,300) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-40" y1="0" x2="-16.868887" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-16.868887" y1="-13.345607" x2="-16.868887" y2="13.32954" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"></line><polyline points="-16.868887,-6.401526 0,-13.379732 0,-30" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></polyline><line x1="-16.868887" y1="6.403673" x2="-7.30071" y2="10.358712" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><polyline points="-0.936056,12.990761 0,13.377859 0,30" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></polyline><polygon points="-6.635095,6.792086 -9.952643,13.377859 0,13.377859" fill="#000" stroke="none"></polygon></g></g></g>
-<text x="1020" y="206" font-size="30" text-anchor="start" class="label">Q1_DRV BD139</text>
-<g transform="translate(880,180) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="20" x2="0" y2="1.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><polygon points="-10,-0.88 10,-0.88 10,2.36 -10,2.36" fill="#000" stroke="none"></polygon></g></g></g>
-<text x="920" y="185" font-size="30" text-anchor="start" class="label">+12V</text>
+<text x="745" y="172" font-size="30" text-anchor="start" class="label">Q1_DRV BD139</text>
+<g transform="translate(880,80) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="20" x2="0" y2="1.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><polygon points="-10,-0.88 10,-0.88 10,2.36 -10,2.36" fill="#000" stroke="none"></polygon></g></g></g>
+<text x="920" y="85" font-size="30" text-anchor="start" class="label">+12V</text>
 <g transform="translate(880,560) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-40" y1="0" x2="-16.868887" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-16.868887" y1="-13.345607" x2="-16.868887" y2="13.32954" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"></line><polyline points="-16.868887,-6.401526 0,-13.379732 0,-30" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></polyline><line x1="-16.868887" y1="6.403673" x2="-7.30071" y2="10.358712" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><polyline points="-0.936056,12.990761 0,13.377859 0,30" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></polyline><polygon points="-6.635095,6.792086 -9.952643,13.377859 0,13.377859" fill="#000" stroke="none"></polygon></g></g></g>
-<text x="852" y="714" font-size="30" text-anchor="start" class="label">Q2_DRV BD139</text>
+<text x="626" y="660" font-size="30" text-anchor="start" class="label">Q2_DRV BD139</text>
 <g transform="translate(880,440) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="20" x2="0" y2="1.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><polygon points="-10,-0.88 10,-0.88 10,2.36 -10,2.36" fill="#000" stroke="none"></polygon></g></g></g>
-<text x="840" y="423" font-size="30" text-anchor="start" class="label">+12V</text>
+<text x="920" y="461" font-size="30" text-anchor="start" class="label">+12V</text>
 <g transform="translate(640,360) scale(1,1) rotate(270)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><path d="M 0 -20 L 0 -8.72093 L 5.372093 -6.395349 L -4.604651 -4.069767 L 5.372093 -1.162791 L -4.988372 1.744186 L 5.372093 4.651163 L -4.604651 7.55814 L 0 8.72093 L 0 20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12"></path></g></g></g>
 <text x="574" y="312" font-size="30" text-anchor="start" class="label">R1 10Ω</text>
 <g transform="translate(640,520) scale(1,1) rotate(270)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><path d="M 0 -20 L 0 -8.72093 L 5.372093 -6.395349 L -4.604651 -4.069767 L 5.372093 -1.162791 L -4.988372 1.744186 L 5.372093 4.651163 L -4.604651 7.55814 L 0 8.72093 L 0 20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12"></path></g></g></g>
-<text x="536" y="564" font-size="30" text-anchor="start" class="label">R2 10Ω</text>
+<text x="458" y="558" font-size="30" text-anchor="start" class="label">R2 10Ω</text>
 <g transform="translate(940,360) scale(1,1) rotate(270)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><path d="M 0 -20 L 0 -8.72093 L 5.372093 -6.395349 L -4.604651 -4.069767 L 5.372093 -1.162791 L -4.988372 1.744186 L 5.372093 4.651163 L -4.604651 7.55814 L 0 8.72093 L 0 20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12"></path></g></g></g>
-<text x="904" y="286" font-size="30" text-anchor="start" class="label">R5 100Ω</text>
+<text x="898" y="280" font-size="30" text-anchor="start" class="label">R5 100Ω</text>
 <g transform="translate(1080,360) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-40" y1="0" x2="-16.868887" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-16.868887" y1="-13.345607" x2="-16.868887" y2="13.32954" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"></line><polyline points="-16.868887,-6.401526 0,-13.379732 0,-30" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></polyline><line x1="-16.868887" y1="6.403673" x2="-7.30071" y2="10.358712" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><polyline points="-0.936056,12.990761 0,13.377859 0,30" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></polyline><polygon points="-6.635095,6.792086 -9.952643,13.377859 0,13.377859" fill="#000" stroke="none"></polygon></g></g></g>
 <text x="1094" y="386" font-size="30" text-anchor="start" class="label">Q1_PWR 2SC5200</text>
 <g transform="translate(1080,240) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="20" x2="0" y2="1.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><polygon points="-10,-0.88 10,-0.88 10,2.36 -10,2.36" fill="#000" stroke="none"></polygon></g></g></g>
 <text x="1120" y="245" font-size="30" text-anchor="start" class="label">+12V</text>
 <g transform="translate(940,620) scale(1,1) rotate(270)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><path d="M 0 -20 L 0 -8.72093 L 5.372093 -6.395349 L -4.604651 -4.069767 L 5.372093 -1.162791 L -4.988372 1.744186 L 5.372093 4.651163 L -4.604651 7.55814 L 0 8.72093 L 0 20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12"></path></g></g></g>
-<text x="844" y="664" font-size="30" text-anchor="start" class="label">R6 100Ω</text>
+<text x="898" y="540" font-size="30" text-anchor="start" class="label">R6 100Ω</text>
 <g transform="translate(1080,620) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="-40" y1="0" x2="-16.868887" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-16.868887" y1="-13.345607" x2="-16.868887" y2="13.32954" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"></line><polyline points="-16.868887,-6.401526 0,-13.379732 0,-30" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></polyline><line x1="-16.868887" y1="6.403673" x2="-7.30071" y2="10.358712" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><polyline points="-0.936056,12.990761 0,13.377859 0,30" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></polyline><polygon points="-6.635095,6.792086 -9.952643,13.377859 0,13.377859" fill="#000" stroke="none"></polygon></g></g></g>
-<text x="1105" y="563" font-size="30" text-anchor="start" class="label">Q2_PWR</text>
+<text x="785" y="715" font-size="30" text-anchor="start" class="label">Q2_PWR 2SC5200</text>
 <g transform="translate(1080,500) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="20" x2="0" y2="1.5" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><polygon points="-10,-0.88 10,-0.88 10,2.36 -10,2.36" fill="#000" stroke="none"></polygon></g></g></g>
 <text x="1120" y="505" font-size="30" text-anchor="start" class="label">+12V</text>
 <g transform="translate(1160,420) scale(1,1) rotate(270)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><path d="M 0 -20 L 0 -8.72093 L 5.372093 -6.395349 L -4.604651 -4.069767 L 5.372093 -1.162791 L -4.988372 1.744186 L 5.372093 4.651163 L -4.604651 7.55814 L 0 8.72093 L 0 20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12"></path></g></g></g>
-<text x="1136" y="464" font-size="30" text-anchor="start" class="label">R7 0.22Ω</text>
+<text x="1160" y="342" font-size="30" text-anchor="start" class="label">R7 0.22Ω</text>
 <g transform="translate(1160,680) scale(1,1) rotate(270)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><path d="M 0 -20 L 0 -8.72093 L 5.372093 -6.395349 L -4.604651 -4.069767 L 5.372093 -1.162791 L -4.988372 1.744186 L 5.372093 4.651163 L -4.604651 7.55814 L 0 8.72093 L 0 20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12"></path></g></g></g>
-<text x="1206" y="722" font-size="30" text-anchor="start" class="label">R8 0.22Ω</text>
+<text x="1130" y="648" font-size="30" text-anchor="start" class="label">R8 0.22Ω</text>
 <g transform="translate(1420,540) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-linejoin="round"><path d="M -20 -20 H -14 V -12 C -4 -12 -4 -4 -14 -4 C -4 -4 -4 4 -14 4 C -4 4 -4 12 -14 12 V 20 H -20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"/><path d="M 20 -20 H 14 V -12 C 4 -12 4 -4 14 -4 C 4 -4 4 4 14 4 C 4 4 4 12 14 12 V 20 H 20" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"/><line x1="-6" y1="0" x2="-20" y2="0" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt"/><line x1="-2" y1="-22" x2="-2" y2="22" stroke-width="1.4"/><line x1="2" y1="-22" x2="2" y2="22" stroke-width="1.4"/><circle cx="-9" cy="-17" r="1.8" fill="#000" stroke="none"/><circle cx="9" cy="-17" r="1.8" fill="#000" stroke="none"/><g fill="#000" stroke="none" font-family="Times New Roman,serif" font-style="italic" text-anchor="middle"><text x="0" y="-27" font-size="10">k</text><text x="-14" y="29" font-size="9">L<tspan baseline-shift="sub" font-size="76%">p</tspan></text><text x="14" y="29" font-size="9">L<tspan baseline-shift="sub" font-size="76%">s</tspan></text></g></g></g></g>
-<text x="1348" y="488" font-size="30" text-anchor="middle" class="label">T2</text>
+<text x="1342" y="482" font-size="30" text-anchor="middle" class="label">T2</text>
 <g transform="translate(1340,560) scale(1,1) rotate(0)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="-10" x2="0" y2="-2" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-8" y1="-2" x2="8" y2="-2" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-5.2" y1="2" x2="5.2" y2="2" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line><line x1="-2.8" y1="6" x2="2.8" y2="6" stroke-width="2.906977" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g>
 <g transform="translate(1600,540) scale(1,1) rotate(270)"><g transform="scale(2)"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"><line x1="0" y1="-20" x2="0" y2="-14" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line><circle cx="0" cy="0" r="14" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></circle><polygon points="9,-8 24,-22 24,22 9,8" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></polygon><line x1="0" y1="20" x2="0" y2="14" stroke-width="1.6" data-connection-lead="2" stroke-linecap="butt" stroke-linejoin="miter"></line></g></g></g>
 <text x="1640" y="616" font-size="30" text-anchor="middle" class="label">SPK SPEAKER</text>
-<text x="614" y="432" font-size="30" text-anchor="start" class="label">BIAS</text>
-<text x="360" y="112" font-size="30" text-anchor="start" class="label">LA4440 Transformer-Coupled Push-Pull Booster</text>
+<text x="608" y="438" font-size="30" text-anchor="start" class="label">BIAS</text>
+<text x="70" y="80" font-size="30" text-anchor="start" class="label">LA4440 Transformer-Coupled Push-Pull Booster</text>
 <text x="900" y="760" font-size="30" text-anchor="start" class="label">+12 V supply · BD139 drivers · 2SC5200 power stage</text>
-<circle cx="720" cy="400" r="7.56" fill="#000"/><rect x="-193" y="7" width="2959" height="1169" fill="none" stroke="#000" stroke-width="3"/>
-<rect x="-186" y="14" width="2945" height="1155" fill="none" stroke="#000" stroke-width="1"/>
-<line x1="-186" y1="842" x2="2759" y2="842" stroke="#000" stroke-width="2"/>
-<text x="-169" y="872" font-size="19" font-family="Times New Roman,serif">PARTS LIST — LA4440 Transformer-Coupled Push-Pull Booster — circuit-draw</text>
-<text x="-169" y="894" font-size="14" font-family="Times New Roman,serif" font-weight="bold">QTY</text>
-<text x="-103" y="894" font-size="14" font-family="Times New Roman,serif" font-weight="bold">REFDES</text>
-<text x="367" y="894" font-size="14" font-family="Times New Roman,serif" font-weight="bold">VALUE</text>
-<text x="707" y="894" font-size="14" font-family="Times New Roman,serif" font-weight="bold">DEVICE</text>
-<line x1="-169" y1="900" x2="2736" y2="900" stroke="#000" stroke-width="1"/>
-<text x="-169" y="920" font-size="14" font-family="Times New Roman,serif">1</text>
-<text x="-103" y="920" font-size="14" font-family="Times New Roman,serif">C2</text>
-<text x="367" y="920" font-size="14" font-family="Times New Roman,serif">47µF</text>
-<text x="707" y="920" font-size="14" font-family="Times New Roman,serif">Cap</text>
-<text x="-169" y="941" font-size="14" font-family="Times New Roman,serif">1</text>
-<text x="-103" y="941" font-size="14" font-family="Times New Roman,serif">U1</text>
-<text x="367" y="941" font-size="14" font-family="Times New Roman,serif">LA4440</text>
-<text x="707" y="941" font-size="14" font-family="Times New Roman,serif">LA4440 IC</text>
-<text x="-169" y="962" font-size="14" font-family="Times New Roman,serif">2</text>
-<text x="-103" y="962" font-size="14" font-family="Times New Roman,serif">Q1_PWR Q2_PWR</text>
-<text x="367" y="962" font-size="14" font-family="Times New Roman,serif">2SC5200</text>
-<text x="707" y="962" font-size="14" font-family="Times New Roman,serif">NPN</text>
-<text x="-169" y="983" font-size="14" font-family="Times New Roman,serif">2</text>
-<text x="-103" y="983" font-size="14" font-family="Times New Roman,serif">Q1_DRV Q2_DRV</text>
-<text x="367" y="983" font-size="14" font-family="Times New Roman,serif">BD139</text>
-<text x="707" y="983" font-size="14" font-family="Times New Roman,serif">NPN</text>
-<text x="-169" y="1004" font-size="14" font-family="Times New Roman,serif">2</text>
-<text x="-103" y="1004" font-size="14" font-family="Times New Roman,serif">R7 R8</text>
-<text x="367" y="1004" font-size="14" font-family="Times New Roman,serif">0.22Ω</text>
-<text x="707" y="1004" font-size="14" font-family="Times New Roman,serif">Res</text>
-<text x="-169" y="1025" font-size="14" font-family="Times New Roman,serif">2</text>
-<text x="-103" y="1025" font-size="14" font-family="Times New Roman,serif">R5 R6</text>
-<text x="367" y="1025" font-size="14" font-family="Times New Roman,serif">100Ω</text>
-<text x="707" y="1025" font-size="14" font-family="Times New Roman,serif">Res</text>
-<text x="-169" y="1046" font-size="14" font-family="Times New Roman,serif">2</text>
-<text x="-103" y="1046" font-size="14" font-family="Times New Roman,serif">R1 R2</text>
-<text x="367" y="1046" font-size="14" font-family="Times New Roman,serif">10Ω</text>
-<text x="707" y="1046" font-size="14" font-family="Times New Roman,serif">Res</text>
-<text x="-169" y="1067" font-size="14" font-family="Times New Roman,serif">1</text>
-<text x="-103" y="1067" font-size="14" font-family="Times New Roman,serif">R4</text>
-<text x="367" y="1067" font-size="14" font-family="Times New Roman,serif">130Ω</text>
-<text x="707" y="1067" font-size="14" font-family="Times New Roman,serif">Res</text>
-<text x="-169" y="1088" font-size="14" font-family="Times New Roman,serif">1</text>
-<text x="-103" y="1088" font-size="14" font-family="Times New Roman,serif">R3</text>
-<text x="367" y="1088" font-size="14" font-family="Times New Roman,serif">1kΩ</text>
-<text x="707" y="1088" font-size="14" font-family="Times New Roman,serif">Res</text>
-<text x="-169" y="1109" font-size="14" font-family="Times New Roman,serif">1</text>
-<text x="-103" y="1109" font-size="14" font-family="Times New Roman,serif">SPK</text>
-<text x="367" y="1109" font-size="14" font-family="Times New Roman,serif">8</text>
-<text x="707" y="1109" font-size="14" font-family="Times New Roman,serif">Speaker</text>
-<text x="-169" y="1130" font-size="14" font-family="Times New Roman,serif">1</text>
-<text x="-103" y="1130" font-size="14" font-family="Times New Roman,serif">T2</text>
-<text x="367" y="1130" font-size="14" font-family="Times New Roman,serif">—</text>
-<text x="707" y="1130" font-size="14" font-family="Times New Roman,serif">Xfmr CT (primary)</text>
-<text x="-169" y="1151" font-size="14" font-family="Times New Roman,serif">1</text>
-<text x="-103" y="1151" font-size="14" font-family="Times New Roman,serif">T1</text>
-<text x="367" y="1151" font-size="14" font-family="Times New Roman,serif">—</text>
-<text x="707" y="1151" font-size="14" font-family="Times New Roman,serif">Xfmr CT (secondary)</text></svg>
+<circle cx="720" cy="400" r="7.56" fill="#000"/><rect x="-95" y="-50" width="2861" height="1100" fill="none" stroke="#000" stroke-width="3"/>
+<rect x="-88" y="-43" width="2847" height="1086" fill="none" stroke="#000" stroke-width="1"/>
+<line x1="-88" y1="842" x2="2759" y2="842" stroke="#000" stroke-width="2"/>
+<text x="-71" y="872" font-size="19" font-family="Times New Roman,serif">PARTS LIST — LA4440 Transformer-Coupled Push-Pull Booster — circuit-draw</text>
+<text x="-59" y="894" font-size="14" font-family="Times New Roman,serif" font-weight="bold">QTY</text>
+<text x="-13" y="894" font-size="14" font-family="Times New Roman,serif" font-weight="bold">REFDES</text>
+<text x="600.58" y="894" font-size="14" font-family="Times New Roman,serif" font-weight="bold">VALUE</text>
+<text x="991.04" y="894" font-size="14" font-family="Times New Roman,serif" font-weight="bold">DEVICE</text>
+<line x1="-59" y1="900" x2="1305.5" y2="900" stroke="#000" stroke-width="1"/>
+<text x="-59" y="920" font-size="14" font-family="Times New Roman,serif">1</text>
+<text x="-13" y="920" font-size="14" font-family="Times New Roman,serif">C2</text>
+<text x="600.58" y="920" font-size="14" font-family="Times New Roman,serif">47µF</text>
+<text x="991.04" y="920" font-size="14" font-family="Times New Roman,serif">Cap</text>
+<text x="-59" y="941" font-size="14" font-family="Times New Roman,serif">1</text>
+<text x="-13" y="941" font-size="14" font-family="Times New Roman,serif">U1</text>
+<text x="600.58" y="941" font-size="14" font-family="Times New Roman,serif">LA4440</text>
+<text x="991.04" y="941" font-size="14" font-family="Times New Roman,serif">LA4440 IC</text>
+<text x="-59" y="962" font-size="14" font-family="Times New Roman,serif">2</text>
+<text x="-13" y="962" font-size="14" font-family="Times New Roman,serif">Q1_PWR Q2_PWR</text>
+<text x="600.58" y="962" font-size="14" font-family="Times New Roman,serif">2SC5200</text>
+<text x="991.04" y="962" font-size="14" font-family="Times New Roman,serif">NPN</text>
+<text x="-59" y="983" font-size="14" font-family="Times New Roman,serif">2</text>
+<text x="-13" y="983" font-size="14" font-family="Times New Roman,serif">Q1_DRV Q2_DRV</text>
+<text x="600.58" y="983" font-size="14" font-family="Times New Roman,serif">BD139</text>
+<text x="991.04" y="983" font-size="14" font-family="Times New Roman,serif">NPN</text>
+<text x="-59" y="1004" font-size="14" font-family="Times New Roman,serif">2</text>
+<text x="-13" y="1004" font-size="14" font-family="Times New Roman,serif">R7 R8</text>
+<text x="600.58" y="1004" font-size="14" font-family="Times New Roman,serif">0.22Ω</text>
+<text x="991.04" y="1004" font-size="14" font-family="Times New Roman,serif">Res</text>
+<text x="-59" y="1025" font-size="14" font-family="Times New Roman,serif">2</text>
+<text x="-13" y="1025" font-size="14" font-family="Times New Roman,serif">R5 R6</text>
+<text x="600.58" y="1025" font-size="14" font-family="Times New Roman,serif">100Ω</text>
+<text x="991.04" y="1025" font-size="14" font-family="Times New Roman,serif">Res</text>
+<text x="1335.5" y="894" font-size="14" font-family="Times New Roman,serif" font-weight="bold">QTY</text>
+<text x="1381.5" y="894" font-size="14" font-family="Times New Roman,serif" font-weight="bold">REFDES</text>
+<text x="1995.08" y="894" font-size="14" font-family="Times New Roman,serif" font-weight="bold">VALUE</text>
+<text x="2385.54" y="894" font-size="14" font-family="Times New Roman,serif" font-weight="bold">DEVICE</text>
+<line x1="1335.5" y1="900" x2="2700" y2="900" stroke="#000" stroke-width="1"/>
+<text x="1335.5" y="920" font-size="14" font-family="Times New Roman,serif">2</text>
+<text x="1381.5" y="920" font-size="14" font-family="Times New Roman,serif">R1 R2</text>
+<text x="1995.08" y="920" font-size="14" font-family="Times New Roman,serif">10Ω</text>
+<text x="2385.54" y="920" font-size="14" font-family="Times New Roman,serif">Res</text>
+<text x="1335.5" y="941" font-size="14" font-family="Times New Roman,serif">1</text>
+<text x="1381.5" y="941" font-size="14" font-family="Times New Roman,serif">R4</text>
+<text x="1995.08" y="941" font-size="14" font-family="Times New Roman,serif">130Ω</text>
+<text x="2385.54" y="941" font-size="14" font-family="Times New Roman,serif">Res</text>
+<text x="1335.5" y="962" font-size="14" font-family="Times New Roman,serif">1</text>
+<text x="1381.5" y="962" font-size="14" font-family="Times New Roman,serif">R3</text>
+<text x="1995.08" y="962" font-size="14" font-family="Times New Roman,serif">1kΩ</text>
+<text x="2385.54" y="962" font-size="14" font-family="Times New Roman,serif">Res</text>
+<text x="1335.5" y="983" font-size="14" font-family="Times New Roman,serif">1</text>
+<text x="1381.5" y="983" font-size="14" font-family="Times New Roman,serif">SPK</text>
+<text x="1995.08" y="983" font-size="14" font-family="Times New Roman,serif">8</text>
+<text x="2385.54" y="983" font-size="14" font-family="Times New Roman,serif">Speaker</text>
+<text x="1335.5" y="1004" font-size="14" font-family="Times New Roman,serif">1</text>
+<text x="1381.5" y="1004" font-size="14" font-family="Times New Roman,serif">T2</text>
+<text x="1995.08" y="1004" font-size="14" font-family="Times New Roman,serif">—</text>
+<text x="2385.54" y="1004" font-size="14" font-family="Times New Roman,serif">Xfmr CT (primary)</text>
+<text x="1335.5" y="1025" font-size="14" font-family="Times New Roman,serif">1</text>
+<text x="1381.5" y="1025" font-size="14" font-family="Times New Roman,serif">T1</text>
+<text x="1995.08" y="1025" font-size="14" font-family="Times New Roman,serif">—</text>
+<text x="2385.54" y="1025" font-size="14" font-family="Times New Roman,serif">Xfmr CT (secondary)</text></svg>

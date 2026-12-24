@@ -105,17 +105,17 @@ function buildVshunt() {
   // ---- NODE B: U1b out -> trunk at x=1180
   wire(p, [[980, 400], [1180, 400]]);
   wire(p, [[1180, 140], [1180, 640]]);                                  // shared trunk
-  text(p, 1196, 470, "NODE B");
+  text(p, 1274, 529, "NODE B");
 
   // ---- R2 feedback (U1B_INN -> NODE_B)
-  dev(p, "res", 1040, 240, { id: "R2", rot: 270, label: "R2 4.7kΩ", labelOff: { x: 0, y: -34 } }); // pin1 (1000,240) pin2 (1080,240)
+  dev(p, "res", 1040, 240, { id: "R2", rot: 270, label: "R2 4.7kΩ", labelOff: { x: -27, y: 50 } }); // pin1 (1000,240) pin2 (1080,240)
   wire(p, [[1000, 240], [940, 240], [940, 300], [760, 300], [760, 380]]);
   wire(p, [[1080, 240], [1180, 240]]);                                  // T on trunk
 
   // ---- BASS tier above (Rs_b1 - VR1 - Rs_b2, Cb bridge)
   wire(p, [[560, 160], [600, 160]]);
   dev(p, "res", 640, 160, { id: "Rs_b1", rot: 270, label: "Rs_b1 6.8kΩ" }); // p1 (600,160) p2 (680,160)
-  dev(p, "pot", 780, 160, { id: "VR1", rot: 270, params: { value: "B50K" }, label: "VR1 B50K (BASS)", labelOff: { x: 0, y: -48 } }); // 1 (740,160) 2/wiper (780,200) 3 (820,160)
+  dev(p, "pot", 780, 160, { id: "VR1", rot: 270, params: { value: "B50K" }, label: "VR1 B50K (BASS)", labelOff: { x: -359, y: 56 } }); // 1 (740,160) 2/wiper (780,200) 3 (820,160)
   wire(p, [[680, 160], [740, 160]]);                                    // Rs_b1.2 -> VR1.1
   wire(p, [[820, 160], [920, 160]]);                                    // VR1.3 -> Rs_b2.1
   dev(p, "res", 960, 160, { id: "Rs_b2", rot: 270, label: "Rs_b2 6.8kΩ" }); // p1 (920,160) p2 (1000,160)
@@ -163,11 +163,11 @@ function buildVshunt() {
   dev(p, "gnd", 1480, 660, { id: "GND3", params: { net: "GND" } });     // pin (1480,640)
   wire(p, [[1480, 620], [1480, 640]]);
   wire(p, [[1380, 580], [1380, 560], [1240, 560], [1240, 400]]);        // wiper -> C_couple.1 pin
-  dev(p, "cap", 1280, 400, { id: "C_couple", rot: 270, label: "C_couple 2.2µF" }); // p1 (1240,400) p2 (1320,400)
+  dev(p, "cap", 1280, 400, { id: "C_couple", rot: 270, label: "C_couple 2.2µF", labelOff: { x: -93, y: 74 } }); // p1 (1240,400) p2 (1320,400)
   wire(p, [[1320, 400], [1440, 400]]);                                  // RG_IN
 
   // ---- Stage 4: gain U2a
-  dev(p, "res", 1480, 400, { id: "Rg", rot: 270, params: { value: "8.2kΩ" }, label: "Rg", labelOff: { x: -120, y: 46 } }); // p1 (1440,400) p2 (1520,400)
+  dev(p, "res", 1480, 400, { id: "Rg", rot: 270, params: { value: "8.2kΩ" }, label: "Rg", labelOff: { x: -110, y: 33 } }); // p1 (1440,400) p2 (1520,400)
   wire(p, [[1520, 400], [1520, 380]]);                                  // -> U2a IN-
   dev(p, "opamp", 1620, 400, { id: "U2a", label: "U2a NE5532 (+5.8 dB)" }); // IN- (1520,380) IN+ (1520,420) OUT (1700,400)
   dev(p, "res", 1520, 480, { id: "R_bias3", label: "R_bias3 5.6kΩ" }); // pin1 (1520,440)
@@ -199,7 +199,7 @@ function buildLa4440() {
   const p = R.create("LA4440 Transformer-Coupled Push-Pull Booster — circuit-draw");
 
   // ---- IC: standardized LA4440 face, named pins (VCC/GND/OUT2/OUT1)
-  dev(p, "ic_la4440", 260, 420, { id: "U1", label: "U1 LA4440", labelOff: { x: -225, y: 0 } }); // VCC (260,280) GND (260,560) OUT2 (380,360) OUT1 (380,480)
+  dev(p, "ic_la4440", 260, 420, { id: "U1", label: "U1 LA4440", labelOff: { x: -125, y: -104 } }); // VCC (260,280) GND (260,560) OUT2 (380,360) OUT1 (380,480)
   wire(p, [[260, 280], [260, 240]]);
   dev(p, "vdd", 260, 200, { id: "VDD1", params: { net: "+12V", value: "+12V" } });          // pin (260,240)
   dev(p, "gnd", 260, 600, { id: "GND_IC", params: { net: "GND" } }); // pin (260,580), names cluster "0" like every gnd
@@ -212,24 +212,24 @@ function buildLa4440() {
   wire(p, [[560, 400], [720, 400]]);                                       // secondary CT -> bias node
 
   // ---- bias divider R3/R4 + C2
-  dev(p, "res", 720, 280, { id: "R3", label: "R3 1kΩ", labelOff: { x: 0, y: -130 } }); // p1 (720,240) p2 (720,320)
-  dev(p, "vdd", 720, 180, { id: "VDD2", params: { net: "+12V", value: "+12V" } });      // pin (720,220)
+  dev(p, "res", 720, 280, { id: "R3", label: "R3 1kΩ", labelOff: { x: -146, y: -6 } }); // p1 (720,240) p2 (720,320)
+  dev(p, "vdd", 720, 180, { id: "VDD2", params: { net: "+12V", value: "+12V" }, labelOff: { x: 40, y: 40 } }); // pin (720,220)
   wire(p, [[720, 220], [720, 240]]);
   wire(p, [[720, 320], [720, 400]]);
   dev(p, "res", 720, 480, { id: "R4", params: { value: "130Ω" }, label: "R4", labelOff: { x: 20, y: -8 } }); // p1 (720,440) p2 (720,520)
   wire(p, [[720, 400], [720, 440]]);
   dev(p, "gnd", 720, 560, { id: "GND2", params: { net: "GND" } });       // pin (720,540)
   wire(p, [[720, 520], [720, 540]]);
-  dev(p, "cap", 800, 480, { id: "C2", label: "C2 47µF" });              // p1 (800,440) p2 (800,520)
+  dev(p, "cap", 800, 480, { id: "C2", label: "C2 47µF", labelOff: { x: 7, y: -74 } });             // p1 (800,440) p2 (800,520)
   wire(p, [[720, 400], [800, 400], [800, 440]]);
   dev(p, "gnd", 800, 560, { id: "GND3", params: { net: "GND" } });      // pin (800,540)
   wire(p, [[800, 520], [800, 540]]);
   text(p, 646, 430, "BIAS");
 
   // ---- drivers Q1_DRV / Q2_DRV (BD139)
-  dev(p, "npn", 880, 300, { id: "Q1_DRV", label: "Q1_DRV BD139" });        // B (800,300) C (880,240) E (880,360)
-  dev(p, "vdd", 880, 180, { id: "VDD3", params: { net: "+12V", value: "+12V" } });        // pin (880,220)
-  wire(p, [[880, 220], [880, 240]]);
+  dev(p, "npn", 880, 300, { id: "Q1_DRV", label: "Q1_DRV BD139", labelOff: { x: -135, y: -128 } }); // B (800,300) C (880,240) E (880,360)
+  dev(p, "vdd", 880, 80, { id: "VDD3", params: { net: "+12V", value: "+12V" } });         // pin (880,120)
+  wire(p, [[880, 120], [1014, 120], [1014, 240], [880, 240]]);                            // VDD3 lead dodges the Q1 label band
   dev(p, "npn", 880, 560, { id: "Q2_DRV", label: "Q2_DRV BD139" });        // B (800,560) C (880,500) E (880,620)
   dev(p, "vdd", 880, 440, { id: "VDD4", params: { net: "+12V", value: "+12V" } });        // pin (880,480)
   wire(p, [[880, 480], [880, 500]]);
@@ -242,7 +242,7 @@ function buildLa4440() {
   wire(p, [[680, 520], [680, 600], [760, 600], [760, 560], [800, 560]]);
 
   // ---- driver emitters -> power bases (R5/R6); power devices at x=1080
-  dev(p, "res", 940, 360, { id: "R5", rot: 270, label: "R5 100Ω", labelOff: { x: 0, y: 44 } }); // p1 (900,360) p2 (980,360)
+  dev(p, "res", 940, 360, { id: "R5", rot: 270, label: "R5 100Ω", labelOff: { x: 60, y: 44 } }); // p1 (900,360) p2 (980,360)
   wire(p, [[880, 360], [900, 360]]);
   wire(p, [[980, 360], [1000, 360]]);
   dev(p, "npn", 1080, 360, { id: "Q1_PWR", label: "Q1_PWR 2SC5200" });   // B (1000,360) C (1080,300) E (1080,420)
@@ -251,7 +251,7 @@ function buildLa4440() {
   dev(p, "res", 940, 620, { id: "R6", rot: 270, label: "R6 100Ω", labelOff: { x: 0, y: 44 } });
   wire(p, [[880, 620], [900, 620]]);
   wire(p, [[980, 620], [1000, 620]]);
-  dev(p, "npn", 1080, 620, { id: "Q2_PWR", params: { value: "2SC5200" }, label: "Q2_PWR", labelOff: { x: 5, y: -57 } });   // B (1000,620) C (1080,560) E (1080,680)
+  dev(p, "npn", 1080, 620, { id: "Q2_PWR", params: { value: "2SC5200" }, label: "Q2_PWR 2SC5200", labelOff: { x: -295, y: 95 } });   // B (1000,620) C (1080,560) E (1080,680)
   dev(p, "vdd", 1080, 500, { id: "VDD6", params: { net: "+12V", value: "+12V" } });      // pin (1080,540)
   wire(p, [[1080, 540], [1080, 560]]);
 
@@ -272,7 +272,7 @@ function buildLa4440() {
   wire(p, [[1460, 500], [1540, 500], [1540, 540], [1560, 540]]);           // T2.s1 -> SPK.in1
   wire(p, [[1460, 580], [1660, 580], [1660, 540], [1640, 540]]);           // T2.s2 -> SPK.in2
 
-  text(p, 360, 120, "LA4440 Transformer-Coupled Push-Pull Booster");
+  text(p, 100, 80, "LA4440 Transformer-Coupled Push-Pull Booster");
   text(p, 900, 760, "+12 V supply · BD139 drivers · 2SC5200 power stage");
   return p;
 }
@@ -491,7 +491,11 @@ function serviceSheet(svg, project) {
   const rows = [...groups.values()].sort((a, b) =>
     a.dev.localeCompare(b.dev) || a.val.localeCompare(b.val) || a.refs[0].localeCompare(b.refs[0]));
   const ROW = 21, HEAD = 46;
-  const bomH = HEAD + rows.length * ROW + 40;
+  // multi-column strip: up to 3 columns, ~10 rows each (review note: single
+  // long left-aligned column wasted the right half of the frame)
+  const cols = Math.min(3, Math.max(1, Math.ceil(rows.length / 10)));
+  const perCol = Math.ceil(rows.length / cols);
+  const bomH = HEAD + perCol * ROW + 40;
   const M = 26;
   const nvx = vx - M, nvy = vy - M, nvw = vw + 2 * M, nvh = vh + 2 * M + bomH;
   const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -502,20 +506,24 @@ function serviceSheet(svg, project) {
   const by = vy + vh + M + 4;
   g.push(`<line x1="${nvx + 7}" y1="${by}" x2="${nvx + nvw - 7}" y2="${by}" stroke="#000" stroke-width="2"/>`);
   g.push(`<text x="${nvx + 24}" y="${by + 30}" font-size="19" ${F}>PARTS LIST — ${esc(project.name)}</text>`);
-  const c1 = nvx + 24, c2 = nvx + 90, c3 = nvx + 560, c4 = nvx + 900;
+  const colW = (nvw - 72) / cols;
   const hy = by + 52;
-  g.push(`<text x="${c1}" y="${hy}" font-size="14" ${F} font-weight="bold">QTY</text>`);
-  g.push(`<text x="${c2}" y="${hy}" font-size="14" ${F} font-weight="bold">REFDES</text>`);
-  g.push(`<text x="${c3}" y="${hy}" font-size="14" ${F} font-weight="bold">VALUE</text>`);
-  g.push(`<text x="${c4}" y="${hy}" font-size="14" ${F} font-weight="bold">DEVICE</text>`);
-  g.push(`<line x1="${nvx + 24}" y1="${hy + 6}" x2="${nvx + nvw - 30}" y2="${hy + 6}" stroke="#000" stroke-width="1"/>`);
-  rows.forEach((r, i) => {
-    const y = hy + 26 + i * ROW;
-    g.push(`<text x="${c1}" y="${y}" font-size="14" ${F}>${r.refs.length}</text>`);
-    g.push(`<text x="${c2}" y="${y}" font-size="14" ${F}>${esc(r.refs.join(" "))}</text>`);
-    g.push(`<text x="${c3}" y="${y}" font-size="14" ${F}>${esc(r.val)}</text>`);
-    g.push(`<text x="${c4}" y="${y}" font-size="14" ${F}>${esc(r.dev)}</text>`);
-  });
+  for (let c = 0; c < cols; c++) {
+    const x0 = nvx + 36 + c * colW;
+    const c1 = x0, c2 = x0 + 46, c3 = x0 + 46 + colW * 0.44, c4 = x0 + 46 + colW * 0.72;
+    g.push(`<text x="${c1}" y="${hy}" font-size="14" ${F} font-weight="bold">QTY</text>`);
+    g.push(`<text x="${c2}" y="${hy}" font-size="14" ${F} font-weight="bold">REFDES</text>`);
+    g.push(`<text x="${c3}" y="${hy}" font-size="14" ${F} font-weight="bold">VALUE</text>`);
+    g.push(`<text x="${c4}" y="${hy}" font-size="14" ${F} font-weight="bold">DEVICE</text>`);
+    g.push(`<line x1="${x0}" y1="${hy + 6}" x2="${x0 + colW - 30}" y2="${hy + 6}" stroke="#000" stroke-width="1"/>`);
+    rows.slice(c * perCol, (c + 1) * perCol).forEach((r, i) => {
+      const y = hy + 26 + i * ROW;
+      g.push(`<text x="${c1}" y="${y}" font-size="14" ${F}>${r.refs.length}</text>`);
+      g.push(`<text x="${c2}" y="${y}" font-size="14" ${F}>${esc(r.refs.join(" "))}</text>`);
+      g.push(`<text x="${c3}" y="${y}" font-size="14" ${F}>${esc(r.val)}</text>`);
+      g.push(`<text x="${c4}" y="${y}" font-size="14" ${F}>${esc(r.dev)}</text>`);
+    });
+  }
   let out = svg.replace(/width="[\d.]+" height="[\d.]+" viewBox="[^"]+"/,
     `width="${Math.round(nvw)}" height="${Math.round(nvh)}" viewBox="${nvx} ${nvy} ${nvw} ${nvh}"`);
   out = out.replace("</svg>", g.join("\n") + "</svg>");

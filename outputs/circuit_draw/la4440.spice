@@ -13,7 +13,7 @@ R2 10Ω net6 net7 1k
 R5 100Ω net8 net9 1k
 Q1_PWR 2SC5200 +12V net9 net12 npn
 R6 100Ω net10 net11 1k
-Q2_PWR +12V net11 net14 npn
+Q2_PWR 2SC5200 +12V net11 net14 npn
 R7 0.22Ω net12 net13 1k
 R8 0.22Ω net14 net15 1k
 XT2 net13 0 net15 net16 net17 xfmr_ct_pri

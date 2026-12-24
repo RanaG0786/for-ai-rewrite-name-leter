@@ -40,12 +40,16 @@ python3 outputs/circuit_draw/render_png.py   outputs/circuit_draw/la4440.svg -o 
   LA4440 IC box with named pins (VCC/GND/OUT2/OUT1), iron-core center-tapped
   transformers (`xfmr_ct_pri` / `xfmr_ct_sec` with dot + tap lead).
 * **Service frame**: double border around the sheet plus an auto-generated
-  **PARTS LIST** strip (grouped by device + value with refdes lists).
+  **PARTS LIST** strip — multi-column (up to 3, ~10 rows each), grouped by
+  device + value with refdes lists, so the right half of the frame is used.
 * **Labels**: placed by source `labelOff`, then post-processed by
-  `fix_labels.py` (labels-after-routing, ARCHITECTURE §5). Hard tether: a
-  device label may never sit further than its pin-field half-diagonal + 90 px
-  from the device center; free text drifts at most 60 px. If a label cannot
-  fit, parts are spaced out — labels are never thrown across the sheet.
+  `fix_labels.py` (labels-after-routing, ARCHITECTURE §5). Hard tether
+  (reviewer rule): the **measured label box must sit within 60 px of the
+  device's pin-field bbox** — hugging the part, not an anchor-distance
+  budget; free text drifts at most 60 px from its source anchor. The fixer
+  prefers landings with +6 px air and falls back to the clearance minimum.
+  If a label cannot fit, parts are spaced out — labels are never thrown
+  across the sheet.
 
 ## QA gates (all must pass)
 
@@ -65,7 +69,7 @@ python3 outputs/circuit_draw/qa_drafting.py \
 | drafting ortho | every wire segment H/V | PASS | PASS |
 | drafting junctions | dots exactly match the app's degree≥3 rule (T / 4-way / pin-on-wire) | 1/1 | 18/18 |
 | drafting crossings | every proper X classified (dot = connected, no dot = isolated by convention) | 1 | 3 |
-| drafting tether | label→part distance budget | PASS | PASS |
+| drafting tether | label-box → pin-field gap ≤ 60 px | PASS | PASS |
 | netlist verify | pin partition == example netlist | PASS | PASS |
 | geometry round-trip | geometry clusters == netlist clusters | 23/23 | 19/19 |
 

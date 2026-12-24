@@ -26,14 +26,28 @@ from qa_collisions import analyze, text_box, boxes_overlap, seg_box_distance
 from qa_drafting import PIN_OFFSETS, TETHER_DEV, TETHER_FREE
 
 
-def tether_ok(mapped_i, off_x, off_y):
-    """Hard cap: a label may never be thrown away from its part."""
+def box_gap(lx, ly, label, pins, anchor):
+    """Gap between the measured label box and the device pin-field bbox."""
+    from qa_collisions import text_box
+    if not pins:
+        return 0.0
+    bx0 = min(px for px, _ in pins); bx1 = max(px for px, _ in pins)
+    by0 = min(py for _, py in pins); by1 = max(py for _, py in pins)
+    lb = text_box(lx, ly, label, 30, anchor)
+    if not lb:
+        return 0.0
+    dx = max(bx0 - lb[2], 0.0, lb[0] - bx1)
+    dy = max(by0 - lb[3], 0.0, lb[1] - by1)
+    return math.hypot(dx, dy)
+
+
+def tether_ok(mapped_i, off_x, off_y, label, anchor="middle"):
+    """Hard cap: label box within 60px of its part (label-to-part gap)."""
     if mapped_i is None:
         return True
     if mapped_i[0] == "device":
         pins = PIN_OFFSETS.get(mapped_i[1].get("type"), [(0, 0)])
-        budget = max(math.hypot(px, py) for px, py in pins) + TETHER_DEV
-        return math.hypot(off_x, off_y) <= budget
+        return box_gap(off_x, off_y, label, pins, anchor) <= TETHER_FREE
     return math.hypot(off_x, off_y) <= TETHER_FREE
 
 HERE = Path(__file__).resolve().parent
@@ -167,23 +181,28 @@ def main():
                     continue
                 t = texts[i]
                 found = None
-                for dx, dy in cands:
+                # two-stage search: prefer spots with +6px air, accept tight last
+                for extra in (6.0, 0.0):
+                  for dx, dy in cands:
+                    if found is not None:
+                        break
                     nb = (t["box"][0] + dx, t["box"][1] + dy, t["box"][2] + dx, t["box"][3] + dy)
+                    clr_e = clr + extra
                     ok = True
                     for j in range(len(texts)):
-                        if j != i and boxes_overlap(nb, texts[j]["box"], clr):
+                        if j != i and boxes_overlap(nb, texts[j]["box"], clr_e):
                             ok = False
                             break
                     if ok:
                         for (p, q) in wires:
-                            if seg_box_distance((p, q), (nb[0] - half, nb[1] - half,
-                                                         nb[2] + half, nb[3] + half)) <= 0:
+                            if seg_box_distance((p, q), (nb[0] - half - extra, nb[1] - half - extra,
+                                                         nb[2] + half + extra, nb[3] + half + extra)) <= 0:
                                 ok = False
                                 break
                     if ok:
                         for sb in symbols:
                             if boxes_overlap(nb, (sb[0] - sym_infl, sb[1] - sym_infl,
-                                                  sb[2] + sym_infl, sb[3] + sym_infl), clr):
+                                                  sb[2] + sym_infl, sb[3] + sym_infl), clr_e):
                                 ok = False
                                 break
                     if ok:
@@ -194,17 +213,22 @@ def main():
                     if ok:
                         # tether: never throw the label off its part
                         m = mapped[i]
+                        lab_s = t["s"]
+                        anc = (specs.get(m[1].get("type")) or {}).get("anchor", "middle") \
+                            if m is not None and m[0] == "device" else "start"
                         if m is not None and m[0] == "device":
                             base = m[2]
-                            if not tether_ok(m, base["x"] + dx, base["y"] + dy):
+                            if not tether_ok(m, base["x"] + dx, base["y"] + dy, lab_s, anc):
                                 ok = False
                         elif m is not None:
                             md = moved_delta[i]
-                            if not tether_ok(m, md[0] + dx, md[1] + dy):
+                            if not tether_ok(m, md[0] + dx, md[1] + dy, lab_s, anc):
                                 ok = False
                     if ok:
                         found = (dx, dy)
                         break
+                  if found is not None:
+                      break
                 if found is None:
                     unresolved_all.append(
                         f'{key}: NO CLEAR SPOT for "{t["s"]}" @ ({t["x"]:.0f},{t["y"]:.0f}) '

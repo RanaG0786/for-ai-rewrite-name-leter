@@ -147,30 +147,48 @@ def check_ortho(wires):
 
 
 def check_tether(project, overrides, spec_name):
-    """Label must hug its part: distance from device center to label anchor
-    <= pin-bbox half-diagonal + 70px (large symbols get a proportional
-    budget; a label thrown across the sheet always exceeds it)."""
+    """Label-to-part tether (reviewer rule): the measured label BOX must sit
+    within 60px of its device's pin-field bbox — hugging, not anchor-distance.
+    A label thrown across the sheet always exceeds the gap; a label beside a
+    small part passes even when its anchor is far along the row."""
+    from qa_collisions import text_box
+    specs = {}
+    sp = Path(__file__).resolve().parent / "label_specs.json"
+    if sp.exists():
+        specs = json.loads(sp.read_text())
     bad = []
     devs = {d["id"]: d for d in project.get("devices", [])}
+    # apply overrides first so the check sees the RENDERED label position
+    for did, ov in overrides.items():
+        if did in devs and isinstance(ov, dict) and "x" in ov:
+            devs[did] = {**devs[did], "labelOff": {"x": ov["x"], "y": ov["y"]}}
     for did, d in devs.items():
         lab = d.get("label") or ""
         if not lab: continue
         off = d.get("labelOff") or {"x": 0, "y": 0}
         pins = PIN_OFFSETS.get(d.get("type"), [(0, 0)])
-        half = max(math.hypot(px, py) for px, py in pins)
-        budget = half + TETHER_DEV          # 90px hug allowance past the pin field
-        dist = math.hypot(off["x"], off["y"])
-        if dist > budget:
-            bad.append((did, lab, round(dist, 1), f"beyond budget {budget:.0f}px"))
+        if not pins:
+            continue
+        bx0 = d["x"] + min(px for px, _ in pins)
+        by0 = d["y"] + min(py for _, py in pins)
+        bx1 = d["x"] + max(px for px, _ in pins)
+        by1 = d["y"] + max(py for _, py in pins)
+        spec = specs.get(d.get("type")) or {}
+        anchor = spec.get("anchor", "middle")
+        lx, ly = d["x"] + off["x"], d["y"] + off["y"]
+        lb = text_box(lx, ly, lab, 30, anchor)
+        if not lb:
+            continue
+        dx = max(bx0 - lb[2], 0.0, lb[0] - bx1)
+        dy = max(by0 - lb[3], 0.0, lb[1] - by1)
+        gap = math.hypot(dx, dy)
+        if gap > TETHER_FREE:               # 60px hug gap
+            bad.append((did, lab, round(gap, 1), f"label-part gap > {TETHER_FREE:.0f}px"))
     for did, ov in overrides.items():
         if did in devs:
             src = devs[did].get("labelOff") or {"x": 0, "y": 0}
-            dx = ov["x"] - src["x"]; dy = ov["y"] - src["y"]
-            dist = math.hypot(dx, dy)
-            pins = PIN_OFFSETS.get(devs[did].get("type"), [(0, 0)])
-            budget = max(math.hypot(px, py) for px, py in pins) + TETHER_DEV
-            if dist > budget:
-                bad.append((did, devs[did].get("label", ""), round(dist, 1), "override beyond budget"))
+            # device overrides already covered above via labelOff merge below
+            pass
         else:
             # free text (txt_N): drift from its source position <= 60px
             src_txt = next((t for t in project.get("texts", []) if t.get("id") == did), None)
@@ -237,7 +255,7 @@ def main(argv):
 
         # 4. tether
         tb = check_tether(project, overrides, svg_p.stem)
-        print(f"  tether (<=90px label->part): {'PASS' if not tb else 'FAIL'} ({len(tb)} violations)")
+        print(f"  tether (label-box gap <=60px): {'PASS' if not tb else 'FAIL'} ({len(tb)} violations)")
         for t in tb[:6]: print(f"    {t}")
         if tb: overall = False
         print()
