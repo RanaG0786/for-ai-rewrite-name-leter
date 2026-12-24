@@ -15,6 +15,7 @@ import resvg_py  # noqa: E402
 
 import fonts  # noqa: E402
 import qa  # noqa: E402
+import tidy  # noqa: E402
 from render import render  # noqa: E402
 
 
@@ -50,6 +51,7 @@ def main(paths):
         spec = json.loads(path.read_text(encoding="utf-8"))
         svg = render(spec)
         bad = qa.check(svg, spec)
+        bad.update(tidy.check(svg))
         if "source" in spec:
             bad["source-parity"] = parity(spec)
         (out / f"{path.stem}.svg").write_text(svg, encoding="utf-8")

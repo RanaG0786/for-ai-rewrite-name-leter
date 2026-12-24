@@ -50,18 +50,43 @@ in this repo that the nets must match exactly).
 | `ic` | from `"params": {"w": 12, "h": 20, "pins": {"VCC": ["top", 0]}}` |
 | `port` | `1` |
 
+## Drafting rules (how to make it look like a service manual)
+
+The build FAILS on the first three. The rest need your eyes.
+
+1. **No dogleg (jog):** line pins up so a wire runs straight, not stepping sideways.
+2. **No wire crossing** if moving a part or trunk can avoid it.
+3. **No four-way junction:** split it into two T-junctions a few cells apart.
+4. **Align** parts that belong together: a divider in one column, a pot wiper directly
+   over the node it feeds, the signal chain on one row.
+5. **Mirror** symmetric circuits (tone stack, push-pull) about one axis.
+6. Put ground symbols of neighbouring parts at the same height.
+
+A crossing or junction can be electrically necessary in other circuits; these three
+checks are strict on purpose for the current sheets.
+
+## Choosing where a trunk wire runs
+
+The router connects pins by itself. To fix a trunk's position, add `wires`: for a net, a
+list of paths through pins (`"R1.1"`) and grid points (`[46, 38]`), routed in order.
+Pins left out are connected automatically.
+
+```json
+"wires": {"BIAS": [["T1.CT", [48, 38], "R4.1"]]}
+```
+
 ## What QA checks
 
 It reads only the finished SVG: text against text, wires, symbols and sheet edge;
 drawing geometry against the sheet edge; wires through symbols; diagonal wires; and
 whether the nets traced from the drawn lines equal the spec's nets. `test_qa.py`
-injects faults to show these checks can fail.
+injects faults to show these checks can fail. `tidy.py` applies drafting rules 1–3.
 
 **A PASS is not proof the sheet looks right.** Look at the PNG.
 
 ## Limits
 
-- You still choose part positions. Wires and labels are automatic; placement is not.
+- You still choose part positions, and sometimes trunk paths. Labels are automatic; placement is not.
 - No PNP, MOSFET, regulator or connector-block symbols yet.
 - Symbols are original drawings in common IEEE style, not certified to IEEE 315 or IEC 60617.
 - It draws the netlist. It does not simulate or judge whether the circuit will work.

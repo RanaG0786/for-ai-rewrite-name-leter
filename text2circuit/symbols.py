@@ -84,17 +84,21 @@ def npn(p):
 
 
 def transformer(p):
-    """Iron-core transformer. params ct: 'pri' or 'sec' adds pin CT on that side."""
+    """Iron-core transformer. params ct: 'pri' or 'sec' adds pin CT on that side.
+    params step_down: short secondary winding with pins 2 cells from centre."""
     g = []
     for sx, bulge in ((-1.6, 1), (1.6, -1)):
-        for k in range(4):
-            y0 = -4 + 2 * k
+        turns = 2 if sx > 0 and p.get("step_down") else 4
+        for k in range(turns):
+            y0 = -turns + 2 * k
             g.append(L(*[(sx + bulge * 1.0 * math.sin(math.pi * i / 8),
                           y0 + 2 * i / 8) for i in range(9)]))
     g += [L((-0.25, -4), (-0.25, 4)), L((0.25, -4), (0.25, 4))]
     pins = {}
     for side, x, names in ((-1, -1.6, ("p1", "p2")), (1, 1.6, ("s1", "s2"))):
-        for n, y, end in ((names[0], -5, -4), (names[1], 5, 4)):
+        half = 2 if side > 0 and p.get("step_down") else 5
+        end_y = 2 if half == 2 else 4
+        for n, y, end in ((names[0], -half, -end_y), (names[1], half, end_y)):
             g.append(L((4 * side, y), (x, y), (x, end)))
             pins[n] = (4 * side, y, (side, 0))
     ct = p.get("ct")

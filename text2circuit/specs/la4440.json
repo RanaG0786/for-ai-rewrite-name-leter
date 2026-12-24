@@ -5,21 +5,21 @@
  "parts": [
   {"ref": "U1", "type": "ic", "at": [12, 38], "params": {"w": 12, "h": 20, "pins": {"VCC": ["top", 0], "GND": ["bottom", 0], "OUT2": ["right", -5], "OUT1": ["right", 5]}}, "label": "U1", "value": "LA4440"},
   {"ref": "T1", "type": "transformer", "at": [32, 38], "params": {"ct": "sec"}, "value": "CT secondary"},
-  {"ref": "R3", "type": "resistor", "at": [44, 24], "value": "1kΩ", "rot": 90},
-  {"ref": "R4", "type": "resistor", "at": [46, 50], "value": "130Ω", "rot": 90},
-  {"ref": "C2", "type": "capacitor_polar", "at": [56, 50], "value": "47µF", "rot": 90},
-  {"ref": "R1", "type": "resistor", "at": [54, 22], "value": "10Ω"},
-  {"ref": "R2", "type": "resistor", "at": [54, 62], "value": "10Ω"},
-  {"ref": "Q1_DRV", "type": "npn", "at": [70, 22], "value": "BD139"},
-  {"ref": "Q2_DRV", "type": "npn", "at": [70, 62], "value": "BD139"},
-  {"ref": "R5", "type": "resistor", "at": [86, 26], "value": "100Ω"},
-  {"ref": "R6", "type": "resistor", "at": [86, 66], "value": "100Ω"},
-  {"ref": "Q1_PWR", "type": "npn", "at": [102, 26], "value": "2SC5200"},
-  {"ref": "Q2_PWR", "type": "npn", "at": [102, 66], "value": "2SC5200"},
-  {"ref": "R7", "type": "resistor", "at": [118, 32], "value": "0.22Ω"},
-  {"ref": "R8", "type": "resistor", "at": [118, 72], "value": "0.22Ω"},
-  {"ref": "T2", "type": "transformer", "at": [134, 48], "params": {"ct": "pri"}, "value": "CT primary"},
-  {"ref": "SPK", "type": "speaker", "at": [150, 48], "value": "SPEAKER"}
+  {"ref": "R3", "type": "resistor", "at": [48, 28], "value": "1kΩ", "rot": 90},
+  {"ref": "R4", "type": "resistor", "at": [48, 46], "value": "130Ω", "rot": 90},
+  {"ref": "C2", "type": "capacitor_polar", "at": [58, 47], "value": "47µF", "rot": 90},
+  {"ref": "R1", "type": "resistor", "at": [56, 16], "value": "10Ω"},
+  {"ref": "R2", "type": "resistor", "at": [56, 60], "value": "10Ω"},
+  {"ref": "Q1_DRV", "type": "npn", "at": [72, 16], "value": "BD139"},
+  {"ref": "Q2_DRV", "type": "npn", "at": [72, 60], "value": "BD139"},
+  {"ref": "R5", "type": "resistor", "at": [88, 21], "value": "100Ω"},
+  {"ref": "R6", "type": "resistor", "at": [88, 65], "value": "100Ω"},
+  {"ref": "Q1_PWR", "type": "npn", "at": [104, 21], "value": "2SC5200"},
+  {"ref": "Q2_PWR", "type": "npn", "at": [104, 65], "value": "2SC5200"},
+  {"ref": "R7", "type": "resistor", "at": [120, 26], "value": "0.22Ω"},
+  {"ref": "R8", "type": "resistor", "at": [120, 70], "value": "0.22Ω"},
+  {"ref": "T2", "type": "transformer", "at": [136, 48], "params": {"ct": "pri", "step_down": true}, "value": "CT primary"},
+  {"ref": "SPK", "type": "speaker", "at": [152, 48], "value": "SPEAKER"}
  ],
  "flags": {"GND": "ground", "+12V": "power"},
  "net_labels": {"BIAS": "BIAS 1.38 V"},
@@ -52,5 +52,10 @@
   "T2_P2": ["R8.2", "T2.p2"],
   "SPK_1": ["T2.s1", "SPK.in1"],
   "SPK_2": ["T2.s2", "SPK.in2"]
+ },
+ "wires": {
+  "BIAS": [["T1.CT", [48, 38], "R4.1"], ["R3.2", [48, 38]], [[48, 41], [58, 41], "C2.1"]],
+  "T1_S1": [["T1.s1", [41, 33], [41, 16], "R1.1"]],
+  "T1_S2": [["T1.s2", [41, 43], [41, 60], "R2.1"]]
  }
 }

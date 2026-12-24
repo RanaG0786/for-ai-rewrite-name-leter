@@ -76,10 +76,19 @@ class Router:
                     heapq.heappush(heap, (cost + step, tick, nxt, d))
         return None
 
-    def route(self, net, terminals):
+    def follow(self, net, path):
+        """Route through the listed cells in order (author-chosen trunk)."""
+        for a, b in zip(path, path[1:]):
+            cells = self._search(net, a, {b})
+            if cells is None:
+                raise ValueError(f"no route for net {net} from grid {a} to {b}")
+            for p, q in zip(cells, cells[1:]):
+                self.add_edge(net, p, q)
+
+    def route(self, net, terminals, done=()):
         """Connect every terminal cell of one net into one tree."""
-        tree = {terminals[0]}
-        todo = list(terminals[1:])
+        tree = set(done) or {terminals[0]}
+        todo = [t for t in terminals if t not in tree]
         while todo:
             t = min(todo, key=lambda c: min(abs(c[0] - a) + abs(c[1] - b) for a, b in tree))
             todo.remove(t)

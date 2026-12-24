@@ -108,6 +108,7 @@ def render(spec):
     parts = {p["ref"]: p for p in spec["parts"]}
     bboxes = [r[2] for r in refs.values()]
     reserved, terminals, stubs, flag_syms = {}, {}, [], []
+    escapes = {}                              # "REF.pin" -> cell just outside the pin
 
     def cell(x, y):
         if abs(x - round(x)) > 1e-6 or abs(y - round(y)) > 1e-6:
@@ -143,6 +144,7 @@ def render(spec):
                 reserve(b, net)
                 stubs.append((key, [a, b]))
                 terminals.setdefault(net, []).append(b)
+                escapes[pin] = b
 
     for key, path in stubs:
         owner_net = key.split("#")[0]
@@ -173,8 +175,21 @@ def render(spec):
     def span(n):
         xs, ys = zip(*terminals[n])
         return max(xs) - min(xs) + max(ys) - min(ys)
-    for net in sorted(terminals, key=span):
-        router.route(net, terminals[net])
+    trunks = spec.get("wires", {})
+    for net in sorted(terminals, key=lambda n: (n not in trunks, span(n))):
+        done = set()
+        for path in trunks.get(net, []):
+            cells = []
+            for item in path:
+                if isinstance(item, str):
+                    if item not in spec["nets"][net]:
+                        raise ValueError(f"wires.{net}: {item} is not a pin of this net")
+                    cells.append(escapes[item])
+                else:
+                    cells.append(tuple(item))
+            router.follow(net, cells)
+            done.update(c for c, m in router.edges.items() if net in m and c in terminals[net] + cells)
+        router.route(net, terminals[net], done)
     segments, junctions = router.segments()
 
     W, H = cols * G, rows * G
