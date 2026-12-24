@@ -117,7 +117,7 @@ def apply(m, x, y):
 
 def path_points(d):
     """Flatten an M/L/H/V/Z-only path into a point list (absolute coords)."""
-    toks = re.findall(r"[MLHVZmlhvz]|" + NUM.pattern, d)
+    toks = re.findall(r"[MLHVZmlhvzACQSTacqst]|" + NUM.pattern, d)
     pts, cur, start, cmd = [], (0.0, 0.0), (0.0, 0.0), None
     i = 0
     while i < len(toks):
@@ -151,6 +151,29 @@ def path_points(d):
             if cmd == "v":
                 y = cur[1] + y
             cur = (cur[0], y); pts.append(cur)
+        elif cmd in "Aa":
+            rx, ry, _rot, _laf, _sf, x, y = (float(v) for v in toks[i:i + 7]); i += 7
+            if cmd == "a":
+                x, y = cur[0] + x, cur[1] + y
+            # conservative arc bbox: endpoints + chord midpoint +- bulge
+            mx, my = (cur[0] + x) / 2, (cur[1] + y) / 2
+            pts.append((mx - max(rx, ry), my))
+            pts.append((mx + max(rx, ry), my))
+            pts.append((mx, my - max(rx, ry)))
+            pts.append((mx, my + max(rx, ry)))
+            cur = (x, y); pts.append(cur)
+        elif cmd in "Cc":
+            x1, y1, x2, y2, x, y = (float(v) for v in toks[i:i + 6]); i += 6
+            if cmd == "c":
+                x1, y1 = cur[0] + x1, cur[1] + y1
+                x2, y2 = cur[0] + x2, cur[1] + y2
+                x, y = cur[0] + x, cur[1] + y
+            pts.append((x1, y1)); pts.append((x2, y2))
+            cur = (x, y); pts.append(cur)
+        elif cmd in "QqTtSs":
+            n = 4 if cmd in "QqTt" else 6
+            vals = [float(v) for v in toks[i:i + n]]; i += n
+            cur = (vals[-2], vals[-1]); pts.append(cur)
         else:
             i += 1  # unsupported command: skip its numbers
     return pts

@@ -175,39 +175,25 @@
       "label": "Rs_b1 6.8kΩ",
       "labelOff": {
         "x": -74,
-        "y": 58
+        "y": 74
       }
     },
     {
-      "id": "VR1_A",
-      "type": "var_res",
-      "x": 720,
+      "id": "VR1",
+      "type": "pot",
+      "x": 780,
       "y": 160,
       "rot": 270,
       "mirrorX": false,
       "mirrorY": false,
       "params": {
-        "value": "10k"
+        "value": "B50K"
       },
       "label": "VR1 B50K (BASS)",
       "labelOff": {
-        "x": 0,
-        "y": -168
+        "x": 104,
+        "y": -36
       }
-    },
-    {
-      "id": "VR1_B",
-      "type": "var_res",
-      "x": 840,
-      "y": 160,
-      "rot": 270,
-      "mirrorX": false,
-      "mirrorY": false,
-      "params": {
-        "value": "10k"
-      },
-      "label": "",
-      "labelOff": null
     },
     {
       "id": "Rs_b2",
@@ -222,8 +208,8 @@
       },
       "label": "Rs_b2 6.8kΩ",
       "labelOff": {
-        "x": 6,
-        "y": -26
+        "x": 18,
+        "y": -74
       }
     },
     {
@@ -257,7 +243,7 @@
       "label": "Ct1 4.7nF",
       "labelOff": {
         "x": 0,
-        "y": 58
+        "y": 50
       }
     },
     {
@@ -273,40 +259,26 @@
       },
       "label": "Rs_t1 6.8kΩ",
       "labelOff": {
-        "x": 102,
-        "y": -92
+        "x": -48,
+        "y": -34
       }
     },
     {
-      "id": "VR2_A",
-      "type": "var_res",
-      "x": 820,
+      "id": "VR2",
+      "type": "pot",
+      "x": 880,
       "y": 640,
       "rot": 270,
       "mirrorX": false,
       "mirrorY": false,
       "params": {
-        "value": "10k"
+        "value": "B50K"
       },
       "label": "VR2 B50K (TREBLE)",
       "labelOff": {
-        "x": -26,
-        "y": 58
+        "x": -48,
+        "y": -92
       }
-    },
-    {
-      "id": "VR2_B",
-      "type": "var_res",
-      "x": 940,
-      "y": 640,
-      "rot": 270,
-      "mirrorX": false,
-      "mirrorY": false,
-      "params": {
-        "value": "10k"
-      },
-      "label": "",
-      "labelOff": null
     },
     {
       "id": "Rs_t2",
@@ -321,8 +293,8 @@
       },
       "label": "Rs_t2 6.8kΩ",
       "labelOff": {
-        "x": -68,
-        "y": -40
+        "x": -74,
+        "y": -34
       }
     },
     {
@@ -338,8 +310,8 @@
       },
       "label": "Ct2 4.7nF",
       "labelOff": {
-        "x": 0,
-        "y": 50
+        "x": 46,
+        "y": 44
       }
     },
     {
@@ -428,35 +400,21 @@
       }
     },
     {
-      "id": "VR3_A",
-      "type": "var_res",
-      "x": 1320,
+      "id": "VR3",
+      "type": "pot",
+      "x": 1380,
       "y": 620,
-      "rot": 270,
+      "rot": 90,
       "mirrorX": false,
       "mirrorY": false,
       "params": {
-        "value": "10k"
+        "value": "B50K"
       },
       "label": "VR3 B50K (VOL)",
       "labelOff": {
-        "x": 166,
-        "y": 6
+        "x": 46,
+        "y": -14
       }
-    },
-    {
-      "id": "VR3_B",
-      "type": "var_res",
-      "x": 1440,
-      "y": 620,
-      "rot": 270,
-      "mirrorX": false,
-      "mirrorY": false,
-      "params": {
-        "value": "10k"
-      },
-      "label": "",
-      "labelOff": null
     },
     {
       "id": "GND3",
@@ -499,12 +457,12 @@
       "mirrorX": false,
       "mirrorY": false,
       "params": {
-        "value": "1k"
+        "value": "8.2kΩ"
       },
-      "label": "Rg 8.2kΩ",
+      "label": "Rg",
       "labelOff": {
-        "x": 56,
-        "y": 124
+        "x": -90,
+        "y": 46
       }
     },
     {
@@ -520,8 +478,8 @@
       },
       "label": "U2a NE5532 (+5.8 dB)",
       "labelOff": {
-        "x": 34,
-        "y": -240
+        "x": 108,
+        "y": 124
       }
     },
     {
@@ -617,8 +575,8 @@
       },
       "label": "",
       "labelOff": {
-        "x": 0,
-        "y": -30
+        "x": 46,
+        "y": -20
       }
     }
   ],
@@ -884,11 +842,11 @@
       "id": "wire_20",
       "points": [
         {
-          "x": 760,
+          "x": 680,
           "y": 160
         },
         {
-          "x": 800,
+          "x": 740,
           "y": 160
         }
       ]
@@ -897,7 +855,7 @@
       "id": "wire_21",
       "points": [
         {
-          "x": 880,
+          "x": 820,
           "y": 160
         },
         {
@@ -910,6 +868,19 @@
       "id": "wire_22",
       "points": [
         {
+          "x": 880,
+          "y": 160
+        },
+        {
+          "x": 920,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "wire_23",
+      "points": [
+        {
           "x": 1000,
           "y": 160
         },
@@ -920,11 +891,11 @@
       ]
     },
     {
-      "id": "wire_23",
+      "id": "wire_24",
       "points": [
         {
           "x": 780,
-          "y": 160
+          "y": 200
         },
         {
           "x": 780,
@@ -933,7 +904,7 @@
       ]
     },
     {
-      "id": "wire_24",
+      "id": "wire_25",
       "points": [
         {
           "x": 680,
@@ -950,7 +921,7 @@
       ]
     },
     {
-      "id": "wire_25",
+      "id": "wire_26",
       "points": [
         {
           "x": 820,
@@ -967,7 +938,7 @@
       ]
     },
     {
-      "id": "wire_26",
+      "id": "wire_27",
       "points": [
         {
           "x": 560,
@@ -980,7 +951,7 @@
       ]
     },
     {
-      "id": "wire_27",
+      "id": "wire_28",
       "points": [
         {
           "x": 660,
@@ -993,27 +964,14 @@
       ]
     },
     {
-      "id": "wire_28",
+      "id": "wire_29",
       "points": [
         {
           "x": 760,
           "y": 640
         },
         {
-          "x": 780,
-          "y": 640
-        }
-      ]
-    },
-    {
-      "id": "wire_29",
-      "points": [
-        {
-          "x": 860,
-          "y": 640
-        },
-        {
-          "x": 900,
+          "x": 840,
           "y": 640
         }
       ]
@@ -1022,8 +980,21 @@
       "id": "wire_30",
       "points": [
         {
-          "x": 880,
+          "x": 920,
           "y": 640
+        },
+        {
+          "x": 1000,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "wire_31",
+      "points": [
+        {
+          "x": 880,
+          "y": 680
         },
         {
           "x": 880,
@@ -1036,19 +1007,6 @@
         {
           "x": 780,
           "y": 380
-        }
-      ]
-    },
-    {
-      "id": "wire_31",
-      "points": [
-        {
-          "x": 980,
-          "y": 640
-        },
-        {
-          "x": 1000,
-          "y": 640
         }
       ]
     },
@@ -1202,7 +1160,7 @@
           "y": 620
         },
         {
-          "x": 1280,
+          "x": 1340,
           "y": 620
         }
       ]
@@ -1211,11 +1169,11 @@
       "id": "wire_43",
       "points": [
         {
-          "x": 1360,
+          "x": 1420,
           "y": 620
         },
         {
-          "x": 1400,
+          "x": 1480,
           "y": 620
         }
       ]
@@ -1238,7 +1196,7 @@
       "points": [
         {
           "x": 1380,
-          "y": 620
+          "y": 580
         },
         {
           "x": 1380,
@@ -1415,7 +1373,7 @@
     {
       "id": "txt_58",
       "x": 1330,
-      "y": 706,
+      "y": 774,
       "text": "STAGE 3 · SHUNT VOLUME + LOUDNESS",
       "fontSize": 26
     },
@@ -1428,7 +1386,7 @@
     }
   ],
   "annotations": [],
-  "nextId": 98,
+  "nextId": 95,
   "labelCounters": {
     "U1a NE": 5532,
     "U1b NE": 5532

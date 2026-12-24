@@ -23,6 +23,18 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from qa_collisions import analyze, text_box, boxes_overlap, seg_box_distance
+from qa_drafting import PIN_OFFSETS, TETHER_DEV, TETHER_FREE
+
+
+def tether_ok(mapped_i, off_x, off_y):
+    """Hard cap: a label may never be thrown away from its part."""
+    if mapped_i is None:
+        return True
+    if mapped_i[0] == "device":
+        pins = PIN_OFFSETS.get(mapped_i[1].get("type"), [(0, 0)])
+        budget = max(math.hypot(px, py) for px, py in pins) + TETHER_DEV
+        return math.hypot(off_x, off_y) <= budget
+    return math.hypot(off_x, off_y) <= TETHER_FREE
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -84,7 +96,8 @@ def candidates(radius, step):
                 continue
             d2 = dx * dx + dy * dy
             if d2 <= r2:
-                pts.append((d2, abs(dy), abs(dx), dx, dy))  # prefer short, then horizontal
+                # horizontal-first: same row wins, then shortest, then |dx|
+                pts.append((abs(dy), d2, abs(dx), dx, dy))
     pts.sort()
     return [(dx, dy) for _, _, _, dx, dy in pts]
 
@@ -142,13 +155,15 @@ def main():
 
         for pcount in range(a.max_passes):
             bad = [i for i in range(len(texts))
-                   if violations_of(i, texts, wires, symbols, vb, half, sym_infl, clr, margin)]
+                   if mapped[i] is not None
+                   and violations_of(i, texts, wires, symbols, vb, half, sym_infl, clr, margin)]
             if not bad:
                 break
             progressed = False
             for i in bad:
                 # re-check (earlier moves in this pass may have fixed it)
-                if not violations_of(i, texts, wires, symbols, vb, half, sym_infl, clr, margin):
+                if mapped[i] is None or not violations_of(
+                        i, texts, wires, symbols, vb, half, sym_infl, clr, margin):
                     continue
                 t = texts[i]
                 found = None
@@ -177,6 +192,17 @@ def main():
                                 and nb[2] <= vx + vw - margin and nb[3] <= vy + vh - margin):
                             ok = False
                     if ok:
+                        # tether: never throw the label off its part
+                        m = mapped[i]
+                        if m is not None and m[0] == "device":
+                            base = m[2]
+                            if not tether_ok(m, base["x"] + dx, base["y"] + dy):
+                                ok = False
+                        elif m is not None:
+                            md = moved_delta[i]
+                            if not tether_ok(m, md[0] + dx, md[1] + dy):
+                                ok = False
+                    if ok:
                         found = (dx, dy)
                         break
                 if found is None:
@@ -186,7 +212,7 @@ def main():
                     continue
                 dx, dy = found
                 t["box"] = (t["box"][0] + dx, t["box"][1] + dy,
-                            t["box"][2] + dx, t["box"][3] + dy)
+                            t["box"][2] + dx, t["box"][3] + dy)  # noqa: E201
                 t["x"] += dx
                 t["y"] += dy
                 moved_delta[i] = (moved_delta[i][0] + dx, moved_delta[i][1] + dy)
@@ -197,7 +223,8 @@ def main():
 
         # final state
         bad = [i for i in range(len(texts))
-               if violations_of(i, texts, wires, symbols, vb, half, sym_infl, clr, margin)]
+               if mapped[i] is not None
+               and violations_of(i, texts, wires, symbols, vb, half, sym_infl, clr, margin)]
         print(f"{key}: moved {sum(1 for d in moved_delta if d != (0,0))} labels, "
               f"remaining violations: {len(bad)}")
         for i in bad:

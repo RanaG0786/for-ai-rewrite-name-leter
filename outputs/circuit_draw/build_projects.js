@@ -5,9 +5,9 @@
  *   examples/vshunt_preamp_left.py   (31 comps, 23 nets)
  *   examples/la4440_pushpull.py      (17 comps, 19 nets)
  *
- * Pots have no 3-pin symbol in this app -> each pot is drawn as TWO var_res
- * halves in series with the wiper tapped at the link (electrically exact).
- * LA4440 IC = rect annotation + pin ports; transformer CT taps = pin + annotation line.
+ * Service-manual faces (no annotation hacks): 3-pin potentiometer (wiper=pin2,
+ * matching the examples), speaker cone, LA4440 IC box with named pins,
+ * iron-core center-tapped transformers (xfmr_ct_pri / xfmr_ct_sec).
  *
  * After building, every device pin's net (via Netlist.getPinNets) is asserted
  * against the expected partition transcribed from the example netlists.
@@ -15,7 +15,15 @@
  */
 "use strict";
 const path = require("node:path");
-const R = require("../server/runtime.js");
+const fsRt = require("node:fs");
+const RT_CANDIDATES = [
+  path.join(__dirname, "..", "server", "runtime.js"),                       // tools/circuit-draw/projects (dev tree)
+  path.join(__dirname, "..", "..", "tools", "circuit-draw", "server", "runtime.js"), // repo root (dev tree)
+  path.join(__dirname, "app_src", "server", "runtime.js"),                  // vendored copy (fresh clone)
+];
+const RT = RT_CANDIDATES.find(q => fsRt.existsSync(q));
+if (!RT) throw new Error("runtime.js not found; tried:\n  " + RT_CANDIDATES.join("\n  "));
+const R = require(RT);
 
 const OUT = p => path.resolve(__dirname, p);
 let idc = 0;
@@ -43,15 +51,14 @@ function anno(project, type, x1, y1, x2, y2) {
  * absolute labelOff; text entries set absolute x/y keyed by the deterministic
  * txt_N id. Absent file = pure source labels. */
 function applyLabelOverrides(project, key) {
-  let raw;
-  try {
-    raw = require("node:fs").readFileSync(
-      path.resolve(__dirname, "..", "..", "..", "outputs", "circuit_draw", "label_overrides.json"),
-      "utf8");
-  } catch (e) {
-    if (e.code === "ENOENT") return;
-    throw e;
-  }
+  const fsOv = require("node:fs");
+  const OV_CANDIDATES = [
+    path.resolve(__dirname, "..", "..", "..", "outputs", "circuit_draw", "label_overrides.json"), // tools copy (dev tree)
+    path.resolve(__dirname, "label_overrides.json"),                                              // outputs copy / fresh clone
+  ];
+  const ovPath = OV_CANDIDATES.find(q => fsOv.existsSync(q));
+  if (!ovPath) return;
+  const raw = fsOv.readFileSync(ovPath, "utf8");
   const ov = JSON.parse(raw)[key];
   if (!ov) return;
   for (const d of project.devices) {
@@ -108,13 +115,13 @@ function buildVshunt() {
   // ---- BASS tier above (Rs_b1 - VR1 - Rs_b2, Cb bridge)
   wire(p, [[560, 160], [600, 160]]);
   dev(p, "res", 640, 160, { id: "Rs_b1", rot: 270, label: "Rs_b1 6.8kΩ" }); // p1 (600,160) p2 (680,160)
-  dev(p, "var_res", 720, 160, { id: "VR1_A", rot: 270, label: "VR1 B50K (BASS)", labelOff: { x: 0, y: -42 } }); // p1 (680,160) p2 (760,160)
-  dev(p, "var_res", 840, 160, { id: "VR1_B", rot: 270, label: "" });   // p1 (800,160) p2 (880,160)
-  wire(p, [[760, 160], [800, 160]]);                                    // pot link; wiper taps at (780,160)
+  dev(p, "pot", 780, 160, { id: "VR1", rot: 270, params: { value: "B50K" }, label: "VR1 B50K (BASS)", labelOff: { x: 0, y: -48 } }); // 1 (740,160) 2/wiper (780,200) 3 (820,160)
+  wire(p, [[680, 160], [740, 160]]);                                    // Rs_b1.2 -> VR1.1
+  wire(p, [[820, 160], [920, 160]]);                                    // VR1.3 -> Rs_b2.1
   dev(p, "res", 960, 160, { id: "Rs_b2", rot: 270, label: "Rs_b2 6.8kΩ" }); // p1 (920,160) p2 (1000,160)
   wire(p, [[880, 160], [920, 160]]);
   wire(p, [[1000, 160], [1180, 160]]);                                  // -> trunk (T at 1180,160)
-  wire(p, [[780, 160], [780, 380]]);                                    // VR1 wiper -> in- wire (T)
+  wire(p, [[780, 200], [780, 380]]);                                    // VR1 wiper -> in- wire (T)
   // Cb bridge above
   wire(p, [[680, 160], [680, 80], [740, 80]]);
   dev(p, "cap", 780, 80, { id: "Cb", rot: 270, label: "Cb 82nF" });    // p1 (740,80) p2 (820,80)
@@ -125,12 +132,10 @@ function buildVshunt() {
   dev(p, "cap", 620, 640, { id: "Ct1", rot: 270, label: "Ct1 4.7nF", labelOff: { x: 0, y: 44 } }); // p1 (580,640) p2 (660,640)
   wire(p, [[660, 640], [680, 640]]);
   dev(p, "res", 720, 640, { id: "Rs_t1", rot: 270, label: "Rs_t1 6.8kΩ", labelOff: { x: 0, y: -34 } }); // p1 (680,640) p2 (760,640)
-  wire(p, [[760, 640], [780, 640]]);
-  dev(p, "var_res", 820, 640, { id: "VR2_A", rot: 270, label: "VR2 B50K (TREBLE)", labelOff: { x: 60, y: 44 } }); // p1 (780,640) p2 (860,640)
-  dev(p, "var_res", 940, 640, { id: "VR2_B", rot: 270, label: "" });   // p1 (900,640) p2 (980,640)
-  wire(p, [[860, 640], [900, 640]]);                                    // link; wiper taps at (880,640)
-  wire(p, [[880, 640], [880, 560], [780, 560], [780, 380]]);            // VR2 wiper -> in- wire (T)
-  wire(p, [[980, 640], [1000, 640]]);
+  wire(p, [[760, 640], [840, 640]]);                                    // Rs_t1.2 -> VR2.1
+  dev(p, "pot", 880, 640, { id: "VR2", rot: 270, params: { value: "B50K" }, label: "VR2 B50K (TREBLE)", labelOff: { x: 0, y: 46 } }); // 1 (840,640) 2/wiper (880,680) 3 (920,640)
+  wire(p, [[920, 640], [1000, 640]]);                                   // VR2.3 -> Rs_t2.1
+  wire(p, [[880, 680], [880, 560], [780, 560], [780, 380]]);            // VR2 wiper -> in- wire (T)
   dev(p, "res", 1040, 640, { id: "Rs_t2", rot: 270, label: "Rs_t2 6.8kΩ", labelOff: { x: 0, y: -34 } }); // p1 (1000,640) p2 (1080,640)
   wire(p, [[1080, 640], [1100, 640]]);
   dev(p, "cap", 1140, 640, { id: "Ct2", rot: 270, label: "Ct2 4.7nF", labelOff: { x: 0, y: 44 } }); // p1 (1100,640) p2 (1180,640)=trunk
@@ -152,18 +157,17 @@ function buildVshunt() {
   wire(p, [[1620, 300], [1680, 300], [1680, 360], [1380, 360], [1380, 400]]); // -> RG_IN (T)
 
   // ---- Stage 3b: VR3 shunt volume below, wiper -> C_couple
-  wire(p, [[1180, 620], [1280, 620]]);                                  // T on trunk
-  dev(p, "var_res", 1320, 620, { id: "VR3_A", rot: 270, label: "VR3 B50K (VOL)", labelOff: { x: 0, y: 44 } }); // p1 (1280,620) p2 (1360,620)
-  dev(p, "var_res", 1440, 620, { id: "VR3_B", rot: 270, label: "" });   // p1 (1400,620) p2 (1480,620)
-  wire(p, [[1360, 620], [1400, 620]]);                                  // link; wiper at (1380,620)
+  wire(p, [[1180, 620], [1340, 620]]);                                  // trunk (NODE_B) -> VR3.3
+  dev(p, "pot", 1380, 620, { id: "VR3", rot: 90, params: { value: "B50K" }, label: "VR3 B50K (VOL)", labelOff: { x: 0, y: -48 } }); // 1 (1420,620)=GND 2/wiper (1380,580) 3 (1340,620)=NODE_B
+  wire(p, [[1420, 620], [1480, 620]]);                                  // VR3.1 -> GND3
   dev(p, "gnd", 1480, 660, { id: "GND3", params: { net: "GND" } });     // pin (1480,640)
   wire(p, [[1480, 620], [1480, 640]]);
-  wire(p, [[1380, 620], [1380, 560], [1240, 560], [1240, 400]]);        // wiper -> C_couple.1 pin
+  wire(p, [[1380, 580], [1380, 560], [1240, 560], [1240, 400]]);        // wiper -> C_couple.1 pin
   dev(p, "cap", 1280, 400, { id: "C_couple", rot: 270, label: "C_couple 2.2µF" }); // p1 (1240,400) p2 (1320,400)
   wire(p, [[1320, 400], [1440, 400]]);                                  // RG_IN
 
   // ---- Stage 4: gain U2a
-  dev(p, "res", 1480, 400, { id: "Rg", rot: 270, label: "Rg 8.2kΩ", labelOff: { x: 0, y: 44 } }); // p1 (1440,400) p2 (1520,400)
+  dev(p, "res", 1480, 400, { id: "Rg", rot: 270, params: { value: "8.2kΩ" }, label: "Rg", labelOff: { x: -120, y: 46 } }); // p1 (1440,400) p2 (1520,400)
   wire(p, [[1520, 400], [1520, 380]]);                                  // -> U2a IN-
   dev(p, "opamp", 1620, 400, { id: "U2a", label: "U2a NE5532 (+5.8 dB)" }); // IN- (1520,380) IN+ (1520,420) OUT (1700,400)
   dev(p, "res", 1520, 480, { id: "R_bias3", label: "R_bias3 5.6kΩ" }); // pin1 (1520,440)
@@ -194,30 +198,25 @@ function buildLa4440() {
   idc = 0;
   const p = R.create("LA4440 Transformer-Coupled Push-Pull Booster — circuit-draw");
 
-  // ---- IC box: rect + 4 pin ports
-  anno(p, "rect", 160, 280, 360, 560);
-  text(p, 214, 430, "LA4440");
-  dev(p, "pin", 240, 280, { id: "U1_VCC", params: { net: "+12V" } });        // pin (260,280) top edge
+  // ---- IC: standardized LA4440 face, named pins (VCC/GND/OUT2/OUT1)
+  dev(p, "ic_la4440", 260, 420, { id: "U1", label: "U1 LA4440", labelOff: { x: -225, y: 0 } }); // VCC (260,280) GND (260,560) OUT2 (380,360) OUT1 (380,480)
   wire(p, [[260, 280], [260, 240]]);
   dev(p, "vdd", 260, 200, { id: "VDD1", params: { net: "+12V", value: "+12V" } });          // pin (260,240)
-  dev(p, "gnd", 260, 580, { id: "GND_IC", params: { net: "GND" } }); // pin (260,560) on box edge, names cluster "0" like every gnd
-  dev(p, "pin", 340, 340, { id: "U1_OUT2", params: { net: "LA_OUT2" }, labelOff: { x: 56, y: -10 } }); // pin (360,340)
-  dev(p, "pin", 340, 480, { id: "U1_OUT1", params: { net: "LA_OUT1" }, labelOff: { x: 56, y: -10 } }); // pin (360,480)
-  wire(p, [[360, 340], [440, 340], [440, 360], [480, 360]]);
-  wire(p, [[360, 480], [440, 480], [440, 440], [480, 440]]);
+  dev(p, "gnd", 260, 600, { id: "GND_IC", params: { net: "GND" } }); // pin (260,580), names cluster "0" like every gnd
+  wire(p, [[260, 560], [260, 580]]);
+  wire(p, [[380, 360], [480, 360]]);                                    // OUT2 -> T1.p1
+  wire(p, [[380, 480], [440, 480], [440, 440], [480, 440]]);            // OUT1 -> T1.p2
 
   // ---- T1: primary = OUT2/OUT1, secondary top/bottom + CT -> BIAS
-  dev(p, "xfmr", 520, 400, { id: "T1", label: "T1" });                     // P1 (480,360) P2 (480,440) S1 (560,360) S2 (560,440)
-  anno(p, "line", 560, 400, 600, 400);                                      // CT tap (visual)
-  dev(p, "pin", 580, 400, { id: "T1_CT", params: { net: "BIAS" }, labelOff: { x: 0, y: -34 } }); // pin (600,400)
-  wire(p, [[600, 400], [720, 400]]);
+  dev(p, "xfmr_ct_sec", 520, 400, { id: "T1", label: "T1" }); // p1 (480,360) p2 (480,440) s1 (560,360) CT (560,400) s2 (560,440)
+  wire(p, [[560, 400], [720, 400]]);                                       // secondary CT -> bias node
 
   // ---- bias divider R3/R4 + C2
-  dev(p, "res", 720, 280, { id: "R3", label: "R3 1kΩ", labelOff: { x: 40, y: 6 } }); // p1 (720,240) p2 (720,320)
+  dev(p, "res", 720, 280, { id: "R3", label: "R3 1kΩ", labelOff: { x: 0, y: -130 } }); // p1 (720,240) p2 (720,320)
   dev(p, "vdd", 720, 180, { id: "VDD2", params: { net: "+12V", value: "+12V" } });      // pin (720,220)
   wire(p, [[720, 220], [720, 240]]);
   wire(p, [[720, 320], [720, 400]]);
-  dev(p, "res", 720, 480, { id: "R4", label: "R4 130Ω", labelOff: { x: -104, y: -8 } }); // p1 (720,440) p2 (720,520)
+  dev(p, "res", 720, 480, { id: "R4", params: { value: "130Ω" }, label: "R4", labelOff: { x: 20, y: -8 } }); // p1 (720,440) p2 (720,520)
   wire(p, [[720, 400], [720, 440]]);
   dev(p, "gnd", 720, 560, { id: "GND2", params: { net: "GND" } });       // pin (720,540)
   wire(p, [[720, 520], [720, 540]]);
@@ -252,7 +251,7 @@ function buildLa4440() {
   dev(p, "res", 940, 620, { id: "R6", rot: 270, label: "R6 100Ω", labelOff: { x: 0, y: 44 } });
   wire(p, [[880, 620], [900, 620]]);
   wire(p, [[980, 620], [1000, 620]]);
-  dev(p, "npn", 1080, 620, { id: "Q2_PWR", label: "Q2_PWR 2SC5200" });   // B (1000,620) C (1080,560) E (1080,680)
+  dev(p, "npn", 1080, 620, { id: "Q2_PWR", params: { value: "2SC5200" }, label: "Q2_PWR", labelOff: { x: 5, y: -57 } });   // B (1000,620) C (1080,560) E (1080,680)
   dev(p, "vdd", 1080, 500, { id: "VDD6", params: { net: "+12V", value: "+12V" } });      // pin (1080,540)
   wire(p, [[1080, 540], [1080, 560]]);
 
@@ -265,17 +264,13 @@ function buildLa4440() {
   wire(p, [[1200, 680], [1300, 680], [1300, 580], [1380, 580]]);
 
   // ---- T2: primary CT -> GND, secondary -> speaker
-  dev(p, "xfmr", 1420, 540, { id: "T2", label: "T2" });                    // P1 (1380,500) P2 (1380,580) S1 (1460,500) S2 (1460,580)
-  anno(p, "line", 1380, 540, 1340, 540);                                   // CT tap (visual)
-  dev(p, "gnd", 1340, 560, { id: "GND4", params: { net: "GND" } }); // pin (1340,540) at CT tap line end
-  // speaker = pins + circle/rect annotations
-  dev(p, "pin", 1580, 500, { id: "SPK1", params: { net: "SPK_1" } });      // pin (1600,500)
-  wire(p, [[1460, 500], [1600, 500]]);
-  dev(p, "pin", 1580, 580, { id: "SPK2", params: { net: "SPK_2" }, labelOff: { x: 0, y: 44 } }); // pin (1600,580)
-  wire(p, [[1460, 580], [1600, 580]]);
-  anno(p, "circle", 1560, 500, 1640, 580);
-  anno(p, "rect", 1640, 515, 1700, 565);
-  text(p, 1648, 615, "SPEAKER");
+  dev(p, "xfmr_ct_pri", 1420, 540, { id: "T2", label: "T2" }); // p1 (1380,500) CT (1380,540) p2 (1380,580) s1 (1460,500) s2 (1460,580)
+  wire(p, [[1380, 540], [1340, 540]]);                                     // primary CT -> GND
+  dev(p, "gnd", 1340, 560, { id: "GND4", params: { net: "GND" } }); // pin (1340,540)
+  // speaker: standardized face, pins in1/in2 (example convention)
+  dev(p, "spk", 1600, 540, { id: "SPK", rot: 270, params: { value: "8" }, label: "SPK SPEAKER", labelOff: { x: 40, y: 76 } }); // in1 (1560,540) in2 (1640,540)
+  wire(p, [[1460, 500], [1540, 500], [1540, 540], [1560, 540]]);           // T2.s1 -> SPK.in1
+  wire(p, [[1460, 580], [1660, 580], [1660, 540], [1640, 540]]);           // T2.s2 -> SPK.in2
 
   text(p, 360, 120, "LA4440 Transformer-Coupled Push-Pull Booster");
   text(p, 900, 760, "+12 V supply · BD139 drivers · 2SC5200 power stage");
@@ -287,20 +282,20 @@ const EXPECT_VSHUNT = {
   L_IN: ["J_IN.1", "C_in.1"],
   U1A_INP: ["C_in.2", "R_bias1.1", "U1a.IN+"],
   NODE_A: ["U1a.IN-", "U1a.OUT", "R1.1", "Rs_b1.1", "Ct1.1"],
-  U1B_INN: ["R1.2", "R2.1", "U1b.IN-", "VR1_A.2", "VR1_B.1", "VR2_A.2", "VR2_B.1"],
+  U1B_INN: ["R1.2", "R2.1", "U1b.IN-", "VR1.2", "VR2.2"],
   U1B_INP: ["U1b.IN+", "R_bias2.1"],
-  GND: ["R_bias1.2", "R_bias2.2", "VR3_B.2", "R_bias3.2", "GND1.1", "GND2.1", "GND3.1", "GND4.1"],
-  NODE_B: ["U1b.OUT", "R2.2", "Rs_b2.2", "Ct2.2", "C_LB.1", "C_LT.1", "VR3_A.1"],
-  BASS_L: ["Rs_b1.2", "VR1_A.1", "Cb.1"],
-  BASS_R: ["VR1_B.2", "Rs_b2.1", "Cb.2"],
+  GND: ["R_bias1.2", "R_bias2.2", "VR3.1", "R_bias3.2", "GND1.1", "GND2.1", "GND3.1", "GND4.1"],
+  NODE_B: ["U1b.OUT", "R2.2", "Rs_b2.2", "Ct2.2", "C_LB.1", "C_LT.1", "VR3.3"],
+  BASS_L: ["Rs_b1.2", "VR1.1", "Cb.1"],
+  BASS_R: ["VR1.3", "Rs_b2.1", "Cb.2"],
   TREB_C1: ["Ct1.2", "Rs_t1.1"],
-  TREB_L: ["Rs_t1.2", "VR2_A.1"],
-  TREB_R: ["VR2_B.2", "Rs_t2.1"],
+  TREB_L: ["Rs_t1.2", "VR2.1"],
+  TREB_R: ["VR2.3", "Rs_t2.1"],
   TREB_C2: ["Rs_t2.2", "Ct2.1"],
   LB_MID: ["C_LB.2", "R_LB.1"],
   LT_MID: ["C_LT.2", "R_LT.1"],
   LOUD_NET: ["R_LB.2", "R_LT.2", "SW1.1"],
-  VOL_WIPER: ["VR3_A.2", "VR3_B.1", "C_couple.1"],
+  VOL_WIPER: ["VR3.2", "C_couple.1"],
   RG_IN: ["C_couple.2", "SW1.2", "Rg.1"],
   U2A_INN: ["Rg.2", "U2a.IN-", "Rf.1"],
   U2A_INP: ["U2a.IN+", "R_bias3.1"],
@@ -309,25 +304,25 @@ const EXPECT_VSHUNT = {
   L_OUT: ["C_out.2", "J_OUT.1"],
 };
 const EXPECT_LA4440 = {
-  "+12V": ["U1_VCC.1", "VDD1.1", "VDD2.1", "VDD3.1", "VDD4.1", "VDD5.1", "VDD6.1", "Q1_DRV.C", "Q2_DRV.C", "Q1_PWR.C", "Q2_PWR.C", "R3.1"],
-  GND: ["GND_IC.1", "GND2.1", "GND3.1", "GND4.1", "R4.2", "C2.2"],
-  LA_OUT2: ["U1_OUT2.1", "T1.P1"],
-  LA_OUT1: ["U1_OUT1.1", "T1.P2"],
-  T1_S1: ["T1.S1", "R1.1"],
+  "+12V": ["U1.VCC", "VDD1.1", "VDD2.1", "VDD3.1", "VDD4.1", "VDD5.1", "VDD6.1", "Q1_DRV.C", "Q2_DRV.C", "Q1_PWR.C", "Q2_PWR.C", "R3.1"],
+  GND: ["GND_IC.1", "U1.GND", "GND2.1", "GND3.1", "GND4.1", "T2.CT", "R4.2", "C2.2"],
+  LA_OUT2: ["U1.OUT2", "T1.p1"],
+  LA_OUT1: ["U1.OUT1", "T1.p2"],
+  T1_S1: ["T1.s1", "R1.1"],
   Q1D_B: ["R1.2", "Q1_DRV.B"],
-  BIAS: ["T1_CT.1", "R3.2", "R4.1", "C2.1"],
+  BIAS: ["T1.CT", "R3.2", "R4.1", "C2.1"],
   Q1D_E: ["Q1_DRV.E", "R5.1"],
   Q1P_B: ["R5.2", "Q1_PWR.B"],
   Q1P_E: ["Q1_PWR.E", "R7.1"],
-  T2_P1: ["R7.2", "T2.P1"],
-  T1_S2: ["T1.S2", "R2.1"],
+  T2_P1: ["R7.2", "T2.p1"],
+  T1_S2: ["T1.s2", "R2.1"],
   Q2D_B: ["R2.2", "Q2_DRV.B"],
   Q2D_E: ["Q2_DRV.E", "R6.1"],
   Q2P_B: ["R6.2", "Q2_PWR.B"],
   Q2P_E: ["Q2_PWR.E", "R8.1"],
-  T2_P2: ["R8.2", "T2.P2"],
-  SPK_1: ["T2.S1", "SPK1.1"],
-  SPK_2: ["T2.S2", "SPK2.1"],
+  T2_P2: ["R8.2", "T2.p2"],
+  SPK_1: ["T2.s1", "SPK.in1"],
+  SPK_2: ["T2.s2", "SPK.in2"],
 };
 
 function verify(project, expected, name) {
@@ -374,6 +369,159 @@ function verify(project, expected, name) {
   return true;
 }
 
+/* Connectivity round-trip: rebuild clusters purely from wire geometry + pin
+ * coordinates, then compare against the netlist engine's clusters. Catches any
+ * render/topology drift the EXPECT partition alone could miss. */
+function geomClusters(project) {
+  const parent = new Map();
+  const key = (x, y) => `${Math.round(x * 2) / 2},${Math.round(y * 2) / 2}`;
+  const find = k => { if (!parent.has(k)) parent.set(k, k);
+    while (parent.get(k) !== k) { parent.set(k, parent.get(parent.get(k))); k = parent.get(k); } return k; };
+  const union = (a, b) => { a = find(a); b = find(b); if (a !== b) parent.set(a, b); };
+  const segs = [];
+  for (const w of project.wires) {
+    const pts = w.points;
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const a = pts[i], b = pts[i + 1];
+      union(key(a.x, a.y), key(b.x, b.y));
+      segs.push([a, b]);
+    }
+  }
+  const attach = (x, y) => {
+    const k = key(x, y);
+    find(k);
+    for (const [a, b] of segs) {
+      const dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
+      if (!len2) continue;
+      const t = ((x - a.x) * dx + (y - a.y) * dy) / len2;
+      if (t < -0.001 || t > 1.001) continue;
+      if (Math.abs(a.x + t * dx - x) <= 0.6 && Math.abs(a.y + t * dy - y) <= 0.6) union(k, key(a.x, a.y));
+    }
+    return k;
+  };
+  // wire vertices lying mid-segment on another wire = T-junctions
+  for (const w of project.wires) for (const pt of w.points) attach(pt.x, pt.y);
+  const pins = [];
+  const portName = new Map();
+  for (const d of project.devices) {
+    const def = R.library.byId(d.type);
+    for (const pt of def.pins) {
+      const { x, y } = R.Core.transformPin(pt, d);
+      const k = attach(x, y);
+      pins.push(`${d.id}.${pt.name}@${k}`);
+      if (d.type === "gnd") portName.set(`${d.id}.${pt.name}`, "0");
+      else if (d.type === "vdd" || d.type === "pin") {
+        const nm = (d.params || {}).net;
+        if (nm) portName.set(`${d.id}.${pt.name}`, nm);
+      }
+    }
+  }
+  const clusters = new Map();
+  for (const p of pins) {
+    const [label, k] = [p.slice(0, p.lastIndexOf("@")), p.slice(p.lastIndexOf("@") + 1)];
+    const r = find(k);
+    if (!clusters.has(r)) clusters.set(r, []);
+    clusters.get(r).push(label);
+  }
+  // app semantics: every gnd shares net "0"; vdd/pin ports name their cluster —
+  // merge geometry clusters that carry the same port name (matches getPinNets).
+  const byName = new Map();
+  for (const [root, members] of clusters) {
+    for (const m of members) {
+      const nm = portName.get(m);
+      if (!nm) continue;
+      if (!byName.has(nm)) byName.set(nm, []);
+      byName.get(nm).push(root);
+    }
+  }
+  const mergedInto = new Map();
+  for (const roots of byName.values()) for (const r of roots) mergedInto.set(r, roots[0]);
+  const out = new Map();
+  for (const [root, members] of clusters) {
+    const target = mergedInto.get(root) || root;
+    if (!out.has(target)) out.set(target, []);
+    out.get(target).push(...members);
+  }
+  return [...out.values()].map(a => a.sort().join(",")).sort();
+}
+
+function verifyGeometry(project, name) {
+  const n = R.netlist(project);
+  const graph = n.buildNetGraph();
+  const net = new Map();
+  for (const d of project.devices) {
+    const pins = n.getPinNets(d, graph);
+    for (const [pinName, nname] of Object.entries(pins)) {
+      if (!net.has(nname)) net.set(nname, []);
+      net.get(nname).push(`${d.id}.${pinName}`);
+    }
+  }
+  const netClusters = [...net.values()].map(a => a.sort().join(",")).sort();
+  const geoClusters = geomClusters(project);
+  const same = JSON.stringify(netClusters) === JSON.stringify(geoClusters);
+  console.log(`GEOMETRY ROUND-TRIP ${same ? "PASS" : "FAIL"} — ${name}: ` +
+    `${geoClusters.length} geometry clusters vs ${netClusters.length} netlist clusters`);
+  if (!same) {
+    const onlyGeo = geoClusters.filter(c => !netClusters.includes(c));
+    const onlyNet = netClusters.filter(c => !geoClusters.includes(c));
+    onlyGeo.forEach(c => console.log("  only in geometry: " + c));
+    onlyNet.forEach(c => console.log("  only in netlist:  " + c));
+  }
+  return same;
+}
+
+/* Service-manual sheet: double border frame + auto PARTS LIST strip. Pure SVG
+ * post-process so runtime.renderSVG stays app-faithful. */
+function serviceSheet(svg, project) {
+  const wm = /width="([\d.]+)" height="([\d.]+)" viewBox="([-\d.]+) ([-\d.]+) ([-\d.]+) ([-\d.]+)"/.exec(svg);
+  if (!wm) throw new Error("serviceSheet: cannot parse svg header");
+  const vx = +wm[3], vy = +wm[4], vw = +wm[5], vh = +wm[6];
+  const SKIP = new Set(["vdd", "gnd", "pin", "pin_dot"]);
+  const groups = new Map();
+  for (const d of project.devices) {
+    if (SKIP.has(d.type)) continue;
+    const def = R.library.byId(d.type);
+    let val = (d.params && d.params.value) || "";
+    if (!val && d.label && d.label.startsWith(d.id)) val = d.label.slice(d.id.length).trim();
+    if (!val) val = "—";
+    const gk = def.name + "|" + val;
+    if (!groups.has(gk)) groups.set(gk, { dev: def.name, val, refs: [] });
+    groups.get(gk).refs.push(d.id);
+  }
+  const rows = [...groups.values()].sort((a, b) =>
+    a.dev.localeCompare(b.dev) || a.val.localeCompare(b.val) || a.refs[0].localeCompare(b.refs[0]));
+  const ROW = 21, HEAD = 46;
+  const bomH = HEAD + rows.length * ROW + 40;
+  const M = 26;
+  const nvx = vx - M, nvy = vy - M, nvw = vw + 2 * M, nvh = vh + 2 * M + bomH;
+  const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const F = 'font-family="Times New Roman,serif"';
+  const g = [];
+  g.push(`<rect x="${nvx}" y="${nvy}" width="${nvw}" height="${nvh}" fill="none" stroke="#000" stroke-width="3"/>`);
+  g.push(`<rect x="${nvx + 7}" y="${nvy + 7}" width="${nvw - 14}" height="${nvh - 14}" fill="none" stroke="#000" stroke-width="1"/>`);
+  const by = vy + vh + M + 4;
+  g.push(`<line x1="${nvx + 7}" y1="${by}" x2="${nvx + nvw - 7}" y2="${by}" stroke="#000" stroke-width="2"/>`);
+  g.push(`<text x="${nvx + 24}" y="${by + 30}" font-size="19" ${F}>PARTS LIST — ${esc(project.name)}</text>`);
+  const c1 = nvx + 24, c2 = nvx + 90, c3 = nvx + 560, c4 = nvx + 900;
+  const hy = by + 52;
+  g.push(`<text x="${c1}" y="${hy}" font-size="14" ${F} font-weight="bold">QTY</text>`);
+  g.push(`<text x="${c2}" y="${hy}" font-size="14" ${F} font-weight="bold">REFDES</text>`);
+  g.push(`<text x="${c3}" y="${hy}" font-size="14" ${F} font-weight="bold">VALUE</text>`);
+  g.push(`<text x="${c4}" y="${hy}" font-size="14" ${F} font-weight="bold">DEVICE</text>`);
+  g.push(`<line x1="${nvx + 24}" y1="${hy + 6}" x2="${nvx + nvw - 30}" y2="${hy + 6}" stroke="#000" stroke-width="1"/>`);
+  rows.forEach((r, i) => {
+    const y = hy + 26 + i * ROW;
+    g.push(`<text x="${c1}" y="${y}" font-size="14" ${F}>${r.refs.length}</text>`);
+    g.push(`<text x="${c2}" y="${y}" font-size="14" ${F}>${esc(r.refs.join(" "))}</text>`);
+    g.push(`<text x="${c3}" y="${y}" font-size="14" ${F}>${esc(r.val)}</text>`);
+    g.push(`<text x="${c4}" y="${y}" font-size="14" ${F}>${esc(r.dev)}</text>`);
+  });
+  let out = svg.replace(/width="[\d.]+" height="[\d.]+" viewBox="[^"]+"/,
+    `width="${Math.round(nvw)}" height="${Math.round(nvh)}" viewBox="${nvx} ${nvy} ${nvw} ${nvh}"`);
+  out = out.replace("</svg>", g.join("\n") + "</svg>");
+  return out;
+}
+
 /* ============================================================ main ======= */
 const v = buildVshunt();
 const l = buildLa4440();
@@ -381,7 +529,9 @@ applyLabelOverrides(v, "vshunt");
 applyLabelOverrides(l, "la4440");
 const okV = verify(v, EXPECT_VSHUNT, "V-SHUNT");
 const okL = verify(l, EXPECT_LA4440, "LA4440");
-if (!okV || !okL) process.exit(1);
+const geoV = verifyGeometry(v, "V-SHUNT");
+const geoL = verifyGeometry(l, "LA4440");
+if (!okV || !okL || !geoV || !geoL) process.exit(1);
 
 const sv = R.save(OUT("vshunt.json"), v, true);
 const sl = R.save(OUT("la4440.json"), l, true);
@@ -390,8 +540,8 @@ console.log("saved", sl.path, sl.bytes, "bytes");
 
 // exports for QA
 const fs = require("node:fs");
-fs.writeFileSync(OUT("vshunt.svg"), R.renderSVG(v));
-fs.writeFileSync(OUT("la4440.svg"), R.renderSVG(l));
+fs.writeFileSync(OUT("vshunt.svg"), serviceSheet(R.renderSVG(v), v));
+fs.writeFileSync(OUT("la4440.svg"), serviceSheet(R.renderSVG(l), l));
 fs.writeFileSync(OUT("vshunt.spice"), R.netlist(v).generateSPICE());
 fs.writeFileSync(OUT("la4440.spice"), R.netlist(l).generateSPICE());
 console.log("exported svg + spice for both");

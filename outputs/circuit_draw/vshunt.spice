@@ -8,15 +8,13 @@ R1 4.7kΩ net2 net3 1k
 XU1b NE5532 net4 net3 net5 opamp
 R_bias2 4.7kΩ net4 0 1k
 R2 4.7kΩ net3 net5 1k
-Rs_b1 6.8kΩ net2 net7 1k
-VR1 B50K (BASS) net7 net3 1k
- net3 net6 1k
-Rs_b2 6.8kΩ net6 net5 1k
-Cb 82nF net7 net6 1p
+Rs_b1 6.8kΩ net2 net6 1k
+XVR1 B50K (BASS) net6 net3 net7 pot
+Rs_b2 6.8kΩ net7 net5 1k
+Cb 82nF net6 net7 1p
 Ct1 4.7nF net2 net8 1p
 Rs_t1 6.8kΩ net8 net9 1k
-VR2 B50K (TREBLE) net9 net3 1k
- net3 net10 1k
+XVR2 B50K (TREBLE) net9 net3 net10 pot
 Rs_t2 6.8kΩ net10 net11 1k
 Ct2 4.7nF net11 net5 1p
 C_LB 220nF net5 net12 1p
@@ -24,10 +22,9 @@ R_LB 68kΩ net12 net13 1k
 C_LT 150pF net5 net14 1p
 R_LT 120kΩ net14 net13 1k
 XSW1 (LOUD) net13 net15 sw_open
-VR3 B50K (VOL) net5 net16 1k
- net16 0 1k
+XVR3 B50K (VOL) 0 net16 net5 pot
 C_couple 2.2µF net16 net15 1p
-Rg 8.2kΩ net15 net17 1k
+Rg net15 net17 8.2kΩ
 XU2a NE5532 (+5.8 dB) net18 net17 net19 opamp
 R_bias3 5.6kΩ net18 0 1k
 Rf 16kΩ net17 net19 1k

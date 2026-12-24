@@ -1,57 +1,98 @@
-# V-SHUNT + LA4440 drawn in Circuit Draw
+# circuit-draw — service sheets for the example netlists
 
-Native Circuit Draw projects (the app tested in `tool_tests/REPORT_07_circuit-draw.md`),
-built headlessly through the app's own `server/runtime.js` API and verified against the
-authoritative example netlists before saving.
+Two service-manual style schematic sheets rendered by the **circuit-draw**
+engine, built strictly from the authoritative example netlists:
 
-| file | what |
-|---|---|
-| `vshunt.json` / `la4440.json` | project documents — open in the app via `index.html?project=<name>` with `projects_server.py` running |
-| `vshunt.svg` / `la4440.svg` | app-faithful render (`runtime.renderSVG`) |
-| `vshunt.png` / `la4440.png` | 2200px resvg raster (DejaVu substitution, white bg) |
-| `vshunt.spice` / `la4440.spice` | SPICE export from the app's netlist engine |
-| `build_projects.js` | the builder + netlist gate + label-override hook |
-| `projects_server.py` | static server that answers `GET /project.json?token=` so both projects load in the editor |
-| `qa_collisions.py` | **rendered-space collision QA** — text↔text, text↔wire, text↔symbol, margins (exit 0 only at zero) |
-| `qa_report.md` | latest QA output (both sheets PASS, all classes 0) |
-| `fix_labels.py` | post-routing label placer: searches clearing offsets, writes `label_overrides.json` (ARCHITECTURE.md §5) |
-| `label_overrides.json` | absolute label positions the builder merges in (deterministic; regenerable) |
-| `label_specs.json` | per-type default label offsets/anchors exported from `components.js` |
-| `render_png.py` | resvg rasterizer with the DejaVu font-substitution recipe |
+| sheet | source | devices | nets |
+|---|---|---|---|
+| `vshunt` | `examples/vshunt_preamp_left.py` | 35 | 23 |
+| `la4440` | `examples/la4440_pushpull.py` | 27 | 19 |
 
-## Verification (executed)
+No topology is invented: every build runs a **netlist verify** (pin partition
+identical to the example netlist) and a **geometry round-trip** (clusters
+rebuilt purely from wire geometry + pin coordinates must equal the netlist
+engine's clusters).
 
-- **Netlist partition vs example netlists:** V-SHUNT 23↔23 PASS, LA4440 19↔19 PASS
-  (name-agnostic cluster match over `getPinNets`) — re-run after label fixes: unchanged.
-- **checkReport():** V-SHUNT 1 honest warning (no VDD port — ISSUE #6); LA4440 2 style
-  warnings (gnd symbols on the IC box / CT tap line).
-- **Collision QA — correction of an earlier false claim.** The previous version of this
-  README claimed "0 overlaps (38 / 32 labels)" from a text-box↔text-box-only check. That
-  was wrong: it never tested text against wires, symbols, or the sheet edge. The new
-  rendered-space checker (`qa_collisions.py`, all four classes, 1px clearance, DejaVu
-  metrics + italic slant, segment-vs-box for wires) measured the pre-fix sheets at:
+## One command (fresh clone)
 
-  | sheet | (a) text-text | (b) text-wire | (c) text-symbol | (d) margin | total |
-  |---|---|---|---|---|---|
-  | la4440 (before) | 1 | 12 | 18 | 0 | **31** |
-  | vshunt (before) | 7 | 18 | 24 | 0 | **49** |
-  | both (after `fix_labels.py`) | 0 | 0 | 0 | 0 | **0** |
+```sh
+bash outputs/circuit_draw/run.sh
+```
 
-  Latest run: `qa_report.md` — **PASS — zero collisions in all four checks**.
-- **Raster:** white corners on both PNGs; all 32/38 label boxes contain rendered ink
-  (each label visually present at the QA-measured position); both font families in the
-  SVG mapped to DejaVu.
-- **No topology changes:** label moves only — SPICE exports and netlist verify outputs
-  are byte-identical to the pre-fix build.
+`run.sh` vendors its own engine (`app_src/` — no `tools/` checkout needed),
+builds both sheets, runs both QA gates, and renders the PNGs. Exit 0 means
+every gate passed. Python deps: `pip install -r outputs/circuit_draw/requirements.txt`
+(uses `python3` if it has `resvg-py`, else the repo `.venv`).
 
-Reproduce: `node build_projects.js` (from `tools/circuit-draw/`) →
-`python3 qa_collisions.py la4440.svg vshunt.svg` → if nonzero,
-`python3 fix_labels.py` → rebuild → re-QA → `python3 render_png.py <svg>`.
+Dev tree (embedded clone at `tools/circuit-draw/`, not committed):
 
-## Design workarounds (superseded by ARCHITECTURE.md M3)
+```sh
+cd tools/circuit-draw && node projects/build_projects.js && cd ../..
+python3 outputs/circuit_draw/qa_collisions.py outputs/circuit_draw/la4440.svg outputs/circuit_draw/vshunt.svg
+python3 outputs/circuit_draw/qa_drafting.py  outputs/circuit_draw/la4440.svg outputs/circuit_draw/vshunt.svg
+python3 outputs/circuit_draw/render_png.py   outputs/circuit_draw/la4440.svg -o outputs/circuit_draw/la4440.png
+```
 
-Still present in these two sheets until the standardized symbol faces land:
-two-half pot, rect IC box, annotation speaker/transformer taps. The symbol-registry
-milestone (ARCHITECTURE.md §8 M3) replaces them with proper IEEE/IEC faces.
+## What the sheets contain
 
-Live preview: `schematic-preview-3e27444b` → `index.html?project=vshunt` / `?project=la4440`.
+* **Standardized symbols** (no annotation hacks): 3-pin potentiometer with
+  wiper (pin 2, matching the example wiring convention), speaker cone,
+  LA4440 IC box with named pins (VCC/GND/OUT2/OUT1), iron-core center-tapped
+  transformers (`xfmr_ct_pri` / `xfmr_ct_sec` with dot + tap lead).
+* **Service frame**: double border around the sheet plus an auto-generated
+  **PARTS LIST** strip (grouped by device + value with refdes lists).
+* **Labels**: placed by source `labelOff`, then post-processed by
+  `fix_labels.py` (labels-after-routing, ARCHITECTURE §5). Hard tether: a
+  device label may never sit further than its pin-field half-diagonal + 90 px
+  from the device center; free text drifts at most 60 px. If a label cannot
+  fit, parts are spaced out — labels are never thrown across the sheet.
+
+## QA gates (all must pass)
+
+```sh
+python3 outputs/circuit_draw/qa_collisions.py --report outputs/circuit_draw/qa_report.md \
+    outputs/circuit_draw/la4440.svg outputs/circuit_draw/vshunt.svg   # exit 0 = zero hits
+python3 outputs/circuit_draw/qa_drafting.py \
+    outputs/circuit_draw/la4440.svg outputs/circuit_draw/vshunt.svg   # exit 0 = PASS
+```
+
+| gate | what it checks | la4440 | vshunt |
+|---|---|---|---|
+| collisions (a) | text–text overlap | 0 | 0 |
+| collisions (b) | text–wire touch | 0 | 0 |
+| collisions (c) | text–symbol overlap | 0 | 0 |
+| collisions (d) | margin (8 px inside viewBox) | 0 | 0 |
+| drafting ortho | every wire segment H/V | PASS | PASS |
+| drafting junctions | dots exactly match the app's degree≥3 rule (T / 4-way / pin-on-wire) | 1/1 | 18/18 |
+| drafting crossings | every proper X classified (dot = connected, no dot = isolated by convention) | 1 | 3 |
+| drafting tether | label→part distance budget | PASS | PASS |
+| netlist verify | pin partition == example netlist | PASS | PASS |
+| geometry round-trip | geometry clusters == netlist clusters | 23/23 | 19/19 |
+
+Honest history: before this revision the collision baseline was **31 (la4440)
++ 49 (vshunt) = 80 violations** from workaround symbols and drifted labels
+(see git history of `qa_report.md`). The current tables above are re-run on
+the committed SVGs — never hand-edited.
+
+## Files
+
+* `run.sh`, `requirements.txt` — fresh-clone reproduce path
+* `app_src/` — vendored engine (`server/runtime.js`, `circuit-core.js`,
+  `components.js`, `netlist.js`, `templates.js`) used when `tools/` is absent
+* `build_projects.js` — sheet builder (netlist verify, geometry round-trip,
+  service sheet + PARTS LIST)
+* `qa_collisions.py`, `qa_drafting.py` — the two QA gates
+* `fix_labels.py`, `label_overrides.json`, `label_specs.json` — labels-after-routing
+* `render_png.py` — standalone PNG rendering (resvg, DejaVu Serif substitution)
+* `component_lib.json` — exported symbol library (61 components)
+* `*.json / *.svg / *.spice / *.png` — build products for both sheets
+* `qa_report.md` — last QA run output (regenerated by `--report`)
+
+## Notes
+
+* SPICE instance names follow the app's formatter exactly (labels may contain
+  spaces, e.g. `XU1a NE5532 … opamp`); `.subckt` bodies are not emitted by the
+  app either. The pot line is now a proper 3-node call
+  (`XVR1 … net6 net3 net7 pot`, end–wiper–end order per the example).
+* The embedded dev checkout (`tools/circuit-draw/`) is gitignored; only this
+  directory's files are needed to rebuild the sheets.

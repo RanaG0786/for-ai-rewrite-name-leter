@@ -163,3 +163,24 @@ service-manual conventions, (C) real3-type collision QA. Every source: URL · li
 deterministic stage-column layout with post-routing label placement and net-label stubs (B,
 weave + omni-schematics rules), and a Python rendered-space QA gate with three collision
 categories + margins + named-violation output held at 0 before any PASS claim (C, mimir + GRM).
+
+## 2026-12-24 — Round 4: review-fix pass on circuit-draw (no new external sources)
+
+Trigger: reviewer critique of `ec70f3e` (4 points: label drift, workaround
+symbols, non-reproducible fresh clone, missing service-manual framing/drafting
+lint). All fixes are repo-local; no new web sources were needed this round.
+
+Findings recorded from the app's own source (`tools/circuit-draw/`, embedded
+local clone, not redistributed):
+
+| Fact | Where | Consequence |
+|---|---|---|
+| Symbol art renders inside `scale(2)` — art is authored at **half** the pin coordinates (e.g. `SVG_RES` leads end at y±20, pins at y±40) | `server/runtime.js` device group + `components.js` | New symbols (IC box, CT transformers) must be authored half-scale or they render double-size with leads missing the pins (cost one debug round) |
+| Junction dots = `buildNetGraph().junctions`: wires split at POIs (vertices + pins) strictly inside segments; dot where **ends + pins ≥ 3** — pure X-crossings stay undrawn (isolated by convention) | `netlist.js` header + `buildNetGraph` | `qa_drafting.py` mirrors this rule exactly and requires the drawn dot set to equal the computed set (covers T, 4-way, pin-on-wire, stale/missing dots) |
+| Formatter emits `X<label> … <subckt>` with the device **label** as instance name (spaces included) and never emits `.subckt` bodies | `netlist.js` | App-faithful; documented in README. Old deck was worse: pot halves produced a broken continuation line ` net3 net6 1k`; the new 3-node `pot` call is correct end–wiper–end per `examples/vshunt_preamp_left.py` |
+| `vdd`/`gnd`/`pin` are net **ports**: geometry clusters must be name-merged (all gnd → "0") to compare against `getPinNets` | `netlist.js` net naming | geometry round-trip verifier in `build_projects.js` applies the same merge; PASS = 23/23 (vshunt), 19/19 (la4440) |
+| Labels-after-routing (omni-schematics #151 rule, round 3) enforced with a **tether**: device label anchor ≤ pin-field half-diagonal + 90 px from device center, free text ≤ 60 px drift; congested pockets solved by shortening the on-sheet label to refdes and keeping the value in `params.value` (PARTS LIST keeps it) — never by throwing the label across the sheet | `fix_labels.py`, `qa_drafting.py` | collision baseline `ec70f3e` 31+49=80 → **0/0/0/0 both sheets**, drafting PASS |
+
+Fresh-clone reproducibility (review point 3): engine vendored to
+`outputs/circuit_draw/app_src/` (runtime resolves it when `tools/` is absent),
+`run.sh` + `requirements.txt` added; validated by detached `git worktree` run.

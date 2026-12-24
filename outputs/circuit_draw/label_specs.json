@@ -146,6 +146,27 @@
   ],
   "anchor": "start"
  },
+ "xfmr_ct_pri": {
+  "off": [
+   0,
+   -50
+  ],
+  "anchor": "middle"
+ },
+ "xfmr_ct_sec": {
+  "off": [
+   0,
+   -50
+  ],
+  "anchor": "middle"
+ },
+ "ic_la4440": {
+  "off": [
+   0,
+   -164
+  ],
+  "anchor": "middle"
+ },
  "vdd": {
   "off": [
    40,
