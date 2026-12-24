@@ -165,9 +165,12 @@ For each label, in document order:
 3. A clearing candidate must also pass the **tether** (round 5): the label box stays
    within **60 px** (euclidean box-to-bbox gap) of its device's pin-field bbox, and free
    text within 60 px of its source anchor — clearing but drifting is still a violation.
-4. First clearing candidate wins (deterministic order); the circuit-draw fixer prefers
+4. **Crowding (round 6):** label-to-label pairs keep **≥6 px** of air (euclidean box
+   gap). QA gates still enforce the 1 px collision floor; the fixer's worklist also
+   triggers below 6 px (`crowd_fails()`), so a pair cannot ship merely "not touching".
+5. First clearing candidate wins (deterministic order); the circuit-draw fixer prefers
    landings with +6 px air before falling back to the clearance minimum.
-5. If none clears → place at fewest-violations candidate and emit a **named violation**
+6. If none clears → place at fewest-violations candidate and emit a **named violation**
    (`label "BIAS" hits wire W12`), which fails QA. `pinned: true` labels are exempt from
    moving but still counted.
 

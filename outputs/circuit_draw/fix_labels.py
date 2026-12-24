@@ -41,12 +41,24 @@ def box_gap(lx, ly, label, pins, anchor):
     return math.hypot(dx, dy)
 
 
+def _rp(px, py, rot):
+    if rot == 90:  return -py, px
+    if rot == 270: return py, -px
+    if rot == 180: return -px, -py
+    return px, py
+
+
 def tether_ok(mapped_i, off_x, off_y, label, anchor="middle"):
-    """Hard cap: label box within 60px of its part (label-to-part gap)."""
+    """Hard cap: label box within 60px of its part (label-to-part gap).
+    Pin offsets are rotated into the world frame first — a rot-270 device's
+    pin field is horizontal, and the gap must be measured against that."""
     if mapped_i is None:
         return True
     if mapped_i[0] == "device":
-        pins = PIN_OFFSETS.get(mapped_i[1].get("type"), [(0, 0)])
+        dev = mapped_i[1]
+        pins = PIN_OFFSETS.get(dev.get("type"), [(0, 0)])
+        rot = dev.get("rot", 0)
+        pins = [_rp(px, py, rot) for px, py in pins]
         return box_gap(off_x, off_y, label, pins, anchor) <= TETHER_FREE
     return math.hypot(off_x, off_y) <= TETHER_FREE
 
@@ -101,6 +113,22 @@ def violations_of(i, texts, wires, symbols, vb, half, sym_infl, clr, margin):
     return hits
 
 
+def crowd_fails(i, texts, air=6.0):
+    """True when label i sits closer than `air` px to any other text (crowding)."""
+    b = texts[i]["box"]
+    for j in range(len(texts)):
+        if j == i:
+            continue
+        o = texts[j]["box"]
+        dx = max(b[0] - o[2], o[0] - b[2], 0.0)
+        dy = max(b[1] - o[3], o[1] - b[3], 0.0)
+        if dx == 0.0 and dy == 0.0:
+            return True
+        if (dx * dx + dy * dy) ** 0.5 < air - 1e-9:
+            return True
+    return False
+
+
 def candidates(radius, step):
     pts = []
     r2 = radius * radius
@@ -153,6 +181,23 @@ def main():
             else:
                 mapped.append(s)
 
+        def tether_fails(i):
+            """True when the label violates the label-to-part gap right now."""
+            m = mapped[i]
+            if m is None:
+                return False
+            t = texts[i]
+            anc = (specs.get(m[1].get("type")) or {}).get("anchor", "middle") \
+                if m[0] == "device" else "start"
+            if m[0] == "device":
+                off = m[2]
+                # current offset = source offset + cumulative move this run
+                ox = off["x"] + moved_delta[i][0]
+                oy = off["y"] + moved_delta[i][1]
+            else:
+                ox, oy = moved_delta[i]
+            return not tether_ok(m, ox, oy, t["s"], anc)
+
         def record(s, dx, dy):
             if s is None:
                 return
@@ -170,16 +215,21 @@ def main():
         for pcount in range(a.max_passes):
             bad = [i for i in range(len(texts))
                    if mapped[i] is not None
-                   and violations_of(i, texts, wires, symbols, vb, half, sym_infl, clr, margin)]
+                   and (violations_of(i, texts, wires, symbols, vb, half, sym_infl, clr, margin)
+                        or tether_fails(i)
+                        or crowd_fails(i, texts))]
             if not bad:
                 break
             progressed = False
             for i in bad:
                 # re-check (earlier moves in this pass may have fixed it)
-                if mapped[i] is None or not violations_of(
-                        i, texts, wires, symbols, vb, half, sym_infl, clr, margin):
+                if mapped[i] is None or not (
+                        violations_of(i, texts, wires, symbols, vb, half, sym_infl, clr, margin)
+                        or tether_fails(i)
+                        or crowd_fails(i, texts)):
                     continue
                 t = texts[i]
+                need_text_air = crowd_fails(i, texts)
                 found = None
                 # two-stage search: prefer spots with +6px air, accept tight last
                 for extra in (6.0, 0.0):
@@ -188,6 +238,8 @@ def main():
                         break
                     nb = (t["box"][0] + dx, t["box"][1] + dy, t["box"][2] + dx, t["box"][3] + dy)
                     clr_e = clr + extra
+                    if need_text_air:
+                        clr_e = max(clr_e, 6.0)
                     ok = True
                     for j in range(len(texts)):
                         if j != i and boxes_overlap(nb, texts[j]["box"], clr_e):
@@ -248,7 +300,9 @@ def main():
         # final state
         bad = [i for i in range(len(texts))
                if mapped[i] is not None
-               and violations_of(i, texts, wires, symbols, vb, half, sym_infl, clr, margin)]
+               and (violations_of(i, texts, wires, symbols, vb, half, sym_infl, clr, margin)
+                    or tether_fails(i)
+                    or crowd_fails(i, texts))]
         print(f"{key}: moved {sum(1 for d in moved_delta if d != (0,0))} labels, "
               f"remaining violations: {len(bad)}")
         for i in bad:

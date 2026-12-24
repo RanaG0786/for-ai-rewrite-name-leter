@@ -13,7 +13,10 @@
         "net": "L_IN"
       },
       "label": "",
-      "labelOff": null
+      "labelOff": {
+        "x": -74,
+        "y": -20
+      }
     },
     {
       "id": "C_in",
@@ -191,8 +194,8 @@
       },
       "label": "VR1 B50K (BASS)",
       "labelOff": {
-        "x": -359,
-        "y": -92
+        "x": 45,
+        "y": 44
       }
     },
     {
@@ -225,8 +228,8 @@
       },
       "label": "Cb 82nF",
       "labelOff": {
-        "x": 24,
-        "y": -94
+        "x": 46,
+        "y": -12
       }
     },
     {
@@ -276,8 +279,8 @@
       },
       "label": "VR2 B50K (TREBLE)",
       "labelOff": {
-        "x": -48,
-        "y": -92
+        "x": 46,
+        "y": 70
       }
     },
     {
@@ -311,7 +314,7 @@
       "label": "Ct2 4.7nF",
       "labelOff": {
         "x": 52,
-        "y": 44
+        "y": 25
       }
     },
     {
@@ -378,8 +381,8 @@
       },
       "label": "R_LT 120kΩ",
       "labelOff": {
-        "x": -130,
-        "y": 50
+        "x": 90,
+        "y": -28
       }
     },
     {
@@ -461,8 +464,8 @@
       },
       "label": "Rg",
       "labelOff": {
-        "x": -54,
-        "y": 119
+        "x": 56,
+        "y": 85
       }
     },
     {
@@ -494,7 +497,10 @@
         "value": "1k"
       },
       "label": "R_bias3 5.6kΩ",
-      "labelOff": null
+      "labelOff": {
+        "x": 28,
+        "y": 52
+      }
     },
     {
       "id": "GND4",
@@ -524,8 +530,8 @@
       },
       "label": "Rf 16kΩ",
       "labelOff": {
-        "x": -186,
-        "y": 26
+        "x": 72,
+        "y": -38
       }
     },
     {
@@ -558,8 +564,8 @@
       },
       "label": "C_out 4.7µF",
       "labelOff": {
-        "x": 0,
-        "y": -108
+        "x": 92,
+        "y": 24
       }
     },
     {
@@ -1352,7 +1358,7 @@
     {
       "id": "txt_55",
       "x": 560,
-      "y": 30,
+      "y": 24,
       "text": "V-SHUNT ULTIMATE PREAMP (LEFT) — circuit-draw render",
       "fontSize": 30
     },
@@ -1366,7 +1372,7 @@
     {
       "id": "txt_57",
       "x": 760,
-      "y": 740,
+      "y": 750,
       "text": "STAGE 2 · BAXANDALL TONE ±10 dB",
       "fontSize": 26
     },

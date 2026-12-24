@@ -244,10 +244,10 @@ function buildLa4440() {
   // ---- driver emitters -> power bases (R5/R6); power devices at x=1080
   dev(p, "res", 940, 360, { id: "R5", rot: 270, label: "R5 100Ω", labelOff: { x: 60, y: 44 } }); // p1 (900,360) p2 (980,360)
   wire(p, [[880, 360], [900, 360]]);
-  wire(p, [[980, 360], [1000, 360]]);
-  dev(p, "npn", 1080, 360, { id: "Q1_PWR", label: "Q1_PWR 2SC5200" });   // B (1000,360) C (1080,300) E (1080,420)
+  wire(p, [[980, 360], [1070, 360]]);
+  dev(p, "npn", 1150, 360, { id: "Q1_PWR", label: "Q1_PWR 2SC5200", labelOff: { x: 45, y: 26 } });   // B (1070,360) C (1150,300) E (1150,420) [+70 clear R5 label band]
   dev(p, "vdd", 1080, 240, { id: "VDD5", params: { net: "+12V", value: "+12V" } });      // pin (1080,280)
-  wire(p, [[1080, 280], [1080, 300]]);
+  wire(p, [[1080, 280], [1150, 280], [1150, 300]]);
   dev(p, "res", 940, 620, { id: "R6", rot: 270, label: "R6 100Ω", labelOff: { x: 0, y: 44 } });
   wire(p, [[880, 620], [900, 620]]);
   wire(p, [[980, 620], [1000, 620]]);
@@ -257,7 +257,7 @@ function buildLa4440() {
 
   // ---- emitter resistors R7/R8 -> T2 primary
   dev(p, "res", 1160, 420, { id: "R7", rot: 270, label: "R7 0.22Ω", labelOff: { x: 0, y: 44 } }); // p1 (1120,420) p2 (1200,420)
-  wire(p, [[1080, 420], [1120, 420]]);
+  wire(p, [[1150, 420], [1120, 420]]);
   wire(p, [[1200, 420], [1300, 420], [1300, 500], [1380, 500]]);
   dev(p, "res", 1160, 680, { id: "R8", rot: 270, label: "R8 0.22Ω", labelOff: { x: 0, y: 44 } }); // p1 (1120,680) p2 (1200,680)
   wire(p, [[1080, 680], [1120, 680]]);

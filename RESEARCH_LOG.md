@@ -215,3 +215,32 @@ a debug typo `--report la4440.svg` clobbered the sheet; regenerate SVGs from
 Scope kept: engineering completeness (text2circuit Rev B thermal stage /
 SW1 rewiring) NOT adopted — netlist remains `examples/*.py` Rev A; would
 need explicit user go-ahead.
+
+## Round 6 — crowding ≥6 px + rot-aware tether closure (2026-12-23)
+
+Scope: finish the "every label truly within the tether, zero crowded pairs" acceptance.
+
+**Tether (carried from round 5 patch, now closed):** `qa_drafting.check_tether` and
+`fix_labels.tether_ok` rotate pin offsets by device `rot` before the ≤60 px gap. All 8
+rot-aware violations (la4440 R5/R6/R7; vshunt VR1/Cb/VR2/Rg/C_out) resolved via a
+single-load feasibility solver (`/tmp/feas_plan.json`, `/tmp/planL.json`): R5 gap60,
+R6 gap15 (frozen C2/Q2_DRV/R4), vshunt VR2 gap6 / Rg gap59. Q1_PWR required the only
+part move (+70 east, wires rerouted) under the label-to-part tether rule.
+
+**Crowding ≥6 px:** a custom sweep over `analyze()` found 10 real schematic pairs <6 px
+(BOM rows excluded — table rhythm). `fix_labels.py` now takes a **crowd-aware worklist**:
+`crowd_fails()` (euclidean box gap <6 px to any other text) joins the collision/tether
+conditions in all three sites (pass worklist, per-item recheck, final gate), and crowded
+labels demand ≥6 px text clearance even in the tight stage. Fixer run: la4440 3 moved
+/ 0 remaining, vshunt 6 moved / 2 remaining (VR2/Ct2/title stack, hand-chained to
+Ct2(52,25) · VR2(46,70) · STAGE2(760,750) = 6 px under the Rs_t2 art).
+
+**Final state:** 0 schematic label pairs <6 px; qa_collisions 0/0/0/0 both; qa_drafting
+tether 0/0 + ortho/junctions/crossings PASS; `run.sh` → ALL GATES PASS exit 0 (verify
+×2, round-trip ×2, PNGs 2200 px white corners).
+
+**Two tooling repairs:** (1) `outputs/circuit_draw/build_projects.js` was stale vs the
+`tools/` canonical (pre-Q1_PWR) — run.sh's own build produced a phantom R5 symbol
+overlap; vendored copy re-synced, both trees now identical. (2) `run.sh` interpreter
+probe checked `import resvg` but the renderer imports `resvg_py` (PyPI resvg-py tops out
+at 0.6; requirements.txt pin >=0.11 is fictional) — probe fixed to `resvg_py`.

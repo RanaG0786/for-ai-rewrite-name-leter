@@ -8,8 +8,8 @@ cd "$(dirname "$0")"
 
 PY="${PYTHON:-}"
 if [ -z "$PY" ]; then
-  if python3 -c "import resvg" 2>/dev/null; then PY=python3
-  elif [ -x ../../.venv/bin/python ] && ../../.venv/bin/python -c "import resvg" 2>/dev/null; then PY=../../.venv/bin/python
+  if python3 -c "import resvg_py" 2>/dev/null; then PY=python3
+  elif [ -x ../../.venv/bin/python ] && ../../.venv/bin/python -c "import resvg_py" 2>/dev/null; then PY=../../.venv/bin/python
   else echo "ERROR: need python3 with resvg-py (pip install -r requirements.txt)" >&2; exit 1
   fi
 fi

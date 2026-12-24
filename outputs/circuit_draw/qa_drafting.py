@@ -162,6 +162,11 @@ def check_tether(project, overrides, spec_name):
     for did, ov in overrides.items():
         if did in devs and isinstance(ov, dict) and "x" in ov:
             devs[did] = {**devs[did], "labelOff": {"x": ov["x"], "y": ov["y"]}}
+    def rp(px, py, rot):
+        if rot == 90:  return -py, px
+        if rot == 270: return py, -px
+        if rot == 180: return -px, -py
+        return px, py
     for did, d in devs.items():
         lab = d.get("label") or ""
         if not lab: continue
@@ -169,10 +174,12 @@ def check_tether(project, overrides, spec_name):
         pins = PIN_OFFSETS.get(d.get("type"), [(0, 0)])
         if not pins:
             continue
-        bx0 = d["x"] + min(px for px, _ in pins)
-        by0 = d["y"] + min(py for _, py in pins)
-        bx1 = d["x"] + max(px for px, _ in pins)
-        by1 = d["y"] + max(py for _, py in pins)
+        rot = d.get("rot", 0)
+        wp = [rp(px, py, rot) for px, py in pins]
+        bx0 = d["x"] + min(px for px, _ in wp)
+        by0 = d["y"] + min(py for _, py in wp)
+        bx1 = d["x"] + max(px for px, _ in wp)
+        by1 = d["y"] + max(py for _, py in wp)
         spec = specs.get(d.get("type")) or {}
         anchor = spec.get("anchor", "middle")
         lx, ly = d["x"] + off["x"], d["y"] + off["y"]

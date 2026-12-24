@@ -1,7 +1,7 @@
 # QA collision report (rendered-space)
 
 ## la4440.svg — PASS
-texts=83 wire-segments=54 symbol-bboxes=27
+texts=83 wire-segments=55 symbol-bboxes=27
 (a) text-text: 0  (b) text-wire: 0  (c) text-symbol: 0  (d) margin: 0
 
 ## vshunt.svg — PASS
