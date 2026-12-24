@@ -88,14 +88,21 @@ def preamp(spec, analysis, pos=None, loud=False, vin="dc 0 ac 1", scale=None, fa
     return "\n".join(lines)
 
 
-def booster(spec, r4=None, temp=25, r_t1=0.5, r_t2=0.1):
-    """DC bias network of the push-pull stage; transformer windings are their DC resistance."""
+def booster(spec, r4=None, temp=25, r_t1=0.5, r_t2=0.1, trim=1.0, fault=None):
+    """DC bias network of the push-pull stage; transformer windings are their DC resistance.
+    trim: RV1 resistance in circuit, 0..1 of the track. fault: (ref, 'open'|'short')."""
     at = pin_nodes(spec)
     lines = ["booster", BJT, "Vcc " + node("+12V") + " 0 12"]
     for p in spec["parts"]:
         ref, kind = p["ref"], p["type"]
         name = ref.replace("_", "")
-        if kind == "resistor":
+        if fault and fault[0] == ref:
+            if fault[1] == "short":
+                lines.append(f"R{name} {at[ref + '.1']} {at[ref + '.2']} 0.01")
+            continue
+        if kind == "potentiometer":  # wired as a rheostat: wiper tied to pin 1
+            lines.append(f"R{name} {at[ref + '.2']} {at[ref + '.3']} {max(value(p['value']) * trim, 1):.6g}")
+        elif kind == "resistor":
             v = r4 if ref == "R4" and r4 else value(p["value"])
             lines.append(f"R{name} {at[ref + '.1']} {at[ref + '.2']} {v:.6g}")
         elif kind == "npn":

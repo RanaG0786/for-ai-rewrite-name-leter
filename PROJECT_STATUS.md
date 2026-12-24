@@ -1,5 +1,7 @@
 # Project Status — combined project (both chats merged)
 
+> **Revision B (2026-12-23):** corrected circuits and manuals, see `docs/REVISION_B.md`. Simulated only, not built.
+
 _Last updated: 2026-12-23 (arena session `25f1b808`)_
 
 ## What this repository is now

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "text2circuit" / "manual"))
 import spice  # noqa: E402
 
-SPEC = json.loads((ROOT / "text2circuit/specs/vshunt.json").read_text(encoding="utf-8"))
+SPEC = json.loads((ROOT / "tool_tests/datasheet_check/vshunt_rev_a.json").read_text(encoding="utf-8"))
 
 
 def par(*r):

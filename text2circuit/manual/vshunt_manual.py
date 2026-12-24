@@ -9,6 +9,7 @@ import doc
 import spice
 
 SPEC = json.loads((doc.HERE.parent / "specs" / "vshunt.json").read_text(encoding="utf-8"))
+REV_A = json.loads((doc.HERE.parents[1] / "tool_tests" / "datasheet_check" / "vshunt_rev_a.json").read_text(encoding="utf-8"))
 AC = ".ac dec 40 10 40k"
 OUT = spice.node("L_OUT")
 PARTS = {p["ref"]: p for p in SPEC["parts"]}
@@ -48,13 +49,6 @@ def right_channel():
     return spec
 
 
-def with_values(changes):
-    spec = copy.deepcopy(SPEC)
-    for p in spec["parts"]:
-        p["value"] = changes.get(p["ref"], p["value"])
-    return spec
-
-
 def simulate():
     d = {}
     jobs = {}
@@ -75,10 +69,9 @@ def simulate():
         for loud in (False, True):
             job(("loud", x, loud), pos={"VR3": x}, loud=loud)
     job("zout", drive="out")
-    proposal = with_values({"R1": "22kΩ", "R2": "22kΩ"})
-    for key, v in (("p_bass_max", {"VR1": 1}), ("p_bass_min", {"VR1": 0}), ("p_treble_max", {"VR2": 1}),
-                   ("p_treble_min", {"VR2": 0}), ("p_flat", {}), ("p_both", {"VR1": 1, "VR2": 1})):
-        job(key, spec=proposal, pos=v)
+    for key, v in (("a_bass_max", {"VR1": 1}), ("a_bass_min", {"VR1": 0}), ("a_treble_max", {"VR2": 1}),
+                   ("a_treble_min", {"VR2": 0}), ("a_flat", {}), ("a_both", {"VR1": 1, "VR2": 1})):
+        job(key, spec=REV_A, pos=v)
     tran = ".tran 5u 404m 400m 5u"  # record after the coupling capacitors settle
     job("sine", analysis=".tran 5u 6m 2m 5u", vin="sin(0 0.1414 1k)")
     job("sq_flat", analysis=tran, vin="pulse(-0.1 0.1 0 1u 1u 499u 1m)")
@@ -196,51 +189,52 @@ def main():
     unity = d[("vol", .87)]
     (out / "vshunt_results.json").write_text(json.dumps(checks, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    m = doc.Manual(out / "V-SHUNT-1_service_manual.pdf", "V-SHUNT ULTIMATE PREAMP — Service Manual", "V-SHUNT-1 · Rev A")
+    m = doc.Manual(out / "V-SHUNT-1_service_manual.pdf", "V-SHUNT ULTIMATE PREAMP — Service Manual", "V-SHUNT-1 · Rev B")
     m.cover("V-SHUNT ULTIMATE<br/>PREAMP", "V-SHUNT-1", "Service Manual — stereo tone and volume preamplifier", [
         ["Electrical checks", f"SIM: {passes} datasheet claims met, {len(fails)} NOT met — see section 1"],
-        ["Release status", "<b>Not ready for production.</b> Tone range and loudness need an engineering change."],
+        ["Release status", "<b>Not ready for production.</b> Calculated and simulated only; Rev B has never been built."],
         ["Built unit measured", "No. No bench data exists."]])
 
     m.h1("Verification summary")
-    m.p("Each claim in the project datasheet was compared with an ngspice simulation of the netlist "
-        "(left channel; the right channel has the same parts and connections).")
+    m.p("Each claim in the project datasheet was compared with an ngspice simulation of the Rev B netlist. "
+        "A FAIL means the datasheet figure is not met; section 2 says why. (Left channel; the right channel has the same parts and connections).")
     m.table([["Item", "Claimed", "SIM result", "Status"], *checks], [3.2, 1.3, 1.6, 1], status=3)
 
-    m.h1("Engineering findings")
-    bass = at(d[("bass", 1)], 20) - at(unity, 20)
-    m.h2("A. Tone controls have less than half the claimed range")
-    m.p(f"Simulated maximum bass boost is {bass:+.1f} dB at 20 Hz. The cause is R1 and R2 (4.7 kΩ), which sit in "
-        "parallel with the tone networks. At low frequency the largest possible gain is "
-        "(4.7 kΩ ∥ 56.8 kΩ) / (4.7 kΩ ∥ 6.8 kΩ) = 1.56 = +3.9 dB.")
-    m.p("<b>Proposed change (simulated, not applied to the schematics):</b> R1 = R2 = 22 kΩ.")
-    rows = [["Setting", "Now", "With 22 kΩ"]]
-    for label, a, b, f in (("Bass max, 50 Hz", ("bass", 1), "p_bass_max", 50), ("Bass min, 50 Hz", ("bass", 0), "p_bass_min", 50),
-                           ("Treble max, 10 kHz", ("treble", 1), "p_treble_max", 10000),
-                           ("Treble min, 10 kHz", ("treble", 0), "p_treble_min", 10000),
-                           ("Both max, 1 kHz", "both_max", "p_both", 1000)):
-        rows.append([label, f"{at(d[a], f) - at(unity, f):+.1f} dB", f"{at(d[b], f) - at(d['p_flat'], f):+.1f} dB"])
+    m.h1("Revision B: changes and remaining limits")
+    m.table([["Part", "Rev A", "Rev B", "Reason"],
+             ["R1, R2", "4.7 kΩ", "18 kΩ", "tone range"], ["Ct1, Ct2", "4.7 nF", "5.6 nF", "treble range"],
+             ["Cb", "82 nF", "100 nF", "bass range"], ["C_couple", "2.2 µF", "10 µF", "20 Hz response"],
+             ["R_bias3", "5.6 kΩ", "16 kΩ", "matches Rf"], ["R_LB, C_LB", "1.5 kΩ, 10 µF", "2.2 kΩ, 220 nF", "loudness"],
+             ["SW1 wiring", "see Rev A", "new", "series R-C to ground at the switch"],
+             ["R_psu (each rail)", "100 Ω", "10 Ω", "keeps supply voltage at the ICs"]], [1.4, 1.2, 1.2, 2])
+    rows = [["Setting", "Rev A", "Rev B"]]
+    for label, a, b, f in (("Bass max, 50 Hz", "a_bass_max", ("bass", 1), 50), ("Bass min, 50 Hz", "a_bass_min", ("bass", 0), 50),
+                           ("Treble max, 10 kHz", "a_treble_max", ("treble", 1), 10000),
+                           ("Treble min, 10 kHz", "a_treble_min", ("treble", 0), 10000),
+                           ("Treble max, 3 kHz", "a_treble_max", ("treble", 1), 3000),
+                           ("Both max, 1 kHz", "a_both", "both_max", 1000)):
+        rows.append([label, f"{at(d[a], f) - at(d['a_flat'], f):+.1f} dB", f"{at(d[b], f) - at(unity, f):+.1f} dB"])
+    m.h2("Tone range")
     m.table(rows, [2, 1, 1])
-    m.p(f"The change brings bass close to the claim. Treble at 10 kHz reaches "
-        f"{at(d['p_treble_max'], 10000) - at(d['p_flat'], 10000):+.1f} dB, still short of +9 dB.")
-    m.plot([(*curve(d[k]), l, s) for k, l, s in ((("bass", 1), "bass max, now", "C0--"), (("bass", 0), "bass min, now", "C1--"),
-                                                  ("p_bass_max", "bass max, 22 kΩ", "C0"), ("p_bass_min", "bass min, 22 kΩ", "C1"),
-                                                  (("treble", 1), "treble max, now", "C2--"), ("p_treble_max", "treble max, 22 kΩ", "C2"))],
-           "Tone range: present circuit and proposal", "Gain (dB)")
-    m.h2("B. The loudness switch mainly raises the level")
-    m.p("Loudness compensation should lift bass and treble more than the middle. In this circuit R_LB and C_LB "
-        "pass the whole audio band (corner 10.6 Hz), so 50 Hz, 100 Hz and 1 kHz all rise by about the same amount. "
-        "This needs a redesign; no replacement network has been verified yet.")
-    f20 = at(unity, 20) - at(unity, 1000)
-    m.h2("C. Low-frequency response")
-    m.p(f"Response at 20 Hz is {f20:+.2f} dB, outside the claimed ±0.2 dB. C_couple (2.2 µF) feeds a load of about "
-        "8.2 kΩ. A larger C_couple would reduce the loss.")
+    m.p("The honest rating is about ±8 dB bass at 50 Hz and ±6 dB treble at 10 kHz. The datasheet's ±9.5 / ±9 dB "
+        "is not reached: with this circuit, more treble at 10 kHz also means much more lift at 3 kHz.")
+    m.plot([(*curve(d[k]), l, st) for k, l, st in (("a_bass_max", "bass max, Rev A", "C0--"), ("a_bass_min", "bass min, Rev A", "C1--"),
+                                                   (("bass", 1), "bass max, Rev B", "C0"), (("bass", 0), "bass min, Rev B", "C1"),
+                                                   ("a_treble_max", "treble max, Rev A", "C2--"), (("treble", 1), "treble max, Rev B", "C2"))],
+           "Tone range: Rev A and Rev B", "Gain (dB)")
+    m.h2("Loudness")
+    rel = lambda x, f: (at(d[("loud", x, True)], f) - at(d[("loud", x, False)], f)
+                        - at(d[("loud", x, True)], 1000) + at(d[("loud", x, False)], 1000))
+    m.table([["Rotation", "Level change at 1 kHz", "100 Hz against 1 kHz", "10 kHz against 1 kHz"],
+             *[[f"{int(x * 100)} %", f"{at(d[('loud', x, True)], 1000) - at(d[('loud', x, False)], 1000):+.1f} dB",
+                f"{rel(x, 100):+.1f} dB", f"{rel(x, 10000):+.1f} dB"] for x in (.1, .15, .25, .5, .87)]], [1, 1.5, 1.5, 1.5])
+    m.p("Switching loudness on lowers the midrange and keeps more of the bass, so the sound gets quieter as well as "
+        "fuller. The datasheet's absolute boost figures therefore show as FAIL. The effect is still present at the "
+        "87 % (unity) position and disappears only at maximum volume. The treble lift is small.")
+    m.h2("Headroom")
     peak = float(np.max(abs(d["clip"][f"v({OUT})"])))
-    would = 2 * 2 ** .5 * 10 ** (at(d["p_bass_max"], 50) / 20) * 10 ** ((at(d[("vol", 1)], 50) - at(unity, 50)) / 20)
-    m.h2("D. Headroom")
-    m.p(f"Present circuit: 2 V RMS at 50 Hz with bass and volume at maximum gives {peak:.1f} V peak, below the "
-        f"op-amp swing of about ±13 V, so it does not clip. With the 22 kΩ change the same input would need about "
-        f"{would:.0f} V peak and would clip. Check the input rating again if the change is made.")
+    m.p(f"With bass and volume at maximum, a 2 V RMS 50 Hz input reaches {peak:.1f} V peak, at the op-amp's limit, "
+        "so it clips. Keep the source below about 1.7 V RMS when using full bass boost.")
 
     m.h1("Block diagram and circuit description")
     stages = [("BUFFER", "unity gain"), ("TONE", "bass / treble"), ("VOLUME", "shunt + loudness"), ("GAIN", "+5.8 dB")]
@@ -250,10 +244,10 @@ def main():
     m.p("A voltage follower. C_in blocks DC from the source and R_bias1 (47 kΩ) sets the input impedance.")
     m.h2("Tone control (U1b / U3b)")
     m.p("An inverting stage with R1 and R2 as its main input and feedback resistors. VR1 with Cb changes the low "
-        "frequencies; VR2 with Ct1 and Ct2 changes the high frequencies. See finding A.")
+        "frequencies; VR2 with Ct1 and Ct2 changes the high frequencies.")
     m.h2("Volume and loudness (VR3, SW1)")
     m.p("VR3 is a linear 50 kΩ pot. Rg (8.2 kΩ) connects its wiper to the virtual earth of U2a, which bends the "
-        "linear track toward a logarithmic feel. SW1 adds the R_LB/C_LB and R_LT/C_LT paths. See finding B.")
+        "linear track toward a logarithmic feel. SW1 connects R_LB with C_LB (to ground) and R_LT with C_LT to the wiper.")
     m.h2("Output gain (U2a / U2b)")
     m.p("Inverting gain Rf/Rg = 16k/8.2k = +5.8 dB. R_out (100 Ω) and C_out isolate the output. Two inverting "
         "stages give a non-inverted output.")
@@ -273,7 +267,7 @@ def main():
              ["U1", "left buffer (U1a)", "left tone (U1b)", "+15 V", "−15 V"],
              ["U2", "left gain (U2a)", "right gain (U2b)", "+15 V", "−15 V"],
              ["U3", "right buffer (U3a)", "right tone (U3b)", "+15 V", "−15 V"]], [1, 3, 3, 1, 1])
-    m.p("Each supply pin: 100 nF ceramic and 10 µF to ground, close to the IC. Each rail: 100 Ω series and 100 µF. "
+    m.p("Each supply pin: 100 nF ceramic and 10 µF to ground, close to the IC. Each rail: 10 Ω series and 100 µF. "
         "The supply network is from the datasheet and was not simulated.")
 
     m.h1("Waveforms")
@@ -288,7 +282,7 @@ def main():
     m.h1("Frequency response and control curves")
     pct = {0: "min", .25: "25 %", .5: "centre", .75: "75 %", 1: "max"}
     for key, name in (("bass", "Bass"), ("treble", "Treble")):
-        m.plot([(*curve(d[(key, x)]), pct[x]) for x in pct], f"{name} control (present circuit)", "Gain (dB)", ylim=(-6, 6))
+        m.plot([(*curve(d[(key, x)]), pct[x]) for x in pct], f"{name} control", "Gain (dB)", ylim=(-10, 10))
     m.plot([(*curve(d[("vol", x)]), f"{int(x * 100)} %") for x in (.05, .15, .3, .5, .87, 1)], "Volume control", "Gain (dB)")
     m.plot([(*curve(d[("loud", x, l)]), f"{int(x * 100)} % {'loud' if l else 'normal'}", ("-" if l else "--"))
             for x in (.1, .5) for l in (False, True)], "Loudness off and on", "Gain (dB)")
@@ -335,7 +329,7 @@ def main():
     for (kind, val), refs in sorted(bom.items()):
         ganged = kind in ("potentiometer", "switch")
         rows.append([kind, val, ", ".join(refs), f"{len(refs)} dual" if ganged else 2 * len(refs)])
-    rows += [["IC", "NE5532P DIP-8", "U1, U2, U3", 3], ["resistor", "100Ω 0.5 W", "R_psu (one per rail)", 2],
+    rows += [["IC", "NE5532P DIP-8", "U1, U2, U3", 3], ["resistor", "10Ω 0.5 W", "R_psu (one per rail)", 2],
              ["capacitor", "100nF", "IC supply decoupling", 6], ["capacitor", "10µF/25V", "IC supply decoupling", 6],
              ["capacitor", "100µF/25V", "rail bulk", 2]]
     m.table(rows, [1.4, 1.6, 3.5, 0.8])

@@ -1,44 +1,45 @@
 {
  "title": "LA4440 TRANSFORMER-COUPLED PUSH-PULL BOOSTER",
- "source": "examples/la4440_pushpull.py",
- "sheet": [164, 86],
+ "source": "examples/la4440_pushpull_rev_b.py",
+ "sheet": [164, 128],
  "parts": [
-  {"ref": "U1", "type": "ic", "at": [12, 40], "params": {"w": 12, "h": 20, "pins": {"VCC": ["top", 0], "GND": ["bottom", 0], "OUT2": ["right", -5], "OUT1": ["right", 5]}}, "label": "U1", "value": "LA4440"},
-  {"ref": "T1", "type": "transformer", "at": [32, 40], "params": {"ct": "sec"}, "value": "CT secondary"},
-  {"ref": "R3", "type": "resistor", "at": [48, 30], "value": "1kΩ", "rot": 90},
-  {"ref": "R4", "type": "resistor", "at": [48, 48], "value": "130Ω", "rot": 90},
-  {"ref": "C2", "type": "capacitor_polar", "at": [58, 49], "value": "47µF", "rot": 90},
+  {"ref": "U1", "type": "ic", "at": [12, 54], "params": {"w": 12, "h": 20, "pins": {"VCC": ["top", 0], "GND": ["bottom", 0], "OUT2": ["right", -5], "OUT1": ["right", 5]}}, "label": "U1", "value": "LA4440"},
+  {"ref": "T1", "type": "transformer", "at": [32, 54], "params": {"ct": "sec"}, "value": "CT secondary"},
+  {"ref": "R3", "type": "resistor", "at": [48, 44], "value": "1kΩ", "rot": 90},
+  {"ref": "C2", "type": "capacitor_polar", "at": [58, 63], "value": "47µF", "rot": 90},
   {"ref": "R1", "type": "resistor", "at": [56, 12], "value": "10Ω"},
-  {"ref": "R2", "type": "resistor", "at": [56, 68], "value": "10Ω"},
+  {"ref": "R2", "type": "resistor", "at": [56, 110], "value": "10Ω"},
   {"ref": "Q1_DRV", "type": "npn", "at": [72, 12], "value": "BD139"},
-  {"ref": "Q2_DRV", "type": "npn", "at": [72, 68], "flip": true, "value": "BD139"},
+  {"ref": "Q2_DRV", "type": "npn", "at": [72, 110], "flip": true, "value": "BD139"},
   {"ref": "R5", "type": "resistor", "at": [88, 17], "value": "100Ω"},
-  {"ref": "R6", "type": "resistor", "at": [88, 63], "value": "100Ω"},
+  {"ref": "R6", "type": "resistor", "at": [88, 105], "value": "100Ω"},
   {"ref": "Q1_PWR", "type": "npn", "at": [104, 17], "value": "2SC5200"},
-  {"ref": "Q2_PWR", "type": "npn", "at": [104, 63], "flip": true, "value": "2SC5200"},
+  {"ref": "Q2_PWR", "type": "npn", "at": [104, 105], "flip": true, "value": "2SC5200"},
   {"ref": "R7", "type": "resistor", "at": [120, 22], "value": "0.22Ω"},
-  {"ref": "R8", "type": "resistor", "at": [120, 58], "value": "0.22Ω"},
-  {"ref": "T2", "type": "transformer", "at": [142, 40], "params": {"ct": "pri", "step_down": true}, "value": "CT primary"},
-  {"ref": "SPK", "type": "speaker", "at": [158, 40], "value": "SPEAKER"}
+  {"ref": "R8", "type": "resistor", "at": [120, 100], "value": "0.22Ω"},
+  {"ref": "T2", "type": "transformer", "at": [142, 54], "params": {"ct": "pri", "step_down": true}, "value": "CT primary"},
+  {"ref": "SPK", "type": "speaker", "at": [158, 54], "value": "SPEAKER"},
+  {"ref": "Q3_BIAS", "type": "npn", "at": [82, 72], "value": "BD139"},
+  {"ref": "R9", "type": "resistor", "at": [68, 66], "value": "4.7kΩ", "rot": 90},
+  {"ref": "R10", "type": "resistor", "at": [68, 78], "value": "8.2kΩ", "rot": 90},
+  {"ref": "RV1", "type": "potentiometer", "at": [68, 90], "value": "5kΩ SET", "rot": 90}
  ],
  "flags": {"GND": "ground", "+12V": "power"},
- "net_labels": {"BIAS": "BIAS 1.38 V"},
+ "net_labels": {"BIAS": "BIAS 1.2 V"},
  "stages": [
-  {"title": "PRE-DRIVE IC", "from": 3, "to": 24, "y": 81},
-  {"title": "PHASE SPLIT / BIAS", "from": 26, "to": 61, "y": 81},
-  {"title": "DRIVERS", "from": 63, "to": 92, "y": 81},
-  {"title": "OUTPUT / LOAD", "from": 94, "to": 158, "y": 81}
+  {"title": "PRE-DRIVE IC", "from": 3, "to": 24, "y": 123},
+  {"title": "PHASE SPLIT / BIAS", "from": 26, "to": 61, "y": 123},
+  {"title": "DRIVERS", "from": 63, "to": 92, "y": 123},
+  {"title": "OUTPUT / LOAD", "from": 94, "to": 158, "y": 123}
  ],
- "notes": [
-  "Netlist source: examples/la4440_pushpull.py. LA4440 input, bootstrap and supply capacitors are not in that netlist, so they are not drawn."
- ],
+ "notes": ["Revision B adds a bias transistor. Mount Q3_BIAS on the output heatsink. Set RV1 to maximum resistance before first power.", "LA4440 input, bootstrap and supply capacitors are not in the netlist, so they are not drawn."],
  "nets": {
   "+12V": ["U1.VCC", "R3.1", "Q1_DRV.C", "Q2_DRV.C", "Q1_PWR.C", "Q2_PWR.C"],
-  "GND": ["U1.GND", "R4.2", "C2.2", "T2.CT"],
+  "GND": ["U1.GND", "C2.2", "T2.CT", "Q3_BIAS.E", "RV1.3"],
   "LA_OUT2": ["U1.OUT2", "T1.p1"],
   "LA_OUT1": ["U1.OUT1", "T1.p2"],
   "T1_S1": ["T1.s1", "R1.1"],
-  "BIAS": ["T1.CT", "R3.2", "R4.1", "C2.1"],
+  "BIAS": ["T1.CT", "R3.2", "C2.1", "Q3_BIAS.C", "R9.1"],
   "T1_S2": ["T1.s2", "R2.1"],
   "Q1D_B": ["R1.2", "Q1_DRV.B"],
   "Q2D_B": ["R2.2", "Q2_DRV.B"],
@@ -51,13 +52,17 @@
   "T2_P1": ["R7.2", "T2.p1"],
   "T2_P2": ["R8.2", "T2.p2"],
   "SPK_1": ["T2.s1", "SPK.in1"],
-  "SPK_2": ["T2.s2", "SPK.in2"]
+  "SPK_2": ["T2.s2", "SPK.in2"],
+  "BIAS_B": ["R9.2", "Q3_BIAS.B", "R10.1"],
+  "BIAS_R": ["R10.2", "RV1.1", "RV1.2"]
  },
  "wires": {
-  "T2_P1": [["R7.2", [131, 22], [131, 35], "T2.p1"]],
-  "T2_P2": [["R8.2", [131, 58], [131, 45], "T2.p2"]],
-  "BIAS": [["T1.CT", [48, 40], [58, 40], "C2.1"], ["R3.2", [48, 40], "R4.1"]],
-  "T1_S1": [["T1.s1", [41, 35], [41, 12], "R1.1"]],
-  "T1_S2": [["T1.s2", [41, 45], [41, 68], "R2.1"]]
+  "T2_P1": [["R7.2", [131, 22], [131, 49], "T2.p1"]],
+  "T2_P2": [["R8.2", [131, 100], [131, 59], "T2.p2"]],
+  "BIAS": [["T1.CT", [48, 54], [58, 54], "C2.1"], ["R3.2", [48, 54]], [[58, 54], [68, 54], "R9.1"], [[68, 54], [84, 54], "Q3_BIAS.C"]],
+  "BIAS_B": [["R9.2", [68, 72], "R10.1"], [[68, 72], "Q3_BIAS.B"]],
+  "BIAS_R": [["R10.2", [68, 84], "RV1.1"], ["RV1.2", [74, 90], [74, 84], [68, 84]]],
+  "T1_S1": [["T1.s1", [41, 49], [41, 12], "R1.1"]],
+  "T1_S2": [["T1.s2", [41, 59], [41, 110], "R2.1"]]
  }
 }

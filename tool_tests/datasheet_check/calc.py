@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "text2circuit" / "manual"))
 import spice  # noqa: E402
 
-SPEC = json.loads((ROOT / "text2circuit/specs/vshunt.json").read_text(encoding="utf-8"))
+SPEC = json.loads((ROOT / "tool_tests/datasheet_check/vshunt_rev_a.json").read_text(encoding="utf-8"))
 # Datasheet v2.0 wiring: SW1 returns to the VR3 wiper (the repo netlist returned it after C_couple).
 SPEC["nets"]["RG_IN"].remove("SW1.2")
 SPEC["nets"]["VOL_WIPER"].append("SW1.2")
@@ -303,7 +303,7 @@ def write():
     w("```\nVbias = Vbe(driver) + Vbe(output) + resistor drops,  Vbe = (kT/q)·ln(I/Is)\n"
       f"Vbias = 12 V × 130/1130 = {12 * 130 / 1130:.3f} V\n```\n")
     w("| Temperature | This calculation | ngspice |\n|---|---|---|")
-    spec = json.loads((ROOT / "text2circuit/specs/la4440.json").read_text(encoding="utf-8"))
+    spec = json.loads((ROOT / "tool_tests/datasheet_check/la4440_rev_a.json").read_text(encoding="utf-8"))
     hi, lo = spice.node("Q1P_E"), spice.node("T2_P1")
     for temp, r in zip((25, 70), spice.run([spice.booster(spec, temp=t) for t in (25, 70)])):
         w(f"| {temp} °C | {booster_current(temp) * 1000:.0f} mA | {(r[f'v({hi})'][0] - r[f'v({lo})'][0]) / .22 * 1000:.0f} mA |")

@@ -1,0 +1,37 @@
+"""Revision B netlist of vshunt_preamp_left.py. See docs/REVISION_B.md."""
+
+from schematic_generator.model import Component
+
+COMPONENTS = [
+    Component('J_IN', 'port', 'L_IN', {'1': 'L_IN'}),
+    Component('C_in', 'capacitor', '1µF', {'1': 'L_IN', '2': 'U1A_INP'}),
+    Component('R_bias1', 'resistor', '47kΩ', {'1': 'U1A_INP', '2': 'GND'}),
+    Component('U1a', 'opamp', 'NE5532', {'in+': 'U1A_INP', 'in-': 'NODE_A', 'out': 'NODE_A'}),
+    Component('Rs_b1', 'resistor', '6.8kΩ', {'1': 'NODE_A', '2': 'BASS_L'}),
+    Component('VR1', 'potentiometer', 'B50K BASS', {'2': 'U1B_INN', '1': 'BASS_L', '3': 'BASS_R'}),
+    Component('Rs_b2', 'resistor', '6.8kΩ', {'2': 'NODE_B', '1': 'BASS_R'}),
+    Component('Cb', 'capacitor', '100nF', {'1': 'BASS_L', '2': 'BASS_R'}),
+    Component('R1', 'resistor', '18kΩ', {'1': 'NODE_A', '2': 'U1B_INN'}),
+    Component('R2', 'resistor', '18kΩ', {'1': 'U1B_INN', '2': 'NODE_B'}),
+    Component('U1b', 'opamp', 'NE5532', {'in-': 'U1B_INN', 'out': 'NODE_B', 'in+': 'U1B_INP'}),
+    Component('R_bias2', 'resistor', '4.7kΩ', {'2': 'GND', '1': 'U1B_INP'}),
+    Component('Ct1', 'capacitor', '5.6nF', {'1': 'NODE_A', '2': 'TREB_C1'}),
+    Component('Rs_t1', 'resistor', '6.8kΩ', {'2': 'TREB_L', '1': 'TREB_C1'}),
+    Component('VR2', 'potentiometer', 'B50K TREBLE', {'2': 'U1B_INN', '1': 'TREB_L', '3': 'TREB_R'}),
+    Component('Rs_t2', 'resistor', '6.8kΩ', {'1': 'TREB_R', '2': 'TREB_C2'}),
+    Component('Ct2', 'capacitor', '5.6nF', {'2': 'NODE_B', '1': 'TREB_C2'}),
+    Component('C_LB', 'capacitor', '220nF', {'1': 'GND', '2': 'LB_MID'}),
+    Component('R_LB', 'resistor', '2.2kΩ', {'2': 'LOUD_NET', '1': 'LB_MID'}),
+    Component('C_LT', 'capacitor', '150pF', {'1': 'NODE_B', '2': 'LT_MID'}),
+    Component('R_LT', 'resistor', '120kΩ', {'2': 'LOUD_NET', '1': 'LT_MID'}),
+    Component('SW1', 'switch', 'LOUD', {'2': 'VOL_WIPER', '1': 'LOUD_NET'}),
+    Component('VR3', 'potentiometer', 'B50K VOL', {'1': 'GND', '3': 'NODE_B', '2': 'VOL_WIPER'}),
+    Component('C_couple', 'capacitor', '10µF', {'1': 'VOL_WIPER', '2': 'RG_IN'}),
+    Component('Rg', 'resistor', '8.2kΩ', {'1': 'RG_IN', '2': 'U2A_INN'}),
+    Component('Rf', 'resistor', '16kΩ', {'1': 'U2A_INN', '2': 'U2A_OUT'}),
+    Component('U2a', 'opamp', 'NE5532', {'in-': 'U2A_INN', 'out': 'U2A_OUT', 'in+': 'U2A_INP'}),
+    Component('R_bias3', 'resistor', '16kΩ', {'2': 'GND', '1': 'U2A_INP'}),
+    Component('R_out', 'resistor', '100Ω', {'1': 'U2A_OUT', '2': 'COUT_IN'}),
+    Component('C_out', 'capacitor', '4.7µF', {'1': 'COUT_IN', '2': 'L_OUT'}),
+    Component('J_OUT', 'port', 'L_OUT', {'1': 'L_OUT'}),
+]
