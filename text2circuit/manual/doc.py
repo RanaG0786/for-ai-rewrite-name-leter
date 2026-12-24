@@ -21,6 +21,7 @@ from reportlab.platypus.tableofcontents import TableOfContents  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE.parents[1] / "tool_tests" / "datasheet_check"))
 import build  # noqa: E402
 import fonts  # noqa: E402
 import qa  # noqa: E402

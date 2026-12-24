@@ -197,32 +197,32 @@
   [
    "Loudness boost at 15 % volume, 50 Hz",
    "+6 to +8 dB",
-   "-0.58 dB",
-   "FAIL"
+   "+7.75 dB",
+   "PASS"
   ],
   [
    "Loudness boost at 15 % volume, 100 Hz",
    "+6 to +7 dB",
-   "-1.79 dB",
-   "FAIL"
+   "+6.65 dB",
+   "PASS"
   ],
   [
    "Loudness boost at 15 % volume, 1000 Hz",
    "+4 to +5 dB",
-   "-7.98 dB",
-   "FAIL"
+   "+4.38 dB",
+   "PASS"
   ],
   [
    "Loudness boost at 15 % volume, 10000 Hz",
    "+5 to +8 dB",
-   "-6.79 dB",
-   "FAIL"
+   "+6.32 dB",
+   "PASS"
   ],
   [
    "Loudness effect at 87 % volume",
    "&lt; 1 dB",
-   "7.82 dB",
-   "FAIL"
+   "0.73 dB",
+   "PASS"
   ],
   [
    "Output impedance at 1 kHz (100 kΩ load)",

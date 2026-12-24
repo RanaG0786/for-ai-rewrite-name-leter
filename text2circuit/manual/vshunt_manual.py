@@ -6,6 +6,7 @@ import random
 import numpy as np
 
 import doc
+import iso226
 import spice
 
 SPEC = json.loads((doc.HERE.parent / "specs" / "vshunt.json").read_text(encoding="utf-8"))
@@ -338,9 +339,10 @@ def compare(m, old, new):
     m.p("Old = Rev A, the original netlist. New = Rev B. Every figure in this part is SIM, not measured on a built unit.")
     a, b = parts_of(REV_A), parts_of(SPEC)
     rows = [["Part", "Old", "New"]] + [[r, a[r]["value"], b[r]["value"]] for r in a if a[r]["value"] != b[r]["value"]]
+    rows += [[r, "not fitted", b[r]["value"]] for r in b if r not in a]
     rows += [["R_psu, each rail (not in netlist)", "100 Ω", "10 Ω"],
-             ["SW1 and R_LB / C_LB wiring", "switch returns after C_couple",
-              "series R-C to ground at the switch"]]
+             ["SW1 wiring", "switch returns after C_couple",
+              "switch returns to the volume wiper"]]
     m.table(rows, [1.6, 1.7, 1.7])
 
     m.h1("COMPARE · Simulated readings side by side")
@@ -369,6 +371,21 @@ def compare(m, old, new):
     both([(("vol", .15), "15 %"), (("vol", .5), "50 %"), (("vol", 1), "max")], "Volume control")
 
 
+def loudness_theory(m, new):
+    m.h1("COMPARE · Loudness: formulas and target")
+    m.p("Equal-loudness level by ISO 226:2003: Lp = (10/af)·lg(Af) − Lu + 94, with "
+        "Af = 4.47e-3·(10^(0.025·Ln) − 1.15) + [0.4·10^((Tf+Lu)/10 − 9)]^af. The extra boost needed at f when the "
+        "level falls from Ln1 to Ln2 is [Lp(f,Ln2) − Lp(1k,Ln2)] − [Lp(f,Ln1) − Lp(1k,Ln1)].")
+    got = lambda f: (at(new[("loud", .15, True)], f) - at(new[("loud", .15, False)], f)  # noqa: E731
+                     - at(new[("loud", .15, True)], 1000) + at(new[("loud", .15, False)], 1000))
+    m.table([["Extra against 1 kHz", "80 to 70 phon", "80 to 60 phon", "80 to 40 phon", "New circuit, 15 %"],
+             *[[f"{f} Hz", *[f"{iso226.extra(f, quiet=q):+.1f} dB" for q in (70, 60, 40)], f"{got(f):+.1f} dB"]
+               for f in (50, 100, 10000)]], [1.6, 1, 1, 1, 1.2])
+    m.p("The datasheet asks for +6 to +8 dB at 50 Hz with +4 to +5 dB at 1 kHz, so only about 2 to 3 dB of extra bass. "
+        "The new circuit meets those figures. By ISO 226 that compensates a small drop in level (roughly 10 phon), "
+        "not a large one. Real loudness also depends on speaker and room levels, which no fixed network knows.")
+
+
 def main():
     old, new = simulate(REV_A), simulate(SPEC)
     out = doc.HERE / "pdf"
@@ -381,7 +398,7 @@ def main():
                    "V-SHUNT-1 · Rev A (old) and Rev B (new)")
     m.cover("V-SHUNT ULTIMATE<br/>PREAMP", "V-SHUNT-1", "Service Manual — old and new circuit, with comparison", [
         ["OLD (Rev A)", f"SIM: {count['rev_a'][0]} datasheet claims met, {count['rev_a'][1]} not met. Reference only."],
-        ["NEW (Rev B)", f"SIM: {count['rev_b'][0]} datasheet claims met, {count['rev_b'][1]} not met. Better tone range; see COMPARE for loudness."],
+        ["NEW (Rev B)", f"SIM: {count['rev_b'][0]} datasheet claims met, {count['rev_b'][1]} not met."],
         ["COMPARE", "Parts, readings and charts side by side, at the end"],
         ["Release status", "<b>Not ready for production.</b> Calculated and simulated only."],
         ["Built unit measured", "No. No bench data exists."]])
@@ -397,11 +414,12 @@ def main():
                          "half the claim, the loudness switch mainly raises the level, and 20 Hz is rolled off."},
             spec_old, old)
     section(m, {"tag": "NEW", "rpsu": "10 Ω",
-                "sw1": "SW1 connects R_LB with C_LB (to ground) and R_LT with C_LT to the wiper.",
+                "sw1": "SW1 connects two paths from the tone output to the wiper: R_LB and R_LB2 with C_LB and R_LB3 to ground at their junction (bass), and C_LT with R_LT (treble).",
                 "intro": "<b>New circuit (Rev B).</b> Tone range is about ±8 dB bass and ±6 dB treble, short of the "
-                         "claim. Switching loudness on lowers the level and keeps more bass. Never built."},
+                         "claim. Loudness adds level and a little extra bass and treble, and fades out as the volume is turned up. Never built."},
             spec_new, new)
     compare(m, old, new)
+    loudness_theory(m, new)
     m.save()
     for k, (ok, bad) in count.items():
         print(f"{k}: {ok} pass, {bad} fail")
