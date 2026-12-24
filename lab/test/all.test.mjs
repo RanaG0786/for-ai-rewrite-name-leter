@@ -64,3 +64,15 @@ for (const c of circuits) {
     }
   });
 }
+
+test('50 W amplifier: Rev B limits a shorted output and is calmer into a capacitive load', async () => {
+  const a = await targets('ab50'), b = await targets('ab50_b');
+  assert.ok(a.short.value > 40 && b.short.value < 15, `short ${a.short.value} -> ${b.short.value}`);
+  assert.ok(b.cap.value < a.cap.value / 1.5, `overshoot ${a.cap.value} -> ${b.cap.value}`);
+  near(b.p50.value, a.p50.value, 0.5, 'power unchanged');
+  assert.ok(b.thd.value < 0.01 && Math.abs(b.offset.value) < 50);
+});
+
+test('phono stage meets the RIAA curve within 0.5 dB', async () => {
+  assert.ok((await targets('riaa')).riaa.value <= 0.5);
+});
