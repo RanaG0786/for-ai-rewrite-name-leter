@@ -8,10 +8,10 @@ import { ngspice } from "../engine.ts";
 const engine = ngspice();
 useLayoutEngine(new ELK({ workerFactory: () => new LayoutWorker() }));
 
-self.onmessage = async (event: MessageEvent<{ text: string; width: number }>) => {
+self.onmessage = async (event: MessageEvent<{ text: string }>) => {
   try {
     const { circuit, findings } = load(event.data.text);
-    self.postMessage({ findings, built: circuit ? await build(circuit, findings, engine, event.data.width) : null });
+    self.postMessage({ findings, built: circuit ? await build(circuit, findings, engine) : null });
   } catch (error) {
     self.postMessage({ findings: [], built: null, crash: String(error) });
   }

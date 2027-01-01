@@ -26,9 +26,7 @@ function App() {
     };
     setBusy(true);
     setAnswer(null);
-    // Rows about 1.4 times the screen keep the text readable and the drawing not too tall.
-    const room = document.querySelector("main")!.clientWidth;
-    worker.current.postMessage({ text, width: Math.round(Math.min(1200, Math.max(500, room * 1.4))) });
+    worker.current.postMessage({ text });
   }
 
   const edit = (next: string) => { setText(next); setAnswer(null); }; // old results never stay next to new text

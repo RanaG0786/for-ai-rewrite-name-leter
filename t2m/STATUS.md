@@ -15,7 +15,8 @@ short manual, command line (A1), web page, requirement tracker, self-review.
   part between two pins on the same side). Everything else is joined by net names.
 - Reviewed by screenshot (`screenshots/step2-review.png`): fixed a floating net name in the bridge
   circuits, the looping resistor on the NE555, and the amplifier output dropping to a second row.
-- On a phone a chip drawing is too small to read without zooming.
+- The drawing is no longer cut to the screen width. The viewer starts at a readable size, with drag,
+  pinch, "Whole circuit" and full screen (`src/app/Viewer.tsx`). Pinch is not tested on a real phone.
 - 2000 random chip circuits pass the same read-back and overlap checks as the others.
 - Goals: DC voltage, low/high-pass corner, both edges of a band-pass.
 - Manual: short, with basic safety notes and a simulated open/short fault table.

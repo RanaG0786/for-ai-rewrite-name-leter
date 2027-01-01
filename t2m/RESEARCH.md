@@ -24,3 +24,9 @@ eecircuit-engine were run (see `tests/`).
 From the older survey in `../docs/SERVICE_MANUAL_SURVEY.md` (Yamaha, Sony and others, partly read):
 specifications, adjustments with limits, block diagram, wiring, gridded schematics, parts list with
 safety parts marked, numbered test procedure, fault codes. All are covered by SM1.
+
+## Reading large drawings on a phone
+Schematic viewers keep the drawing whole and let the reader move: pan, pinch, fit, full screen
+(KiCad Web Viewer https://climbers.net/sbc/kicad-web-viewer/, Web-Circuit-Viewer
+https://github.com/RolandThsive/Web-Circuit-Viewer, CircuitLab https://www.circuitlab.com/docs/touch/).
+Taken as ideas; no code copied. Cutting the circuit into rows for narrow screens was removed.

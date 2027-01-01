@@ -14,10 +14,11 @@ test("examples can be checked, drawn and simulated at 1300 px and 390 px", async
     await expect(page.locator("#goals")).toContainText("PASS");
     await expect(page.getByAltText("Schematic")).toBeVisible();
     await expect.poll(() => page.getByAltText("Schematic").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
-    const shown = () => page.getByAltText("Schematic").evaluate((i: HTMLImageElement) => [i.clientWidth, i.naturalWidth]);
+    const shown = () => page.getByAltText("Schematic").evaluate((i: HTMLImageElement) => [i.clientWidth, i.naturalWidth, i.parentElement!.clientWidth]);
     await page.getByRole("button", { name: "Full size" }).click();
     await expect.poll(async () => { const [now, full] = await shown(); return Math.abs(now! - full!); }).toBeLessThanOrEqual(1);
-    await page.getByRole("button", { name: "Fit" }).click();
+    await page.getByRole("button", { name: "Whole circuit" }).click();
+    await expect.poll(async () => { const [now, , room] = await shown(); return now! - room!; }).toBeLessThanOrEqual(1);
     const download = page.waitForEvent("download");
     await page.getByText("Download manual").click();
     expect((await download).suggestedFilename()).toBe("manual.html");
@@ -28,7 +29,12 @@ test("examples can be checked, drawn and simulated at 1300 px and 390 px", async
     await page.locator("#run").click();
     await expect(page.locator("#goals")).toContainText("PASS: EMIT");
     await expect(page.locator("#results")).toContainText("Textbook (generic) models were used for Q1");
+    // The lettering starts readable on any screen, and full screen gives the drawing the whole window.
+    await expect.poll(() => page.getByAltText("Schematic").evaluate((i: HTMLImageElement) => i.clientWidth / i.naturalWidth)).toBeGreaterThanOrEqual(0.79);
     await page.screenshot({ path: `test-results/amplifier-${width}.png`, fullPage: true });
+    await page.getByRole("button", { name: "Full screen" }).click();
+    await page.screenshot({ path: `test-results/amplifier-full-${width}.png` });
+    await page.getByRole("button", { name: "Close" }).click();
     for (const [name, result] of [["opamp-gain", "PASS: OUT"], ["tone-control", "main/OUT"]] as const) {
       await page.getByRole("button", { name }).click();
       await page.locator("#run").click();

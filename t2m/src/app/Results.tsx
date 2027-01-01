@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Finding } from "../core/model.ts";
 import type { Built } from "../core/project.ts";
 import { toText } from "../core/units.ts";
+import { Viewer } from "./Viewer.tsx";
 
 export interface Answer { findings: Finding[]; built: Built | null; crash?: string }
 
@@ -16,26 +17,13 @@ function useFile(content: string, type: string): string {
 }
 
 function Circuit({ built }: { built: Built }) {
-  const [zoom, setZoom] = useState(1);
-  const [room, setRoom] = useState(0);
-  // "Fit" shrinks a wide drawing to the screen but never blows a small one up.
-  const fit = room ? Math.min(1, room / built.screen.width) : 1;
-  const shown = useFile(built.screen.svg, "image/svg+xml");
   const drawing = useFile(built.drawing.svg, "image/svg+xml");
   const manual = useFile(built.manual, "text/html");
   const spice = useFile(built.spice, "text/plain");
   return (
     <>
       <h2>Drawing</h2>
-      <p>
-        <button onClick={() => setZoom(zoom * 1.25)}>Zoom in</button>{" "}
-        <button onClick={() => setZoom(zoom / 1.25)}>Zoom out</button>{" "}
-        <button onClick={() => setZoom(1)}>Fit</button>{" "}
-        <button onClick={() => setZoom(1 / fit)}>Full size</button>
-      </p>
-      <div className="drawing" ref={(box) => { if (box && box.clientWidth !== room) setRoom(box.clientWidth); }}>
-        <img src={shown || undefined} alt="Schematic" style={{ width: built.screen.width * fit * zoom, maxWidth: "none" }} />
-      </div>
+      <Viewer url={drawing} width={built.drawing.width} height={built.drawing.height} />
       <h2>Simulation</h2>
       {built.sim.generic.length > 0 && (
         <p className="error">Textbook (generic) models were used for {built.sim.generic.join(", ")}. Real parts will give different numbers.</p>

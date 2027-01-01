@@ -68,7 +68,7 @@ interface Row { ops: ((y: number) => void)[]; up: number; down: number; used: bo
 interface Span { row: number; left: number; right: number; level: number }
 
 // maxWidth: where a row is broken. A single very wide part can still be wider.
-export function draw(c: Circuit, maxWidth = 1200): Drawing {
+export function draw(c: Circuit, maxWidth = 2400): Drawing {
   const out: string[] = [];
   const boxes: Box[] = [];
   const rails: Rail[] = [];

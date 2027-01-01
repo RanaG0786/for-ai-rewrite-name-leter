@@ -27,7 +27,7 @@ const CHAR = 8;
 const OUT: Record<Side, Point> = { WEST: { x: -1, y: 0 }, EAST: { x: 1, y: 0 }, NORTH: { x: 0, y: -1 }, SOUTH: { x: 0, y: 1 } };
 const needsFlow = (c: Circuit) => c.parts.some((p) => p.type === "opamp" || p.type === "potentiometer");
 
-export async function drawAny(c: Circuit, maxWidth = 1200): Promise<Drawing> {
+export async function drawAny(c: Circuit, maxWidth = 2400): Promise<Drawing> {
   if (!needsFlow(c)) return draw(c, maxWidth);
   // Rows around the op-amps where that works; the general layout engine for everything else, and if the
   // rows drawing does not read back as the circuit.
