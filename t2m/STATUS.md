@@ -13,6 +13,9 @@ short manual, command line (A1), web page, requirement tracker, self-review.
   (gates G8 and G12 pass). A chip circuit is NOT RUN in the simulator.
 - M2 step 2: parts on a chip's side pins are wired to it (chains of up to 3 to ground or supply, or one
   part between two pins on the same side). Everything else is joined by net names.
+- Reviewed by screenshot (`screenshots/step2-review.png`): fixed a floating net name in the bridge
+  circuits, the looping resistor on the NE555, and the amplifier output dropping to a second row.
+- On a phone a chip drawing is too small to read without zooming.
 - 2000 random chip circuits pass the same read-back and overlap checks as the others.
 - Goals: DC voltage, low/high-pass corner, both edges of a band-pass.
 - Manual: short, with basic safety notes and a simulated open/short fault table.
@@ -21,7 +24,7 @@ short manual, command line (A1), web page, requirement tracker, self-review.
 - Live page: https://ranag0786.github.io/for-ai-rewrite-name-leter/
 
 ## Missing or weak
-- No op-amp symbol, transformers, switches, relays or fuses. Chips have no simulation model.
+- No op-amp symbol with its feedback wire (shape from schematic-symbols, see RESEARCH.md), transformers, switches, relays or fuses. Chips have no simulation model.
 - Diode and transistor simulation uses textbook models only, and only when the file allows it.
 - Fault table does not cover transistor faults; skipped above 40 parts.
 - No mistake finder (M3), charts (M4) or full manual (M5).

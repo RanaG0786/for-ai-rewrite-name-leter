@@ -66,7 +66,7 @@ interface Row { ops: ((y: number) => void)[]; up: number; down: number; used: bo
 interface Span { row: number; left: number; right: number; level: number }
 
 // maxWidth: where a row is broken. A single very wide part can still be wider.
-export function draw(c: Circuit, maxWidth = 900): Drawing {
+export function draw(c: Circuit, maxWidth = 1200): Drawing {
   const out: string[] = [];
   const boxes: Box[] = [];
   const rails: Rail[] = [];
@@ -292,6 +292,8 @@ export function draw(c: Circuit, maxWidth = 900): Drawing {
     // The signal line of the current net on this row, from where it started to the last thing on it.
     const closeLine = () => {
       if (current === null) return;
+      // Nothing was drawn on this line: take its name away too, or it would float on its own.
+      if (!busy && !incoming && reach <= start) return void row.ops.splice(opening, 1);
       const net = current, x1 = start, x2 = reach;
       row.ops.push((y) => { join(net, { x: x1, y }, { x: x2, y }); rails.push({ net, board, sheet, y, x1, x2 }); });
     };
@@ -553,12 +555,43 @@ export function draw(c: Circuit, maxWidth = 900): Drawing {
         side[where] = side[where].map((n) => side[where].find((m) => netName(m) !== "" && netName(m) === netName(n)) ?? n)
           .flatMap((first, i, all) => (all.indexOf(first) !== i ? [] : side[where].filter((n) => n === first || (netName(n) !== "" && netName(n) === netName(first)))));
       const longest = (pins: string[], of: (n: string) => string) => Math.max(0, ...pins.map((n) => of(n).length)) * CHAR;
+      const mine = hangs.filter((x) => x.chip === p);
+      // A part between two side pins stands upright between their tracks, as in a textbook: put the two
+      // nets next to each other (the one that goes up to a supply on top) and leave a gap for the part.
+      const upright = new Map<Hang, { upper: string; lower: string }>();
+      for (const where of ["left", "right"] as const) {
+        const used = new Set<string>();
+        for (const x of mine.filter((h) => h.side === where && h.to !== null)) {
+          if (used.has(x.net) || used.has(x.to!)) continue;
+          const has = (net: string, dir: 1 | -1) => mine.some((h) => h.side === where && h.to === null && h.net === net && h.dir === dir);
+          const flip = !has(x.net, -1) && (has(x.to!, -1) || (has(x.net, 1) && !has(x.to!, 1)));
+          const upper = flip ? x.to! : x.net, lower = flip ? x.net : x.to!;
+          upright.set(x, { upper, lower });
+          used.add(upper), used.add(lower);
+          const moved = side[where].filter((n) => netName(n) === lower);
+          const rest = side[where].filter((n) => netName(n) !== lower);
+          rest.splice(rest.map(netName).lastIndexOf(upper) + 1, 0, ...moved);
+          side[where] = rest;
+        }
+      }
+      // Height of each side pin, measured from the top of the box.
+      const rowsAt = (where: "left" | "right") => {
+        const at: number[] = [];
+        side[where].forEach((n, i) => {
+          let y = i ? at[i - 1]! + 40 : 50;
+          for (const [x, pair] of upright)
+            if (x.side === where && netName(n) === pair.lower && side[where].findIndex((m) => netName(m) === pair.lower) === i)
+              y = Math.max(y, at[side[where].findIndex((m) => netName(m) === pair.upper)]! + 110);
+          at.push(y);
+        });
+        return at;
+      };
+      const pinY = { left: rowsAt("left"), right: rowsAt("right") };
       const across = [...side.top, ...side.bottom];
       const slot = Math.max(60, longest(across, netName) + 16, longest(across, (n) => table[n]!) + 12);
       const w = Math.max(labelWidth(p) + 20, longest(side.left, (n) => table[n]!) + longest(side.right, (n) => table[n]!) + labelWidth(p) + 40, slot * Math.max(side.top.length, side.bottom.length) + 20);
-      const h = Math.max(side.left.length, side.right.length, 2) * 40 + 60;
-      const mine = hangs.filter((x) => x.chip === p);
-      const depth = (dir: 1 | -1) => Math.max(0, ...mine.filter((x) => x.dir === dir).map((x) => (x.to === null ? x.chain.length * 100 : 90)));
+      const h = Math.max(90, ...pinY.left, ...pinY.right) + 50;
+      const depth = (dir: 1 | -1) => Math.max(0, ...mine.filter((x) => x.dir === dir).map((x) => (x.to === null ? x.chain.length * 100 : upright.has(x) ? 0 : 90)));
 
       // Columns, counted outwards from the box: first the bus that joins pins of one net, then one per part.
       const plan = (where: "left" | "right") => {
@@ -571,7 +604,7 @@ export function draw(c: Circuit, maxWidth = 900): Drawing {
         const bus = new Map<string, number>(shared.map((net) => [net, (reach += 16)]));
         const columns = here.map((x) => {
           // distance from the box to the column, or to the two ends of a bridging part
-          if (x.to !== null) {
+          if (x.to !== null && !upright.has(x)) {
             const half = Math.max(60, Math.floor(labelWidth(x.chain[0]!.part) / 2) + 12);
             const a = reach + 20, b = a + 2 * half;
             reach = b + 10;
@@ -615,7 +648,7 @@ export function draw(c: Circuit, maxWidth = 900): Drawing {
         const plan = where === "left" ? left : right;
         const edge = where === "left" ? x0 : x0 + w;
         side[where].forEach((n, i) => {
-          const at = { x: edge, y: y0 + 50 + i * 40 };
+          const at = { x: edge, y: y0 + pinY[where][i]! };
           body += text(at.x - 6 * dx, at.y + 4, table[n]!, where === "left" ? "start" : "end") + text(at.x + 8 * dx, at.y - 5, n);
           const net = netName(n);
           if (!plan.tracked.includes(net)) return stub(n, at, dx, 0);
@@ -643,6 +676,14 @@ export function draw(c: Circuit, maxWidth = 900): Drawing {
         for (const { x, a, b } of plan.columns) {
           const ax = edge + a * dx, bx = edge + b * dx;
           const y = trackY.get(`${where}/${x.net}`)!;
+          const pair = upright.get(x);
+          if (pair) { // one part standing between two neighbouring tracks
+            const part = x.chain[0]!.part, near = x.net === pair.upper ? x.chain[0]!.near : 1 - x.chain[0]!.near;
+            const from = trackY.get(`${where}/${pair.upper}`)!, to = trackY.get(`${where}/${pair.lower}`)!;
+            join(pair.upper, { x: ax, y: from }, standing(part, near, ax, from, 1, false));
+            join(pair.lower, { x: ax, y: from + 100 }, { x: ax, y: to });
+            continue;
+          }
           if (x.to !== null) { // one part between two tracks, lying below them
             const part = x.chain[0]!.part, keys = pinsOf(part), near = x.chain[0]!.near;
             const cy = y0 + h + 60, flip = (near === 0) !== ax < bx;

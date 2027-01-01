@@ -46,6 +46,11 @@ function crowded(svg: string): string[] {
     y1: Math.min(+m[2]!, +m[4]!) - 0.5, y2: Math.max(+m[2]!, +m[4]!) + 0.5,
   }));
   const bad: string[] = [];
+  // A net name must sit on a wire: a name at a point where nothing is drawn says nothing.
+  for (const m of svg.matchAll(/data-net="([^"]*)" data-at="(\S+) (\S+)"/g)) {
+    const x = +m[2]!, y = +m[3]!;
+    if (!wires.some((w) => x >= w.x1 && x <= w.x2 && y >= w.y1 && y <= w.y2)) bad.push(`loose net name: ${m[1]}`);
+  }
   texts.forEach((t, i) => {
     const u = texts.slice(i + 1).find((u) => overlap(t, u)); if (u) bad.push(`text on text: ${t.s} ${t.x1},${t.y2} and ${u.s} ${u.x1},${u.y2}`);
     if (wires.some((w) => overlap(t, w))) bad.push(`wire through text: ${t.s}`);
