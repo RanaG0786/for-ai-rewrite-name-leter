@@ -31,7 +31,7 @@ describe("checking the circuit file", () => {
     const r = validate(c);
     expect(r.findings).toEqual([]);
     expect(draw(r.circuit!).svg).toContain("+3.3V I/O");
-    const html = manual(r.circuit!, "x", "", { status: "NOT RUN", why: [], netVolts: {}, parts: {}, ac: null }, [], []);
+    const html = manual(r.circuit!, "x", "", { status: "NOT RUN", why: [], netVolts: {}, parts: {}, ac: null, generic: [] }, [], []);
     expect(html).not.toContain("<b>");
     expect(codes((x) => (x.meta.title = "two\nlines"))).toContain("SCHEMA");
   });

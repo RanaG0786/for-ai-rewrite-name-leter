@@ -1,5 +1,5 @@
 // Turns untrusted JSON into a Circuit, or explains exactly what is wrong. Nothing is filled in by guess.
-import { EVIDENCE, GOAL_KINDS, PART_TYPES, isGround, natural, pinsOf } from "./model.ts";
+import { EVIDENCE, GOAL_KINDS, PART_TYPES, isGround, isSemiconductor, natural, pinsOf } from "./model.ts";
 import type { Circuit, Evidence, Finding, Goal, Net, Part, PartType } from "./model.ts";
 import { parseValue } from "./units.ts";
 
@@ -62,7 +62,7 @@ export function validate(input: unknown): Result {
   list(root.parts, "parts").forEach((raw, i) => {
     const at = `parts[${i}]`;
     const p = object(raw, at,
-      ["ref", "board", "sheet", "type", "value", "ac_V", "pin_count", "mate", "rating", "block", "purpose", "evidence"]);
+      ["ref", "board", "sheet", "type", "value", "ac_V", "pin_count", "mate", "model", "zener_V", "rating", "block", "purpose", "evidence"]);
     const ref = text(p.ref, `${at}.ref`, REF);
     const type = p.type as PartType;
     if (!Object.hasOwn(PART_TYPES, String(p.type))) {
@@ -83,7 +83,25 @@ export function validate(input: unknown): Result {
       err("NO_SHEET", `${at}.sheet`, `board "${home.id}" has no sheet "${part.sheet}"`, "add the sheet to the board");
 
     const base = PART_TYPES[type].base;
-    if (base === null) {
+    const semi = isSemiconductor(type);
+    for (const [k, only] of [["model", semi], ["zener_V", type === "zener"]] as const)
+      if (p[k] !== undefined && !only) err("SCHEMA", `${at}.${k}`, `a ${type} has no ${k}`, "remove it");
+    if (semi) {
+      for (const k of ["pin_count", "mate"])
+        if (p[k] !== undefined) err("SCHEMA", `${at}.${k}`, `only connectors have ${k}`, "remove it");
+      if (p.value === undefined)
+        err("MISSING_VALUE", `${at}.value`, `${ref} has no value`, 'write the part number, for example "1N4148", or "UNKNOWN"');
+      else part.device = text(p.value, `${at}.value`);
+      if (p.model !== undefined) {
+        if (p.model === "generic") part.generic = true;
+        else err("SCHEMA", `${at}.model`, 'the only model so far is "generic"', 'write "generic" or remove it');
+      }
+      if (p.zener_V !== undefined) {
+        const v = parseValue(p.zener_V, "V");
+        if (v.ok && v.value > 0) part.zenerV = v.value;
+        else err("BAD_VALUE", `${at}.zener_V`, `${ref}: zener_V is a voltage above zero`, 'write for example "5.1 V"');
+      }
+    } else if (base === null) {
       if (p.value !== undefined) err("SCHEMA", `${at}.value`, "a connector has no value", "remove it");
       if (Number.isInteger(p.pin_count) && (p.pin_count as number) >= 1 && (p.pin_count as number) <= 200)
         part.pinCount = p.pin_count as number;
@@ -202,7 +220,7 @@ export function validate(input: unknown): Result {
   const rev = text(meta.rev, "meta.rev");
   if (parts.length === 0) err("NO_PARTS", "parts", "the circuit has no parts", "add parts");
   for (const part of parts)
-    if (part.value === null && part.type !== "connector" && !findings.some((f) => f.message.startsWith(`${part.ref} has no value`) || f.message.startsWith(`${part.ref}:`)))
+    if (part.value === null && part.type !== "connector" && !isSemiconductor(part.type) && !findings.some((f) => f.message.startsWith(`${part.ref} has no value`) || f.message.startsWith(`${part.ref}:`)))
       findings.push({ code: "UNKNOWN_VALUE", severity: "warning", where: part.ref,
         message: `value of ${part.ref} is UNKNOWN`, fix: "enter the value to simulate" });
 

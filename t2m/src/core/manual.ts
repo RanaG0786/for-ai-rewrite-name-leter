@@ -13,7 +13,7 @@ const table = (head: string[], rows: string[][]) =>
 export function manual(c: Circuit, hash: string, drawing: string, sim: SimResult, goals: GoalResult[], findings: Finding[]): string {
   const parts = c.parts.map((p) => {
     const base = PART_TYPES[p.type].base;
-    const value = base === null ? `${pinsOf(p).length} pins` : p.value === null ? "UNKNOWN" : toText(p.value, base);
+    const value = p.device !== undefined ? `${p.device}${p.zenerV ? `, ${toText(p.zenerV, "V")}` : ""}` : base === null ? `${pinsOf(p).length} pins` : p.value === null ? "UNKNOWN" : toText(p.value, base);
     const r = sim.parts[p.ref];
     const now = r ? `${toText(r.volts, "V")}${r.amps === null ? "" : `, ${toText(r.amps, "A")}`} SIMULATED` : "-";
     return [p.ref, p.type, value, p.purpose ?? "-", p.evidence, now];
@@ -36,7 +36,7 @@ td,th{border:1px solid #888;padding:4px 8px;text-align:left}.d{overflow:auto}svg
 <p>Revision ${escape(c.meta.rev)}. Circuit ${hash}. <strong>NOT BENCH VERIFIED.</strong></p>
 <p>Short manual: safety, fault finding and test procedures are not written yet.
 Dangerous voltages have not been checked. Do not treat this circuit as safe.</p>
-<h2>Schematic</h2><div class="d">${drawing}</div>
+${sim.generic.length ? `<p><strong>Textbook (GENERIC) models were used for ${escape(sim.generic.join(", "))}.</strong> Real parts will give different numbers.</p>\n` : ""}<h2>Schematic</h2><div class="d">${drawing}</div>
 <h2>Parts</h2>${table(["Part", "Type", "Value", "Job", "Evidence", "DC voltage and current"], parts)}
 <h2>Nets</h2>${table(["Board", "Net", "Pins", "DC voltage"], nets)}
 <h2>Targets</h2>${goalRows.length ? table(["Net", "Wanted", "Got", "Result"], goalRows) : "<p>No targets given.</p>"}

@@ -36,6 +36,9 @@ function Circuit({ built }: { built: Built }) {
         <img src={drawing || undefined} alt="Schematic" style={{ width: built.drawing.width * fit * zoom, maxWidth: "none" }} />
       </div>
       <h2>Simulation</h2>
+      {built.sim.generic.length > 0 && (
+        <p className="error">Textbook (generic) models were used for {built.sim.generic.join(", ")}. Real parts will give different numbers.</p>
+      )}
       {built.sim.status === "NOT RUN" ? (
         <p className="error">NOT RUN: {built.sim.why.join("; ")}</p>
       ) : (

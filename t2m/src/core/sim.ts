@@ -1,6 +1,7 @@
 // Runs the deck through an engine that the caller supplies, and reads the numbers.
+import { isTransistor, PART_TYPES } from "./model.ts";
 import { netKey, makeDeck, withAnalysis, type Deck } from "./spice.ts";
-import type { Circuit } from "./model.ts";
+import type { Circuit, GoalKind } from "./model.ts";
 
 export type Sample = number | { real: number; img: number };
 export interface RunData { names: string[]; columns: Sample[][] }
@@ -12,10 +13,11 @@ export interface SimResult {
   why: string[];
   netVolts: Record<string, number>; // "board/net" -> DC volts
   parts: Record<string, PartResult>;
+  generic: string[]; // parts simulated with a textbook model
   ac: { freq: number[]; gain: Record<string, number[]> } | null; // magnitude in volts
 }
 export interface GoalResult {
-  net: string; board: string; kind: string; target: number; tolPct: number;
+  net: string; board: string; kind: GoalKind; target: number; tolPct: number;
   found: number | null; status: "PASS" | "FAIL" | "NOT CHECKED";
 }
 
@@ -25,7 +27,7 @@ const real = (s: Sample): number => (typeof s === "number" ? s : s.real);
 const magnitude = (s: Sample): number => (typeof s === "number" ? Math.abs(s) : Math.hypot(s.real, s.img));
 
 const notRun = (why: string[]): SimResult =>
-  ({ status: "NOT RUN", why, netVolts: {}, parts: {}, ac: null });
+  ({ status: "NOT RUN", why, netVolts: {}, parts: {}, ac: null, generic: [] });
 
 export async function simulate(c: Circuit, engine: Engine): Promise<SimResult> {
   const deck = makeDeck(c);
@@ -52,7 +54,8 @@ function readOp(c: Circuit, deck: Deck, data: RunData): SimResult {
   const pinVolts = new Map(c.nets.flatMap((n) => n.pins.map((p) => [p, netVolts[netKey(n.board, n.name)]!])));
   const parts: SimResult["parts"] = {};
   for (const part of c.parts) {
-    const [x, y] = part.type === "vsource" || part.type === "isource" ? ["p", "n"] : ["1", "2"];
+    // A transistor reports collector-emitter or drain-source voltage.
+    const [x, y] = isTransistor(part.type) ? PART_TYPES[part.type].pins.slice(1) : PART_TYPES[part.type].pins;
     const a = pinVolts.get(`${part.ref}.${x}`), b = pinVolts.get(`${part.ref}.${y}`);
     if (part.type === "connector" || a === undefined || b === undefined) continue; // unconnected pin
     const volts = a - b;
@@ -67,7 +70,7 @@ function readOp(c: Circuit, deck: Deck, data: RunData): SimResult {
     }
     parts[part.ref] = { volts, amps, watts: amps === null ? null : Math.abs(volts * amps) };
   }
-  return { status: "SIMULATED", why: [], netVolts, parts, ac: null };
+  return { status: "SIMULATED", why: [], netVolts, parts, ac: null, generic: c.parts.filter((p) => p.generic).map((p) => p.ref) };
 }
 
 function readAc(deck: Deck, data: RunData): SimResult["ac"] {

@@ -1,5 +1,5 @@
 // SPICE netlist, generated from the circuit only.
-import { PART_TYPES, isGround, natural } from "./model.ts";
+import { PART_TYPES, isGround, isSemiconductor, isTransistor, natural } from "./model.ts";
 import type { Circuit } from "./model.ts";
 import { toSpice } from "./units.ts";
 
@@ -29,6 +29,18 @@ function joinNets(c: Circuit): (key: string) => string {
   }
   return find;
 }
+
+// Textbook models. They are not any real part, and results made with them say so.
+const GENERIC: Record<string, string> = {
+  diode: "D(IS=2.52n N=1.752 RS=0.568)",
+  led: "D(IS=1e-18 N=2 RS=2)",
+  npn: "NPN(IS=1e-14 BF=100 VAF=100)",
+  pnp: "PNP(IS=1e-14 BF=100 VAF=100)",
+  nmos: "NMOS(LEVEL=1 VTO=2 KP=0.2)",
+  pmos: "PMOS(LEVEL=1 VTO=-2 KP=0.1)",
+};
+// SPICE wants collector base emitter, and drain gate source bulk.
+const ORDER: Record<string, string[]> = { npn: ["C", "B", "E"], pnp: ["C", "B", "E"], nmos: ["D", "G", "S", "S"], pmos: ["D", "G", "S", "S"] };
 
 export function makeDeck(c: Circuit): Deck {
   const find = joinNets(c);
@@ -63,7 +75,18 @@ export function makeDeck(c: Circuit): Deck {
     taken.add(element.toUpperCase());
     name[part.ref] = element;
     const [a, b] = PART_TYPES[part.type].pins.map((p) => pinNode.get(`${part.ref}.${p}`));
-    if (part.value === null) {
+    if (isSemiconductor(part.type)) {
+      const nodes = (ORDER[part.type] ?? ["A", "K"]).map((p) => pinNode.get(`${part.ref}.${p}`)).join(" ");
+      const missing = !part.generic ? `no model for ${part.ref} (${part.device}): add "model": "generic" to try a textbook ${part.type}`
+        : part.type === "zener" && part.zenerV === undefined ? `${part.ref} needs zener_V, its breakdown voltage` : null;
+      if (missing) {
+        lines.push(`* ${element} ${nodes} ${part.device} (no model)`);
+        blocked.push(missing);
+      } else {
+        const model = part.type === "zener" ? `D(IS=1n BV=${toSpice(part.zenerV!)} IBV=5m)` : GENERIC[part.type]!;
+        lines.push(`.model GEN_${element} ${model}`, `${element} ${nodes} GEN_${element}`);
+      }
+    } else if (part.value === null) {
       lines.push(`* ${element} ${a} ${b} UNKNOWN value`);
       blocked.push(`the value of ${part.ref} is UNKNOWN`);
     } else if (part.type === "vsource" || part.type === "isource") {
@@ -90,9 +113,15 @@ function circuitProblems(c: Circuit, pinNode: Map<string, string>, netNodes: Set
   const problems: string[] = [];
   for (const part of c.parts) {
     if (part.type === "connector" || part.type === "capacitor" || part.type === "isource") continue;
-    const [a, b] = PART_TYPES[part.type].pins.map((p) => pinNode.get(`${part.ref}.${p}`)!);
+    const node = (p: string) => pinNode.get(`${part.ref}.${p}`)!;
+    if (isTransistor(part.type)) { // a MOSFET gate passes no DC
+      if (part.type === "npn" || part.type === "pnp") { paths.join(node("C"), node("E")); paths.join(node("B"), node("E")); }
+      else paths.join(node("D"), node("S"));
+      continue;
+    }
+    const [a, b] = PART_TYPES[part.type].pins.map(node);
     paths.join(a!, b!);
-    if (part.type !== "resistor" && !fixed.join(a!, b!))
+    if ((part.type === "vsource" || part.type === "inductor") && !fixed.join(a!, b!))
       problems.push(`${part.ref} closes a loop with no resistance: it is shorted, or fights another source or coil`);
   }
   for (const id of netNodes)

@@ -7,6 +7,13 @@ export const PART_TYPES = {
   vsource: { pins: ["p", "n"], base: "V", letter: "V" },
   isource: { pins: ["p", "n"], base: "A", letter: "I" },
   connector: { pins: [], base: null, letter: "J" },
+  diode: { pins: ["A", "K"], base: null, letter: "D" },
+  zener: { pins: ["A", "K"], base: null, letter: "D" },
+  led: { pins: ["A", "K"], base: null, letter: "D" },
+  npn: { pins: ["B", "C", "E"], base: null, letter: "Q" },
+  pnp: { pins: ["B", "C", "E"], base: null, letter: "Q" },
+  nmos: { pins: ["G", "D", "S"], base: null, letter: "M" },
+  pmos: { pins: ["G", "D", "S"], base: null, letter: "M" },
 } as const satisfies Record<string, { pins: readonly string[]; base: Base | null; letter: string }>;
 
 export type PartType = keyof typeof PART_TYPES;
@@ -19,6 +26,9 @@ export interface Part {
   value: number | null; // SI units; null means UNKNOWN (or a connector, which has none)
   acV?: number; // sources only: AC amplitude for frequency response
   pinCount?: number; mate?: string; // connectors only
+  device?: string; // semiconductors only: the part number, or "UNKNOWN"
+  generic?: boolean; // the author allows a textbook model in the simulator
+  zenerV?: number; // zener only: breakdown voltage
   rating: Record<string, number>;
   block?: string; purpose?: string;
   evidence: Evidence;
@@ -41,6 +51,9 @@ export const pinsOf = (part: Part): string[] =>
   part.type === "connector"
     ? Array.from({ length: part.pinCount ?? 0 }, (_, i) => String(i + 1))
     : [...PART_TYPES[part.type].pins];
+
+export const isSemiconductor = (type: PartType): boolean => PART_TYPES[type].base === null && type !== "connector";
+export const isTransistor = (type: PartType): boolean => type === "npn" || type === "pnp" || type === "nmos" || type === "pmos";
 
 export const isGround = (net: string): boolean => net === "0" || net.toUpperCase() === "GND";
 
