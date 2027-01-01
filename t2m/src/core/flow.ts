@@ -308,22 +308,38 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>,
     const spots: Map<string, Spot> | null = manual?.spots ?? fixed ?? (useRows ? stage(parts, net, flag) : null);
     const lines = new Map<string, Terminal[]>(); // ground and supply nets drawn as lines
 
+    // Two pins close together on one side: a ground symbol hanging from the upper one would land on the lower
+    // one's symbol. The upper one gets a longer stub, so that the two stand side by side.
+    const longer = (p: Part, s: Shape): Map<string, number> => {
+      const found = new Map<string, number>();
+      for (const side of ["WEST", "EAST"] as const) {
+        const pins = Object.entries(s.pins).filter(([k, pin]) => pin.side === side && flag(net(p, k))).sort((a, b) => a[1].at.y - b[1].at.y);
+        pins.slice(0, -1).forEach(([k, pin], i) => {
+          const [next, below] = pins[i + 1]!, upper = net(p, k)!, lower = net(p, next)!;
+          const hangs = isGround(upper) || supply.get(netKey(board, upper)) !== 1;
+          if (hangs && upper !== lower && below.at.y - pin.at.y < 40) found.set(k, Math.max(50, lower.length * 4 + 30));
+        });
+      }
+      return found;
+    };
+
     // Each node is the part plus, for ground and supply pins, room for the symbol.
     const nodes = parts.map((p) => {
       const hint: Hint = spots?.get(p.ref) ?? {};
       const s = shape(p, 0, 0, hint);
       let { x1, y1, x2, y2 } = s;
+      const far = longer(p, s);
       for (const [k, pin] of Object.entries(s.pins)) {
         const n = net(p, k);
         if (!flag(n)) continue;
         const room = Math.max(12, ((n?.length ?? 0) * CHAR) / 2 + 2);
         if (pin.side === "SOUTH") (y2 = Math.max(y2, pin.at.y + 40)), (x1 = Math.min(x1, pin.at.x - room)), (x2 = Math.max(x2, pin.at.x + room));
         else if (pin.side === "NORTH") (y1 = Math.min(y1, pin.at.y - 40)), (x1 = Math.min(x1, pin.at.x - room)), (x2 = Math.max(x2, pin.at.x + room));
-        else if (pin.side === "WEST") (x1 = Math.min(x1, pin.at.x - 20 - 2 * room)), (y2 = Math.max(y2, pin.at.y + 40));
-        else (x2 = Math.max(x2, pin.at.x + 20 + 2 * room)), (y2 = Math.max(y2, pin.at.y + 40));
+        else if (pin.side === "WEST") (x1 = Math.min(x1, pin.at.x - 20 - 2 * room - (far.get(k) ?? 0))), (y2 = Math.max(y2, pin.at.y + 40));
+        else (x2 = Math.max(x2, pin.at.x + 20 + 2 * room + (far.get(k) ?? 0))), (y2 = Math.max(y2, pin.at.y + 40));
       }
       [x1, y1, x2, y2] = [Math.floor(x1 / 10) * 10 - 10, Math.floor(y1 / 10) * 10, Math.ceil(x2 / 10) * 10 + 10, Math.ceil(y2 / 10) * 10];
-      return { p, s, hint, x1, y1, x2, y2 };
+      return { p, s, hint, far, x1, y1, x2, y2 };
     });
     // Where a wire leaves the box for a pin: straight out from the pin to the edge of its node.
     const edgeOf = (n: (typeof nodes)[number], pin: Pin): Point =>
@@ -407,7 +423,7 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>,
           const vertical = up ? -1 : 1;
           let tip = { x: at.x + 10 * d.x, y: at.y + 10 * d.y };
           if (d.x) {
-            tip = { x: at.x + 20 * d.x, y: at.y };
+            tip = { x: at.x + (20 + (n.far.get(k) ?? 0)) * d.x, y: at.y };
             join(name, at, tip);
             const down = { x: tip.x, y: tip.y + 10 * vertical };
             join(name, tip, down);
