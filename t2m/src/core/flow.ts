@@ -507,7 +507,7 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>,
         const y = up ? highest : lowest;
         if (up) highest -= 40;
         else lowest += 40;
-        const xs = list.map((t) => t.at.x), x1 = Math.min(...xs) - (isGround(name) ? 0 : 30), x2 = Math.max(...xs);
+        const xs = list.map((t) => t.at.x), x1 = Math.min(...xs), x2 = Math.max(...xs);
         segments.set(name, [...(segments.get(name) ?? []), [{ x: x1, y }, { x: x2, y }]]);
         anchor(name, { x: x1, y });
         rails.push({ net: name, board, sheet, y, x1, x2 });

@@ -1,12 +1,13 @@
 // Finishes a drawing the way a manufacturer's sheet looks: a border with grid zones (so a manual can say
-// "R3 is in B2"), a title block, plain lettering, bold part names and wires thinner than the parts.
+// "R3 is in B2"), a title block, plain lettering, bold part names and one line width
+// for wires and parts, so that no step shows where a wire meets a lead.
 // It adds around the drawing and changes nothing inside it.
 import { escape, text, type Drawing } from "./draw.ts";
 import type { Circuit } from "./model.ts";
 
 const EDGE = 22, ZONE = 200, BLOCK = 58;
-const STYLE = "path,rect,circle{fill:none;stroke:#111;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}" +
-  "path.w{stroke-width:1.3}.frame{stroke-width:1}circle.dot,path.f{fill:#111}text{font:13px Arial,Helvetica,sans-serif;fill:#111}text.b{font-weight:bold}";
+const STYLE = "path,rect,circle{fill:none;stroke:#111;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}" +
+  ".frame{stroke-width:1}circle.dot,path.f{fill:#111}text{font:13px Arial,Helvetica,sans-serif;fill:#111}text.b{font-weight:bold}";
 
 export function finish(d: Drawing, c: Circuit): Drawing {
   const inner = Math.max(d.width, 440), tall = d.height + BLOCK;
