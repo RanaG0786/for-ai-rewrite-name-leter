@@ -51,3 +51,4 @@ the circuits already here. Do not end a turn to report progress or to ask whethe
 | 10 | Find what components and functions are missing | partly | functions missing from the lab, drawings and manuals. Found: phono path 3 dB short of full power (docs/SYSTEM_LEVELS.md, optional value change). **No new circuit blocks (owner, 24 Dec)** |
 | 11 | Keep researching; look at other projects | ongoing | |
 | 12 | A prompt for building a text-to-circuit and service-manual app | done | `docs/FINAL_PROMPT.md`: one prompt merged from the owner's seven prompt files (1 Jan 2027) |
+| 13 | Build the app from `docs/FINAL_PROMPT.md`, one milestone at a time, in `t2m/` | M0 done except the live page | owner must switch on GitHub Pages; next is M1 (`t2m/STATUS.md`) |

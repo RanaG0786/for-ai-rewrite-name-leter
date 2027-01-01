@@ -6,3 +6,5 @@
 - Versions are pinned exactly.
 - elkjs: licence EPL-2.0. Its output carries an internal `$H` counter that changes between runs;
   remove it before saving or comparing (needed for D4).
+- ngspice `getError()` also returns harmless lines starting "Note:". M1 must not treat those as
+  failures. A run that cannot finish throws instead.
