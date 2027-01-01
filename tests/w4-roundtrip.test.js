@@ -18,13 +18,13 @@ function drawing(input) {
 }
 
 function point(x, y) { return { x, y }; }
-function terminal(ref, net, x, y) {
+function terminal(ref, net, x, y, rotation = 0) {
   const part = { ref, type: 'testpoint', value: { text: ref }, pins: { 1: net }, provenance: 'W4 geometry test' };
-  return { part, placement: { ref, type: 'testpoint', x: x + 60, y, rotation: 0, part } };
+  return { part, placement: { ref, type: 'testpoint', x: x + (rotation === 180 ? -60 : 60), y, rotation, part } };
 }
 function crossingFixture(sameNet = false) {
   const terminals = [
-    terminal('TP1', 'A', 0, 100), terminal('TP2', 'A', 200, 100),
+    terminal('TP1', 'A', 0, 100, 180), terminal('TP2', 'A', 200, 100),
     terminal('TP3', sameNet ? 'A' : 'B', 100, 50), terminal('TP4', sameNet ? 'A' : 'B', 100, 150),
   ];
   return {
@@ -39,7 +39,7 @@ function crossingFixture(sameNet = false) {
   };
 }
 function teeFixture() {
-  const terminals = [terminal('TP1', 'A', 0, 100), terminal('TP2', 'A', 200, 100), terminal('TP3', 'A', 100, 150)];
+  const terminals = [terminal('TP1', 'A', 0, 100, 180), terminal('TP2', 'A', 200, 100), terminal('TP3', 'A', 100, 150)];
   return {
     circuit: { title: 'W4 tee fixture', revision: 'A', ground: 'GND', parts: terminals.map((item) => item.part) },
     layout: {

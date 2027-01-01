@@ -1,4 +1,4 @@
-const CACHE = 'circuitlens-shell-v16';
+const CACHE = 'circuitlens-shell-v18';
 const SHELL = ['./', './index.html', './styles.css', './app.js', './views.js', './chart.js', './manifest.webmanifest', './icon.svg', './src/units.js', './src/model.js', './src/validate.js', './src/parser.js', './src/examples.js', './src/layout.js', './src/general-router.js', './src/part-geometry.js', './src/wire-semantics.js', './src/symbols.js', './src/render.js', './src/roundtrip.js', './src/calculations.js', './src/export.js', './src/manual.js', './src/tscircuit-catalog.js', './src/tscircuit.js', './src/tscircuit-render.js'];
 self.addEventListener('install', (event) => event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (event) => event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))).then(() => self.clients.claim())));

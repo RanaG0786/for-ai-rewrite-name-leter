@@ -84,10 +84,18 @@ const BODY_BOUNDS = {
   transformer_ct: [-35, 35, -48, 48],
   relay: [-55, 55, -35, 35],
   testpoint: [-12, 12, -12, 12],
+  port: [-12, 12, -12, 12],
 };
 
 export function isTerminalPart(part) {
   return part?.type === 'testpoint' || part?.type === 'port';
+}
+
+// Ground and supply ports are schematic markers, not enclosed symbol bodies.
+// Ordinary testpoints and ports still have a visible circle that wires must
+// not cross, even though they have only one electrical pin.
+export function isSchematicMarker(part) {
+  return part?.type === 'port' && !variantForPart(part) && ['ground', 'supply'].includes(part.properties?.symbol);
 }
 
 function libraryBodyBounds(variant) {
@@ -117,7 +125,7 @@ function libraryBodyBounds(variant) {
 }
 
 export function localPartBody(part) {
-  if (!part || isTerminalPart(part)) return null;
+  if (!part || isSchematicMarker(part)) return null;
   const variant = variantForPart(part);
   if (variant) {
     const bounds = libraryBodyBounds(variant) || libraryBounds(variant);

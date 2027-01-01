@@ -2,7 +2,7 @@ import { PART_TYPES, partPinNames } from './model.js';
 import { libraryLocalPins, variantForPart } from './tscircuit.js';
 import { analyzeWireLayout, wireKey, WIRE_EPSILON } from './wire-semantics.js';
 import { generalLayout } from './general-router.js';
-import { boxGeometry, mirrorScale, mirrorPoint, rotatePoint, placementBody, segmentHitsBody, isTerminalPart } from './part-geometry.js';
+import { boxGeometry, mirrorScale, mirrorPoint, rotatePoint, placementBody, segmentHitsBody, isSchematicMarker } from './part-geometry.js';
 
 export { boxGeometry, mirrorScale, mirrorPoint, rotatePoint } from './part-geometry.js';
 
@@ -315,9 +315,9 @@ export function validateLayout(circuit, layout) {
   const bodies = [];
   for (const item of layout.placements) {
     const part = circuit.parts.find((candidate) => candidate.ref === item.ref) || item.part;
-    // Single-pin terminals are connection markers, not component bodies. This
-    // also preserves the existing W3/W4 terminal-crossing geometry fixtures.
-    if (isTerminalPart(part)) continue;
+    // Ground and supply ports are schematic markers. Ordinary testpoints and
+    // ports have visible bodies and must be protected just like components.
+    if (isSchematicMarker(part)) continue;
     const body = placementBody(part, item);
     if (!body) {
       errors.push({ rule: 'LAY-014', message: `Cannot determine the body bounds for part ${item.ref}.`, where: item.ref });

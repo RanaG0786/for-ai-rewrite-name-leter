@@ -1,5 +1,5 @@
 import { partPinNames } from './model.js';
-import { placementBody, pointInBody, segmentHitsBody, isTerminalPart } from './part-geometry.js';
+import { placementBody, pointInBody, segmentHitsBody, isSchematicMarker } from './part-geometry.js';
 
 // A deliberately small, deterministic prototype router. It uses a 5 px grid,
 // one placement per grid cell, and a shortest-path search for each net. It does
@@ -112,7 +112,7 @@ function makeGrid(circuit, placements, pinPosition) {
     bodies: [], blockedNodes: new Set(), blockedEdges: new Set(),
   };
   for (const item of placements) {
-    if (isTerminalPart(item.part)) continue;
+    if (isSchematicMarker(item.part)) continue;
     const body = placementBody(item.part, item);
     if (!body) return null;
     grid.bodies.push(body);

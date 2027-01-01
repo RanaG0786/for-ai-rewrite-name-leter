@@ -6,6 +6,7 @@ import { generalLayout } from '../src/general-router.js';
 import { makeLayout, pinPosition, validateLayout } from '../src/layout.js';
 import { renderSchematic } from '../src/render.js';
 import { roundTripSchematic } from '../src/roundtrip.js';
+import { segmentHitsBody } from '../src/part-geometry.js';
 
 function verify(circuit, expectedMode = null) {
   const report = validateCircuit(circuit);
@@ -121,4 +122,34 @@ test('[W4] generated valid netlists never emit an unverified wired drawing', () 
   assert.ok(wired > 0, 'the sample must exercise the general router');
   assert.ok(labeled > 0, 'the sample must exercise labeled-pin fallback');
   assert.equal(wired + labeled, 12);
+});
+
+test('[W3] automatic wired routes avoid single-pin terminal artwork without changing the circuit', () => {
+  for (const [type, ref] of [['testpoint', 'TP1'], ['port', 'J1']]) {
+    const input = circuit([
+      source(),
+      resistor('R1', 'VCC', 'OUT'),
+      resistor('R2', 'VCC', 'OUT'),
+      { ref, type, value: { text: ref }, pins: { 1: 'OUT' }, provenance: 'terminal body regression' },
+    ]);
+    const report = validateCircuit(input);
+    assert.equal(report.ok, true, JSON.stringify(report.errors));
+    const before = structuredClone(report.circuit);
+    const layout = makeLayout(report.circuit);
+    assert.deepEqual(report.circuit, before, 'routing must not rewrite the circuit');
+    assert.deepEqual(validateLayout(report.circuit, layout), []);
+    if (layout.mode !== 'wired') continue; // labeled-pin fallback is safe.
+    const terminal = layout.placements.find((item) => item.ref === ref);
+    assert.ok(terminal, 'the terminal must remain in the automatic layout');
+    // The general router uses unrotated terminal artwork. Its circle has a
+    // 12 px radius; this independent check deliberately does not use the
+    // validator's body-crossing implementation.
+    const body = { minX: terminal.x - 12, maxX: terminal.x + 12, minY: terminal.y - 12, maxY: terminal.y + 12 };
+    for (const [index, wire] of layout.wires.entries()) {
+      for (let point = 1; point < wire.points.length; point++) {
+        assert.equal(segmentHitsBody(wire.points[point - 1], wire.points[point], body), false,
+          `${type} ${ref} is crossed by wire ${index} on ${wire.net}`);
+      }
+    }
+  }
 });
