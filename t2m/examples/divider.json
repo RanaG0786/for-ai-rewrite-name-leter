@@ -1,0 +1,13 @@
+{"meta": {"title": "Divider", "rev": "A"},
+ "boards": [{"id": "main", "sheets": ["input"]}],
+ "parts": [
+  {"ref": "V1", "board": "main", "sheet": "input", "type": "vsource", "value": "9 V", "evidence": "USER"},
+  {"ref": "R1", "board": "main", "sheet": "input", "type": "resistor", "value": {"n": 1, "unit": "kohm"},
+   "rating": {"power_W": 0.25}, "purpose": "upper leg", "evidence": "USER"},
+  {"ref": "R2", "board": "main", "sheet": "input", "type": "resistor", "value": "2k",
+   "rating": {"power_W": 0.25}, "purpose": "lower leg", "evidence": "USER"}],
+ "nets": [
+  {"name": "IN", "board": "main", "pins": ["V1.p", "R1.1"], "evidence": "USER"},
+  {"name": "OUT", "board": "main", "pins": ["R1.2", "R2.1"], "evidence": "USER"},
+  {"name": "GND", "board": "main", "pins": ["V1.n", "R2.2"], "evidence": "USER"}],
+ "goals": [{"net": "OUT", "dc_V": 6.0, "tol_pct": 0.5}]}

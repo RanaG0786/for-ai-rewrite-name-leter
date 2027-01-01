@@ -1,0 +1,11 @@
+{"meta": {"title": "RC low-pass filter", "rev": "A"},
+ "boards": [{"id": "main", "sheets": ["filter"]}],
+ "parts": [
+  {"ref": "V1", "board": "main", "sheet": "filter", "type": "vsource", "value": "0 V", "ac_V": 1, "evidence": "USER"},
+  {"ref": "R1", "board": "main", "sheet": "filter", "type": "resistor", "value": "1k", "evidence": "USER"},
+  {"ref": "C1", "board": "main", "sheet": "filter", "type": "capacitor", "value": "100n", "evidence": "USER"}],
+ "nets": [
+  {"name": "IN", "board": "main", "pins": ["V1.p", "R1.1"], "evidence": "USER"},
+  {"name": "OUT", "board": "main", "pins": ["R1.2", "C1.1"], "evidence": "USER"},
+  {"name": "GND", "board": "main", "pins": ["V1.n", "C1.2"], "evidence": "USER"}],
+ "goals": [{"net": "OUT", "f3db_Hz": 1591.5, "tol_pct": 1}]}

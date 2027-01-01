@@ -1,0 +1,55 @@
+import type { Base } from "./units.ts";
+
+export const PART_TYPES = {
+  resistor: { pins: ["1", "2"], base: "ohm", letter: "R" },
+  capacitor: { pins: ["1", "2"], base: "F", letter: "C" },
+  inductor: { pins: ["1", "2"], base: "H", letter: "L" },
+  vsource: { pins: ["p", "n"], base: "V", letter: "V" },
+  isource: { pins: ["p", "n"], base: "A", letter: "I" },
+  connector: { pins: [], base: null, letter: "J" },
+} as const satisfies Record<string, { pins: readonly string[]; base: Base | null; letter: string }>;
+
+export type PartType = keyof typeof PART_TYPES;
+
+export const EVIDENCE = ["MEASURED", "CAD", "BOARDVIEW", "DATASHEET", "USER", "CALCULATED", "UNCONFIRMED"] as const;
+export type Evidence = (typeof EVIDENCE)[number];
+
+export interface Part {
+  ref: string; board: string; sheet: string; type: PartType;
+  value: number | null; // SI units; null means UNKNOWN (or a connector, which has none)
+  acV?: number; // sources only: AC amplitude for frequency response
+  pinCount?: number; mate?: string; // connectors only
+  rating: Record<string, number>;
+  block?: string; purpose?: string;
+  evidence: Evidence;
+}
+export interface Net { name: string; board: string; pins: string[]; evidence: Evidence }
+export interface Goal { net: string; board: string; kind: "dc_V" | "f3db_Hz"; target: number; tolPct: number }
+export interface Circuit {
+  meta: { title: string; rev: string };
+  boards: { id: string; sheets: string[] }[];
+  parts: Part[]; nets: Net[]; noConnect: string[]; goals: Goal[]; questions: string[];
+}
+export interface Finding {
+  code: string; severity: "error" | "warning"; where: string; message: string; fix: string;
+}
+
+export const pinsOf = (part: Part): string[] =>
+  part.type === "connector"
+    ? Array.from({ length: part.pinCount ?? 0 }, (_, i) => String(i + 1))
+    : [...PART_TYPES[part.type].pins];
+
+export const isGround = (net: string): boolean => net === "0" || net.toUpperCase() === "GND";
+
+// Plain character order with numbers compared as numbers: R2 before R10, same on every machine.
+export function natural(a: string, b: string): number {
+  const split = (s: string) => s.split(/(\d+)/);
+  const x = split(a), y = split(b);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const p = x[i] ?? "", q = y[i] ?? "";
+    if (p === q) continue;
+    if (i % 2 && Number(p) !== Number(q)) return Number(p) - Number(q);
+    return p < q ? -1 : 1;
+  }
+  return 0;
+}
