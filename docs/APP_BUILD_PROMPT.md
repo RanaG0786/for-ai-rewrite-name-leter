@@ -1,3 +1,5 @@
+> Replaced by [FINAL_PROMPT.md](FINAL_PROMPT.md). Kept for history.
+
 # Master prompt: text → circuit → simulation → service manual
 
 **How to use:** give the AI everything below the line. Then say `Do Phase 0 only.` Check its proof. Then
