@@ -24,8 +24,9 @@ export function manual(c: Circuit, hash: string, drawing: string, sim: SimResult
   });
   const goalRows = goals.map((g) => {
     const unit = g.kind === "dc_V" ? "V" : "Hz";
+    const what = { dc_V: g.net, f3db_Hz: `${g.net} corner`, f_low_Hz: `${g.net} lower edge`, f_high_Hz: `${g.net} upper edge` }[g.kind];
     const show = (n: number) => `${Number(n.toPrecision(5))} ${unit}`;
-    return [g.net, `${show(g.target)} ±${g.tolPct} % TARGET`, g.found === null ? "-" : `${show(g.found)} SIMULATED`, g.status];
+    return [what, `${show(g.target)} ±${g.tolPct} % TARGET`, g.found === null ? "-" : `${show(g.found)} SIMULATED`, g.status];
   });
   const open = [...findings.map((f) => `${f.where}: ${f.message}`), ...sim.why, ...c.questions];
   return `<!doctype html><html lang="en"><meta charset="utf-8"><title>${escape(c.meta.title)} manual</title>

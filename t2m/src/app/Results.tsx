@@ -48,7 +48,7 @@ function Circuit({ built }: { built: Built }) {
       <ul id="goals">
         {built.goals.map((g) => (
           <li key={g.net + g.kind} className={g.status === "PASS" ? "ok" : "error"}>
-            {g.status}: {g.net} wanted {Number(g.target.toPrecision(5))} {g.kind === "dc_V" ? "V" : "Hz"}, got{" "}
+            {g.status}: {g.net}{{ dc_V: "", f3db_Hz: " corner", f_low_Hz: " lower edge", f_high_Hz: " upper edge" }[g.kind]} wanted {Number(g.target.toPrecision(5))} {g.kind === "dc_V" ? "V" : "Hz"}, got{" "}
             {g.found === null ? "nothing" : Number(g.found.toPrecision(5))}
           </li>
         ))}

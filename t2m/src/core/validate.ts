@@ -1,5 +1,5 @@
 // Turns untrusted JSON into a Circuit, or explains exactly what is wrong. Nothing is filled in by guess.
-import { EVIDENCE, PART_TYPES, isGround, natural, pinsOf } from "./model.ts";
+import { EVIDENCE, GOAL_KINDS, PART_TYPES, isGround, natural, pinsOf } from "./model.ts";
 import type { Circuit, Evidence, Finding, Goal, Net, Part, PartType } from "./model.ts";
 import { parseValue } from "./units.ts";
 
@@ -175,10 +175,11 @@ export function validate(input: unknown): Result {
 
   const goals: Goal[] = list(root.goals, "goals", true).map((raw, i) => {
     const at = `goals[${i}]`;
-    const g = object(raw, at, ["net", "board", "dc_V", "f3db_Hz", "tol_pct"]);
-    const kind = g.f3db_Hz !== undefined ? "f3db_Hz" : "dc_V";
-    if ((g.dc_V === undefined) === (g.f3db_Hz === undefined))
-      err("SCHEMA", at, "a goal needs exactly one of dc_V or f3db_Hz", "keep one");
+    const g = object(raw, at, ["net", "board", ...GOAL_KINDS, "tol_pct"]);
+    const given = GOAL_KINDS.filter((k) => g[k] !== undefined);
+    const kind = given[0] ?? "dc_V";
+    if (given.length !== 1)
+      err("SCHEMA", at, `a goal needs exactly one of ${GOAL_KINDS.join(", ")}`, "keep one; for two numbers write two goals");
     const target = g[kind];
     if (typeof target !== "number") err("SCHEMA", `${at}.${kind}`, "must be a number", "write a number");
     if (typeof g.tol_pct !== "number" || g.tol_pct <= 0)

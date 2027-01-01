@@ -1,0 +1,14 @@
+{"meta": {"title": "RC band-pass", "rev": "A"},
+ "boards": [{"id": "main", "sheets": ["s"]}],
+ "parts": [
+  {"ref": "V1", "board": "main", "sheet": "s", "type": "vsource", "value": "0 V", "ac_V": 1, "evidence": "USER"},
+  {"ref": "C1", "board": "main", "sheet": "s", "type": "capacitor", "value": "1u", "evidence": "USER"},
+  {"ref": "R1", "board": "main", "sheet": "s", "type": "resistor", "value": "1k", "evidence": "USER"},
+  {"ref": "R2", "board": "main", "sheet": "s", "type": "resistor", "value": "100k", "evidence": "USER"},
+  {"ref": "C2", "board": "main", "sheet": "s", "type": "capacitor", "value": "100p", "evidence": "USER"}],
+ "nets": [
+  {"name": "IN", "board": "main", "pins": ["V1.p", "C1.1"], "evidence": "USER"},
+  {"name": "A", "board": "main", "pins": ["C1.2", "R1.1", "R2.1"], "evidence": "USER"},
+  {"name": "OUT", "board": "main", "pins": ["R2.2", "C2.1"], "evidence": "USER"},
+  {"name": "GND", "board": "main", "pins": ["V1.n", "R1.2", "C2.2"], "evidence": "USER"}],
+ "goals": [{"net": "A", "f_low_Hz": 160, "tol_pct": 3}, {"net": "OUT", "f_high_Hz": 15900, "tol_pct": 5}]}

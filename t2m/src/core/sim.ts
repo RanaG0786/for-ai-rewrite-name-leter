@@ -98,12 +98,31 @@ export function cornerHz(freq: number[], level: number[]): number | null {
   return null;
 }
 
+// The edges of the passing band: where the level is 1/√2 of its highest point, below and above that point.
+// null on a side that never drops that far.
+export function bandEdges(freq: number[], level: number[]): { low: number | null; high: number | null } {
+  const peak = level.reduce((best, v, i) => (v > level[best]! ? i : best), 0);
+  const limit = (level[peak] ?? 0) / Math.SQRT2;
+  const edge = (step: 1 | -1): number | null => {
+    for (let i = peak + step; limit > 0 && i >= 0 && i < level.length; i += step) {
+      const a = level[i - step]!, b = level[i]!;
+      if (b < limit) return freq[i - step]! * (freq[i]! / freq[i - step]!) ** ((a - limit) / (a - b));
+    }
+    return null;
+  };
+  return { low: edge(-1), high: edge(1) };
+}
+
 export function checkGoals(c: Circuit, sim: SimResult): GoalResult[] {
   return c.goals.map((g) => {
     const key = netKey(g.board, g.net);
     let found: number | null = null;
     if (g.kind === "dc_V") found = sim.netVolts[key] ?? null;
-    else if (sim.ac?.gain[key]) found = cornerHz(sim.ac.freq, sim.ac.gain[key]);
+    else if (sim.ac?.gain[key]) {
+      const { freq, gain } = sim.ac;
+      if (g.kind === "f3db_Hz") found = cornerHz(freq, gain[key]!);
+      else found = bandEdges(freq, gain[key]!)[g.kind === "f_low_Hz" ? "low" : "high"];
+    }
     const allowed = (Math.abs(g.target) * g.tolPct) / 100 + 1e-9;
     const status = found === null ? "NOT CHECKED" : Math.abs(found - g.target) <= allowed ? "PASS" : "FAIL";
     return { ...g, found, status };

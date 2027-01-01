@@ -24,7 +24,10 @@ export interface Part {
   evidence: Evidence;
 }
 export interface Net { name: string; board: string; pins: string[]; evidence: Evidence }
-export interface Goal { net: string; board: string; kind: "dc_V" | "f3db_Hz"; target: number; tolPct: number }
+// f3db_Hz: corner of a low-pass or high-pass. f_low_Hz / f_high_Hz: the two edges of a band-pass.
+export const GOAL_KINDS = ["dc_V", "f3db_Hz", "f_low_Hz", "f_high_Hz"] as const;
+export type GoalKind = (typeof GOAL_KINDS)[number];
+export interface Goal { net: string; board: string; kind: GoalKind; target: number; tolPct: number }
 export interface Circuit {
   meta: { title: string; rev: string };
   boards: { id: string; sheets: string[] }[];
