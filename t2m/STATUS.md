@@ -5,13 +5,15 @@ M1 tiny tasks: values (D2, G5), checker (D1, D3, X1), SPICE and simulation (G1, 
 short manual, command line (A1), web page, requirement tracker, self-review.
 
 ## Works (proof)
-- `npm test`: 65 tests. 21 hand-calculated circuits in `tests/circuits/`.
+- `npm test`: 67 tests. 21 hand-calculated circuits in `tests/circuits/`.
 - Parts: R, C, L, sources, connectors, diode, zener, LED, NPN, PNP, N and P MOSFET.
 - Drawing: textbook transistor stages, supply bars, rows that wrap to the screen width. 2000 random
   circuits pass the read-back check with no text on text or wires and no part lying on another.
 - Chips (M2 step 1): drawn from their own pin table with real pin numbers; `examples/ne555.json`
-  (gates G8 and G12 pass). A chip circuit is NOT RUN in the simulator. The chip connects to the other
-  parts by net names, not yet by drawn wires.
+  (gates G8 and G12 pass). A chip circuit is NOT RUN in the simulator.
+- M2 step 2: parts on a chip's side pins are wired to it (chains of up to 3 to ground or supply, or one
+  part between two pins on the same side). Everything else is joined by net names.
+- 2000 random chip circuits pass the same read-back and overlap checks as the others.
 - Goals: DC voltage, low/high-pass corner, both edges of a band-pass.
 - Manual: short, with basic safety notes and a simulated open/short fault table.
 - Plain words: the page builds a prompt for any chatbot and checks the answer (T1).
@@ -29,7 +31,7 @@ short manual, command line (A1), web page, requirement tracker, self-review.
 - Nothing is bench verified.
 
 ## Next step
-Rest of M2, in order: wire parts next to chip pins; op-amp symbol; other W1 symbols (switch, fuse, pot,
+Rest of M2, in order: op-amp symbol; other W1 symbols (switch, fuse, pot,
 transformer, relay, JFET, bridge, ...) with W2 tests; W6 titles and grid squares; W5 measured text;
 W7 500 random circuits with all parts; viewer (V1-V4). Graphs belong to M4.
 

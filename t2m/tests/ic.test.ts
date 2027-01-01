@@ -23,6 +23,14 @@ describe("NE555 from its pin table", () => {
     expect(pins["1"]!.y).toBeGreaterThan(pins["7"]!.y);
     expect(pins["3"]!.x).toBeGreaterThan(pins["2"]!.x);
   });
+  test("the parts around the chip are joined to it by wires, not only by names", () => {
+    const { svg } = draw(circuit());
+    // Only the supply and the output are written as names.
+    const names = new Set([...svg.matchAll(/data-net="([^"]*)"/g)].map((m) => m[1]));
+    expect([...names].sort()).toEqual(["+9V", "OUT"]);
+    const without = svg.replace(/<path class="w" d="[^"]*"\/>/, "");
+    expect(checkDrawing(circuit(), without)).not.toEqual([]);
+  });
   test("[G8] a drawing with one part removed fails the check", () => {
     const svg = draw(circuit()).svg;
     for (const ref of ["R2", "U1"]) {

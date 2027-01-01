@@ -102,6 +102,49 @@ export function draw(c: Circuit, maxWidth = 900): Drawing {
       return null;
     };
 
+    // Parts that can be wired straight to a chip's side pin: a short chain from the pin's net to ground or
+    // supply, or one part between two pins on the same side. Anything else is joined by net names.
+    type Link = { part: Part; near: number };
+    type Hang = { chip: Part; side: "left" | "right"; net: string; chain: Link[]; dir: 1 | -1; to: string | null };
+    const hangs: Hang[] = [];
+    const adopted = new Set<Part>();
+    const free = (p: Part | undefined): p is Part => p !== undefined && twoPin.includes(p) && !isSource(p) && !adopted.has(p);
+    const pinsOn = (net: string) => c.nets.find((n) => n.board === board && n.name === net)!.pins;
+    const partOf = (pin: string) => parts.find((p) => p.ref === pin.split(".")[0]);
+    const chips = parts.filter((p) => p.type === "ic");
+    const chipNets = new Set(chips.flatMap((p) => ends(p).filter((n) => n !== null)));
+    for (const chip of chips) {
+      for (const side of ["left", "right"] as const) {
+        const nets = [...new Set(pinsOf(chip).filter((n) => icSide(chip.pinTable![n]!) === side)
+          .map((n) => signal(keyOf(chip, n))).filter((n): n is string => n !== null && !rail(n)))];
+        for (const net of nets) {
+          for (const first of pinsOn(net).map(partOf)) {
+            if (!free(first)) continue;
+            const chain: Link[] = [];
+            let p: Part = first, here = net;
+            while (chain.length < 3) {
+              const near = signal(keyOf(p, pinsOf(p)[0]!)) === here ? 0 : 1;
+              chain.push({ part: p, near });
+              const other = signal(keyOf(p, pinsOf(p)[1 - near]!));
+              if (other === null || rail(other)) {
+                hangs.push({ chip, side, net, chain, dir: other !== null && rail(other) === 1 ? -1 : 1, to: null });
+                chain.forEach((l) => adopted.add(l.part));
+                break;
+              }
+              if (other !== here && nets.includes(other) && chain.length === 1) {
+                hangs.push({ chip, side, net, chain, dir: 1, to: other });
+                adopted.add(p);
+                break;
+              }
+              const next = pinsOn(other).map(partOf).find((q) => q !== p);
+              if (chipNets.has(other) || pinsOn(other).length !== 2 || !free(next) || chain.some((l) => l.part === next)) break;
+              (p = next), (here = other);
+            }
+          }
+        }
+      }
+    }
+
     // Transistors: which pin drives it, which pin the signal leaves by, and the third one.
     const roles = parts.filter((p) => isTransistor(p.type)).map((p) => {
       const [ctrl, first, second] = pinsOf(p) as [string, string, string]; // B C E or G D S
@@ -115,7 +158,7 @@ export function draw(c: Circuit, maxWidth = 900): Drawing {
 
     // A tail net that only goes on to ground or supply (an emitter resistor) is drawn under or over the transistor.
     const stacks = new Map<Role, Part[]>();
-    const stacked = new Set<Part>();
+    const stacked = new Set<Part>(adopted);
     for (const r of roles) {
       const net = signal(keyOf(r.p, r.tail));
       if (!inlinable(r) || net === null || rail(net)) continue;
@@ -158,7 +201,7 @@ export function draw(c: Circuit, maxWidth = 900): Drawing {
         queue.push(...edges.flatMap(([a, b]) => (a === net ? [b] : b === net ? [a] : [])).filter((n) => !order.includes(n)).sort(natural));
       }
     };
-    const onLine = twoPin.filter((p) => ![...stacks.values()].flat().includes(p));
+    const onLine = twoPin.filter((p) => !adopted.has(p) && ![...stacks.values()].flat().includes(p));
     const netsOf = (p: Part) => { const l = leg(p); return l ? [l.net] : ends(p).filter((n): n is string => n !== null); };
     const supplyLast = (p: Part) => (netsOf(p).some((n) => rail(n)) ? 2 : isSource(p) ? 0 : 1);
     for (const p of [...onLine].sort((a, b) => supplyLast(a) - supplyLast(b))) netsOf(p).forEach(visit);
@@ -230,13 +273,13 @@ export function draw(c: Circuit, maxWidth = 900): Drawing {
       return pins;
     };
     // A two-pin part standing in a column, starting at y and going down (dir 1) or up (dir -1).
-    const standing = (p: Part, near: number, cx: number, y: number, dir: 1 | -1) => {
+    const standing = (p: Part, near: number, cx: number, y: number, dir: 1 | -1, last = true) => {
       const keys = pinsOf(p);
       const a = { x: cx, y: y + 10 * dir }, b = { x: cx, y: y + 100 * dir }, middle = y + 55 * dir;
       const turn = (dir === 1) === (near === 0) ? 90 : 270;
       place(p, symbol(p.type, cx, middle, turn) + text(cx + 22, middle - 3, p.ref, "start") + text(cx + 22, middle + 12, valueText(p), "start"),
         { [keys[near]!]: a, [keys[1 - near]!]: b }, cx - 16, middle - 24, 32, 48);
-      end(keyOf(p, keys[1 - near]!), b, dir);
+      if (last) end(keyOf(p, keys[1 - near]!), b, dir);
       return a;
     };
 
@@ -283,6 +326,12 @@ export function draw(c: Circuit, maxWidth = 900): Drawing {
       if (net !== null) openLine(net);
     };
     const column = (p: Part) => 50 + labelWidth(p);
+    // A supply name is centred over its bar, so it can stick out further than the part does.
+    const pad = (p: Part) => {
+      const supply = pinsOf(p).map((pin) => signal(keyOf(p, pin))).find((n) => rail(n));
+      return supply ? Math.max(0, Math.ceil((supply.length * CHAR) / 2) - 16) : 0;
+    };
+    const slot = (p: Part) => column(p) + 2 * pad(p);
 
     newRow();
     const spans: Span[] = [];
@@ -322,13 +371,13 @@ export function draw(c: Circuit, maxWidth = 900): Drawing {
       const mine = [...legs[i]!].sort((a, b) => Number(isSource(b)) - Number(isSource(a)));
       for (const p of mine) {
         const { near, dir } = leg(p)!;
-        room(column(p));
-        const cx = x + 20;
+        room(slot(p));
+        const cx = x + 20 + pad(p);
         grow(dir === -1 ? 150 : 50, dir === 1 ? 140 : 30);
         row.ops.push((y) => join(net, { x: cx, y }, standing(p, near, cx, y, dir)));
         row.used = busy = true;
         touch(cx);
-        x += column(p);
+        x += slot(p);
       }
       for (const p of upper) {
         ends(p).forEach((n, pin) => {
@@ -386,17 +435,19 @@ export function draw(c: Circuit, maxWidth = 900): Drawing {
         const r = next.role;
         const stack = stacks.get(r) ?? [];
         const tailDir = transistorPins(r.p.type)[r.tail]![1] > 0 ? 1 : -1;
-        const stackWidth = stack.reduce((sum, p) => sum + column(p), 0);
+        const stackWidth = stack.reduce((sum, p) => sum + slot(p), 0);
         const head = heads.get(r);
-        const w = Math.max(labelWidth(r.p) + 90, stackWidth + 70, head ? labelWidth(head) + 100 : 0, 130);
-        room(w + nameRoom(after!));
-        const cx = x + 40;
+        const w = Math.max(labelWidth(r.p) + 90, stackWidth + 70, head ? labelWidth(head) + 2 * pad(head) + 100 : 0, 130);
+        // The name of the net under a transistor is written to its left: leave room for it.
+        const extra = stack.length ? Math.max(0, signal(keyOf(r.p, r.tail))!.length * CHAR - 40) : 0;
+        room(w + extra + nameRoom(after!));
+        const cx = x + 40 + extra;
         const outDy = transistorPins(r.p.type)[r.outPin!]![1];
         const deep = stack.length ? 210 : 80;
         grow(outDy < 0 ? 70 : tailDir === -1 ? deep : 50, outDy > 0 ? 70 : tailDir === 1 ? deep : 30);
         if (tailDir === -1) grow(deep, 30);
         if (head) grow(outDy < 0 ? 190 : 50, outDy > 0 ? 180 : 30);
-        const back = x + w - 10; // where the out wire comes back to the signal line
+        const back = x + extra + w - 10; // where the out wire comes back to the signal line
         row.ops.push((y) => {
           const pins = drawTransistor(r.p, cx, y);
           join(net, { x: cx - 40, y }, pins[r.ctrl]!);
@@ -418,7 +469,7 @@ export function draw(c: Circuit, maxWidth = 900): Drawing {
             const l = leg(p)!;
             last = column0;
             join(tailNet, { x: column0, y: bus }, standing(p, l.near, column0, bus, l.dir));
-            column0 += column(p);
+            column0 += slot(p);
           }
           join(tailNet, { x: tail.x, y: bus }, { x: last, y: bus });
           g.push(label(tail.x - 6, bus - 4 * tailDir + (tailDir === 1 ? 0 : 8), tailNet, { x: tail.x, y: bus }, "end"));
@@ -426,7 +477,7 @@ export function draw(c: Circuit, maxWidth = 900): Drawing {
         row.used = true;
         touch(cx - 40);
         closeLine();
-        x += w;
+        x += w + extra;
         openLine(after!, back);
       } else {
         closeLine();
@@ -489,52 +540,140 @@ export function draw(c: Circuit, maxWidth = 900): Drawing {
     width = Math.max(width, x + 20);
 
     let low = top + 30;
-    // ICs: a box with the real pin numbers. Each pin gets a stub with its net name (same name = joined).
+    // ICs: a box with the real pin numbers. Each side pin has a track; its parts hang in columns beside
+    // the box, below all tracks (to ground) or above them (to a supply), so no wire runs through a part.
     let icTop = low;
-    for (const p of parts.filter((q) => q.type === "ic")) {
+    for (const p of chips) {
       const table = p.pinTable!;
       const side = { left: [] as string[], right: [] as string[], top: [] as string[], bottom: [] as string[] };
       for (const n of pinsOf(p)) side[icSide(table[n]!)].push(n);
-      const longest = (pins: string[], of: (n: string) => string) => Math.max(0, ...pins.map((n) => of(n).length)) * CHAR;
       const netName = (n: string) => signal(keyOf(p, n)) ?? "";
+      // Pins on the same net sit next to each other.
+      for (const where of ["left", "right"] as const)
+        side[where] = side[where].map((n) => side[where].find((m) => netName(m) !== "" && netName(m) === netName(n)) ?? n)
+          .flatMap((first, i, all) => (all.indexOf(first) !== i ? [] : side[where].filter((n) => n === first || (netName(n) !== "" && netName(n) === netName(first)))));
+      const longest = (pins: string[], of: (n: string) => string) => Math.max(0, ...pins.map((n) => of(n).length)) * CHAR;
       const across = [...side.top, ...side.bottom];
       const slot = Math.max(60, longest(across, netName) + 16, longest(across, (n) => table[n]!) + 12);
       const w = Math.max(labelWidth(p) + 20, longest(side.left, (n) => table[n]!) + longest(side.right, (n) => table[n]!) + labelWidth(p) + 40, slot * Math.max(side.top.length, side.bottom.length) + 20);
       const h = Math.max(side.left.length, side.right.length, 2) * 40 + 60;
-      const leftRoom = longest(side.left, netName) + 60, rightRoom = longest(side.right, netName) + 60;
-      const x0 = 10 + leftRoom, y0 = icTop + 60;
+      const mine = hangs.filter((x) => x.chip === p);
+      const depth = (dir: 1 | -1) => Math.max(0, ...mine.filter((x) => x.dir === dir).map((x) => (x.to === null ? x.chain.length * 100 : 90)));
+
+      // Columns, counted outwards from the box: first the bus that joins pins of one net, then one per part.
+      const plan = (where: "left" | "right") => {
+        const rowOf = (net: string) => side[where].findIndex((n) => netName(n) === net);
+        const here = mine.filter((x) => x.side === where).sort((a, b) => rowOf(b.net) - rowOf(a.net) || a.dir - b.dir);
+        const wired = [...new Set(here.flatMap((x) => (x.to === null ? [x.net] : [x.net, x.to])))];
+        const shared = [...new Set(side[where].map(netName))].filter((net) => net !== "" && !rail(net) && side[where].filter((n) => netName(n) === net).length > 1);
+        const tracked = [...new Set([...wired, ...shared])];
+        let reach = longest(side[where].filter((n) => !tracked.includes(netName(n))), netName) + 44;
+        const bus = new Map<string, number>(shared.map((net) => [net, (reach += 16)]));
+        const columns = here.map((x) => {
+          // distance from the box to the column, or to the two ends of a bridging part
+          if (x.to !== null) {
+            const half = Math.max(60, Math.floor(labelWidth(x.chain[0]!.part) / 2) + 12);
+            const a = reach + 20, b = a + 2 * half;
+            reach = b + 10;
+            return { x, a, b };
+          }
+          const wide = Math.max(...x.chain.map((l) => column(l.part)));
+          const extra = Math.max(...x.chain.map((l) => pad(l.part)));
+          const a = extra + (where === "left" ? reach + wide : reach + 24);
+          reach = extra + (where === "left" ? a + 16 : a + wide - 24);
+          return { x, a, b: a };
+        });
+        // A net is named at the outer end when it goes anywhere that is not wired here.
+        const drawn = new Set([...side[where].map((n) => keyOf(p, n)), ...here.flatMap((x) => x.chain.flatMap((l) => pinsOf(l.part).map((k) => keyOf(l.part, k))))]);
+        const named = tracked.filter((net) => where === "right" || c.goals.some((g) => g.net === net) || pinsOn(net).some((pin) => !drawn.has(pin)));
+        const margin = reach + 20;
+        const room = tracked.length ? margin + longest(named.map((n) => n), (n) => n) : longest(side[where], netName) + 60;
+        return { columns, tracked, bus, named, margin, room };
+      };
+      const left = plan("left"), right = plan("right");
+      const x0 = 10 + left.room + 10, y0 = icTop + Math.max(60, depth(-1) + 40);
       const pins: Record<string, Point> = {};
       // The part name sits inside the box, between the top and bottom pin names.
       const mid = y0 + h / 2;
-      let body = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}"/>`;
+      const nameX = x0 + (w + longest(side.left, (n) => table[n]!) - longest(side.right, (n) => table[n]!)) / 2;
+      let body = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}"/>` + text(nameX, mid - 3, p.ref) + text(nameX, mid + 13, valueText(p));
+      const trackY = new Map<string, number>(); // "side/net" -> the y of its outgoing track
       const stub = (n: string, at: Point, dx: number, dy: number) => {
         pins[n] = at;
         const out = { x: at.x + 24 * dx, y: at.y + 24 * dy };
         const net = netOf.get(keyOf(p, n));
         if (net === undefined) return void (body += cross(at));
-        body += wire(at, out);
+        join(net, at, out);
         if (isGround(net)) {
           body += ground(out.x, out.y);
           rails.push({ net, board, sheet, y: out.y, x1: out.x, x2: out.x });
         } else if (dy) body += label(out.x, out.y + (dy < 0 ? -6 : 14), net, out, "middle");
         else body += label(out.x + 4 * dx, out.y + 4, net, out, dx < 0 ? "end" : "start");
       };
-      (["left", "right"] as const).forEach((where) => side[where].forEach((n, i) => {
+      for (const where of ["left", "right"] as const) {
         const dx = where === "left" ? -1 : 1;
-        const at = { x: where === "left" ? x0 : x0 + w, y: y0 + 50 + i * 40 };
-        body += text(at.x - 6 * dx, at.y + 4, table[n]!, where === "left" ? "start" : "end") + text(at.x + 8 * dx, at.y - 5, n);
-        stub(n, at, dx, 0);
-      }));
+        const plan = where === "left" ? left : right;
+        const edge = where === "left" ? x0 : x0 + w;
+        side[where].forEach((n, i) => {
+          const at = { x: edge, y: y0 + 50 + i * 40 };
+          body += text(at.x - 6 * dx, at.y + 4, table[n]!, where === "left" ? "start" : "end") + text(at.x + 8 * dx, at.y - 5, n);
+          const net = netName(n);
+          if (!plan.tracked.includes(net)) return stub(n, at, dx, 0);
+          pins[n] = at;
+          const first = trackY.get(`${where}/${net}`);
+          if (first === undefined) trackY.set(`${where}/${net}`, at.y);
+          else {
+            const bx = edge + plan.bus.get(net)! * dx;
+            join(net, at, { x: bx, y: at.y });
+            join(net, { x: bx, y: at.y }, { x: bx, y: first });
+          }
+        });
+        // Each track runs from the box to its farthest column, split wherever something joins it.
+        for (const net of plan.tracked) {
+          const y = trackY.get(`${where}/${net}`)!;
+          const stops = [0, ...(plan.bus.has(net) ? [plan.bus.get(net)!] : []),
+            ...plan.columns.flatMap((k) => [...(k.x.net === net ? [k.a] : []), ...(k.x.to === net ? [k.b] : [])]),
+            ...(plan.named.includes(net) ? [plan.margin] : [])].sort((a, b) => a - b);
+          stops.slice(1).forEach((d, i) => join(net, { x: edge + stops[i]! * dx, y }, { x: edge + d * dx, y }));
+          if (plan.named.includes(net)) {
+            const far = { x: edge + plan.margin * dx, y };
+            body += label(far.x + 4 * dx, y + 4, net, far, where === "left" ? "end" : "start");
+          }
+        }
+        for (const { x, a, b } of plan.columns) {
+          const ax = edge + a * dx, bx = edge + b * dx;
+          const y = trackY.get(`${where}/${x.net}`)!;
+          if (x.to !== null) { // one part between two tracks, lying below them
+            const part = x.chain[0]!.part, keys = pinsOf(part), near = x.chain[0]!.near;
+            const cy = y0 + h + 60, flip = (near === 0) !== ax < bx;
+            const at = lying(part, (ax + bx) / 2, cy, flip);
+            for (const [net, cx, pin] of [[x.net, ax, keys[near]!], [x.to, bx, keys[1 - near]!]] as const) {
+              join(net, { x: cx, y: trackY.get(`${where}/${net}`)! }, { x: cx, y: cy });
+              join(net, { x: cx, y: cy }, at[pin]!);
+            }
+            continue;
+          }
+          let cy = x.dir === 1 ? y0 + h + 10 : y0 - 10;
+          let from: Point = { x: ax, y };
+          let net = x.net;
+          x.chain.forEach((l, i) => {
+            const top = standing(l.part, l.near, ax, cy, x.dir, i === x.chain.length - 1);
+            join(net, from, top);
+            from = { x: ax, y: cy + 100 * x.dir };
+            net = signal(keyOf(l.part, pinsOf(l.part)[1 - l.near]!)) ?? "";
+            cy += 100 * x.dir;
+          });
+        }
+      }
       (["top", "bottom"] as const).forEach((where) => side[where].forEach((n, i) => {
         const dy = where === "top" ? -1 : 1;
         const at = { x: x0 + w / 2 + (i - (side[where].length - 1) / 2) * slot, y: where === "top" ? y0 : y0 + h };
         body += text(at.x, at.y - 16 * dy + (where === "top" ? 4 : 0), table[n]!) + text(at.x + 5, at.y + 14 * dy + (where === "top" ? 4 : 0), n, "start");
         stub(n, at, 0, dy);
       }));
-      body += text(x0 + w / 2, mid - 3, p.ref) + text(x0 + w / 2, mid + 13, valueText(p));
       place(p, body, pins, x0, y0, w, h);
-      width = Math.max(width, x0 + w + rightRoom + 10);
-      icTop = y0 + h + 70;
+      width = Math.max(width, x0 + w + right.room + 20);
+      icTop = y0 + h + Math.max(50, depth(1) + 50) + 20;
       low = icTop;
     }
 

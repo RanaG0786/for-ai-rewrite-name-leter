@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { draw } from "../src/core/draw.ts";
 import { checkDrawing } from "../src/core/roundtrip.ts";
-import { PART_TYPES, type PartType } from "../src/core/model.ts";
+import { PART_TYPES, type Circuit, type PartType } from "../src/core/model.ts";
 import { makeDeck } from "../src/core/spice.ts";
 import { validate } from "../src/core/validate.ts";
 import { example } from "./helpers.ts";
@@ -47,10 +47,56 @@ function crowded(svg: string): string[] {
   }));
   const bad: string[] = [];
   texts.forEach((t, i) => {
-    if (texts.slice(i + 1).some((u) => overlap(t, u))) bad.push(`text on text: ${t.s}`);
+    const u = texts.slice(i + 1).find((u) => overlap(t, u)); if (u) bad.push(`text on text: ${t.s} ${t.x1},${t.y2} and ${u.s} ${u.x1},${u.y2}`);
     if (wires.some((w) => overlap(t, w))) bad.push(`wire through text: ${t.s}`);
   });
   return bad;
+}
+
+// One or two chips with random pin tables, and mostly two-pin parts around them, so many get wired.
+function randomChipCircuit() {
+  const pinNames = ["IN", "OUT", "OUT2", "VCC", "GND", "EN", "A_LONG_PIN_NAME", "FB", "Q1", "V+"];
+  const types = ["resistor", "resistor", "resistor", "capacitor", "capacitor", "diode", "led", "vsource", "npn", "connector"];
+  const parts: Record<string, unknown>[] = [];
+  const pins: string[] = [];
+  const add = (ref: string, type: string, extra: object, keys: string[]) => {
+    parts.push({ ref, board: "b", sheet: "s", type, evidence: "USER", ...extra });
+    pins.push(...keys.map((k) => `${ref}.${k}`));
+  };
+  for (let i = 1 + (random(5) === 0 ? 1 : 0); i > 0; i--) {
+    const keys = Array.from({ length: 2 + random(9) }, (_, k) => String(k + 1));
+    add(`U${i}`, "ic", { value: "CHIP", pin_table: Object.fromEntries(keys.map((k) => [k, pinNames[random(pinNames.length)]!])) }, keys);
+  }
+  for (let i = random(11); i > 0; i--) {
+    const type = types[random(types.length)]!, ref = `X${i}`;
+    if (type === "connector") add(ref, type, { pin_count: 2 }, ["1", "2"]);
+    else add(ref, type, { value: ({ resistor: "4k7", capacitor: "100n", vsource: "5 V" } as Record<string, string>)[type] ?? "PART123" },
+      [...PART_TYPES[type as PartType].pins]);
+  }
+  const names = ["GND", "+5V", "N1", "N2", "N3", "N4", "A_LONG_NET_NAME", "N5", "N6", "N7"].slice(0, 3 + random(8));
+  const nets = names.map((name) => ({ name, board: "b", pins: [] as string[], evidence: "USER" }));
+  const no_connect: string[] = [];
+  for (const pin of pins) (random(15) === 0 ? no_connect : nets[random(nets.length)]!.pins).push(pin);
+  const goals = random(3) === 0 && nets[2]!.pins.length ? [{ net: nets[2]!.name, dc_V: 1, tol_pct: 1 }] : [];
+  return { meta: { title: "random", rev: "A" }, boards: [{ id: "b", sheets: ["s"] }], parts, nets: nets.filter((n) => n.pins.length), no_connect, goals };
+}
+
+// The drawing reads back as the circuit, and nothing lies on anything else.
+function sound(c: Circuit, width: number) {
+  const d = draw(c, width), where = `${width} ${JSON.stringify(c)}`;
+    expect(checkDrawing(c, d.svg), where).toEqual([]);
+    expect(crowded(d.svg), where).toEqual([]);
+    const bodies = d.parts.map((p) => ({ ref: p.ref, x1: p.x + 1, x2: p.x + p.w - 1, y1: p.y + 1, y2: p.y + p.h - 1 }));
+    bodies.forEach((a, i) => {
+      for (const b of bodies.slice(i + 1)) expect(overlap(a, b), `${a.ref} lies on ${b.ref} ${where}`).toBe(false);
+      expect(a.x1 >= 0 && a.y1 >= 0 && a.x2 <= d.width && a.y2 <= d.height, `${a.ref} is cut off ${where}`).toBe(true);
+    });
+    for (const part of d.parts.filter((p) => p.h !== 0))
+      for (const m of d.svg.matchAll(/<path class="w" d="M(\S+) (\S+?)L(\S+) (\S+?)"/g)) {
+        const w = { x1: Math.min(+m[1]!, +m[3]!), x2: Math.max(+m[1]!, +m[3]!), y1: Math.min(+m[2]!, +m[4]!), y2: Math.max(+m[2]!, +m[4]!) };
+        const body = { x1: part.x + 1, x2: part.x + part.w - 1, y1: part.y + 1, y2: part.y + part.h - 1 };
+        expect(overlap(body, { x1: w.x1 - 0.5, x2: w.x2 + 0.5, y1: w.y1 - 0.5, y2: w.y2 + 0.5 }), `wire through ${part.ref} ${where}`).toBe(false);
+      }
 }
 
 describe("drawing", () => {
@@ -79,20 +125,17 @@ describe("drawing", () => {
       const c = validate(randomCircuit()).circuit;
       if (!c) continue;
       checked++;
-      const d = draw(c, checked % 2 ? 360 : 900), where = `${checked % 2 ? 360 : 900} ${JSON.stringify(c)}`;
-      expect(checkDrawing(c, d.svg), where).toEqual([]);
-      expect(crowded(d.svg), where).toEqual([]);
-      const bodies = d.parts.map((p) => ({ ref: p.ref, x1: p.x + 1, x2: p.x + p.w - 1, y1: p.y + 1, y2: p.y + p.h - 1 }));
-      bodies.forEach((a, i) => {
-        for (const b of bodies.slice(i + 1)) expect(overlap(a, b), `${a.ref} lies on ${b.ref} ${where}`).toBe(false);
-        expect(a.x1 >= 0 && a.y1 >= 0 && a.x2 <= d.width && a.y2 <= d.height, `${a.ref} is cut off ${where}`).toBe(true);
-      });
-      for (const part of d.parts.filter((p) => p.h !== 0))
-        for (const m of d.svg.matchAll(/<path class="w" d="M(\S+) (\S+?)L(\S+) (\S+?)"/g)) {
-          const w = { x1: Math.min(+m[1]!, +m[3]!), x2: Math.max(+m[1]!, +m[3]!), y1: Math.min(+m[2]!, +m[4]!), y2: Math.max(+m[2]!, +m[4]!) };
-          const body = { x1: part.x + 1, x2: part.x + part.w - 1, y1: part.y + 1, y2: part.y + part.h - 1 };
-          expect(overlap(body, { x1: w.x1 - 0.5, x2: w.x2 + 0.5, y1: w.y1 - 0.5, y2: w.y2 + 0.5 }), `wire through ${part.ref} ${where}`).toBe(false);
-        }
+      sound(c, checked % 2 ? 360 : 900);
+    }
+  }, 120000);
+  test("[D3] 2000 random chip circuits: wired or named, the drawing still matches", () => {
+    seed = 7;
+    let checked = 0;
+    while (checked < 2000) {
+      const c = validate(randomChipCircuit()).circuit;
+      if (!c) continue;
+      checked++;
+      sound(c, checked % 2 ? 360 : 900);
     }
   }, 120000);
   test("[D3] a damaged drawing is caught", () => {
