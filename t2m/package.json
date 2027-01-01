@@ -10,6 +10,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "vitest run",
+    "trace": "node scripts/trace.ts",
     "t2m": "node cli/t2m.ts",
     "e2e": "playwright test"
   },

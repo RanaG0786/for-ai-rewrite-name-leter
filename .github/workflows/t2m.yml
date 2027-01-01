@@ -23,6 +23,7 @@ jobs:
           cache-dependency-path: t2m/package-lock.json
       - run: npm ci
       - run: npm test
+      - run: npm run trace
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e

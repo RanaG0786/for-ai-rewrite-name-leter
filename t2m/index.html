@@ -7,7 +7,13 @@
     <link rel="icon" href="data:," />
     <style>
       body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 42rem; padding: 1rem; }
-      li { overflow-wrap: anywhere; }
+      li, p { overflow-wrap: anywhere; }
+      textarea { box-sizing: border-box; width: 100%; font: 12px/1.4 monospace; }
+      button { font: inherit; padding: 0.3rem 0.8rem; }
+      .drawing { overflow: auto; border: 1px solid #ccc; }
+      .drawing img { display: block; }
+      .error { color: #a00000; }
+      .ok { color: #06600a; }
     </style>
   </head>
   <body>

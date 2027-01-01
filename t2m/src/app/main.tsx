@@ -1,46 +1,52 @@
-// M0 trial page only: no circuit features yet.
-import ELK from "elkjs/lib/elk.bundled.js";
-import { StrictMode, useEffect, useState } from "react";
+import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { Results, type Answer } from "./Results.tsx";
 
-const netlist = `divider trial
-V1 in 0 9
-R1 in out 1k
-R2 out 0 2k
-.op
-.end`;
+const files = import.meta.glob<string>("../../examples/*.json", { query: "?raw", import: "default", eager: true });
+const examples = Object.entries(files).map(([path, text]) => ({ name: path.split("/").pop()!.replace(".json", ""), text }));
 
 function App() {
-  const [spice, setSpice] = useState("running…");
-  const [layout, setLayout] = useState("running…");
+  const [text, setText] = useState(examples[0]?.text ?? "");
+  const [busy, setBusy] = useState(false);
+  const [answer, setAnswer] = useState<Answer | null>(null);
+  const worker = useRef<Worker | null>(null);
 
-  useEffect(() => {
-    const worker = new Worker(new URL("./trial.worker.ts", import.meta.url), { type: "module" });
-    worker.onmessage = (event: MessageEvent<{ ok: boolean; text: string }>) =>
-      setSpice((event.data.ok ? "OK: " : "FAILED: ") + event.data.text);
-    worker.onerror = (event) => setSpice("FAILED: " + event.message);
-    worker.postMessage(netlist);
-    const node = (id: string) => ({ id, width: 60, height: 20 });
-    new ELK()
-      .layout({
-        id: "root",
-        layoutOptions: { "elk.algorithm": "layered", "elk.direction": "RIGHT" },
-        children: [node("a"), node("b")],
-        edges: [{ id: "e", sources: ["a"], targets: ["b"] }],
-      })
-      .then((g) => setLayout("OK: " + g.children?.map((c) => `${c.id} at x=${c.x}`).join(", ")))
-      .catch((error: unknown) => setLayout("FAILED: " + String(error)));
-    return () => worker.terminate();
-  }, []);
+  useEffect(() => () => worker.current?.terminate(), []);
+
+  function run() {
+    worker.current ??= new Worker(new URL("./build.worker.ts", import.meta.url), { type: "module" });
+    worker.current.onmessage = (event: MessageEvent<Answer>) => { setAnswer(event.data); setBusy(false); };
+    worker.current.onerror = (event) => {
+      setAnswer({ findings: [], built: null, crash: event.message || "could not load the simulator" });
+      setBusy(false);
+      worker.current = null;
+    };
+    setBusy(true);
+    setAnswer(null);
+    worker.current.postMessage(text);
+  }
+
+  const edit = (next: string) => { setText(next); setAnswer(null); }; // old results never stay next to new text
 
   return (
     <main>
       <h1>Text → Circuit → Service Manual</h1>
-      <p>Setup trial (M0). The app is not built yet.</p>
-      <ul>
-        <li id="spice">ngspice, 9 V over 1 kΩ and 2 kΩ: {spice}</li>
-        <li id="elk">elkjs layout: {layout}</li>
-      </ul>
+      <p>
+        Early version (step M1). It handles resistors, capacitors, coils, sources and connectors, given as a circuit
+        file. Typing in plain words comes later (step M6). Nothing here is bench tested.
+      </p>
+      <p>
+        1. Pick an example:{" "}
+        {examples.map((e) => (
+          <button key={e.name} onClick={() => edit(e.text)} disabled={busy}>{e.name}</button>
+        ))}{" "}
+        or paste a circuit file below.
+      </p>
+      <textarea aria-label="Circuit file" value={text} onChange={(e) => edit(e.target.value)} disabled={busy} rows={12} spellCheck={false} />
+      <p>
+        2. <button id="run" onClick={run} disabled={busy}>{busy ? "Working…" : "Check and draw"}</button>
+      </p>
+      {answer && <Results answer={answer} />}
     </main>
   );
 }

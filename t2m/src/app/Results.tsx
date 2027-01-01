@@ -1,0 +1,81 @@
+import { useEffect, useState } from "react";
+import type { Finding } from "../core/model.ts";
+import type { Built } from "../core/project.ts";
+import { toText } from "../core/units.ts";
+
+export interface Answer { findings: Finding[]; built: Built | null; crash?: string }
+
+function useFile(content: string, type: string): string {
+  const [url, setUrl] = useState("");
+  useEffect(() => {
+    const next = URL.createObjectURL(new Blob([content], { type }));
+    setUrl(next);
+    return () => URL.revokeObjectURL(next);
+  }, [content, type]);
+  return url;
+}
+
+function Circuit({ built }: { built: Built }) {
+  const [zoom, setZoom] = useState(1);
+  const drawing = useFile(built.drawing.svg, "image/svg+xml");
+  const manual = useFile(built.manual, "text/html");
+  const spice = useFile(built.spice, "text/plain");
+  return (
+    <>
+      <h2>Drawing</h2>
+      <p>
+        <button onClick={() => setZoom(zoom * 1.25)}>Zoom in</button>{" "}
+        <button onClick={() => setZoom(zoom / 1.25)}>Zoom out</button>{" "}
+        <button onClick={() => setZoom(1)}>Fit</button>
+      </p>
+      <div className="drawing">
+        <img src={drawing || undefined} alt="Schematic" style={{ width: `${zoom * 100}%`, maxWidth: "none" }} />
+      </div>
+      <h2>Simulation</h2>
+      {built.sim.status === "NOT RUN" ? (
+        <p className="error">NOT RUN: {built.sim.why.join("; ")}</p>
+      ) : (
+        <ul id="voltages">
+          {Object.entries(built.sim.netVolts).map(([net, volts]) => (
+            <li key={net}>{net}: {toText(volts, "V")} (simulated)</li>
+          ))}
+        </ul>
+      )}
+      <ul id="goals">
+        {built.goals.map((g) => (
+          <li key={g.net + g.kind} className={g.status === "PASS" ? "ok" : "error"}>
+            {g.status}: {g.net} wanted {g.target} {g.kind === "dc_V" ? "V" : "Hz"}, got{" "}
+            {g.found === null ? "nothing" : Number(g.found.toPrecision(5))}
+          </li>
+        ))}
+      </ul>
+      <h2>Files</h2>
+      <p>
+        <a href={manual || undefined} download="manual.html">Download manual</a> ·{" "}
+        <a href={drawing || undefined} download="drawing.svg">Download drawing</a> ·{" "}
+        <a href={spice || undefined} download="circuit.cir">Download SPICE file</a>
+      </p>
+    </>
+  );
+}
+
+export function Results({ answer }: { answer: Answer }) {
+  return (
+    <section id="results">
+      {answer.crash && <p className="error">The app failed: {answer.crash}</p>}
+      {answer.findings.length > 0 && (
+        <>
+          <h2>{answer.built ? "Warnings" : "Problems to fix"}</h2>
+          <ul id="findings">
+            {answer.findings.map((f, i) => (
+              <li key={i} className={f.severity === "error" ? "error" : ""}>
+                <strong>{f.where}</strong>: {f.message}. Fix: {f.fix}.
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {answer.built && <Circuit built={answer.built} />}
+    </section>
+  );
+}
