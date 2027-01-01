@@ -66,7 +66,10 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("sheet or part count too large")
             svg = render(spec)
             bad = {k: v for k, v in {**qa.check(svg, spec), **tidy.check(svg)}.items() if v}
+            waived = [k for k in ("crossing", "uneven-grounds") if spec.get("large") and bad.pop(k, None)]
             status = "QA FAIL: " + json.dumps(bad)[:300] if bad else "QA PASS"
+            if waived:                              # same allowance as build.py, but say so
+                status += f" (large sheet, allowed: {', '.join(waived)})"
             self.reply(json.dumps({"ok": not bad, "status": status, "svg": svg}))
         except Exception as e:  # show the author what is wrong with the spec
             self.reply(json.dumps({"ok": False, "status": f"{type(e).__name__}: {e}"}))
