@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { draw } from "../src/core/draw.ts";
 import { checkDrawing } from "../src/core/roundtrip.ts";
+import { PART_TYPES, type PartType } from "../src/core/model.ts";
 import { makeDeck } from "../src/core/spice.ts";
 import { validate } from "../src/core/validate.ts";
 import { example } from "./helpers.ts";
@@ -12,18 +13,20 @@ let seed = 1;
 const random = (n: number) => (seed = (seed * 48271) % 2147483647) % n;
 
 function randomCircuit() {
-  const types = ["resistor", "capacitor", "inductor", "vsource", "isource", "connector"];
+  const types = ["resistor", "capacitor", "inductor", "vsource", "isource", "connector", "diode", "led", "zener", "npn", "pnp", "nmos", "pmos"];
   const parts = Array.from({ length: 1 + random(9) }, (_, i) => {
     const type = types[random(types.length)]!;
     const base = { ref: `X${i + 1}`, board: "b", sheet: "s", type, evidence: "USER" };
-    return type === "connector" ? { ...base, pin_count: 1 + random(4) } : { ...base, value: type === "vsource" ? "5 V" : type === "isource" ? "1 mA" : type === "resistor" ? "1k" : type === "capacitor" ? "1u" : "1m" };
+    if (type === "connector") return { ...base, pin_count: 1 + random(4) };
+    const value: Record<string, string> = { vsource: "5 V", isource: "1 mA", resistor: "1k", capacitor: "1u", inductor: "1m" };
+    return { ...base, value: value[type] ?? "PART123" };
   });
-  const names = ["GND", "A", "B", "C", "LONG_NET_NAME", "E", "F"].slice(0, 2 + random(6));
+  const names = ["GND", "A", "B", "C", "LONG_NET_NAME", "+12V", "F"].slice(0, 2 + random(6));
   const nets = names.map((name) => ({ name, board: "b", pins: [] as string[], evidence: "USER" }));
   const no_connect: string[] = [];
   for (const p of parts) {
     const count = "pin_count" in p ? p.pin_count : 2;
-    const keys = "pin_count" in p ? Array.from({ length: count }, (_, i) => String(i + 1)) : p.type.endsWith("source") ? ["p", "n"] : ["1", "2"];
+    const keys = "pin_count" in p ? Array.from({ length: count }, (_, i) => String(i + 1)) : [...PART_TYPES[p.type as PartType].pins];
     for (const k of keys) (random(12) === 0 ? no_connect : nets[random(nets.length)]!.pins).push(`${p.ref}.${k}`);
   }
   return { meta: { title: "random", rev: "A" }, boards: [{ id: "b", sheets: ["s"] }], parts, nets: nets.filter((n) => n.pins.length), no_connect };
@@ -76,9 +79,14 @@ describe("drawing", () => {
       const c = validate(randomCircuit()).circuit;
       if (!c) continue;
       checked++;
-      const d = draw(c), where = JSON.stringify(c);
+      const d = draw(c, checked % 2 ? 360 : 900), where = `${checked % 2 ? 360 : 900} ${JSON.stringify(c)}`;
       expect(checkDrawing(c, d.svg), where).toEqual([]);
       expect(crowded(d.svg), where).toEqual([]);
+      const bodies = d.parts.map((p) => ({ ref: p.ref, x1: p.x + 1, x2: p.x + p.w - 1, y1: p.y + 1, y2: p.y + p.h - 1 }));
+      bodies.forEach((a, i) => {
+        for (const b of bodies.slice(i + 1)) expect(overlap(a, b), `${a.ref} lies on ${b.ref} ${where}`).toBe(false);
+        expect(a.x1 >= 0 && a.y1 >= 0 && a.x2 <= d.width && a.y2 <= d.height, `${a.ref} is cut off ${where}`).toBe(true);
+      });
       for (const part of d.parts.filter((p) => p.h !== 0))
         for (const m of d.svg.matchAll(/<path class="w" d="M(\S+) (\S+?)L(\S+) (\S+?)"/g)) {
           const w = { x1: Math.min(+m[1]!, +m[3]!), x2: Math.max(+m[1]!, +m[3]!), y1: Math.min(+m[2]!, +m[4]!), y2: Math.max(+m[2]!, +m[4]!) };

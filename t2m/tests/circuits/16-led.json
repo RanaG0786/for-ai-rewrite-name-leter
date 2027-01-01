@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "title": "LED with resistor",
+  "rev": "A"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "sheets": [
+    "s"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "V1",
+   "board": "main",
+   "sheet": "s",
+   "type": "vsource",
+   "value": "5 V",
+   "evidence": "USER"
+  },
+  {
+   "ref": "R1",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "value": "330",
+   "evidence": "USER"
+  },
+  {
+   "ref": "D1",
+   "board": "main",
+   "sheet": "s",
+   "type": "led",
+   "value": "RED",
+   "evidence": "USER",
+   "model": "generic"
+  }
+ ],
+ "nets": [
+  {
+   "name": "+5V",
+   "board": "main",
+   "pins": [
+    "V1.p",
+    "R1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "A",
+   "board": "main",
+   "pins": [
+    "R1.2",
+    "D1.A"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "GND",
+   "board": "main",
+   "pins": [
+    "V1.n",
+    "D1.K"
+   ],
+   "evidence": "USER"
+  }
+ ],
+ "goals": [
+  {
+   "net": "A",
+   "dc_V": 1.9,
+   "tol_pct": 8
+  }
+ ]
+}

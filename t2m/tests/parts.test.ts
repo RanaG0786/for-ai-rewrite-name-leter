@@ -1,0 +1,62 @@
+// Diodes and transistors: symbol shapes, drawing layout, and "never substitute a model".
+import { readFileSync } from "node:fs";
+import { describe, expect, test } from "vitest";
+import { draw } from "../src/core/draw.ts";
+import { build, load } from "../src/core/project.ts";
+import { symbol, transistorPins } from "../src/core/symbols.ts";
+import { ngspice } from "../src/engine.ts";
+
+const circuit = (name: string) => JSON.parse(readFileSync(new URL(`circuits/${name}.json`, import.meta.url), "utf8"));
+const arrowOf = (svg: string) => /data-arrow="(\S+) (\S+) (\S+) (\S+)"/.exec(svg)!.slice(1).map(Number) as [number, number, number, number];
+
+describe("symbol shapes", () => {
+  test("[D3] NPN arrow points out, PNP arrow points in, on the emitter", () => {
+    for (const [type, out] of [["npn", true], ["pnp", false]] as const) {
+      const [tipX, tipY, tailX, tailY] = arrowOf(symbol(type, 0, 0, 0));
+      const [ex, ey] = transistorPins(type).E!;
+      const towardsPin = (ex - tailX) * (tipX - tailX) + (ey - tailY) * (tipY - tailY) > 0;
+      expect(towardsPin, type).toBe(out);
+      expect(Math.sign(tipY), `${type} arrow side`).toBe(Math.sign(ey));
+    }
+  });
+  test("[D3] MOSFET body arrow: N towards the channel, P away", () => {
+    const direction = (type: "nmos" | "pmos") => { const [tip, , tail] = arrowOf(symbol(type, 0, 0, 0)); return Math.sign(tip - tail); };
+    expect([direction("nmos"), direction("pmos")]).toEqual([-1, 1]);
+  });
+  test("[D3] NPN has the collector on top, PNP the emitter", () => {
+    expect(transistorPins("npn").C![1]).toBeLessThan(0);
+    expect(transistorPins("pnp").E![1]).toBeLessThan(0);
+  });
+  test("[D3] a diode points from pin A to pin K", () => {
+    const tip = /M-9 -10L-9 10L(\S+) 0Z/.exec(symbol("diode", 0, 0, 0));
+    expect(Number(tip![1])).toBeGreaterThan(0); // pin K is on the right
+  });
+});
+
+describe("layout of a transistor stage", () => {
+  test("[D3] collector resistor above, emitter parts below, supply on top", () => {
+    const d = draw(load(JSON.stringify(circuit("18-common-emitter"))).circuit!);
+    const at = (ref: string) => d.parts.find((p) => p.ref === ref)!;
+    expect(at("R3").pins["2"]!.x).toBe(at("Q1").pins.C!.x);
+    expect(at("R3").y).toBeLessThan(at("Q1").y);
+    for (const ref of ["R4", "C2"]) expect(at(ref).y, ref).toBeGreaterThan(at("Q1").y);
+    expect(at("V2").pins.p!.x).toBeLessThan(at("Q1").pins.B!.x); // input on the left
+  });
+});
+
+describe("models", () => {
+  const engine = ngspice();
+  test("[D1] without an allowed model nothing is simulated, and the part is named", async () => {
+    const c = circuit("18-common-emitter");
+    delete c.parts.find((p: { ref: string }) => p.ref === "Q1").model;
+    const built = await build(load(JSON.stringify(c)).circuit!, [], engine);
+    expect(built.sim.status).toBe("NOT RUN");
+    expect(built.sim.why.join()).toContain("no model for Q1 (BC547)");
+    expect(built.spice).toContain("* Q1");
+  }, 60000);
+  test("[D1] a generic model is labelled in the result and the manual", async () => {
+    const built = await build(load(JSON.stringify(circuit("16-led"))).circuit!, [], engine);
+    expect(built.sim.generic).toEqual(["D1"]);
+    expect(built.manual).toContain("GENERIC");
+  }, 60000);
+});

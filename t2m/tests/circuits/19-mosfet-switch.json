@@ -1,0 +1,127 @@
+{
+ "meta": {
+  "title": "MOSFET switch",
+  "rev": "A"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "sheets": [
+    "s"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "V1",
+   "board": "main",
+   "sheet": "s",
+   "type": "vsource",
+   "value": "12 V",
+   "evidence": "USER"
+  },
+  {
+   "ref": "V2",
+   "board": "main",
+   "sheet": "s",
+   "type": "vsource",
+   "value": "5 V",
+   "evidence": "USER"
+  },
+  {
+   "ref": "R1",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "value": "100",
+   "evidence": "USER"
+  },
+  {
+   "ref": "R2",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "value": "10k",
+   "evidence": "USER"
+  },
+  {
+   "ref": "R3",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "value": "100k",
+   "evidence": "USER"
+  },
+  {
+   "ref": "M1",
+   "board": "main",
+   "sheet": "s",
+   "type": "nmos",
+   "value": "2N7000",
+   "evidence": "USER",
+   "model": "generic"
+  }
+ ],
+ "nets": [
+  {
+   "name": "+12V",
+   "board": "main",
+   "pins": [
+    "V1.p",
+    "R2.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "CTRL",
+   "board": "main",
+   "pins": [
+    "V2.p",
+    "R1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "GATE",
+   "board": "main",
+   "pins": [
+    "R1.2",
+    "M1.G",
+    "R3.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "DRAIN",
+   "board": "main",
+   "pins": [
+    "M1.D",
+    "R2.2"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "GND",
+   "board": "main",
+   "pins": [
+    "V1.n",
+    "V2.n",
+    "R3.2",
+    "M1.S"
+   ],
+   "evidence": "USER"
+  }
+ ],
+ "goals": [
+  {
+   "net": "GATE",
+   "dc_V": 4.995,
+   "tol_pct": 1
+  },
+  {
+   "net": "DRAIN",
+   "dc_V": 0.002,
+   "tol_pct": 60
+  }
+ ]
+}

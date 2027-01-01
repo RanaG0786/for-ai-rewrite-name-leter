@@ -1,0 +1,88 @@
+{
+ "meta": {
+  "title": "Zener regulator",
+  "rev": "A"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "sheets": [
+    "s"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "V1",
+   "board": "main",
+   "sheet": "s",
+   "type": "vsource",
+   "value": "12 V",
+   "evidence": "USER"
+  },
+  {
+   "ref": "R1",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "value": "1k",
+   "evidence": "USER"
+  },
+  {
+   "ref": "D1",
+   "board": "main",
+   "sheet": "s",
+   "type": "zener",
+   "value": "5V1 zener",
+   "evidence": "USER",
+   "zener_V": "5.1 V",
+   "model": "generic"
+  },
+  {
+   "ref": "R2",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "value": "10k",
+   "evidence": "USER"
+  }
+ ],
+ "nets": [
+  {
+   "name": "IN",
+   "board": "main",
+   "pins": [
+    "V1.p",
+    "R1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "OUT",
+   "board": "main",
+   "pins": [
+    "R1.2",
+    "D1.K",
+    "R2.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "GND",
+   "board": "main",
+   "pins": [
+    "V1.n",
+    "D1.A",
+    "R2.2"
+   ],
+   "evidence": "USER"
+  }
+ ],
+ "goals": [
+  {
+   "net": "OUT",
+   "dc_V": 5.1,
+   "tol_pct": 3
+  }
+ ]
+}
