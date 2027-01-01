@@ -5,6 +5,44 @@ function isPlainObject(value) {
   return value && typeof value === 'object' && !Array.isArray(value);
 }
 
+function checkNoConnect(input, circuit, errors) {
+  const allowed = new Set();
+  if (input.no_connect === undefined) return allowed;
+  if (!Array.isArray(input.no_connect)) {
+    errors.push(finding('NC-001', 'error', 'no_connect must be an array of REF.PIN endpoints.', 'no_connect', 'string[]', input.no_connect, 'Use for example ["R1.b"].'));
+    return allowed;
+  }
+  const seen = new Set();
+  input.no_connect.forEach((entry, index) => {
+    const where = `no_connect[${index}]`;
+    if (typeof entry !== 'string') {
+      errors.push(finding('NC-002', 'error', 'Each no_connect entry must be a REF.PIN string.', where, 'for example "R1.b"', entry, 'Use a string endpoint.'));
+      return;
+    }
+    const match = entry.match(/^([^.]+)\.(.+)$/);
+    if (!match) {
+      errors.push(finding('NC-003', 'error', 'Invalid no_connect endpoint.', where, 'REF.PIN', entry, 'Use for example "R1.b".'));
+      return;
+    }
+    const endpoint = `${match[1]}.${match[2]}`;
+    if (seen.has(endpoint)) errors.push(finding('NC-004', 'error', 'Duplicate no_connect endpoint.', where, 'unique endpoint', endpoint, 'Remove the duplicate entry.'));
+    seen.add(endpoint);
+    allowed.add(endpoint);
+    const part = circuit.parts.find((item) => item.ref === match[1]);
+    if (!part) {
+      errors.push(finding('NC-005', 'error', 'no_connect refers to an unknown part.', where, 'an existing part reference', match[1], 'Correct the reference or remove the entry.'));
+      return;
+    }
+    const spec = PART_TYPES[part.type];
+    if (!spec || !spec.pins.includes(match[2])) {
+      errors.push(finding('NC-006', 'error', 'no_connect refers to an unknown pin.', where, spec ? spec.pins.join(', ') : 'a supported part type', endpoint, 'Use a documented pin for this part.'));
+      return;
+    }
+    if (part.pins[match[2]] !== undefined) errors.push(finding('NC-007', 'error', 'A no_connect pin is already assigned to a net.', where, 'an unconnected pin', `${endpoint} → ${part.pins[match[2]]}`, 'Remove the pin assignment or the no_connect entry.'));
+  });
+  return allowed;
+}
+
 function checkRatings(ratings, ref, errors) {
   if (ratings === undefined) return;
   if (!isPlainObject(ratings)) {
@@ -65,6 +103,7 @@ export function validateCircuit(input) {
   if (!Array.isArray(circuit.parts) || circuit.parts.length === 0) errors.push(finding('PART-001', 'error', 'At least one part is required.', 'parts', 'non-empty array', circuit.parts, 'Add parts or paste a valid netlist.'));
   if (circuit.questions !== undefined && (!Array.isArray(circuit.questions) || circuit.questions.some((q) => typeof q !== 'string'))) errors.push(finding('QUEST-001', 'error', 'Questions must be an array of strings.', 'questions', 'string[]', circuit.questions, 'Use questions: ["What supply voltage?"].'));
 
+  const noConnect = checkNoConnect(input, circuit, errors);
   const refs = new Map();
   circuit.parts.forEach((part, index) => {
     const where = part.ref ?? `parts[${index}]`;
@@ -80,7 +119,7 @@ export function validateCircuit(input) {
     if (typeof part.ref === 'string' && !part.ref.startsWith(expectedPrefix)) errors.push(finding('REF-003', 'error', `Reference does not match the ${part.type} prefix “${expectedPrefix}”.`, where, `${expectedPrefix}…`, part.ref, 'Rename the ref everywhere it is used.'));
     const expectedPins = new Set(spec.pins);
     const actualPins = new Set(Object.keys(part.pins || {}));
-    for (const pin of spec.pins) if (!actualPins.has(pin)) errors.push(finding('PIN-001', 'error', `Missing pin “${pin}”.`, where, spec.pins.join(', '), [...actualPins].join(', ') || 'none', `Add pins.${pin} = "NET".`));
+    for (const pin of spec.pins) if (!actualPins.has(pin) && !noConnect.has(`${part.ref}.${pin}`)) errors.push(finding('PIN-001', 'error', `Missing pin “${pin}”.`, where, spec.pins.join(', '), [...actualPins].join(', ') || 'none', `Add pins.${pin} = "NET" or list ${part.ref}.${pin} in no_connect.`));
     for (const pin of actualPins) if (!expectedPins.has(pin)) errors.push(finding('PIN-002', 'error', `Unknown pin “${pin}” for ${part.type}.`, `${where}.${pin}`, spec.pins.join(', '), pin, 'Remove the pin or choose the correct part type.'));
     const usedNets = new Map();
     for (const [pin, net] of Object.entries(part.pins || {})) {

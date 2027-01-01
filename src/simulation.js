@@ -23,12 +23,15 @@ function normalizeResult(raw, spice, analysis) {
     return { name, type: item.type, values: item.values.map((value) => numericValue(value, raw.dataType === 'complex')) };
   });
   const command = raw.header.match(/Command:\s*([^\n]+)/)?.[1] || 'ngspice';
+  // ngspice writes the current time into every result. Keep the evidence, but
+  // remove that volatile field so identical circuits have reproducible exports.
+  const normalizedRaw = { ...raw, header: raw.header.replace(/^Date:[^\n]*$/m, 'Date: <normalized>') };
   return {
     ok: true, status: 'SIMULATED', analysis,
     engine: `${command} · eecircuit-engine 2.2.0 · local WebAssembly`,
     circuitHash: spice.circuitHash, deckHash: circuitHash({ deck: spice.deck }), nodeMap: spice.nodeMap,
     x, xLabel: xVariable?.type === 'frequency' ? 'Frequency (Hz)' : xVariable?.type === 'time' ? 'Time (s)' : 'Point',
-    traces, raw,
+    traces, raw: normalizedRaw,
   };
 }
 

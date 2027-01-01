@@ -31,7 +31,7 @@ export const PART_TYPES = {
   testpoint: { pins: ['1'], dimension: null, prefix: 'TP', spice: null },
 };
 
-const TOP_FIELDS = new Set(['schema', 'title', 'name', 'revision', 'description', 'ground', 'parts', 'components', 'nets', 'source', 'questions', 'properties', 'simulation']);
+const TOP_FIELDS = new Set(['schema', 'title', 'name', 'revision', 'description', 'ground', 'parts', 'components', 'nets', 'no_connect', 'source', 'questions', 'properties', 'simulation']);
 const PART_FIELDS = new Set(['ref', 'id', 'type', 'kind', 'value', 'pins', 'purpose', 'rating', 'ratings', 'provenance', 'notes', 'label', 'stage', 'properties', 'model', 'waveform', 'datasheet']);
 const NET_FIELDS = new Set(['name', 'pins', 'endpoints']);
 
@@ -137,7 +137,7 @@ export function normalizeCircuit(input) {
       return clean;
     }),
   };
-  for (const key of ['source', 'questions', 'properties', 'simulation']) if (input[key] !== undefined) circuit[key] = input[key];
+  for (const key of ['source', 'questions', 'properties', 'simulation', 'no_connect']) if (input[key] !== undefined) circuit[key] = input[key];
   return { circuit, errors, parts };
 }
 

@@ -13,13 +13,17 @@ Open the local preview at `http://localhost:3000` (the server binds to `0.0.0.0`
 
 ```sh
 npm test                 # unit, export, manual, and real-engine tests
-node cli.js examples
-node cli.js check rc
+npm run trace            # enforce the due-ID bracketed tests
+./t2m validate divider --json
+./t2m check rc --json
+./t2m draw divider --out /tmp/circuitlens-sheet.svg
+./t2m sim rc --analysis ac --json
+./t2m manual divider --simulate op --out /tmp/circuitlens-manual.md
+./t2m inspect divider --json
 node cli.js build divider --out /tmp/circuitlens-divider
-node cli.js simulate rc --analysis ac
 ```
 
-The CLI `build` command writes `circuit.json`, `sheet.svg`, `bom.csv`, `netlist.json`, `manual.md`, `manual.html`, and `report.json`. A requested successful simulation also writes `results.json`.
+The `t2m` adapter also supports `validate`, `check`, `draw`, `sim`, `manual`, and `inspect`; the original `node cli.js` commands remain available. The CLI `build` command writes `circuit.json`, `sheet.svg`, `bom.csv`, `netlist.json`, `manual.md`, `manual.html`, and `report.json`. A requested successful simulation also writes `results.json`.
 
 ## Input
 
@@ -42,6 +46,8 @@ D1 led "red" a=LED_A k=GND
 ```
 
 Quantities need an explicit unit, for example `330 Ω`, `1 kΩ`, `100 nF`, or `{ "number": 9, "unit": "V" }`. Bare numbers are not silently assigned units. Resistors also accept embedded notation such as `4k7` (4.7 kΩ), `0R22` (0.22 Ω), `4M7` (4.7 MΩ), and `4m7` (4.7 mΩ); case is significant for mega- and milli-ohms, and ambiguous bare `M` is rejected. SPICE export writes mega-ohms with the unambiguous `MEG` suffix, such as `4.7MEG`. Each part needs a unique reference, the documented pins, and a `provenance` string. Unknown schema/part/net fields are validation errors; put additional net notes or metadata in circuit `properties` or the relevant part record. Passive resistance, capacitance, and inductance must be positive and finite.
+
+To leave a pin intentionally unconnected, omit its pin assignment and list its endpoint in the top-level array, for example `"no_connect": ["R2.b"]`. A listed endpoint must name an existing documented pin; it cannot also be assigned to a net. Other missing pins remain errors.
 
 Supported part types and pin names are defined in `src/model.js`. The automatic wire router currently recognizes the built-in series, RC, and divider topologies. Other valid circuits use the **labeled-pin** fallback: equal net names identify connections, but no physical wire route is inferred. The manual says this explicitly.
 
@@ -74,7 +80,7 @@ The built-in examples are low-voltage learning examples. Mains and high voltage 
 - `src/calculations.js`, `src/simulation.js`: formula evidence and local engine adapter.
 - `src/export.js`, `src/manual.js`: exports and service records from the same circuit model.
 - `app.js`, `views.js`, `chart.js`, `styles.css`: browser workspace.
-- `server.js`, `cli.js`: HTTP API and command-line workflows.
+- `server.js`, `cli.js`, `t2m`: HTTP API and command-line workflows.
 - `tests/`: repeatable Node tests; browser smoke tests are separate from the test suite.
 - `AGENTS.md`, `STATUS.md`, `DECISIONS.md`, `RESEARCH.md`, `NOTICE.md`: project memory and M0 evidence.
 
