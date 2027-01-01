@@ -13,7 +13,8 @@ test("at phone width: version stamp, new-version notice, and the typed circuit s
   await page.goto("./");
   await expect(page.locator("#version")).toContainText(`Version ${commit.slice(0, 7)} · built `);
   await expect(page.locator("#version")).toContainText(/built \d{1,2} \w{3} \d{4}, \d\d:\d\d UTC/);
-  console.log(`page shows: ${await page.locator("#version").textContent()}`);
+  // "::notice::" makes GitHub keep the line on the run page.
+  console.log(`::notice title=Live page at 390 px::${page.url()} shows "${await page.locator("#version").textContent()}"`);
   await expect(notice).toHaveCount(0);
 
   // Pretend a newer build was published, then type something that was never saved to a file.
