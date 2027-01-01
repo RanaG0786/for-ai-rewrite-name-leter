@@ -2,6 +2,7 @@
 // left to right and routes the signal wires. Ground and supplies are drawn as symbols at each pin, not as wires.
 // The method (layered layout, supply flags, then reading the drawing back) follows the Weave paper, see RESEARCH.md.
 import type { ELK, ElkNode } from "elkjs/lib/elk-api.js";
+import { tidy } from "./tidy.ts";
 import { cross, dots, draw, escape, marksOf, pinMark, supplies, text, valueText, wire, type Box, type Drawing, type Rail } from "./draw.ts";
 import { isGround, isTransistor, natural, pinsOf, turnable } from "./model.ts";
 import type { Circuit, Part } from "./model.ts";
@@ -71,13 +72,14 @@ function wired(c: Circuit, base: Drawing, gap: number): Map<string, Spot> {
 }
 
 // moves: parts the user has put somewhere. The others stay where they are placed automatically.
-export async function drawAny(c: Circuit, maxWidth = 2400, moves: Move[] = []): Promise<Drawing> {
-  const auto = await layOut(c, maxWidth);
-  return { ...finish(moves.length ? await moved(c, auto, moves) : auto, c), auto: auto.spots };
+// known: the automatic places of an earlier drawing of this circuit, so that a move need not search again.
+export async function drawAny(c: Circuit, maxWidth = 2400, moves: Move[] = [], known?: Pick<Drawing, "spots" | "lines">): Promise<Drawing> {
+  const auto = moves.length && known?.spots ? known : await layOut(c, maxWidth);
+  return { ...finish(moves.length ? await moved(c, auto, moves) : auto as Drawing, c), auto: auto.spots };
 }
 
 // Keeps the automatic places and turns, applies the moves, and wires everything again with our router.
-async function moved(c: Circuit, auto: Drawing, moves: Move[]): Promise<Drawing> {
+async function moved(c: Circuit, auto: Pick<Drawing, "spots" | "lines">, moves: Move[]): Promise<Drawing> {
   if (!auto.spots || c.boards.length > 1 || c.boards[0]!.sheets.length > 1)
     throw new DrawingError(["parts cannot be moved in this kind of drawing yet (several boards or sheets, connectors, or more than 30 parts)"]);
   const spots = new Map([...auto.spots].map(([ref, s]) => [ref, { ...s, x: onStep(s.x), y: onStep(s.y) }]));
@@ -107,7 +109,13 @@ async function layOut(c: Circuit, maxWidth: number): Promise<Drawing> {
     // First with long empty stretches closed up; as placed if that would crowd something.
     for (const spots of [wired(c, line, 170), wired(c, line, Infinity)]) {
       const whole = await drawFlow(c, true, spots);
-      if (whole && !checkDrawing(c, whole.svg).length) return whole;
+      if (!whole || checkDrawing(c, whole.svg).length) continue;
+      const rails = supplies(c);
+      return tidy(c, whole, async (moved) => {
+        for (const s of moved.values()) (s.x = onStep(s.x)), (s.y = onStep(s.y));
+        const d = await drawFlow(c, true, moved);
+        return d && !checkDrawing(c, d.svg).length ? d : null;
+      }, (board, name) => rails.has(netKey(board, name)));
     }
     return base;
   }
@@ -313,7 +321,7 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>,
     const longer = (p: Part, s: Shape): Map<string, number> => {
       const found = new Map<string, number>();
       for (const side of ["WEST", "EAST"] as const) {
-        const pins = Object.entries(s.pins).filter(([k, pin]) => pin.side === side && flag(net(p, k))).sort((a, b) => a[1].at.y - b[1].at.y);
+        const pins = Object.entries(s.pins).filter(([k, pin]) => pin.side === side && net(p, k) !== undefined && flag(net(p, k))).sort((a, b) => a[1].at.y - b[1].at.y);
         pins.slice(0, -1).forEach(([k, pin], i) => {
           const [next, below] = pins[i + 1]!, upper = net(p, k)!, lower = net(p, next)!;
           const hangs = isGround(upper) || supply.get(netKey(board, upper)) !== 1;

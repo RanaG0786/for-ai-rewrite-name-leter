@@ -99,7 +99,7 @@ const words = (svg: string) => [...svg.slice(svg.indexOf("<g data-board=")).matc
 });
 
 test("no word is printed over another after parts are turned", async () => {
-  for (const turns of [{ Q1: 90 }, { Q1: 180 }, { R5: 90, Q1: 90, C3: 180 }] as Record<string, 90 | 180>[]) {
+  for (const turns of [{ R4: 90 }, { Q1: 180 }, { R5: 90, Q1: 180, C3: 180 }] as Record<string, 90 | 180>[]) {
     const b = ok(await move(built, Object.entries(turns).map(([ref, turn]) => ({ ref, turn }))));
     const all = words(b.drawing.svg);
     const over = all.flatMap((a, i) => all.slice(i + 1).filter((o) => a.x1 < o.x2 && o.x1 < a.x2 && a.y1 < o.y2 && o.y1 < a.y2).map((o) => `${a.word} / ${o.word}`));

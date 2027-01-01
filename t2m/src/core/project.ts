@@ -43,7 +43,7 @@ export async function build(circuit: Circuit, findings: Finding[], engine: Engin
 // again, because the circuit has not changed. Throws DrawingError if it cannot be drawn like that.
 export async function redraw(built: Built, moves: Move[]): Promise<Built> {
   const { circuit, hash, sim, goals, findings, broken } = built;
-  const drawing = await drawAny(circuit, undefined, moves);
+  const drawing = await drawAny(circuit, undefined, moves, { spots: built.drawing.auto, lines: built.drawing.lines });
   const wrong = checkDrawing(circuit, drawing.svg);
   if (wrong.length) throw new DrawingError(wrong);
   return { ...built, drawing, manual: manual(circuit, hash, drawing.svg, sim, goals, findings, broken) };

@@ -120,5 +120,5 @@ describe("one connected drawing", () => {
       expect(crowded(d.svg), name).toEqual([]);
       expect((await drawAny(load(name))).svg).toBe(d.svg);
     }
-  });
+  }, 60000); // drawing now also searches for a tidier arrangement
 });
