@@ -41,6 +41,36 @@ describe("simulation", () => {
     expect(r.why[0]).toContain("R1");
     expect(makeDeck(load(unknown)).lines.filter((l) => /^(\* )?[VR]\d /.test(l))).toHaveLength(3);
   });
+  test("[D3] circuits with no single answer are NOT RUN, never given a number", async () => {
+    const make = (parts: [string, string, string][], a: string[], gnd: string[]) => load({
+      meta: { title: "t", rev: "A" }, boards: [{ id: "b", sheets: ["s"] }],
+      parts: parts.map(([ref, type, value]) => ({ ref, type, value, board: "b", sheet: "s", evidence: "USER" })),
+      nets: [{ name: "A", board: "b", pins: a, evidence: "USER" }, { name: "GND", board: "b", pins: gnd, evidence: "USER" }],
+    });
+    const open = make([["I1", "isource", "1 mA"], ["C1", "capacitor", "1u"]], ["I1.n", "C1.1"], ["I1.p", "C1.2"]);
+    const clash = make([["V1", "vsource", "5 V"], ["V2", "vsource", "9 V"]], ["V1.p", "V2.p"], ["V1.n", "V2.n"]);
+    const coil = make([["V1", "vsource", "5 V"], ["L1", "inductor", "1m"]], ["V1.p", "L1.1"], ["V1.n", "L1.2"]);
+    for (const [circuit, words] of [[open, 'net "A" has no DC path'], [clash, "fights"], [coil, "no resistance"]] as const) {
+      const r = await simulate(circuit, engine);
+      expect(r.status).toBe("NOT RUN");
+      expect(r.why.join()).toContain(words);
+      expect(r.netVolts).toEqual({});
+    }
+  });
+  test("[X1] two boards joined by connectors simulate as one circuit", async () => {
+    const part = (ref: string, board: string, extra: object) => ({ ref, board, sheet: "s", evidence: "USER", ...extra });
+    const net = (name: string, board: string, pins: string[]) => ({ name, board, pins, evidence: "USER" });
+    const c = load({
+      meta: { title: "two", rev: "A" }, boards: [{ id: "psu", sheets: ["s"] }, { id: "out", sheets: ["s"] }],
+      parts: [part("V1", "psu", { type: "vsource", value: "10 V" }), part("R1", "out", { type: "resistor", value: "1k" }),
+        part("J1", "psu", { type: "connector", pin_count: 2, mate: "J2" }), part("J2", "out", { type: "connector", pin_count: 2, mate: "J1" })],
+      nets: [net("V", "psu", ["V1.p", "J1.1"]), net("GND", "psu", ["V1.n", "J1.2"]),
+        net("V", "out", ["J2.1", "R1.1"]), net("GND", "out", ["J2.2", "R1.2"])],
+    });
+    const r = await simulate(c, engine);
+    expect(r.netVolts["out/V"]).toBeCloseTo(10, 6);
+    expect(r.parts.R1!.amps).toBeCloseTo(0.01, 9);
+  });
   test("[D4] order of the input does not change the result bytes", () => {
     const shuffled = example("divider");
     shuffled.parts.reverse();

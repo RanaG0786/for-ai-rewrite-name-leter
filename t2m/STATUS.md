@@ -1,30 +1,26 @@
 # Status
 
-## M0 tiny tasks
-- [x] 1 push test, SPEC.md, this file
-- [x] 2 research (RESEARCH.md)
-- [x] 3 project files (package.json, TypeScript)
-- [x] 4 elkjs trial
-- [x] 5 ngspice trial
-- [x] 6 web page
-- [x] 7 CI and live page
-- [x] 8 fresh-clone check and report
+## M0: done. M1: done
+M1 tiny tasks: values (D2, G5), checker (D1, D3, X1), SPICE and simulation (G1, G2, D4), drawing,
+short manual, command line (A1), web page, requirement tracker, self-review.
 
 ## Works (proof)
-- Live page https://ranag0786.github.io/for-ai-rewrite-name-leter/ shows v(out) = 6 (CI run 53061533462, checked).
-- `npm ci && npm test && npm run build` from a fresh clone: 2 tests pass (1 Jan 2027).
-- `npm run e2e` (real browser, 1300 and 390 px): 1 test passes; added after a self-review found it missing.
-- Built page at 1300 px and 390 px: ngspice gives v(out) = 6, elkjs places two boxes, no console errors.
-- Extra inputs: RC at 1591.55 Hz gives 0.5 − 0.5j (−3 dB); an unknown model throws; the next run is clean.
+- `npm run trace`: D1–D4, A1, X1, G1, G2, G5 all pass; 24 tests in total.
+- `npm run e2e`: both examples in a real browser at 1300 and 390 px.
+- Live page: https://ranag0786.github.io/for-ai-rewrite-name-leter/
 
-## Broken or missing
-- The simulator worker is 24 MB: too slow for a phone on first load. Fix by M7.
-- No circuit features yet.
-- The trial page has a hand-written example circuit in `src/app/main.tsx`, against law 5. Remove in M1.
+## Missing or weak
+- No typing in plain words (M6). Circuits are JSON files.
+- Only R, C, L, sources and connectors. No diodes, transistors or ICs yet (symbols are M2).
+- No mistake finder (M3). No charts (M4). The manual is short, not the full one (M5).
+- Drawing is simple rows and lines; full layout, round-trip check and viewer are M2.
+- The simulator worker is 24 MB: slow on first use on a phone. Fix by M7.
+- Nothing is bench verified.
 
 ## Next step
-M1: thin path JSON → check → draw → simulate → short manual, and the basic CLI (D1–D4, A1, X1, G1, G2, G5).
-Start by splitting it into tiny tasks here.
+M2: all symbols, elkjs layout, round-trip check, viewer (W1–W7, V1–V4, X3, G8, G12). It is large:
+split it into tiny tasks here first.
 
-## Run locally
+## Use
     cd t2m && npm ci && npm run dev
+    node cli/t2m.ts check examples/divider.json

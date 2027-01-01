@@ -70,7 +70,37 @@ export function makeDeck(c: Circuit): Deck {
       lines.push(`${element} ${a} ${b} DC ${toSpice(part.value)}${part.acV ? ` AC ${toSpice(part.acV)}` : ""}`);
     } else lines.push(`${element} ${a} ${b} ${toSpice(part.value)}`);
   }
+  blocked.push(...circuitProblems(c, pinNode, new Set(Object.values(node))));
   return { lines, node, name, blocked };
+}
+
+// Circuits that have no single DC answer. The simulator may print a number for them anyway.
+function circuitProblems(c: Circuit, pinNode: Map<string, string>, netNodes: Set<string>): string[] {
+  const groups = () => {
+    const parent = new Map<string, string>();
+    const find = (k: string): string => {
+      const p = parent.get(k);
+      return p === undefined ? k : find(p);
+    };
+    // false when a and b were already joined
+    const join = (a: string, b: string) => find(a) !== find(b) && !!parent.set(find(a), find(b));
+    return { find, join };
+  };
+  const paths = groups(), fixed = groups();
+  const problems: string[] = [];
+  for (const part of c.parts) {
+    if (part.type === "connector" || part.type === "capacitor" || part.type === "isource") continue;
+    const [a, b] = PART_TYPES[part.type].pins.map((p) => pinNode.get(`${part.ref}.${p}`)!);
+    paths.join(a!, b!);
+    if (part.type !== "resistor" && !fixed.join(a!, b!))
+      problems.push(`${part.ref} closes a loop with no resistance: it is shorted, or fights another source or coil`);
+  }
+  for (const id of netNodes)
+    if (netNodes.has("0") && paths.find(id) !== paths.find("0")) {
+      const net = c.nets.find((n) => n.pins.some((p) => pinNode.get(p) === id))!;
+      problems.push(`net "${net.name}" has no DC path to ground (capacitors and current sources do not give one)`);
+    }
+  return problems;
 }
 
 export const withAnalysis = (deck: Deck, analysis: string): string =>

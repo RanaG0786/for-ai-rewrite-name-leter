@@ -35,7 +35,9 @@ export async function simulate(c: Circuit, engine: Engine): Promise<SimResult> {
     if (c.parts.some((p) => p.acV)) result.ac = readAc(deck, await engine.run(withAnalysis(deck, ".ac dec 200 0.1 10MEG")));
     return result;
   } catch (error) {
-    return notRun([`the simulator stopped: ${error instanceof Error ? error.message : String(error)}`]);
+    const log = error instanceof Error ? error.message : String(error);
+    const reason = /(?:Fatal error|Error):(?! Simulation produced)\s*([^\n]+)/.exec(log)?.[1] ?? log.split("\n")[0]!;
+    return notRun([`the simulator stopped: ${reason.replace(/^Warning: /, "").slice(0, 200)}`]);
   }
 }
 
