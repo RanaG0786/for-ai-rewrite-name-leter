@@ -1,4 +1,6 @@
 import { describe, expect, test } from "vitest";
+import { draw } from "../src/core/draw.ts";
+import { manual } from "../src/core/manual.ts";
 import { validate } from "../src/core/validate.ts";
 import { example } from "./helpers.ts";
 
@@ -21,6 +23,17 @@ describe("checking the circuit file", () => {
     const f = validate(c).findings[0]!;
     expect(f.where).toBe("parts[1].colour");
     expect(f.fix).toContain("remove it");
+  });
+  test("[D1] ordinary names with dots, slashes and symbols are accepted, and escaped in output", () => {
+    const c = example("divider");
+    c.meta = { title: 'Preamp <b> & "tone" v1.2', rev: "1.2" };
+    c.nets[0].name = "+3.3V I/O";
+    const r = validate(c);
+    expect(r.findings).toEqual([]);
+    expect(draw(r.circuit!).svg).toContain("+3.3V I/O");
+    const html = manual(r.circuit!, "x", "", { status: "NOT RUN", why: [], netVolts: {}, parts: {}, ac: null }, [], []);
+    expect(html).not.toContain("<b>");
+    expect(codes((x) => (x.meta.title = "two\nlines"))).toContain("SCHEMA");
   });
   test("[D1] junk input never crashes", () => {
     for (const junk of [null, 5, "x", [], {}, { parts: [null], nets: [{ pins: [7] }], goals: [1] }])

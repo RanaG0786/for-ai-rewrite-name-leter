@@ -1,10 +1,13 @@
 // Fails if a requirement that is due has no passing test named [ID], or if any test of it fails.
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 const due = JSON.parse(readFileSync(new URL("due.json", import.meta.url), "utf8")) as string[];
-const run = spawnSync("npx", ["vitest", "run", "--reporter=json"], { encoding: "utf8", maxBuffer: 1 << 26 });
-const report = JSON.parse(run.stdout.slice(run.stdout.indexOf("{"))) as {
+const out = join(mkdtempSync(join(tmpdir(), "trace-")), "report.json");
+const run = spawnSync("npx", ["vitest", "run", "--reporter=json", `--outputFile=${out}`], { stdio: "ignore" });
+const report = JSON.parse(readFileSync(out, "utf8")) as {
   testResults: { assertionResults: { title: string; status: string }[] }[];
 };
 const tests = report.testResults.flatMap((f) => f.assertionResults);

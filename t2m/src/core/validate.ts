@@ -7,7 +7,9 @@ type Obj = Record<string, unknown>;
 export interface Result { circuit?: Circuit; findings: Finding[] }
 
 const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !Array.isArray(v);
-const NAME = /^[^\s.<>&"'][^.<>&"'\u0000-\u001f]*$/; // safe to print; "." is kept for R1.2
+// Any printable text on one line. Every output escapes it, and SPICE uses numbered nodes.
+const NAME = /^[^\s\u0000-\u001f\u007f\u2028\u2029][^\u0000-\u001f\u007f\u2028\u2029]*$/;
+const BOARD_ID = /^[^\s/\u0000-\u001f\u007f\u2028\u2029][^/\u0000-\u001f\u007f\u2028\u2029]*$/; // "/" joins board/net
 const REF = /^[A-Za-z][A-Za-z0-9_]*$/;
 
 export function validate(input: unknown): Result {
@@ -29,9 +31,9 @@ export function validate(input: unknown): Result {
     return [];
   };
   const text = (v: unknown, where: string, pattern = NAME): string => {
-    if (typeof v === "string" && pattern.test(v) && v.length <= 80) return v;
+    if (typeof v === "string" && pattern.test(v) && v.length <= 200) return v;
     err("SCHEMA", where, v === undefined ? "is missing" : `"${String(v)}" is not allowed here`,
-      "write a short name without . < > & or quotes");
+      "write one line of up to 200 characters");
     return "";
   };
   const evidence = (v: unknown, where: string): Evidence => {
@@ -46,7 +48,7 @@ export function validate(input: unknown): Result {
   const boards = list(root.boards, "boards").map((raw, i) => {
     const b = object(raw, `boards[${i}]`, ["id", "sheets"]);
     const sheets = list(b.sheets, `boards[${i}].sheets`).map((s, j) => text(s, `boards[${i}].sheets[${j}]`));
-    return { id: text(b.id, `boards[${i}].id`), sheets };
+    return { id: text(b.id, `boards[${i}].id`, BOARD_ID), sheets };
   });
   const board = (v: unknown, where: string): string => {
     const id = text(v, where);
