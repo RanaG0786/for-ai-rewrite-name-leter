@@ -124,7 +124,7 @@ export function parseText(text) {
   }
   if (/^(title|revision|ground|description)\s*:/im.test(source) || /^[A-Z]{1,3}\d+\s+\S+/m.test(source)) {
     const result = parseDSL(source);
-    return { ...result, ok: result.errors.length === 0, questions: result.errors.length ? ['Check the DSL part lines and pin=NET assignments.'] : [] };
+    return { ...result, circuit: result.errors.length ? null : result.circuit, ok: result.errors.length === 0, questions: result.errors.length ? ['Check the DSL part lines and pin=NET assignments.'] : [] };
   }
   const parsers = [parseLedSeries, parseRc, parseDivider];
   for (const parser of parsers) {

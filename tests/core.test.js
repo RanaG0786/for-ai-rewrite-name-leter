@@ -90,6 +90,13 @@ test('plain-text and DSL inputs produce explicit circuits or questions', () => {
   assert.match(ambiguous.errors[0].message, /unambiguous/);
 });
 
+test('DSL parse errors never return a partial circuit', () => {
+  const parsed = parseText('title: Bad test point\nTP1 testpoint "OUT" 1=OUT');
+  assert.equal(parsed.ok, false);
+  assert.equal(parsed.circuit, null);
+  assert.match(parsed.errors[0].message, /Could not read pin assignments on TP1/);
+});
+
 test('validation rejects duplicate refs, missing pins, shorts, and non-positive passives', () => {
   const base = structuredClone(getExample('divider').circuit);
   const duplicate = structuredClone(base); duplicate.parts[1].ref = 'V1';
