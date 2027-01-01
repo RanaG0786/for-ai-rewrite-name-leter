@@ -25,3 +25,5 @@
 
 - Chips are type `ic` with a `pin_table` (number to name) in the circuit file. Box side comes from the pin
   name (supply top, ground bottom, OUT right, rest left); it only places pins, never changes connections.
+
+- Placement stays automatic (owner, 23 Dec 2026). Known shapes get their own rule: bridges and series strings from a supply are drawn as upright columns (`src/core/columns.ts`). Other circuits use the general placer.

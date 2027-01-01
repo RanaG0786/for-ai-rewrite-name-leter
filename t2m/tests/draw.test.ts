@@ -143,6 +143,53 @@ describe("drawing", () => {
       sound(c, checked % 2 ? 360 : 900);
     }
   }, 120000);
+  test("[D3] a bridge is drawn as two upright columns with the middle part between them", () => {
+    const d = draw(load("../tests/circuits/03-bridge-balanced"));
+    const at = (ref: string) => d.parts.find((p) => p.ref === ref)!;
+    for (const [upper, lower] of [["R1", "R2"], ["R3", "R4"]] as const) {
+      expect(at(upper).x).toBe(at(lower).x);
+      expect(at(upper).y).toBeLessThan(at(lower).y);
+    }
+    expect(at("R5").x).toBeGreaterThan(at("R1").x);
+    expect(at("R5").x).toBeLessThan(at("R3").x);
+    expect(at("R5").pins["1"]!.y).toBe(at("R5").pins["2"]!.y);
+  });
+  test("[D3] 500 random bridges and supply strings: upright, and still the same circuit", () => {
+    seed = 11;
+    const types = ["resistor", "capacitor", "inductor", "diode", "led"];
+    const part = (ref: string) => {
+      const type = types[random(types.length)]!;
+      const value = ({ resistor: "4k7", capacitor: "100n", inductor: "10m" } as Record<string, string>)[type] ?? "A_LONG_PART_NUMBER";
+      return { ref, board: "b", sheet: "s", type, value, evidence: "USER" };
+    };
+    for (let i = 0; i < 500; i++) {
+      const bridge = random(2) === 0, strings = bridge ? 2 : 1 + random(3);
+      const top = ["+12V", "VCC", "A_LONG_TOP_NAME"][random(bridge ? 3 : 2)]!;
+      const parts: Record<string, unknown>[] = [];
+      const nets = new Map<string, string[]>([[top, []], ["GND", []]]);
+      // Which end of a part goes up is random, so both ways round are drawn.
+      const add = (ref: string, upper: string, lower: string) => {
+        const p = part(ref), pins = [...PART_TYPES[p.type as PartType].pins], turned = random(2);
+        parts.push(p);
+        for (const [net, pin] of [[upper, pins[turned]!], [lower, pins[1 - turned]!]] as const)
+          nets.set(net, [...(nets.get(net) ?? []), `${ref}.${pin}`]);
+      };
+      parts.push({ ref: "V1", board: "b", sheet: "s", type: "vsource", value: "12 V", evidence: "USER" });
+      nets.get(top)!.push("V1.p"), nets.get("GND")!.push("V1.n");
+      for (let k = 0; k < strings; k++) {
+        add(`X${k}A`, top, `MIDDLE_NET_${k}`);
+        add(`X${k}B`, `MIDDLE_NET_${k}`, "GND");
+      }
+      if (bridge) add("X9", "MIDDLE_NET_0", "MIDDLE_NET_1");
+      const c = validate({
+        meta: { title: "random", rev: "A" }, boards: [{ id: "b", sheets: ["s"] }], parts, no_connect: [],
+        nets: [...nets].filter(([, pins]) => pins.length).map(([name, pins]) => ({ name, board: "b", pins, evidence: "USER" })),
+      }).circuit!;
+      sound(c, i % 2 ? 360 : 900);
+      const d = draw(c), x = (ref: string) => d.parts.find((p) => p.ref === ref)?.x;
+      for (let k = 0; k < strings; k++) expect(x(`X${k}A`), JSON.stringify(c)).toBe(x(`X${k}B`));
+    }
+  }, 120000);
   test("[D3] a damaged drawing is caught", () => {
     const c = load("divider"), svg = draw(c).svg;
     expect(checkDrawing(c, svg)).toEqual([]);

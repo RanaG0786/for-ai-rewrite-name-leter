@@ -6,6 +6,7 @@ import { PART_TYPES, isGround, isSemiconductor, isTransistor, natural, pinsOf } 
 import type { Circuit, Part } from "./model.ts";
 import { ground, icSide, symbol, transistorPins } from "./symbols.ts";
 import { netKey } from "./spice.ts";
+import { findColumns, type Columns } from "./columns.ts";
 import { toText } from "./units.ts";
 
 type Point = { x: number; y: number };
@@ -83,6 +84,7 @@ export function draw(c: Circuit, maxWidth = 1200): Drawing {
       return n !== undefined && !isGround(n) ? n : null;
     };
     const rail = (net: string | null) => (net === null ? undefined : supply.get(netKey(board, net)));
+    const signalOrGround = (key: string) => netOf.get(key);
     const keyOf = (p: Part, pin: string) => `${p.ref}.${pin}`;
     const ends = (p: Part) => pinsOf(p).map((pin) => signal(keyOf(p, pin)));
     const isSource = (p: Part) => p.type === "vsource" || p.type === "isource";
@@ -282,6 +284,84 @@ export function draw(c: Circuit, maxWidth = 1200): Drawing {
       if (last) end(keyOf(p, keys[1 - near]!), b, dir);
       return a;
     };
+
+    // A bridge, or series strings from a supply, is drawn upright instead of along a signal line.
+    const columns = findColumns(parts, signalOrGround, (n) => rail(n) !== undefined && rail(n) === 1);
+    if (columns) {
+      const bottom = drawColumns(columns);
+      for (const segments of wires.values()) g.push(segments.map(([a, b]) => wire(a, b)).join("") + dots(segments));
+      out.push(`<g data-board="${escape(board)}">${g.join("")}</g>`);
+      top = bottom + 20;
+      continue;
+    }
+
+    function drawColumns({ top: net, sources, strings, cross }: Columns): number {
+      const y0 = top + 70;
+      const sourceStep = (s: { part: Part }) => 60 + labelWidth(s.part);
+      const widest = (chain: { part: Part }[]) => Math.max(...chain.map((s) => labelWidth(s.part)));
+      const name = (n: string) => n.length * CHAR;
+      const nodeName = (s: { part: Part; near: number }) => signalOrGround(`${s.part.ref}.${pinsOf(s.part)[1 - s.near]}`)!;
+      let x = 30 + name(net) + 20;
+      const tops: number[] = [];
+      let low = y0;
+      const column = (chain: Columns["strings"][number], cx: number) => {
+        tops.push(cx);
+        join(chain[0] ? signalOrGround(`${chain[0].part.ref}.${pinsOf(chain[0].part)[chain[0].near]}`)! : net,
+          { x: cx, y: y0 }, { x: cx, y: y0 + 10 });
+        chain.forEach(({ part, near }, i) => {
+          const y = y0 + i * 110;
+          standing(part, near, cx, y, 1, i === chain.length - 1);
+          if (i < chain.length - 1) {
+            const node = signalOrGround(`${part.ref}.${pinsOf(part)[1 - near]}`)!;
+            join(node, { x: cx, y: y + 100 }, { x: cx, y: y + 110 });
+            join(node, { x: cx, y: y + 110 }, { x: cx, y: y + 120 });
+          }
+          low = Math.max(low, y + 130);
+        });
+      };
+      for (const s of sources) {
+        column([s], x);
+        x += sourceStep(s);
+      }
+      const at = strings.map((chain, i) => {
+        // A middle name is written left of its column (on the right for a bridge's right side).
+        if (!cross || i === 0) x += Math.max(0, ...chain.slice(0, -1).map((s) => name(nodeName(s))));
+        const here = x;
+        // Between the two columns of a bridge there is room for the part and both middle names.
+        x += 60 + widest(chain) + (cross && i === 0 ? Math.max(120, labelWidth(cross.part)) + 60 : 0);
+        column(chain, here);
+        return here;
+      });
+      if (cross) {
+        const y = y0 + 110, [a, b] = at as [number, number];
+        const keys = pinsOf(cross.part);
+        const nodes = strings.map((chain) => nodeName(chain[0]!));
+        const cx = (a + widest(strings[0]!) + 30 + b) / 2;
+        const pins = lying(cross.part, cx, y, cross.left === 1);
+        join(nodes[0]!, { x: a, y }, pins[keys[cross.left]!]!);
+        join(nodes[1]!, pins[keys[1 - cross.left]!]!, { x: b, y });
+        g.push(label(a - 8, y - 6, nodes[0]!, { x: a, y }, "end"), label(b + 8, y - 6, nodes[1]!, { x: b, y }));
+        x = Math.max(x, b + name(nodes[1]!) + 20);
+      } else {
+        strings.forEach((chain, i) => chain.slice(0, -1).forEach((s, k) =>
+          g.push(label(at[i]! - 8, y0 + 110 * (k + 1) + 4, nodeName(s), { x: at[i]!, y: y0 + 110 * (k + 1) }, "end"))));
+      }
+      if (!sources.length && tops.length === 1) { // no source on this sheet: the usual supply bar
+        const at = { x: tops[0]!, y: y0 };
+        g.push(`<path d="M${at.x - 11} ${at.y}L${at.x + 11} ${at.y}"/>`, label(at.x, at.y - 6, net, at, "middle"));
+        rails.push({ net, board, sheet, y: y0, x1: at.x, x2: at.x });
+        width = Math.max(width, x + 20);
+        return low + 20;
+      }
+      tops.sort((p, q) => p - q);
+      const left = 30, right = tops[tops.length - 1]!;
+      const stops = [left, ...tops];
+      stops.slice(1).forEach((stop, i) => join(net, { x: stops[i]!, y: y0 }, { x: stop, y: y0 }));
+      g.push(label(left, y0 - 8, net, { x: left, y: y0 }));
+      rails.push({ net, board, sheet, y: y0, x1: left, x2: right });
+      width = Math.max(width, x + 20);
+      return low + 20;
+    }
 
     // Rows. Items are placed left to right; y is only known once a row is complete.
     const rows: Row[] = [];
