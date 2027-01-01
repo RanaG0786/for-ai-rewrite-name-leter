@@ -2,7 +2,7 @@
 // reader moves around it: drag, pinch, wheel, Fit. A tap picks a part or a net and lights it up.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { valueText } from "../core/draw.ts";
-import { pinsOf } from "../core/model.ts";
+import { pinsOf, turnable } from "../core/model.ts";
 import type { Built } from "../core/project.ts";
 import { netShapes } from "../core/roundtrip.ts";
 import { onStep } from "../core/layout.ts";
@@ -14,10 +14,13 @@ const LARGEST = 4;
 interface View { s: number; x: number; y: number } // scale, and where the drawing's corner is in the window
 export interface Selection { target: Target; zoom: number } // "zoom" changes when the view should go there
 
-// Moving parts. The drawing is redone when the finger lets go.
+// Moving and turning parts. The drawing is redone when the finger lets go.
 export interface Drag {
-  busy: boolean; refused: string[]; moved: boolean;
-  drop: (ref: string, dx: number, dy: number) => void; reset: () => void;
+  busy: boolean; moved: boolean; canUndo: boolean; canRedo: boolean;
+  refused: { what: string; reasons: string[] } | null;
+  stuck: string[]; // why saved places cannot be used; the automatic drawing is shown meanwhile
+  drop: (ref: string, dx: number, dy: number) => void; rotate: (ref: string) => void;
+  undo: () => void; redo: () => void; reset: () => void;
 }
 
 export function Viewer({ url, built, selection, onSelect, drag }: {
@@ -116,7 +119,7 @@ export function Viewer({ url, built, selection, onSelect, drag }: {
     e.currentTarget.setPointerCapture(e.pointerId);
     fingers.current.set(e.pointerId, spot(e));
     tap.current = fingers.current.size === 1 ? spot(e) : null;
-    const ref = tap.current && drag && !drag.busy ? partAt(parts, units(tap.current), 8 / shown.s) : null;
+    const ref = tap.current && drag && !drag.busy && !drag.stuck.length ? partAt(parts, units(tap.current), 8 / shown.s) : null;
     held.current = ref ? { ref, ...spot(e) } : null; // a second finger lets go of the part
     if (!drag?.busy) setGhost(null);
   }
@@ -154,6 +157,10 @@ export function Viewer({ url, built, selection, onSelect, drag }: {
 
   const going = ghost && parts.find((b) => b.ref === ghost.ref);
 
+  // The part that can be turned: the tapped one, if this drawing lets parts move.
+  const turning = drag && built.drawing.auto && !drag.stuck.length && target?.kind === "part" &&
+    turnable(built.circuit.parts.find((p) => p.ref === target.ref)?.type ?? "ic") && built.circuit.boards.length === 1 && built.circuit.boards[0]!.sheets.length === 1 ? target.ref : null;
+
   return (
     <div className={full ? "viewer full" : "viewer"}>
       <p>
@@ -162,7 +169,13 @@ export function Viewer({ url, built, selection, onSelect, drag }: {
         <button onClick={() => setView({ s: fit, x: 0, y: 0 })}>Fit</button>{" "}
         <button onClick={() => scaleTo(1)}>Full size</button>{" "}
         <button onClick={() => (setFull(!full), setView(null))}>{full ? "Close" : "Full screen"}</button>{" "}
-        {drag && <button onClick={drag.reset} disabled={!drag.moved || drag.busy}>Reset to automatic</button>}
+        {drag && (
+          <>
+            <button onClick={drag.undo} disabled={!drag.canUndo || drag.busy}>Undo</button>{" "}
+            <button onClick={drag.redo} disabled={!drag.canRedo || drag.busy}>Redo</button>{" "}
+            <button onClick={drag.reset} disabled={!drag.moved || drag.busy}>Reset to automatic</button>
+          </>
+        )}
         {drag?.busy && <span role="status"> Updating…</span>}
       </p>
       <div className="stage">
@@ -175,13 +188,21 @@ export function Viewer({ url, built, selection, onSelect, drag }: {
           {area && <rect x={area.x - 6} y={area.y - 6} width={area.w + 12} height={area.h + 12} rx={6} />}
         </svg>
       </div>
-      {/* On top of the drawing, so that it is seen where the part was let go. */}
-      {!!drag?.refused.length && (
-        <div id="refused" className="error" role="alert">
-          <strong>Not moved.</strong> The part is back where it was, because there:
-          <ul>{drag.refused.slice(0, 3).map((reason) => <li key={reason}>{reason}</li>)}</ul>
+      {/* On top of the drawing, so that it is seen where the finger is. */}
+      {!!drag?.stuck.length && (
+        <div id="stuck" className="notice error" role="alert">
+          <strong>Your saved places cannot be used</strong>, so this is the automatic drawing:
+          <ul>{drag.stuck.slice(0, 3).map((reason) => <li key={reason}>{reason}</li>)}</ul>
+          <button onClick={drag.reset} disabled={drag.busy}>Reset saved places</button>
         </div>
       )}
+      {drag?.refused && (
+        <div id="refused" className="notice error" role="alert">
+          <strong>{drag.refused.what}.</strong> The drawing is as it was, because:
+          <ul>{drag.refused.reasons.slice(0, 3).map((reason) => <li key={reason}>{reason}</li>)}</ul>
+        </div>
+      )}
+      {turning && <button className="rotate" onClick={() => drag!.rotate(turning)} disabled={drag!.busy}>Rotate {turning}</button>}
       </div>
       <Picked built={built} target={target} />
       <p>Tap a part or a wire. Drag a part to move it, or drag empty space to move around. Pinch, use the wheel or the buttons to zoom.</p>

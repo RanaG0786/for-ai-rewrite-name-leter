@@ -78,3 +78,6 @@ export function natural(a: string, b: string): number {
   }
   return 0;
 }
+
+// Chips and connectors have fixed sides; every other part can be turned on the drawing.
+export const turnable = (type: string): boolean => type !== "ic" && type !== "connector";

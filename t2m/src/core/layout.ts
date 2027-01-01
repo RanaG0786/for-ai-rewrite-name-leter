@@ -3,7 +3,8 @@
 import { parseJson } from "./json.ts";
 import { DrawingError } from "./roundtrip.ts";
 
-export interface Move { ref: string; x: number; y: number }
+// x and y: the part's centre. turn: quarter turns from how it is placed automatically. Either may be left out.
+export interface Move { ref: string; x?: number; y?: number; turn?: 90 | 180 | 270 }
 export const STEP = 5; // the router's grid; positions are rounded to it
 export const onStep = (v: number) => Math.round(v / STEP) * STEP + 0;
 
@@ -16,10 +17,12 @@ export function parseLayout(text: string): Move[] {
   for (const [i, m] of list.entries()) {
     const q = (m ?? {}) as Partial<Move>;
     const inRange = (v: unknown) => typeof v === "number" && v >= 0 && v <= 20000;
-    if (typeof q.ref !== "string" || !inRange(q.x) || !inRange(q.y)) reasons.push(`layout entry ${i + 1} needs "ref" and numbers "x" and "y" from 0 to 20000`);
+    const placed = inRange(q.x) && inRange(q.y), turnedOnly = q.x === undefined && q.y === undefined && q.turn !== undefined;
+    if (typeof q.ref !== "string" || !(placed || turnedOnly)) reasons.push(`layout entry ${i + 1} needs "ref" and numbers "x" and "y" from 0 to 20000`);
+    else if (q.turn !== undefined && ![90, 180, 270].includes(q.turn)) reasons.push(`layout entry ${i + 1}: "turn" is 90, 180 or 270`);
     else if (seen.has(q.ref)) reasons.push(`the layout file places ${q.ref} twice`);
     else seen.add(q.ref);
   }
   if (reasons.length) throw new DrawingError(reasons);
-  return (list as Move[]).map(({ ref, x, y }) => ({ ref, x, y }));
+  return (list as Move[]).map(({ ref, x, y, turn }) => ({ ref, ...(x !== undefined && { x, y }), ...(turn && { turn }) }));
 }

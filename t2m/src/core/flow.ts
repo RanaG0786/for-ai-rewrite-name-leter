@@ -3,11 +3,12 @@
 // The method (layered layout, supply flags, then reading the drawing back) follows the Weave paper, see RESEARCH.md.
 import type { ELK, ElkNode } from "elkjs/lib/elk-api.js";
 import { cross, dots, draw, escape, marksOf, pinMark, supplies, text, valueText, wire, type Box, type Drawing, type Rail } from "./draw.ts";
-import { isGround, isTransistor, natural, pinsOf } from "./model.ts";
+import { isGround, isTransistor, natural, pinsOf, turnable } from "./model.ts";
 import type { Circuit, Part } from "./model.ts";
 import { route, type Rect, type Terminal } from "./route.ts";
 import { onStep, STEP, type Move } from "./layout.ts";
 import { finish } from "./sheet.ts";
+import { labelSpot, turnArea, turnPoint, turnSide, type Turn } from "./turn.ts";
 import { checkDrawing, DrawingError } from "./roundtrip.ts";
 import { netKey } from "./spice.ts";
 import { stage, type Hint, type Spot } from "./stage.ts";
@@ -72,7 +73,7 @@ function wired(c: Circuit, base: Drawing, gap: number): Map<string, Spot> {
 // moves: parts the user has put somewhere. The others stay where they are placed automatically.
 export async function drawAny(c: Circuit, maxWidth = 2400, moves: Move[] = []): Promise<Drawing> {
   const auto = await layOut(c, maxWidth);
-  return finish(moves.length ? await moved(c, auto, moves) : auto, c);
+  return { ...finish(moves.length ? await moved(c, auto, moves) : auto, c), auto: auto.spots };
 }
 
 // Keeps the automatic places and turns, applies the moves, and wires everything again with our router.
@@ -82,7 +83,13 @@ async function moved(c: Circuit, auto: Drawing, moves: Move[]): Promise<Drawing>
   const spots = new Map([...auto.spots].map(([ref, s]) => [ref, { ...s, x: onStep(s.x), y: onStep(s.y) }]));
   const unknown = moves.filter((m) => !spots.has(m.ref)).map((m) => `the layout file places ${m.ref}, which is not in the circuit`);
   if (unknown.length) throw new DrawingError(unknown);
-  for (const m of moves) Object.assign(spots.get(m.ref)!, { x: onStep(m.x), y: onStep(m.y) });
+  const fixed = moves.filter((m) => m.turn && !turnable(c.parts.find((p) => p.ref === m.ref)!.type));
+  if (fixed.length) throw new DrawingError(fixed.map((m) => `${m.ref} cannot be turned: a chip's or connector's sides are fixed`));
+  for (const m of moves) {
+    const spot = spots.get(m.ref)!;
+    if (m.x !== undefined) Object.assign(spot, { x: onStep(m.x), y: onStep(m.y!) });
+    if (m.turn) spot.turn = m.turn;
+  }
   const d = (await drawFlow(c, true, undefined, { spots, lines: !!auto.lines }))!;
   const wrong = checkDrawing(c, d.svg);
   if (wrong.length) throw new DrawingError(wrong);
@@ -165,7 +172,7 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>,
       parts.some((q) => q.type === "resistor" && pinsOf(q).some((k) => net(q, k) === n) && pinsOf(q).some((k) => isGround(net(q, k) ?? "")));
 
     // Drawn around (x0, y0); pins and box stay relative to that point.
-    const shape = (p: Part, x0 = 0, y0 = 0, hint: Hint = {}): Shape => {
+    const upright = (p: Part, x0 = 0, y0 = 0, hint: Hint = {}): Shape => {
       const words = Math.max(p.ref.length, valueText(p).length) * CHAR;
       const above = (y: number) => text(x0, y0 + y - 16, p.ref) + text(x0, y0 + y - 2, valueText(p));
       const beside = (x: number) => text(x0 + x, y0 - 3, p.ref, "start") + text(x0 + x, y0 + 12, valueText(p), "start");
@@ -268,6 +275,33 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>,
       return {
         body: symbol(p.type, x0, y0, left === a ? 0 : 180, !!p.acV) + above(-14), x1: Math.min(-45, -words / 2), y1: -44, x2: Math.max(45, words / 2), y2: 22,
         pins: { [left]: { at: { x: -45, y: 0 }, side: "WEST" }, [right]: { at: { x: 45, y: 0 }, side: "EAST" } },
+      };
+    };
+
+    // Half the size of the symbol itself, by which parts may not overlap and wires may not pass.
+    const halves = (p: Part, s: Shape): [number, number] => {
+      const side = s.pins[Object.keys(s.pins)[0]!]!.side, flat = side === "WEST" || side === "EAST";
+      return p.type === "opamp" ? [45, 34] : p.type === "potentiometer" ? (flat ? [45, 14] : [16, 45]) : flat ? [45, 16] : [18, 45];
+    };
+    // A part the user turned: the symbol and pins of the upright one, turned, with its words put beside it.
+    const turnedSolid = (p: Part, hint: Hint) => {
+      const s = upright(p, 0, 0, hint), [w, h] = halves(p, s);
+      return turnArea(isTransistor(p.type) ? { x1: -20, y1: -32, x2: 24, y2: 32 } : { x1: -w, y1: -h, x2: w, y2: h }, hint.turn!);
+    };
+    const shape = (p: Part, x0 = 0, y0 = 0, hint: Hint = {}): Shape => {
+      const s = upright(p, x0, y0, hint), t: Turn | undefined = hint.turn;
+      if (!t) return s;
+      const pins = Object.fromEntries(Object.entries(s.pins).map(([k, pin]) => [k, { at: turnPoint(pin.at, t), side: turnSide(pin.side, t) }]));
+      const drawn = s.body.replace(/<text [^>]*>[^<]*<\/text>/g, "");
+      const symbolOnly = p.type === "opamp" ? opamp(x0, y0, hint.plusTop ?? !grounded(net(p, "in+")), t) : `<g transform="rotate(${t} ${x0} ${y0})">${drawn}</g>`;
+      const solidArea = turnedSolid(p, hint), words = Math.max(p.ref.length, valueText(p).length) * CHAR;
+      const at = labelSpot(solidArea, Object.values(pins), words);
+      const ends = Object.values(pins).map((q) => q.at);
+      return {
+        body: symbolOnly + text(x0 + at.x, y0 + at.y + 11, p.ref, "start") + text(x0 + at.x, y0 + at.y + 26, valueText(p), "start"),
+        x1: Math.min(solidArea.x1, at.x - 2, ...ends.map((q) => q.x)), y1: Math.min(solidArea.y1, at.y - 2, ...ends.map((q) => q.y)),
+        x2: Math.max(solidArea.x2, at.x + words + 2, ...ends.map((q) => q.x)), y2: Math.max(solidArea.y2, at.y + 31, ...ends.map((q) => q.y)),
+        pins,
       };
     };
 
@@ -405,15 +439,24 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>,
       // The parts themselves, their leads, and every text are solid for the router.
       for (const n of nodes) {
         const o = origin.get(n.p.ref)!, cx = o.x - n.x1, cy = o.y - n.y1;
-        const flat = n.s.pins[Object.keys(n.s.pins)[0]!]!.side === "WEST" || n.s.pins[Object.keys(n.s.pins)[0]!]!.side === "EAST";
-        const [w, h] = n.p.type === "opamp" ? [45, 34] : n.p.type === "potentiometer" ? (flat ? [45, 14] : [16, 45]) : flat ? [45, 16] : [18, 45];
-        if (n.p.type === "ic" || n.p.type === "connector") solid.push({ x1: cx + n.s.x1, y1: cy + n.s.y1, x2: cx + n.s.x2, y2: cy + n.s.y2 });
-        else if (isTransistor(n.p.type)) solid.push({ x1: cx - 20, y1: cy - 32, x2: cx + 24, y2: cy + 32 });
-        else solid.push({ x1: cx - w, y1: cy - h, x2: cx + w, y2: cy + h });
+        const [w, h] = halves(n.p, n.s), t = n.hint.turn;
         const box = boxes.find((b) => b.ref === n.p.ref)!;
-        Object.assign(box, { x: cx - w + 5, y: cy - h, w: 2 * w - 10, h: 2 * h });
+        if (t) {
+          const q = turnedSolid(n.p, n.hint), area = { x1: cx + q.x1, y1: cy + q.y1, x2: cx + q.x2, y2: cy + q.y2 };
+          solid.push(area);
+          Object.assign(box, { x: area.x1 + 2, y: area.y1, w: area.x2 - area.x1 - 4, h: area.y2 - area.y1 });
+        } else {
+          if (n.p.type === "ic" || n.p.type === "connector") solid.push({ x1: cx + n.s.x1, y1: cy + n.s.y1, x2: cx + n.s.x2, y2: cy + n.s.y2 });
+          else if (isTransistor(n.p.type)) solid.push({ x1: cx - 20, y1: cy - 32, x2: cx + 24, y2: cy + 32 });
+          else solid.push({ x1: cx - w, y1: cy - h, x2: cx + w, y2: cy + h });
+          Object.assign(box, { x: cx - w + 5, y: cy - h, w: 2 * w - 10, h: 2 * h });
+        }
         // Keep the feedback wire off the op-amp's output, leaving a stretch that can carry the net's name.
-        if (n.p.type === "opamp") for (const s of [-1, 1]) solid.push({ x1: cx + 45, y1: Math.min(cy + 4 * s, cy + 34 * s), x2: cx + 80, y2: Math.max(cy + 4 * s, cy + 34 * s) });
+        if (n.p.type === "opamp") for (const s of [-1, 1]) {
+          const strip = { x1: 45, y1: Math.min(4 * s, 34 * s), x2: 80, y2: Math.max(4 * s, 34 * s) };
+          const q = t ? turnArea(strip, t) : strip;
+          solid.push({ x1: cx + q.x1, y1: cy + q.y1, x2: cx + q.x2, y2: cy + q.y2 });
+        }
       }
       // Rows only suit some circuits: if parts or texts would land on each other, use the general engine.
       const bodies = boxes.filter((b) => nodes.some((n) => n.p.ref === b.ref)).map((b) => ({ x1: b.x, y1: b.y, x2: b.x + b.w, y2: b.y + b.h }));
@@ -512,7 +555,13 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>,
           if (last && last[1].x === a.x && last[1].y === a.y) last[1] = b;
           else runs.push([a, b]);
         }
-        const flat = runs.filter(([a, b]) => b.x - a.x >= name.length * CHAR + 8)
+        // Not over other words; a name that has nowhere clear is left out.
+        const taken = [...g.join("").matchAll(/<text x="([-\d.]+)" y="([-\d.]+)" text-anchor="(\w+)"[^>]*>([^<]*)</g)].map((m) => {
+          const w = m[4]!.length * CHAR, x = +m[1]! - (m[3] === "middle" ? w / 2 : m[3] === "end" ? w : 0);
+          return { x1: x, x2: x + w, y1: +m[2]! - 9, y2: +m[2]! + 1 }; // the height of the letters
+        });
+        const clear = (q: Point) => taken.every((t) => q.x + 4 >= t.x2 || q.x + 4 + name.length * CHAR <= t.x1 || q.y - 14 >= t.y2 || q.y - 4 <= t.y1);
+        const flat = runs.filter(([a, b]) => b.x - a.x >= name.length * CHAR + 8 && clear(a))
           .sort(([a, b], [p, q]) => q.x - p.x - (b.x - a.x))[0];
         if (flat) g.push(label(flat[0].x + 4, flat[0].y - 5, name, flat[0]));
       }

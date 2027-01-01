@@ -40,8 +40,8 @@ export function partAt(parts: Box[], p: { x: number; y: number }, reach: number)
 
 // The list of moved parts after one more drag. "auto" holds the automatic places.
 export function dragged(auto: Map<string, Spot> | undefined, moves: Move[], ref: string, dx: number, dy: number): Move[] {
-  const from = moves.find((m) => m.ref === ref) ?? auto?.get(ref) ?? { x: 0, y: 0 };
-  return [...moves.filter((m) => m.ref !== ref), { ref, x: onStep(from.x + dx), y: onStep(from.y + dy) }];
+  const was = moves.find((m) => m.ref === ref), home = auto?.get(ref) ?? { x: 0, y: 0 };
+  return [...moves.filter((m) => m.ref !== ref), { ref, x: onStep((was?.x ?? home.x) + dx), y: onStep((was?.y ?? home.y) + dy), ...(was?.turn && { turn: was.turn }) }];
 }
 
 export function boundsOf(target: Target, nets: NetShapes, parts: Box[]): Area | null {

@@ -17,6 +17,7 @@ export interface Drawing {
   svg: string; parts: Box[]; nets: Rail[]; width: number; height: number;
   spots?: Map<string, Spot>; // where each part's centre is and how it is turned; absent if parts cannot be moved
   lines?: boolean; // supply and ground are drawn as lines, not symbols
+  auto?: Map<string, Spot>; // the automatic places, before any moves
 }
 
 const CHAR = 8; // width of one character of the 13px monospace font, rounded up

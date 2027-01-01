@@ -52,12 +52,18 @@ export function symbol(type: PartType, cx: number, cy: number, turn: 0 | 90 | 18
 }
 
 // Pins: in on the left at cy∓15, out at (cx+45, cy), supplies at (cx, cy∓45). plusTop puts in+ above in-.
-export function opamp(cx: number, cy: number, plusTop: boolean): string {
-  const plus = cy + (plusTop ? -15 : 15), minus = cy + (plusTop ? 15 : -15);
-  return path(`M${cx - 30} ${cy - 30}L${cx - 30} ${cy + 30}L${cx + 30} ${cy}Z` +
+// turn: the body and leads turn; the + and - marks move with them but stay level, so a minus still reads as one.
+export function opamp(cx: number, cy: number, plusTop: boolean, turn = 0): string {
+  const mark = (dy: number) => {
+    const [x, y] = [-20, dy], a = (turn * Math.PI) / 180;
+    return [cx + Math.round(x * Math.cos(a) - y * Math.sin(a)), cy + Math.round(x * Math.sin(a) + y * Math.cos(a))] as const;
+  };
+  const [px, py] = mark(plusTop ? -15 : 15), [mx, my] = mark(plusTop ? 15 : -15);
+  const body = path(`M${cx - 30} ${cy - 30}L${cx - 30} ${cy + 30}L${cx + 30} ${cy}Z` +
     line(cx - 45, cy - 15, cx - 30, cy - 15) + line(cx - 45, cy + 15, cx - 30, cy + 15) + line(cx + 30, cy, cx + 45, cy) +
-    line(cx, cy - 45, cx, cy - 15) + line(cx, cy + 45, cx, cy + 15) +
-    line(cx - 25, plus, cx - 15, plus) + line(cx - 20, plus - 5, cx - 20, plus + 5) + line(cx - 25, minus, cx - 15, minus));
+    line(cx, cy - 45, cx, cy - 15) + line(cx, cy + 45, cx, cy + 15));
+  const marks = path(line(px - 5, py, px + 5, py) + line(px, py - 5, px, py + 5) + line(mx - 5, my, mx + 5, my));
+  return (turn ? `<g transform="rotate(${turn} ${cx} ${cy})">${body}</g>` : body) + marks;
 }
 
 // A resistor body with the wiper arrow. turn 0: pin 1 left, wiper below; turn 90: pin 1 top, wiper right.

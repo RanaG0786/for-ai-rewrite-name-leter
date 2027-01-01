@@ -7,7 +7,7 @@ import { locate } from "./locate.ts";
 import { dragged } from "./pick.ts";
 import type { Moved } from "./answer.ts";
 import type { Move } from "../core/layout.ts";
-import type { Spot } from "../core/stage.ts";
+import { fresh, loadPlaces, push, redo, rotated, savePlaces, stored, undo, type History, type Saved } from "./places.ts";
 import { Results, type Answer } from "./Results.tsx";
 import { UpdateNotice, Version } from "./update.tsx";
 
@@ -27,29 +27,42 @@ function App() {
   useEffect(() => { saveDraft({ text, words }); }, [text, words]);
 
   const wanted = useRef(0); // the number of the request whose reply is still wanted
-  const auto = useRef<Map<string, Spot> | undefined>(undefined); // the automatic places of the parts
-  const [moves, setMoves] = useState<Move[]>([]); // parts dragged elsewhere; never part of the circuit
+  // Places and turns chosen by the user; never part of the circuit. Kept while the same circuit is redrawn.
+  const [history, setHistory] = useState<History>(fresh([]));
+  const title = useRef("");
   const [moving, setMoving] = useState(false);
-  const [refused, setRefused] = useState<string[]>([]);
+  const [refused, setRefused] = useState<{ what: string; reasons: string[] } | null>(null);
+  const [stuck, setStuck] = useState<string[]>([]);
 
   useEffect(() => () => worker.current?.terminate(), []);
 
-  function send(message: { text: string } | { moves: Move[] }, asked?: Move[]) {
+  type Change = { next: History; what: string; save: Move[] };
+  function send(message: { text: string; saved: Saved } | { moves: Move[] }, change?: Change) {
     const id = ++wanted.current;
     worker.current ??= new Worker(new URL("./build.worker.ts", import.meta.url), { type: "module" });
     worker.current.onmessage = ({ data }: MessageEvent<{ id: number; answer?: Answer; moved?: Moved }>) => {
       if (data.id !== wanted.current) return;
       if (data.answer) {
-        auto.current = data.answer.built?.drawing.spots;
+        const { built, moves = [], stuck = [] } = data.answer;
+        const name = built?.circuit.meta.title ?? "";
+        if (built) {
+          setHistory((h) => (name === title.current && JSON.stringify(h.now) === JSON.stringify(moves) ? h : fresh(moves)));
+          title.current = name;
+        }
+        setStuck(stuck);
         setAnswer(data.answer);
         setBusy(false);
         return;
       }
       setMoving(false);
-      const moved = data.moved!;
-      if ("blocked" in moved) return setRefused(moved.blocked); // the part stays where it was
+      const moved = data.moved!, { next, what, save } = change!;
+      if ("blocked" in moved) return setRefused({ what, reasons: moved.blocked }); // the drawing stays as it was
+      setStuck([]);
+      setHistory(next);
+      const name = moved.built.circuit.meta.title;
+      // "Reset" (nothing to save) also forgets the places of parts that are not in the circuit now.
+      savePlaces(name, save.length ? stored(loadPlaces()[name] ?? [], moved.built.circuit, save) : []);
       setAnswer((now) => now && { ...now, built: moved.built });
-      setMoves(asked ?? []);
     };
     worker.current.onerror = (event) => {
       setAnswer({ findings: [], built: null, crash: event.message || "could not load the simulator" });
@@ -60,31 +73,37 @@ function App() {
     worker.current.postMessage({ id, ...message });
   }
 
-  // Nothing of an earlier circuit stays: results, moved parts, or a reply still on its way.
+  // Nothing of an earlier circuit stays on the screen: results or a reply still on its way.
   function clear() {
     wanted.current++;
     setAnswer(null);
-    setMoves([]);
     setMoving(false);
-    setRefused([]);
+    setRefused(null);
+    setStuck([]);
   }
 
   function run() {
     clear();
     setBusy(true);
     setRuns(runs + 1); // new results start with nothing selected
-    send({ text });
+    send({ text, saved: loadPlaces() });
   }
 
-  function place(next: Move[]) {
-    setRefused([]);
+  function change(next: History | null, what: string) {
+    if (!next) return;
+    setRefused(null);
     setMoving(true);
-    send({ moves: next }, next);
+    send({ moves: next.now }, { next, what, save: next.now });
   }
+  const auto = answer?.built?.drawing.auto;
   const drag = {
-    busy: moving, refused, moved: moves.length > 0,
-    drop: (ref: string, dx: number, dy: number) => place(dragged(auto.current, moves, ref, dx, dy)),
-    reset: () => place([]),
+    busy: moving, refused, stuck, moved: history.now.length > 0,
+    canUndo: history.past.length > 0, canRedo: history.future.length > 0,
+    drop: (ref: string, dx: number, dy: number) => change(push(history, dragged(auto, history.now, ref, dx, dy)), "Not moved"),
+    rotate: (ref: string) => change(push(history, rotated(history.now, ref)), "Not turned"),
+    undo: () => change(undo(history), "Not undone"),
+    redo: () => change(redo(history), "Not redone"),
+    reset: () => change(push(history, []), "Not reset"),
   };
 
   // Selects the place of a problem in the circuit text and brings it into view.

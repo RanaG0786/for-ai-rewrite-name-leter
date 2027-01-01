@@ -7,6 +7,7 @@ import type { Part } from "./model.ts";
 // How a part is to be turned. left/top name the pin on that side.
 export interface Hint {
   plusTop?: boolean; left?: string; top?: string; wiperUp?: boolean;
+  turn?: 90 | 180 | 270; // turned by the user
   pins?: Record<string, { x: number; y: number; side: "WEST" | "EAST" | "NORTH" | "SOUTH" }>; // a chip's pins, from its centre
 }
 export interface Spot extends Hint { x: number; y: number }

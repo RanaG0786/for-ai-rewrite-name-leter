@@ -20,7 +20,7 @@ describe("dragging a part", () => {
     expect(partAt(built.drawing.parts, { x: 5, y: 5 }, 8)).toBeNull();
   });
   test("adds the distance dragged to where the part was, on the 5 px grid", () => {
-    const spots = built.drawing.spots!, from = spots.get("R5")!;
+    const spots = built.drawing.auto!, from = spots.get("R5")!;
     const once = dragged(spots, [], "R5", 52, -1);
     expect(once).toEqual([{ ref: "R5", x: from.x + 50, y: from.y }]);
     expect(dragged(spots, once, "R5", 0, 30)).toEqual([{ ref: "R5", x: from.x + 50, y: from.y + 30 }]);

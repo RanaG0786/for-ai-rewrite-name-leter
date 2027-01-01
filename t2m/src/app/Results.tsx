@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import type { Finding } from "../core/model.ts";
+import type { Move } from "../core/layout.ts";
 import type { Built } from "../core/project.ts";
 import { toText } from "../core/units.ts";
 import { Viewer, type Drag, type Selection } from "./Viewer.tsx";
 import { targetOf, type Target } from "./pick.ts";
 
-export interface Answer { findings: Finding[]; built: Built | null; crash?: string; blocked?: string[] }
+export interface Answer {
+  findings: Finding[]; built: Built | null; crash?: string; blocked?: string[];
+  moves?: Move[]; stuck?: string[]; // saved places that were applied, or why they could not be
+}
 
 function useFile(content: string, type: string): string {
   const [url, setUrl] = useState("");
