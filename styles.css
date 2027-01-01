@@ -18,3 +18,4 @@
   .manual-section th,.manual-section td{overflow-wrap:anywhere;word-break:break-word}
 }
 @page{size:A4;margin:12mm}
+.library-text{font-family:monospace;fill:#526079}.library-transparent{stroke:transparent;fill:none}.catalog-search,.catalog-select{width:100%;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);padding:8px;font-size:10px}.catalog-search{margin-bottom:7px}.catalog-select{height:126px;padding:4px}.catalog-preview{height:126px;margin-top:8px;border:1px solid var(--line);border-radius:7px;background:#fff;display:grid;place-items:center;overflow:hidden}.catalog-preview svg{width:100%;height:120px;cursor:default}.catalog-actions{display:flex;flex-wrap:wrap;gap:6px}.catalog-actions .button{padding:8px 9px;font-size:10px}.symbol-catalog .table-note{margin:8px 0}

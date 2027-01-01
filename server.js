@@ -7,9 +7,10 @@ import { validateCircuit } from './src/validate.js';
 import { makeLayout, validateLayout } from './src/layout.js';
 import { renderSchematic } from './src/render.js';
 import { calculateCircuit } from './src/calculations.js';
-import { bomCsv, circuitJson, exportReport, netlistJson } from './src/export.js';
+import { bomCsv, circuitJson, exportReport, netlistJson, roundTripMatchesCircuit } from './src/export.js';
 import { manualHtml, manualMarkdown } from './src/manual.js';
 import { runSimulation } from './src/simulation.js';
+import { roundTripSchematic } from './src/roundtrip.js';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.md': 'text/markdown; charset=utf-8', '.webmanifest': 'application/manifest+json' };
@@ -27,11 +28,20 @@ function build(input) {
   const report = validateCircuit(input);
   if (!report.ok) return { ok: false, report };
   const circuit = report.circuit, layout = makeLayout(circuit), layoutErrors = validateLayout(circuit, layout);
-  const calculations = calculateCircuit(circuit), svg = renderSchematic(circuit, layout, { hash: report.hash });
-  return {
-    ok: layoutErrors.length === 0, report, circuit, layout, layoutErrors, calculations, svg,
-    artifacts: { 'circuit.json': circuitJson(circuit), 'sheet.svg': svg, 'bom.csv': bomCsv(circuit), 'netlist.json': netlistJson(circuit), 'manual.md': manualMarkdown(circuit, report, { ...layout, errors: layoutErrors }, calculations), 'manual.html': manualHtml(circuit, report, { ...layout, errors: layoutErrors }, calculations, null, svg, { full: true }), 'report.json': exportReport(report, layout, layoutErrors, calculations) },
-  };
+  const calculations = calculateCircuit(circuit);
+  let svg = '', roundTrip = null;
+  if (!layoutErrors.length) {
+    try {
+      svg = renderSchematic(circuit, layout, { hash: report.hash });
+      roundTrip = roundTripSchematic(svg, circuit);
+    } catch (error) {
+      roundTrip = { ok: false, circuit: null, errors: [{ rule: 'W4-001', severity: 'error', message: `Could not render or read the schematic: ${error.message}`, where: 'svg', fix: 'Regenerate the drawing; do not export it.' }] };
+    }
+  }
+  const ok = layoutErrors.length === 0 && roundTripMatchesCircuit(roundTrip, circuit);
+  const roundTripErrors = roundTrip?.errors || [];
+  const artifacts = ok ? { 'circuit.json': circuitJson(circuit), 'sheet.svg': svg, 'bom.csv': bomCsv(circuit), 'netlist.json': netlistJson(circuit), 'manual.md': manualMarkdown(circuit, report, { ...layout, errors: layoutErrors }, calculations), 'manual.html': manualHtml(circuit, report, { ...layout, errors: layoutErrors }, calculations, null, svg, { full: true }), 'report.json': exportReport(report, layout, layoutErrors, calculations, roundTrip) } : {};
+  return { ok, report, circuit, layout, layoutErrors, calculations, svg: ok ? svg : '', roundTrip, roundTripErrors, artifacts };
 }
 
 const server = http.createServer(async (request, response) => {

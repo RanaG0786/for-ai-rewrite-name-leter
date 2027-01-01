@@ -1,5 +1,6 @@
-import { circuitHash, deriveNets, finding, normalizeCircuit, PART_TYPES, REF_PATTERN, NET_PATTERN, SCHEMA } from './model.js';
+import { circuitHash, deriveNets, finding, normalizeCircuit, PART_TYPES, partPinNames, pinoutEntries, REF_PATTERN, NET_PATTERN, SCHEMA } from './model.js';
 import { parseQuantity } from './units.js';
+import { getTscircuitVariant, resolveLibraryPinMap } from './tscircuit.js';
 
 function isPlainObject(value) {
   return value && typeof value === 'object' && !Array.isArray(value);
@@ -33,14 +34,32 @@ function checkNoConnect(input, circuit, errors) {
       errors.push(finding('NC-005', 'error', 'no_connect refers to an unknown part.', where, 'an existing part reference', match[1], 'Correct the reference or remove the entry.'));
       return;
     }
-    const spec = PART_TYPES[part.type];
-    if (!spec || !spec.pins.includes(match[2])) {
-      errors.push(finding('NC-006', 'error', 'no_connect refers to an unknown pin.', where, spec ? spec.pins.join(', ') : 'a supported part type', endpoint, 'Use a documented pin for this part.'));
+    const pins = partPinNames(part, { includeOptional: true });
+    if (!pins.includes(match[2])) {
+      errors.push(finding('NC-006', 'error', 'no_connect refers to an unknown pin.', where, pins.length ? pins.join(', ') : 'a pin listed in properties.pinout', endpoint, 'Use a documented pin for this part.'));
       return;
     }
     if (part.pins[match[2]] !== undefined) errors.push(finding('NC-007', 'error', 'A no_connect pin is already assigned to a net.', where, 'an unconnected pin', `${endpoint} → ${part.pins[match[2]]}`, 'Remove the pin assignment or the no_connect entry.'));
   });
   return allowed;
+}
+
+function checkSymbolVariant(part, where, errors) {
+  const spec = PART_TYPES[part.type];
+  if (!spec) return;
+  const id = part.properties?.symbol_variant;
+  if (id === undefined) {
+    if (spec.librarySymbol) errors.push(finding('LIB-001', 'error', 'A library_symbol part needs properties.symbol_variant.', `${where}.properties.symbol_variant`, 'a pinned tscircuit variant ID', id, 'Choose a variant from the symbol catalog; do not invent a pin mapping.'));
+    return;
+  }
+  const variant = getTscircuitVariant(id);
+  if (!variant) {
+    errors.push(finding('LIB-001', 'error', `Unknown tscircuit symbol variant “${id}”.`, `${where}.properties.symbol_variant`, 'a pinned catalog ID', id, 'Choose an ID from the 445-variant catalog.'));
+    return;
+  }
+  const resolved = resolveLibraryPinMap(part, variant);
+  if (resolved.ok) return;
+  for (const item of resolved.issues) errors.push(finding('LIB-002', 'error', item.message, `${where}.properties`, 'an explicit, complete pin mapping', id, item.fix));
 }
 
 function checkRatings(ratings, ref, errors) {
@@ -117,10 +136,16 @@ export function validateCircuit(input) {
     }
     const expectedPrefix = spec.prefix;
     if (typeof part.ref === 'string' && !part.ref.startsWith(expectedPrefix)) errors.push(finding('REF-003', 'error', `Reference does not match the ${part.type} prefix “${expectedPrefix}”.`, where, `${expectedPrefix}…`, part.ref, 'Rename the ref everywhere it is used.'));
-    const expectedPins = new Set(spec.pins);
+    checkSymbolVariant(part, where, errors);
+    const dynamicPinout = spec.dynamicPins ? pinoutEntries(part, { allowEmpty: Boolean(spec.librarySymbol) }) : null;
+    if (spec.dynamicPins && !dynamicPinout) errors.push(finding('IC-001', 'error', `${part.type} needs an explicit properties.pinout table.`, `${where}.properties.pinout`, spec.librarySymbol ? 'an array of explicit port mappings (empty only for a port-less variant)' : 'a non-empty array of unique pin names', part.properties?.pinout ?? 'missing', spec.librarySymbol ? 'Map every library port to a unique pin, or use an empty array only when the variant has no ports.' : 'Supply the real pin numbers from the datasheet; do not guess them.'));
+    const requiredPins = spec.dynamicPins ? dynamicPinout?.map((entry) => entry.name) || [] : spec.pins;
+    const expectedPins = new Set(spec.dynamicPins ? requiredPins : partPinNames(part, { includeOptional: true }));
     const actualPins = new Set(Object.keys(part.pins || {}));
-    for (const pin of spec.pins) if (!actualPins.has(pin) && !noConnect.has(`${part.ref}.${pin}`)) errors.push(finding('PIN-001', 'error', `Missing pin “${pin}”.`, where, spec.pins.join(', '), [...actualPins].join(', ') || 'none', `Add pins.${pin} = "NET" or list ${part.ref}.${pin} in no_connect.`));
-    for (const pin of actualPins) if (!expectedPins.has(pin)) errors.push(finding('PIN-002', 'error', `Unknown pin “${pin}” for ${part.type}.`, `${where}.${pin}`, spec.pins.join(', '), pin, 'Remove the pin or choose the correct part type.'));
+    if (!spec.dynamicPins || dynamicPinout) {
+      for (const pin of requiredPins) if (!actualPins.has(pin) && !noConnect.has(`${part.ref}.${pin}`)) errors.push(finding('PIN-001', 'error', `Missing pin “${pin}”.`, where, requiredPins.join(', '), [...actualPins].join(', ') || 'none', `Add pins.${pin} = "NET" or list ${part.ref}.${pin} in no_connect.`));
+      for (const pin of actualPins) if (!expectedPins.has(pin)) errors.push(finding('PIN-002', 'error', `Unknown pin “${pin}” for ${part.type}.`, `${where}.${pin}`, [...expectedPins].join(', '), pin, 'Remove the pin or choose the correct part type.'));
+    }
     const usedNets = new Map();
     for (const [pin, net] of Object.entries(part.pins || {})) {
       if (typeof net !== 'string' || !NET_PATTERN.test(net)) errors.push(finding('NET-005', 'error', 'Pin has an invalid net name.', `${where}.${pin}`, 'for example VCC, N1, GND', net, 'Use a non-empty net name with letters, numbers, _, +, -, or .'));
@@ -152,7 +177,6 @@ export function validateCircuit(input) {
   }
   const hasSource = circuit.parts.some((part) => ['battery', 'dc_source', 'ac_source'].includes(part.type));
   if (!hasSource) warnings.push(finding('SIM-001', 'warning', 'No voltage source was found.', 'circuit', 'battery, dc_source, or ac_source for simulation', 'none', 'Add a source if you want DC, AC, or transient simulation.'));
-  if (circuit.parts.some((part) => part.type === 'ic')) errors.push(finding('TYPE-002', 'error', 'Generic IC requires an explicit reviewed pin table.', 'circuit', 'supported IC definition', 'ic', 'Use a supported symbol or provide a reviewed custom symbol definition.'));
   if (circuit.parts.some((part) => part.value && typeof part.value === 'object' && part.value.number !== undefined && !PART_TYPES[part.type]?.dimension)) notes.push(finding('VALUE-004', 'note', 'A numeric value on a non-quantity part was preserved for the manual.', 'circuit', 'text value where appropriate', 'numeric value', 'Review the part record.'));
   return { ok: errors.length === 0, circuit, errors, warnings, notes, nets, hash: circuitHash(circuit) };
 }

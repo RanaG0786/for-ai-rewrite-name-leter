@@ -7,9 +7,10 @@ import { validateCircuit } from './src/validate.js';
 import { makeLayout, validateLayout } from './src/layout.js';
 import { renderSchematic } from './src/render.js';
 import { calculateCircuit } from './src/calculations.js';
-import { bomCsv, circuitJson, exportReport, netlistJson } from './src/export.js';
+import { bomCsv, circuitJson, exportReport, netlistJson, roundTripMatchesCircuit } from './src/export.js';
 import { manualHtml, manualMarkdown } from './src/manual.js';
 import { runSimulation } from './src/simulation.js';
+import { roundTripSchematic } from './src/roundtrip.js';
 
 function usage() {
   console.log(`CircuitLens CLI / t2m
@@ -67,10 +68,20 @@ function evaluate(input) {
   const layoutErrors = layout ? validateLayout(report.circuit, layout) : [];
   const calculations = report.ok ? calculateCircuit(report.circuit) : [];
   const calculationWarnings = calculations.filter((item) => item.warning || item.status === 'WARNING');
-  const ok = report.ok && layoutErrors.length === 0;
-  const svg = ok ? renderSchematic(report.circuit, layout, { hash: report.hash }) : '';
+  let ok = report.ok && layoutErrors.length === 0, svg = '', roundTrip = null;
+  if (ok) {
+    try {
+      svg = renderSchematic(report.circuit, layout, { hash: report.hash });
+      roundTrip = roundTripSchematic(svg, report.circuit);
+      ok = roundTripMatchesCircuit(roundTrip, report.circuit);
+    } catch (error) {
+      roundTrip = { ok: false, circuit: null, errors: [{ rule: 'W4-001', severity: 'error', message: `Could not render or read the schematic: ${error.message}`, where: 'svg', fix: 'Regenerate the drawing; do not export it.' }] };
+      ok = false;
+    }
+  }
+  const roundTripErrors = roundTrip?.errors || [];
   return {
-    report, circuit: report.circuit, layout, layoutErrors, calculations, calculationWarnings, svg, ok,
+    report, circuit: report.circuit, layout, layoutErrors, calculations, calculationWarnings, svg, roundTrip, roundTripErrors, ok,
     status: !ok ? 'BLOCKED' : calculationWarnings.length ? 'REVIEW' : 'READY',
     reviewRequired: calculationWarnings.length > 0,
   };
@@ -81,7 +92,13 @@ function checkResult(e) {
     ...e.report, ok: e.ok, status: e.status, reviewRequired: e.reviewRequired,
     layout: e.layout?.mode, layoutErrors: e.layoutErrors, calculations: e.calculations,
     calculationWarnings: e.calculationWarnings,
+    roundTrip: e.roundTrip ? { ok: e.roundTrip.ok, mode: e.roundTrip.mode, errors: e.roundTrip.errors } : null,
+    roundTripErrors: e.roundTripErrors,
   };
+}
+
+function evaluationFailure(e) {
+  return { ok: false, errors: e.report.errors, layoutErrors: e.layoutErrors, roundTripErrors: e.roundTripErrors };
 }
 
 async function simulationFor(e, analysis) {
@@ -122,14 +139,14 @@ async function main() {
   }
   if (command === 'inspect') {
     const e = evaluate(input);
-    print({ ok: e.ok, circuit: e.circuit, report: e.report, layout: e.layout, layoutErrors: e.layoutErrors, calculations: e.calculations });
+    print({ ok: e.ok, circuit: e.circuit, report: e.report, layout: e.layout, layoutErrors: e.layoutErrors, calculations: e.calculations, roundTrip: e.roundTrip });
     if (!e.ok) process.exitCode = 1;
     return;
   }
   if (command === 'draw') {
     const e = evaluate(input);
-    if (!e.ok) { fail({ ok: false, errors: e.report.errors, layoutErrors: e.layoutErrors }); return; }
-    const result = { ok: true, circuitHash: e.report.hash, layout: e.layout.mode, layoutRecord: e.layout, svg: e.svg };
+    if (!e.ok) { fail(evaluationFailure(e)); return; }
+    const result = { ok: true, circuitHash: e.report.hash, layout: e.layout.mode, layoutRecord: e.layout, svg: e.svg, roundTrip: { ok: e.roundTrip.ok, mode: e.roundTrip.mode } };
     if (options.out) {
       result.out = writeFile(options.out, e.svg);
       if (options.json) print(result); else console.log(`Wrote ${result.out}`);
@@ -145,7 +162,7 @@ async function main() {
   }
   if (command === 'manual') {
     const e = evaluate(input);
-    if (!e.ok) { fail({ ok: false, errors: e.report.errors, layoutErrors: e.layoutErrors }); return; }
+    if (!e.ok) { fail(evaluationFailure(e)); return; }
     const simulation = await simulationFor(e, options.simulate);
     if (options.simulate && !simulation) return;
     const layout = { ...e.layout, errors: e.layoutErrors };
@@ -163,7 +180,7 @@ async function main() {
   }
   if (command === 'build') {
     const e = evaluate(input);
-    if (!e.ok) { fail({ report: e.report, layoutErrors: e.layoutErrors }); return; }
+    if (!e.ok) { fail({ ...evaluationFailure(e), report: e.report }); return; }
     const simulation = await simulationFor(e, options.simulate);
     if (options.simulate && !simulation) return;
     const out = path.resolve(options.out || 'build/circuit');
@@ -173,7 +190,7 @@ async function main() {
       'circuit.json': circuitJson(e.circuit), 'sheet.svg': e.svg, 'bom.csv': bomCsv(e.circuit), 'netlist.json': netlistJson(e.circuit),
       'manual.md': manualMarkdown(e.circuit, e.report, layout, e.calculations, simulation),
       'manual.html': manualHtml(e.circuit, e.report, layout, e.calculations, simulation, e.svg, { full: true }),
-      'report.json': JSON.stringify(exportReport(e.report, e.layout, e.layoutErrors, e.calculations), null, 2),
+      'report.json': JSON.stringify(exportReport(e.report, e.layout, e.layoutErrors, e.calculations, e.roundTrip), null, 2),
     };
     if (simulation) files['results.json'] = JSON.stringify(simulation, null, 2);
     for (const [name, content] of Object.entries(files)) fs.writeFileSync(path.join(out, name), content);

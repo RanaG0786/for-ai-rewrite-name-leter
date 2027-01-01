@@ -38,6 +38,18 @@
         <div class="input-meta"><span id="inputModeHint">Plain text, DSL, or JSON</span><span id="charCount">0</span></div>
         <button class="button primary build-button" id="buildBtn">Build circuit <span>→</span></button>
         <div class="example-block"><div class="section-label">TRY AN EXAMPLE</div><div id="exampleButtons" class="example-buttons"></div></div>
+        <details class="format-help symbol-catalog" id="symbolCatalog">
+          <summary>tscircuit symbol catalog <span id="symbolCatalogCount">445</span></summary>
+          <div>
+            <p><strong>Pinned full library.</strong> Browse every variant, then apply it to a selected part. Existing W1 artwork remains the default; applying a symbol never changes nets.</p>
+            <label class="field-label" for="symbolSearch">Find a symbol or pin label</label>
+            <input class="catalog-search" id="symbolSearch" type="search" placeholder="resistor, diode, collector…" autocomplete="off">
+            <select class="catalog-select" id="symbolSelect" size="6" aria-label="tscircuit symbol variant"></select>
+            <div class="catalog-preview" id="symbolPreview" aria-live="polite"></div>
+            <p class="table-note" id="symbolCatalogStatus">Select a component in the schematic or Parts &amp; nets to apply a variant.</p>
+            <div class="catalog-actions"><button class="button secondary" id="applySymbol">Apply to selected part</button><button class="button secondary" id="clearSymbol">Use W1 default</button></div>
+          </div>
+        </details>
         <details class="format-help"><summary>Input formats & safety <span>＋</span></summary><div><p><strong>Describe:</strong> try the examples, or use a clear series LED, RC low-pass, or voltage-divider sentence.</p><p><strong>JSON / DSL:</strong> paste the canonical circuit JSON or line-based DSL. Every value and connection is checked before export.</p><pre id="dslHelp"></pre><p class="safety-copy">Low-voltage learning examples only. Mains and high voltage need qualified review. Never build from an unchecked AI drawing.</p></div></details>
         <div class="privacy-note"><span class="privacy-dot"></span> No API key. No circuit uploads. Local-first workspace.</div>
       </aside>
@@ -60,7 +72,7 @@
         <div class="stat-grid"><div><strong id="partCount">0</strong><span>parts</span></div><div><strong id="netCount">0</strong><span>nets</span></div><div><strong id="errorCount">0</strong><span>errors</span></div></div>
         <div id="selectionPanel" class="selection-panel"></div>
         <div id="questionsPanel" class="questions-panel"></div>
-        <div class="inspector-note"><span class="note-icon">i</span><p>Every drawing, export, and manual page comes from the same validated circuit record.</p></div>
+        <div class="inspector-note"><span class="note-icon">i</span><p>Every drawing, export, and manual page comes from the same validated circuit record and an independent geometry round trip.</p></div>
       </aside>
     </div>
   </div>

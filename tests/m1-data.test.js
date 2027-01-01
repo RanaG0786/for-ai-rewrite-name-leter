@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getExample } from '../src/examples.js';
-import { deriveNets } from '../src/model.js';
+import { deriveNets, normalizeCircuit, SCHEMA } from '../src/model.js';
 import { validateCircuit } from '../src/validate.js';
 import { parseQuantity } from '../src/units.js';
 
@@ -28,6 +28,27 @@ test('[D1] schema rejects unknown fields, part types, and pins with a location a
   report = validateCircuit(unknownPin);
   assert.ok(hasRule(report, 'PIN-002', 'R1.extra'));
   assert.ok(report.errors.find((error) => error.rule === 'PIN-002').fix);
+});
+
+test('[D1] supplied schema versions are preserved and unsupported versions fail closed', () => {
+  const current = divider();
+  assert.equal(validateCircuit(current).ok, true);
+  for (const schema of ['circuitlens/2', 'other/1', null, 42]) {
+    const input = divider();
+    input.schema = schema;
+    assert.equal(normalizeCircuit(input).circuit.schema, schema);
+    const report = validateCircuit(input);
+    assert.equal(report.ok, false, JSON.stringify(report.errors));
+    const error = report.errors.find((item) => item.rule === 'SCHEMA-001');
+    assert.ok(error, `missing SCHEMA-001 for ${JSON.stringify(schema)}`);
+    assert.equal(error.where, 'schema');
+    assert.equal(error.found, schema);
+    assert.ok(error.fix);
+  }
+  const legacy = divider();
+  delete legacy.schema;
+  assert.equal(normalizeCircuit(legacy).circuit.schema, SCHEMA);
+  assert.equal(validateCircuit(legacy).ok, true);
 });
 
 test('[D2] required quantity spellings preserve their SI values', () => {

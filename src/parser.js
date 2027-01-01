@@ -99,14 +99,15 @@ export function parseDSL(text) {
     if (!spec) { errors.push(parseError(`Unknown part type “${type}” on ${ref}.`)); continue; }
     const value = quotedValue ?? bareValue;
     const item = { ref, type, value: spec.dimension ? value : { text: value }, pins: {}, provenance: 'User-supplied DSL' };
-    const tokens = rest.match(/[A-Za-z+_-]+=(?:"[^"]*"|\S+)/g) || [];
+    const tokens = rest.match(/[A-Za-z+_-][A-Za-z0-9+_-]*=(?:"[^"]*"|\S+)/g) || [];
     if (!tokens.length || tokens.join(' ') !== rest) errors.push(parseError(`Could not read pin assignments on ${ref}. Use pin=NET tokens.`));
     for (const token of tokens) {
-      const tokenMatch = token.match(/^([A-Za-z+_-]+)=("([^"]*)"|\S+)$/);
+      const tokenMatch = token.match(/^([A-Za-z+_-][A-Za-z0-9+_-]*)=("([^"]*)"|\S+)$/);
       if (!tokenMatch) continue;
       const [, key, , quoted] = tokenMatch;
       const val = quoted ?? tokenMatch[2];
-      if (spec.pins.includes(key)) item.pins[key] = val;
+      if (spec.pins.includes(key) || spec.optionalPins?.includes(key)) item.pins[key] = val;
+      else if (key === 'symbol_variant') item.properties = { ...(item.properties || {}), symbol_variant: val };
       else if (['purpose', 'provenance', 'notes', 'label', 'stage'].includes(key)) item[key] = val;
       else errors.push(parseError(`Unknown DSL field “${key}” on ${ref}.`));
     }

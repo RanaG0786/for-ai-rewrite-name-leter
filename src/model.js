@@ -12,24 +12,61 @@ export const PART_TYPES = {
   diode: { pins: ['a', 'k'], dimension: null, prefix: 'D', spice: 'D' },
   led: { pins: ['a', 'k'], dimension: null, prefix: 'D', spice: 'D' },
   zener: { pins: ['a', 'k'], dimension: 'voltage', prefix: 'D', spice: 'D' },
+  bridge: { pins: ['ac1', 'ac2', '+', '-'], dimension: null, prefix: 'D', spice: null },
   battery: { pins: ['p', 'n'], dimension: 'voltage', prefix: 'V', spice: 'V' },
   dc_source: { pins: ['p', 'n'], dimension: 'voltage', prefix: 'V', spice: 'V' },
   ac_source: { pins: ['p', 'n'], dimension: 'voltage', prefix: 'V', spice: 'V' },
+  current_source: { pins: ['p', 'n'], dimension: 'current', prefix: 'I', spice: 'I' },
   switch: { pins: ['a', 'b'], dimension: null, prefix: 'S', spice: 'S' },
   fuse: { pins: ['a', 'b'], dimension: null, prefix: 'F', spice: null },
   speaker: { pins: ['a', 'b'], dimension: 'resistance', prefix: 'SPK', spice: null },
+  microphone: { pins: ['a', 'b'], dimension: null, prefix: 'MIC', spice: null },
   potentiometer: { pins: ['a', 'b', 'w'], dimension: 'resistance', prefix: 'R', spice: 'R' },
   npn: { pins: ['B', 'C', 'E'], dimension: null, prefix: 'Q', spice: 'Q' },
   pnp: { pins: ['B', 'C', 'E'], dimension: null, prefix: 'Q', spice: 'Q' },
   nmos: { pins: ['G', 'D', 'S'], dimension: null, prefix: 'M', spice: 'M' },
   pmos: { pins: ['G', 'D', 'S'], dimension: null, prefix: 'M', spice: 'M' },
+  jfet: { pins: ['G', 'D', 'S'], dimension: null, prefix: 'J', spice: null },
   opamp: { pins: ['in+', 'in-', 'out', 'VCC', 'VEE'], dimension: null, prefix: 'U', spice: 'X' },
-  transformer: { pins: ['p1', 'p2', 's1', 's2'], dimension: null, prefix: 'T', spice: 'K' },
+  ic: { pins: [], dimension: null, prefix: 'U', spice: null, dynamicPins: true },
+  ic_unit: { pins: [], dimension: null, prefix: 'U', spice: null, dynamicPins: true },
+  // A generic drawing record for a library symbol whose electrical pins are
+  // explicitly supplied by the user. X is only a reference prefix, not a
+  // claim about the symbol's electrical function.
+  library_symbol: { pins: [], dimension: null, prefix: 'X', spice: null, dynamicPins: true, librarySymbol: true },
+  transformer: { pins: ['p1', 'p2', 's1', 's2'], optionalPins: ['CT'], dimension: null, prefix: 'T', spice: 'K' },
   transformer_ct: { pins: ['p1', 'p2', 'CT', 's1', 's2'], dimension: null, prefix: 'T', spice: 'K' },
   relay: { pins: ['coil+', 'coil-', 'sw1', 'sw2'], dimension: null, prefix: 'K', spice: null },
   port: { pins: ['1'], dimension: null, prefix: 'J', spice: null },
+  connector: { pins: [], dimension: null, prefix: 'J', spice: null, dynamicPins: true },
   testpoint: { pins: ['1'], dimension: null, prefix: 'TP', spice: null },
 };
+
+// An IC or connector pin table is supplied by the user. In particular, never
+// invent physical pin numbers for a generic IC box.
+export function pinoutEntries(part, { allowEmpty = false } = {}) {
+  const raw = part?.properties?.pinout;
+  if (!Array.isArray(raw) || (!allowEmpty && raw.length === 0)) return null;
+  const entries = [];
+  const seen = new Set();
+  for (const entry of raw) {
+    const name = typeof entry === 'string' ? entry : entry && typeof entry === 'object' ? entry.name : null;
+    if (typeof name !== 'string' || !name.trim() || /[.\s]/.test(name)) return null;
+    const clean = name.trim();
+    if (seen.has(clean)) return null;
+    seen.add(clean);
+    entries.push(typeof entry === 'string' ? { name: clean } : { ...entry, name: clean });
+  }
+  return entries;
+}
+
+export function partPinNames(part, { includeOptional = false } = {}) {
+  const spec = PART_TYPES[part?.type];
+  if (!spec) return [];
+  if (spec.dynamicPins) return pinoutEntries(part, { allowEmpty: Boolean(spec.librarySymbol) })?.map((entry) => entry.name) || [];
+  const optional = (spec.optionalPins || []).filter((pin) => includeOptional || part?.pins?.[pin] !== undefined);
+  return [...spec.pins, ...optional];
+}
 
 const TOP_FIELDS = new Set(['schema', 'title', 'name', 'revision', 'description', 'ground', 'parts', 'components', 'nets', 'no_connect', 'source', 'questions', 'properties', 'simulation']);
 const PART_FIELDS = new Set(['ref', 'id', 'type', 'kind', 'value', 'pins', 'purpose', 'rating', 'ratings', 'provenance', 'notes', 'label', 'stage', 'properties', 'model', 'waveform', 'datasheet']);
@@ -124,7 +161,7 @@ export function normalizeCircuit(input) {
     if (groundNet) ground = groundNet;
   }
   const circuit = {
-    schema: SCHEMA,
+    schema: input.schema === undefined ? SCHEMA : input.schema,
     title: input.title ?? input.name,
     revision: input.revision ?? 'A',
     description: input.description ?? '',

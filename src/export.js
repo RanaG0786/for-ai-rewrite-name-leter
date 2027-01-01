@@ -1,6 +1,9 @@
 import { circuitHash, deriveNets, PART_TYPES } from './model.js';
 import { formatQuantity, formatSI } from './units.js';
 import { assertValidCircuit } from './validate.js';
+import { makeLayout, validateLayout } from './layout.js';
+import { renderSchematic } from './render.js';
+import { roundTripSchematic } from './roundtrip.js';
 
 function escapeCsv(value) {
   const text = typeof value === 'object' ? JSON.stringify(value) : String(value ?? 'UNKNOWN');
@@ -44,7 +47,40 @@ function unsupportedParts(circuit) {
   return unsupported.map((part) => `${part.ref} (${part.type})`);
 }
 
-export function exportSpice(input, analysis = 'op') {
+/**
+ * A successful result is exportable only when it contains the complete rebuilt
+ * circuit and no reported errors. Some callers historically omitted `errors`;
+ * that shape remains accepted, but a present error list must be empty.
+ */
+export function roundTripMatchesCircuit(result, circuit) {
+  if (!result || result.ok !== true || !result.circuit || typeof result.circuit !== 'object' || Array.isArray(result.circuit)) return false;
+  if (result.errors !== undefined && (!Array.isArray(result.errors) || result.errors.length !== 0)) return false;
+  try { return JSON.stringify(result.circuit) === JSON.stringify(circuit); } catch { return false; }
+}
+
+function roundTripMismatchError() {
+  return { rule: 'W4-002', severity: 'error', message: 'The round-trip result is not a clean, exact match for the current circuit.json; export is blocked.', where: 'circuit.json', fix: 'Regenerate and verify the drawing for this exact circuit.' };
+}
+
+function verifySpiceDrawing(circuit, hash, suppliedSvg, hasSuppliedSvg) {
+  let svg = suppliedSvg, layout = null, layoutErrors = [];
+  try {
+    // Only an omitted drawing may be regenerated. An explicitly empty or
+    // malformed supplied SVG must be read and rejected, never replaced.
+    if (!hasSuppliedSvg) {
+      layout = makeLayout(circuit);
+      layoutErrors = validateLayout(circuit, layout);
+      if (layoutErrors.length) return { ok: false, circuit: null, errors: layoutErrors, layoutErrors, svg: '' };
+      svg = renderSchematic(circuit, layout, { hash });
+    }
+    const result = roundTripSchematic(svg, circuit);
+    return { ...result, svg, layout, layoutErrors };
+  } catch (error) {
+    return { ok: false, circuit: null, errors: [{ rule: 'W4-001', severity: 'error', message: `Could not render or read the schematic: ${error.message}`, where: 'svg' }], layoutErrors, svg: '' };
+  }
+}
+
+export function exportSpice(input, analysis = 'op', drawing = {}) {
   let report;
   try { report = assertValidCircuit(input); } catch (error) { return { ok: false, errors: error.report?.errors || [{ message: error.message }] }; }
   const circuit = report.circuit;
@@ -61,6 +97,20 @@ export function exportSpice(input, analysis = 'op') {
   if (analysis === 'tran' && !sources.some((part) => part.waveform)) errors.push('Transient analysis needs a source waveform; add waveform to a source part.');
   if (!['op', 'ac', 'tran'].includes(analysis)) errors.push(`Unknown analysis “${analysis}”.`);
   if (errors.length) return { ok: false, errors };
+  const hasSuppliedSvg = typeof drawing === 'string' || (drawing !== null && typeof drawing === 'object' && Object.hasOwn(drawing, 'svg'));
+  const suppliedSvg = typeof drawing === 'string' ? drawing : drawing?.svg;
+  const drawingResult = verifySpiceDrawing(circuit, report.hash, suppliedSvg, hasSuppliedSvg);
+  const drawingMatches = roundTripMatchesCircuit(drawingResult, circuit);
+  if (!drawingResult.ok || !drawingMatches) {
+    const roundTripErrors = Array.isArray(drawingResult.errors) ? [...drawingResult.errors] : [];
+    if (drawingResult.ok && !drawingMatches) roundTripErrors.push(roundTripMismatchError());
+    if (!roundTripErrors.length) roundTripErrors.push({ rule: 'W4-001', severity: 'error', message: 'Independent SVG geometry verification did not succeed; export is blocked.', where: 'svg' });
+    return {
+      ok: false, errors: roundTripErrors.map((item) => item.message || String(item)), roundTripErrors,
+      roundTrip: { ok: false, mode: drawingResult.mode || drawingResult.layout?.mode || null, errors: roundTripErrors },
+      layoutErrors: drawingResult.layoutErrors || [],
+    };
+  }
   const nodes = nodeMap(circuit);
   const lines = [`* CircuitLens SPICE deck`, `* ${circuit.title} · revision ${circuit.revision}`, `* circuit-hash: ${circuitHash(circuit)}`, `* Node map: ${[...nodes].map(([net, node]) => `${net}=${node}`).join(', ')}`];
   for (const part of circuit.parts) {
@@ -89,7 +139,7 @@ export function exportSpice(input, analysis = 'op') {
     lines.push(`.tran ${settings.step_s} ${settings.stop_s}`);
   }
   lines.push('.end', '');
-  return { ok: true, deck: lines.join('\n'), nodeMap: Object.fromEntries(nodes), analysis, circuitHash: circuitHash(circuit) };
+  return { ok: true, deck: lines.join('\n'), nodeMap: Object.fromEntries(nodes), analysis, circuitHash: circuitHash(circuit), roundTrip: { ok: true, mode: drawingResult.mode }, roundTripErrors: [] };
 }
 
 export function bomRows(circuit) {
@@ -114,9 +164,14 @@ export function circuitJson(circuit) {
   return `${JSON.stringify(circuit, null, 2)}\n`;
 }
 
-export function exportReport(report, layout, layoutErrors, calculations) {
+export function exportReport(report, layout, layoutErrors, calculations, roundTrip = null) {
   const calculationWarnings = calculations.filter((item) => item.warning || item.status === 'WARNING');
-  const ok = report.ok && layoutErrors.length === 0;
+  const roundTripMatches = roundTripMatchesCircuit(roundTrip, report.circuit);
+  const roundTripErrors = Array.isArray(roundTrip?.errors) ? [...roundTrip.errors] : [];
+  if (!roundTrip) roundTripErrors.push({ rule: 'W4-001', severity: 'error', message: 'Independent SVG geometry round trip was not run; export is blocked.', where: 'svg', fix: 'Render and verify the drawing before exporting.' });
+  else if (roundTrip.ok === true && !roundTripMatches) roundTripErrors.push(roundTripMismatchError());
+  else if (roundTrip.ok !== true && !roundTripErrors.length) roundTripErrors.push({ rule: 'W4-001', severity: 'error', message: 'Independent SVG geometry round trip did not succeed; export is blocked.', where: 'svg', fix: 'Render and verify the drawing before exporting.' });
+  const ok = report.ok && layoutErrors.length === 0 && roundTripMatches;
   return {
     ok,
     status: !ok ? 'BLOCKED' : calculationWarnings.length ? 'REVIEW' : 'READY',
@@ -124,9 +179,11 @@ export function exportReport(report, layout, layoutErrors, calculations) {
     circuitHash: report.hash,
     validation: { ok: report.ok, errors: report.errors, warnings: report.warnings, notes: report.notes },
     layout: { mode: layout.mode, errors: layoutErrors },
+    roundTrip: roundTrip ? { ok: roundTripMatches, mode: roundTrip.mode, errors: roundTripErrors } : { ok: false, mode: null, errors: roundTripErrors },
+    roundTripErrors,
     nets: report.nets,
     calculations,
     calculationWarnings,
-    evidence: ['CALCULATED values are formula results, not measurements.', 'SIMULATED values require a matching circuit hash and actual engine output.', 'UNKNOWN means the input did not supply the fact.'],
+    evidence: ['CALCULATED values are formula results, not measurements.', 'SIMULATED values require a matching circuit hash and actual engine output.', 'UNKNOWN means the input did not supply the fact.', 'EXPORT requires an independent SVG geometry round trip equal to circuit.json.'],
   };
 }
