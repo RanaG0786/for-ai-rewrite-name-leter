@@ -23,19 +23,23 @@ short manual, command line (A1), web page, requirement tracker, self-review.
 - `npm run e2e`: real browser at 1300 and 390 px.
 - Live page: https://ranag0786.github.io/for-ai-rewrite-name-leter/
 
+- New parts: op-amp, potentiometer, switch, fuse, drawn and simulated. Symbol shapes adapted from
+  chris-pikul/electronic-symbols (MIT, see THIRD_PARTY.md). Examples `opamp-gain`, `tone-control`
+  (`screenshots/opamp-elk.png`). Circuits with an op-amp or pot are placed by elkjs.
+
 ## Missing or weak
-- No op-amp symbol with its feedback wire (shape from electronic-symbols, see RESEARCH.md), transformers, switches, relays or fuses. Chips have no simulation model.
+- No transformers, relays, JFETs or bridge symbols. Chips other than op-amps have no simulation model.
+- The op-amp model is ideal. The tone-control drawing is correct but has long wires and crossings.
 - Diode and transistor simulation uses textbook models only, and only when the file allows it.
 - Fault table does not cover transistor faults; skipped above 40 parts.
 - No mistake finder (M3), charts (M4) or full manual (M5).
-- Layout is our own, not elkjs. Text boxes are estimated, not measured (W5). Viewer V1-V4 is partial.
+- Two layout engines: our own, and elkjs for op-amp and pot circuits. Text boxes are estimated, not measured (W5). Viewer V1-V4 is partial.
 - The chatbot prompt has not been tried against real chatbots.
 - The simulator worker is 24 MB: slow on first use on a phone.
 - Nothing is bench verified.
 
 ## Next step
-Rest of M2, in order: op-amp symbol; other W1 symbols (switch, fuse, pot,
-transformer, relay, JFET, bridge, ...) with W2 tests; W6 titles and grid squares; W5 measured text;
+Rest of M2, in order: tidier op-amp drawings; other W1 symbols (transformer, relay, JFET, bridge, ...) with W2 tests; W6 titles and grid squares; W5 measured text;
 W7 500 random circuits with all parts; viewer (V1-V4). Graphs belong to M4.
 
 ## Use

@@ -29,6 +29,13 @@ test("examples can be checked, drawn and simulated at 1300 px and 390 px", async
     await expect(page.locator("#goals")).toContainText("PASS: EMIT");
     await expect(page.locator("#results")).toContainText("Textbook (generic) models were used for Q1");
     await page.screenshot({ path: `test-results/amplifier-${width}.png`, fullPage: true });
+    for (const [name, result] of [["opamp-gain", "PASS: OUT"], ["tone-control", "main/OUT"]] as const) {
+      await page.getByRole("button", { name }).click();
+      await page.locator("#run").click();
+      await expect(page.locator("#results")).toContainText(result, { timeout: 60000 });
+      await expect.poll(() => page.getByAltText("Schematic").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+      await page.screenshot({ path: `test-results/${name}-${width}.png`, fullPage: true });
+    }
     await page.getByText("Describe a circuit in your own words").click();
     await page.getByLabel("Your description").fill("an LED lamp on a 9 V battery");
     await page.getByRole("button", { name: "Copy prompt for a chatbot" }).click();

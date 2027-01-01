@@ -75,7 +75,21 @@ export function makeDeck(c: Circuit): Deck {
     taken.add(element.toUpperCase());
     name[part.ref] = element;
     const [a, b] = PART_TYPES[part.type].pins.map((p) => pinNode.get(`${part.ref}.${p}`));
-    if (part.type === "ic") {
+    const at = (pin: string) => pinNode.get(`${part.ref}.${pin}`)!;
+    if (part.type === "opamp") {
+      // Textbook op-amp: very high gain, output stays between the supply pins, no current into the inputs.
+      const mid = `(v(${at("v+")})+v(${at("v-")}))/2`, half = `(v(${at("v+")})-v(${at("v-")}))/2`;
+      const line = `${element} ${at("out")} 0 V=max(v(${at("v-")}),min(v(${at("v+")}),${mid}+1e5*(v(${at("in+")})-v(${at("in-")}))))`;
+      if (part.generic) lines.push(line);
+      else blocked.push(`no model for ${part.ref} (${part.device}): add "model": "generic" to try a textbook op-amp`);
+    } else if (part.type === "switch") {
+      lines.push(`${element} ${a} ${b} ${part.state === "closed" ? "10m" : "1G"}`);
+    } else if (part.type === "fuse") {
+      lines.push(`${element} ${a} ${b} 10m`); // an intact fuse; it does not blow in the simulator
+    } else if (part.type === "potentiometer" && part.value !== null) {
+      const ohms = (share: number) => toSpice(Math.max(1e-3, part.value! * share));
+      lines.push(`${element}_a ${at("1")} ${at("2")} ${ohms(part.position!)}`, `${element}_b ${at("2")} ${at("3")} ${ohms(1 - part.position!)}`);
+    } else if (part.type === "ic") {
       lines.push(`* ${element} ${pinsOf(part).map((p) => pinNode.get(`${part.ref}.${p}`)).join(" ")} ${part.device} (no model)`);
       blocked.push(`no model for ${part.ref} (${part.device}): ICs cannot be simulated yet`);
     } else if (isSemiconductor(part.type)) {
@@ -118,6 +132,12 @@ function circuitProblems(c: Circuit, pinNode: Map<string, string>, netNodes: Set
   for (const part of c.parts) {
     if (part.type === "connector" || part.type === "capacitor" || part.type === "isource") continue;
     const node = (p: string) => pinNode.get(`${part.ref}.${p}`)!;
+    if (part.type === "opamp") { // the output is a voltage source; the inputs pass no DC
+      paths.join(node("out"), "0");
+      continue;
+    }
+    if (part.type === "switch" && part.state === "open") continue;
+    if (part.type === "potentiometer") paths.join(node("2"), node("3"));
     if (isTransistor(part.type)) { // a MOSFET gate passes no DC
       if (part.type === "npn" || part.type === "pnp") { paths.join(node("C"), node("E")); paths.join(node("B"), node("E")); }
       else paths.join(node("D"), node("S"));

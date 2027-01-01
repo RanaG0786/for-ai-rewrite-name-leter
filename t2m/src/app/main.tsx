@@ -37,8 +37,8 @@ function App() {
     <main>
       <h1>Text → Circuit → Service Manual</h1>
       <p>
-        Early version. It handles resistors, capacitors, coils, diodes, LEDs, zeners, transistors, sources and
-        connectors. Chips are drawn from a pin table but not simulated. Nothing here is bench tested.
+        Early version. It handles resistors, capacitors, coils, diodes, LEDs, zeners, transistors, op-amps,
+        potentiometers, switches, fuses, sources and connectors. Chips are drawn from a pin table but not simulated. Nothing here is bench tested.
       </p>
       <details>
         <summary>Describe a circuit in your own words</summary>

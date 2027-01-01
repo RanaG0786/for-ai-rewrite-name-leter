@@ -1,7 +1,8 @@
 // The whole path: text -> check -> draw -> simulate -> manual.
 import { faults } from "./faults.ts";
 import { hashOf } from "./canonical.ts";
-import { draw, type Drawing } from "./draw.ts";
+import type { Drawing } from "./draw.ts";
+import { drawAny } from "./flow.ts";
 import { parseJson } from "./json.ts";
 import { checkDrawing } from "./roundtrip.ts";
 import { manual } from "./manual.ts";
@@ -23,8 +24,8 @@ export interface Built {
 // screenWidth: lay the on-screen drawing out for that width. Files are always laid out the same way.
 export async function build(circuit: Circuit, findings: Finding[], engine: Engine, screenWidth?: number): Promise<Built> {
   const hash = hashOf(circuit);
-  const drawing = draw(circuit);
-  const screen = screenWidth ? draw(circuit, screenWidth) : drawing;
+  const drawing = await drawAny(circuit);
+  const screen = screenWidth ? await drawAny(circuit, screenWidth) : drawing;
   const wrong = [...checkDrawing(circuit, drawing.svg), ...checkDrawing(circuit, screen.svg)];
   if (wrong.length) throw new Error(`the drawing does not match the circuit, so nothing is exported: ${wrong[0]}`);
   const sim = await simulate(circuit, engine);

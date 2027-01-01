@@ -1,6 +1,6 @@
 // Command line: node cli/t2m.ts <command> <circuit.json> [--json]
 import { readFileSync, writeFileSync } from "node:fs";
-import { draw } from "../src/core/draw.ts";
+import { drawAny } from "../src/core/flow.ts";
 import { build, load } from "../src/core/project.ts";
 import { checkDrawing } from "../src/core/roundtrip.ts";
 import { netKey } from "../src/core/spice.ts";
@@ -46,12 +46,12 @@ async function main(): Promise<void> {
     return finish(0, { ok: true, findings, ...(output ? { file: output } : { content }) }, output ? `written ${output}` : content);
   };
   if (command === "draw") {
-    const svg = draw(circuit).svg;
+    const svg = (await drawAny(circuit)).svg;
     const wrong = checkDrawing(circuit, svg);
     return wrong.length ? finish(1, { ok: false, wrong }, wrong.join("\n")) : save(svg);
   }
   if (command === "inspect") {
-    const d = draw(circuit);
+    const d = await drawAny(circuit);
     const parts = d.parts.filter((p) => p.ref === target);
     const nets = d.nets.filter((n) => n.net === target || netKey(n.board, n.net) === target);
     const found = parts.length + nets.length > 0;

@@ -53,6 +53,11 @@ export function symbol(type: PartType, cx: number, cy: number, turn: 0 | 90 | 18
       (type === "zener" ? line(cx + 9, cy - 11, cx + 15, cy - 11) + line(cx + 9, cy + 11, cx + 3, cy + 11) : "")) +
       `<path d="M${cx - 9} ${cy - 10}L${cx - 9} ${cy + 10}L${cx + 9} ${cy}Z"/>`;
     if (type === "led") for (const x of [cx - 5, cx + 6]) g += path(line(x, cy + 13, x + 6, cy + 20)) + arrow(x + 8, cy + 22, x, cy + 13, 5);
+  } else if (type === "switch") { // shapes of switch, fuse, potentiometer and op-amp: see THIRD_PARTY.md
+    g = `<circle cx="${cx - 18}" cy="${cy}" r="4"/><circle cx="${cx + 18}" cy="${cy}" r="4"/>` +
+      path(line(l, cy, cx - 22, cy) + line(cx + 22, cy, r, cy) + line(cx - 15, cy - 2, cx + 16, cy - 20));
+  } else if (type === "fuse") {
+    g = path(line(l, cy, r, cy)) + `<rect x="${cx - 24}" y="${cy - 10}" width="48" height="20"/>`;
   } else {
     g = `<circle cx="${cx}" cy="${cy}" r="16"/>` + path(line(l, cy, cx - 16, cy) + line(cx + 16, cy, r, cy));
     if (type === "isource") g += path(line(cx - 9, cy, cx + 9, cy) + line(cx + 9, cy, cx + 3, cy - 5) + line(cx + 9, cy, cx + 3, cy + 5)); // p to n
@@ -63,6 +68,25 @@ export function symbol(type: PartType, cx: number, cy: number, turn: 0 | 90 | 18
   const [dx, dy] = { 0: [-1, 0], 90: [0, -1], 180: [1, 0], 270: [0, 1] }[turn] as [number, number];
   const px = cx + dx * 8, py = cy + dy * 8, nx = cx - dx * 8, ny = cy - dy * 8;
   return g + path(line(px - 4, py, px + 4, py) + line(px, py - 4, px, py + 4) + line(nx - 4, ny, nx + 4, ny));
+}
+
+// Pins: in on the left at cy∓15, out at (cx+45, cy), supplies at (cx, cy∓45). plusTop puts in+ above in-.
+export function opamp(cx: number, cy: number, plusTop: boolean): string {
+  const plus = cy + (plusTop ? -15 : 15), minus = cy + (plusTop ? 15 : -15);
+  return path(`M${cx - 30} ${cy - 30}L${cx - 30} ${cy + 30}L${cx + 30} ${cy}Z` +
+    line(cx - 45, cy - 15, cx - 30, cy - 15) + line(cx - 45, cy + 15, cx - 30, cy + 15) + line(cx + 30, cy, cx + 45, cy) +
+    line(cx, cy - 45, cx, cy - 15) + line(cx, cy + 45, cx, cy + 15) +
+    line(cx - 25, plus, cx - 15, plus) + line(cx - 20, plus - 5, cx - 20, plus + 5) + line(cx - 25, minus, cx - 15, minus));
+}
+
+// A resistor body with the wiper arrow. turn 0: pin 1 left, wiper below; turn 90: pin 1 top, wiper right.
+export function potentiometer(cx: number, cy: number, turn: 0 | 90, wiperUp = false): string {
+  if (turn === 90)
+    return path(line(cx, cy - 45, cx, cy - 24) + line(cx, cy + 24, cx, cy + 45) + line(cx + 45, cy, cx + 17, cy)) +
+      `<rect x="${cx - 9}" y="${cy - 24}" width="18" height="48"/>` + arrow(cx + 9, cy, cx + 20, cy, 8);
+  const d = wiperUp ? -1 : 1;
+  return path(line(cx - 45, cy, cx - 24, cy) + line(cx + 24, cy, cx + 45, cy) + line(cx, cy + 45 * d, cx, cy + 17 * d)) +
+    `<rect x="${cx - 24}" y="${cy - 9}" width="48" height="18"/>` + arrow(cx, cy + 9 * d, cx, cy + 20 * d, 8);
 }
 
 export const ground = (x: number, y: number): string =>

@@ -1,0 +1,151 @@
+{
+ "meta": {
+  "title": "Op-amp amplifier, gain -2 with volume control",
+  "rev": "A"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "sheets": [
+    "1"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "V1",
+   "board": "main",
+   "sheet": "1",
+   "type": "vsource",
+   "value": "1 V",
+   "ac_V": 1,
+   "evidence": "USER"
+  },
+  {
+   "ref": "V2",
+   "board": "main",
+   "sheet": "1",
+   "type": "vsource",
+   "value": "15 V",
+   "evidence": "USER"
+  },
+  {
+   "ref": "V3",
+   "board": "main",
+   "sheet": "1",
+   "type": "vsource",
+   "value": "-15 V",
+   "evidence": "USER"
+  },
+  {
+   "ref": "VR1",
+   "board": "main",
+   "sheet": "1",
+   "type": "potentiometer",
+   "value": "10k",
+   "position": 0.5,
+   "evidence": "USER"
+  },
+  {
+   "ref": "R1",
+   "board": "main",
+   "sheet": "1",
+   "type": "resistor",
+   "value": "10k",
+   "evidence": "USER"
+  },
+  {
+   "ref": "R2",
+   "board": "main",
+   "sheet": "1",
+   "type": "resistor",
+   "value": "20k",
+   "evidence": "USER"
+  },
+  {
+   "ref": "U1",
+   "board": "main",
+   "sheet": "1",
+   "type": "opamp",
+   "value": "NE5532",
+   "model": "generic",
+   "evidence": "USER"
+  }
+ ],
+ "nets": [
+  {
+   "name": "IN",
+   "board": "main",
+   "pins": [
+    "V1.p",
+    "VR1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "WIPER",
+   "board": "main",
+   "pins": [
+    "VR1.2",
+    "R1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "NEG",
+   "board": "main",
+   "pins": [
+    "R1.2",
+    "R2.1",
+    "U1.in-"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "OUT",
+   "board": "main",
+   "pins": [
+    "R2.2",
+    "U1.out"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "+15V",
+   "board": "main",
+   "pins": [
+    "V2.p",
+    "U1.v+"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "-15V",
+   "board": "main",
+   "pins": [
+    "V3.p",
+    "U1.v-"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "GND",
+   "board": "main",
+   "pins": [
+    "V1.n",
+    "V2.n",
+    "V3.n",
+    "VR1.3",
+    "U1.in+"
+   ],
+   "evidence": "USER"
+  }
+ ],
+ "goals": [
+  {
+   "net": "OUT",
+   "dc_V": -0.8,
+   "tol_pct": 2
+  }
+ ]
+}

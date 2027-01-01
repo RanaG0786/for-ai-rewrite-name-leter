@@ -62,7 +62,7 @@ export function validate(input: unknown): Result {
   list(root.parts, "parts").forEach((raw, i) => {
     const at = `parts[${i}]`;
     const p = object(raw, at,
-      ["ref", "board", "sheet", "type", "value", "ac_V", "pin_count", "mate", "pin_table", "model", "zener_V", "rating", "block", "purpose", "evidence"]);
+      ["ref", "board", "sheet", "type", "value", "ac_V", "pin_count", "mate", "pin_table", "model", "zener_V", "position", "state", "rating", "block", "purpose", "evidence"]);
     const ref = text(p.ref, `${at}.ref`, REF);
     const type = p.type as PartType;
     if (!Object.hasOwn(PART_TYPES, String(p.type))) {
@@ -84,7 +84,7 @@ export function validate(input: unknown): Result {
 
     const base = PART_TYPES[type].base;
     const semi = isSemiconductor(type);
-    for (const [k, only] of [["model", semi], ["zener_V", type === "zener"]] as const)
+    for (const [k, only] of [["model", semi], ["zener_V", type === "zener"], ["position", type === "potentiometer"], ["state", type === "switch"]] as const)
       if (p[k] !== undefined && !only) err("SCHEMA", `${at}.${k}`, `a ${type} has no ${k}`, "remove it");
     if (p.pin_table !== undefined && type !== "ic") err("SCHEMA", `${at}.pin_table`, "only an ic has a pin_table", "remove it");
     if (type === "ic") {
@@ -112,6 +112,11 @@ export function validate(input: unknown): Result {
         if (v.ok && v.value > 0) part.zenerV = v.value;
         else err("BAD_VALUE", `${at}.zener_V`, `${ref}: zener_V is a voltage above zero`, 'write for example "5.1 V"');
       }
+    } else if (type === "switch") {
+      for (const k of ["pin_count", "mate", "value"])
+        if (p[k] !== undefined) err("SCHEMA", `${at}.${k}`, `a switch has no ${k}`, "remove it");
+      if (p.state === "open" || p.state === "closed") part.state = p.state;
+      else err("SCHEMA", `${at}.state`, `${ref}: say if the switch is open or closed`, 'write "state": "open" or "closed"');
     } else if (base === null) {
       if (p.value !== undefined) err("SCHEMA", `${at}.value`, "a connector has no value", "remove it");
       if (Number.isInteger(p.pin_count) && (p.pin_count as number) >= 1 && (p.pin_count as number) <= 200)
@@ -130,6 +135,10 @@ export function validate(input: unknown): Result {
           err("BAD_VALUE", `${at}.value`, `${ref}: value must be above zero`, "correct the value");
         else part.value = v.value;
       }
+    }
+    if (type === "potentiometer") {
+      if (typeof p.position === "number" && p.position >= 0 && p.position <= 1) part.position = p.position;
+      else err("SCHEMA", `${at}.position`, `${ref}: position is a number from 0 to 1`, 'write where the knob is, for example "position": 0.5');
     }
     if (p.ac_V !== undefined) {
       if (type === "vsource" && typeof p.ac_V === "number" && p.ac_V > 0) part.acV = p.ac_V;
@@ -231,7 +240,7 @@ export function validate(input: unknown): Result {
   const rev = text(meta.rev, "meta.rev");
   if (parts.length === 0) err("NO_PARTS", "parts", "the circuit has no parts", "add parts");
   for (const part of parts)
-    if (part.value === null && part.type !== "connector" && part.type !== "ic" && !isSemiconductor(part.type) && !findings.some((f) => f.message.startsWith(`${part.ref} has no value`) || f.message.startsWith(`${part.ref}:`)))
+    if (part.value === null && part.type !== "connector" && part.type !== "ic" && part.type !== "switch" && !isSemiconductor(part.type) && !findings.some((f) => f.message.startsWith(`${part.ref} has no value`) || f.message.startsWith(`${part.ref}:`)))
       findings.push({ code: "UNKNOWN_VALUE", severity: "warning", where: part.ref,
         message: `value of ${part.ref} is UNKNOWN`, fix: "enter the value to simulate" });
 

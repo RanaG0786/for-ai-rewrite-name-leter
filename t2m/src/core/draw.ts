@@ -15,14 +15,15 @@ export interface Rail { net: string; board: string; sheet: string; y: number; x1
 export interface Drawing { svg: string; parts: Box[]; nets: Rail[]; width: number; height: number }
 
 const CHAR = 8; // width of one character of the 13px monospace font, rounded up
-const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const text = (x: number, y: number, s: string, anchor = "middle", extra = "") =>
+export const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const text = (x: number, y: number, s: string, anchor = "middle", extra = "") =>
   `<text x="${x}" y="${y}" text-anchor="${anchor}"${extra}>${escape(s)}</text>`;
-const wire = (a: Point, b: Point) => `<path class="w" d="M${a.x} ${a.y}L${b.x} ${b.y}"/>`;
-const pinMark = (key: string, at: Point) => `<g data-pin="${escape(key)}" data-at="${at.x} ${at.y}"></g>`;
-const cross = (p: Point) => `<path d="M${p.x - 5} ${p.y - 5}L${p.x + 5} ${p.y + 5}M${p.x - 5} ${p.y + 5}L${p.x + 5} ${p.y - 5}"/>`;
+export const wire = (a: Point, b: Point) => `<path class="w" d="M${a.x} ${a.y}L${b.x} ${b.y}"/>`;
+export const pinMark = (key: string, at: Point) => `<g data-pin="${escape(key)}" data-at="${at.x} ${at.y}"></g>`;
+export const cross = (p: Point) => `<path d="M${p.x - 5} ${p.y - 5}L${p.x + 5} ${p.y + 5}M${p.x - 5} ${p.y + 5}L${p.x + 5} ${p.y - 5}"/>`;
 
-const valueText = (p: Part): string => {
+export const valueText = (p: Part): string => {
+  if (p.type === "switch") return p.state!;
   if (p.device !== undefined) return p.zenerV ? `${p.device} ${toText(p.zenerV, "V")}` : p.device;
   const base = PART_TYPES[p.type].base;
   if (p.type === "ic") return p.device!;
@@ -48,7 +49,7 @@ function dots(segments: [Point, Point][]): string {
 
 // A supply is a net that a DC source holds above or below ground. It is drawn as a named bar, not a long wire.
 // Only where that helps: the net is named like a supply, or it feeds two or more parts next to a transistor.
-function supplies(c: Circuit): Map<string, 1 | -1> {
+export function supplies(c: Circuit): Map<string, 1 | -1> {
   const netOf = new Map(c.nets.flatMap((n) => n.pins.map((pin) => [pin, n])));
   const found = new Map<string, 1 | -1>(); // "board/net" -> above or below ground
   for (const p of c.parts) {

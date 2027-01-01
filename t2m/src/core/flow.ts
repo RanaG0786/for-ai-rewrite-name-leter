@@ -1,0 +1,310 @@
+// General placing for circuits with op-amps or potentiometers: the layout engine elkjs arranges the parts
+// left to right and routes the signal wires. Ground and supplies are drawn as symbols at each pin, not as wires.
+// The method (layered layout, supply flags, then reading the drawing back) follows the Weave paper, see RESEARCH.md.
+import type { ELK, ElkNode } from "elkjs/lib/elk-api.js";
+import { cross, draw, escape, pinMark, supplies, text, valueText, wire, type Box, type Drawing, type Rail } from "./draw.ts";
+import { isGround, isTransistor, natural, pinsOf } from "./model.ts";
+import type { Circuit, Part } from "./model.ts";
+import { netKey } from "./spice.ts";
+import { ground, icSide, opamp, potentiometer, symbol, transistorPins } from "./symbols.ts";
+
+// In Node the bundled engine works as it is. Inside a browser worker it takes over the worker's messages
+// instead, so the browser build passes in an engine that runs in a worker of its own.
+let engine: ELK | undefined;
+export const useLayoutEngine = (e: ELK) => void (engine = e);
+const layoutEngine = async () => (engine ??= new (await import("elkjs/lib/elk.bundled.js")).default());
+
+type Point = { x: number; y: number };
+type Side = "WEST" | "EAST" | "NORTH" | "SOUTH";
+interface Pin { at: Point; side: Side }
+// A part around (0,0): its drawing, the box it needs including its texts, and where its pins are.
+interface Shape { body: string; x1: number; y1: number; x2: number; y2: number; pins: Record<string, Pin> }
+
+const CHAR = 8;
+const OUT: Record<Side, Point> = { WEST: { x: -1, y: 0 }, EAST: { x: 1, y: 0 }, NORTH: { x: 0, y: -1 }, SOUTH: { x: 0, y: 1 } };
+const needsFlow = (c: Circuit) => c.parts.some((p) => p.type === "opamp" || p.type === "potentiometer");
+
+export async function drawAny(c: Circuit, maxWidth = 1200): Promise<Drawing> {
+  return needsFlow(c) ? drawFlow(c) : draw(c, maxWidth);
+}
+
+async function drawFlow(c: Circuit): Promise<Drawing> {
+  const netOf = new Map(c.nets.flatMap((n) => n.pins.map((pin) => [pin, n.name])));
+  const supply = supplies(c);
+  for (const n of c.nets) if (/^[+-]\d|^V(CC|DD|EE|SS)$/i.test(n.name))
+    supply.set(netKey(n.board, n.name), /^-|^V(EE|SS)$/i.test(n.name) ? -1 : 1);
+  const out: string[] = [], boxes: Box[] = [], rails: Rail[] = [];
+  let top = 0, width = 360;
+
+  const sheets = c.boards.flatMap((b) => b.sheets.map((sheet) => ({ board: b.id, sheet })));
+  for (const { board, sheet } of sheets) {
+    const parts = c.parts.filter((p) => p.board === board && p.sheet === sheet);
+    if (!parts.length) continue;
+    const net = (p: Part, pin: string) => netOf.get(`${p.ref}.${pin}`);
+    // "ground" and "supply" pins get a symbol; only signal nets become wires.
+    const flag = (n: string | undefined) => n === undefined || isGround(n) || supply.has(netKey(board, n));
+    const signals = c.nets.filter((n) => n.board === board && !flag(n.name));
+
+    // How far each signal net is from the inputs. Signal flows from low to high, so left to right.
+    const level = new Map<string, number>();
+    const spread = (from: string[]) => {
+      const queue = from.filter((n) => !level.has(n));
+      for (const n of queue) level.set(n, level.size ? Math.max(0, ...level.values()) : 0);
+      while (queue.length) {
+        const here = queue.shift()!;
+        for (const p of parts) {
+          const pins = pinsOf(p).filter((k) => net(p, k) === here);
+          if (!pins.length) continue;
+          const onwards = p.type === "opamp" ? (pins.some((k) => k.startsWith("in")) ? ["out"] : []) : pinsOf(p);
+          for (const k of onwards) {
+            const n = net(p, k);
+            if (n === undefined || flag(n) || level.has(n)) continue;
+            level.set(n, level.get(here)! + 1);
+            queue.push(n);
+          }
+        }
+      }
+    };
+    const sources = parts.filter((p) => p.type === "vsource" || p.type === "isource");
+    spread(sources.flatMap((p) => pinsOf(p).map((k) => net(p, k))).filter((n): n is string => n !== undefined && !flag(n)));
+    for (const n of signals) spread([n.name]);
+    const depth = (p: Part, k: string) => level.get(net(p, k) ?? "") ?? 0;
+
+    // Does the net go to ground through one part? Then an op-amp with in+ on it is an inverting stage.
+    const grounded = (n: string | undefined) => n === undefined ? false : isGround(n) ||
+      parts.some((q) => q.type === "resistor" && pinsOf(q).some((k) => net(q, k) === n) && pinsOf(q).some((k) => isGround(net(q, k) ?? "")));
+
+    // Drawn around (x0, y0); pins and box stay relative to that point.
+    const shape = (p: Part, x0 = 0, y0 = 0): Shape => {
+      const words = Math.max(p.ref.length, valueText(p).length) * CHAR;
+      const above = (y: number) => text(x0, y0 + y - 16, p.ref) + text(x0, y0 + y - 2, valueText(p));
+      const beside = (x: number) => text(x0 + x, y0 - 3, p.ref, "start") + text(x0 + x, y0 + 12, valueText(p), "start");
+      if (p.type === "opamp") {
+        const plusTop = !grounded(net(p, "in+"));
+        return {
+          body: opamp(x0, y0, plusTop) + text(x0 + 22, y0 - 34, p.ref, "start") + text(x0 + 22, y0 - 20, valueText(p), "start"),
+          x1: -45, y1: -48, x2: Math.max(45, 22 + words), y2: 45,
+          pins: {
+            "in+": { at: { x: -45, y: plusTop ? -15 : 15 }, side: "WEST" }, "in-": { at: { x: -45, y: plusTop ? 15 : -15 }, side: "WEST" },
+            out: { at: { x: 45, y: 0 }, side: "EAST" }, "v+": { at: { x: 0, y: -45 }, side: "NORTH" }, "v-": { at: { x: 0, y: 45 }, side: "SOUTH" },
+          },
+        };
+      }
+      if (p.type === "potentiometer") {
+        if (flag(net(p, "1")) !== flag(net(p, "3"))) { // one end to ground: stands up like a volume control
+          const first = flag(net(p, "3")) ? "1" : "3", last = first === "1" ? "3" : "1";
+          return {
+            body: potentiometer(x0, y0, 90) + text(x0 - 16, y0 - 3, p.ref, "end") + text(x0 - 16, y0 + 12, valueText(p), "end"),
+            x1: -16 - words, y1: -45, x2: 45, y2: 45,
+            pins: { [first]: { at: { x: 0, y: -45 }, side: "NORTH" }, "2": { at: { x: 45, y: 0 }, side: "EAST" }, [last]: { at: { x: 0, y: 45 }, side: "SOUTH" } },
+          };
+        }
+        const [left, right] = depth(p, "1") <= depth(p, "3") ? ["1", "3"] : ["3", "1"];
+        return {
+          body: potentiometer(x0, y0, 0) + above(-14), x1: Math.min(-45, -words / 2), y1: -44, x2: Math.max(45, words / 2), y2: 45,
+          pins: { [left!]: { at: { x: -45, y: 0 }, side: "WEST" }, [right!]: { at: { x: 45, y: 0 }, side: "EAST" }, "2": { at: { x: 0, y: 45 }, side: "SOUTH" } },
+        };
+      }
+      if (isTransistor(p.type)) {
+        const pins = Object.fromEntries(Object.entries(transistorPins(p.type)).map(([k, [x, y]]) =>
+          [k, { at: { x, y }, side: (x < 0 ? "WEST" : y < 0 ? "NORTH" : "SOUTH") as Side }]));
+        return { body: symbol(p.type, x0, y0, 0) + beside(24), x1: -30, y1: -40, x2: 24 + words, y2: 40, pins };
+      }
+      if (p.type === "connector" || p.type === "ic") {
+        const names = pinsOf(p);
+        const where = (k: string): Side => p.type === "connector" ? "EAST" : icSide(p.pinTable![k]!) === "right" ? "EAST" : "WEST";
+        const label = (k: string) => (p.type === "ic" ? `${k} ${p.pinTable![k]}` : k);
+        const longest = Math.max(...names.map((k) => label(k).length)) * CHAR;
+        const half = Math.ceil(Math.max(words, longest * 2 + 30) / 2);
+        const count = { EAST: 0, WEST: 0, NORTH: 0, SOUTH: 0 };
+        const rows = Math.max(names.filter((k) => where(k) === "EAST").length, names.filter((k) => where(k) === "WEST").length);
+        const h = rows * 30 + 10;
+        const pins: Record<string, Pin> = {};
+        let body = `<rect x="${x0 - half}" y="${y0 - h / 2}" width="${2 * half}" height="${h}"/>` + above(-h / 2 - 2);
+        for (const k of names) {
+          const side = where(k), x = side === "EAST" ? half : -half, y = -h / 2 + 20 + count[side]++ * 30;
+          body += text(x0 + x - 6 * OUT[side].x, y0 + y + 4, label(k), side === "EAST" ? "end" : "start");
+          pins[k] = { at: { x, y }, side };
+        }
+        return { body, x1: -half, y1: -h / 2 - 34, x2: half, y2: h / 2, pins };
+      }
+      const [a, b] = pinsOf(p) as [string, string];
+      const fa = flag(net(p, a)), fb = flag(net(p, b));
+      if (fa || fb) { // to ground or supply: upright, ground down, positive supply up
+        const rank = (k: string) => { const n = net(p, k); return n === undefined || !flag(n) ? 1 : isGround(n) ? 0 : supply.get(netKey(board, n)) === 1 ? 2 : 0; };
+        const [up, down] = rank(a) >= rank(b) ? [a, b] : [b, a];
+        const turn = up === a ? 90 : 270;
+        return {
+          body: symbol(p.type, x0, y0, turn) + beside(22), x1: -22, y1: -45, x2: 22 + words, y2: 45,
+          pins: { [up]: { at: { x: 0, y: -45 }, side: "NORTH" }, [down]: { at: { x: 0, y: 45 }, side: "SOUTH" } },
+        };
+      }
+      const [left, right] = depth(p, a) <= depth(p, b) ? [a, b] : [b, a];
+      return {
+        body: symbol(p.type, x0, y0, left === a ? 0 : 180) + above(-14), x1: Math.min(-45, -words / 2), y1: -44, x2: Math.max(45, words / 2), y2: 22,
+        pins: { [left]: { at: { x: -45, y: 0 }, side: "WEST" }, [right]: { at: { x: 45, y: 0 }, side: "EAST" } },
+      };
+    };
+
+    // Each node is the part plus, for ground and supply pins, room for the symbol.
+    const nodes = parts.map((p) => {
+      const s = shape(p);
+      let { x1, y1, x2, y2 } = s;
+      for (const [k, pin] of Object.entries(s.pins)) {
+        const n = net(p, k);
+        if (!flag(n)) continue;
+        const room = Math.max(12, ((n?.length ?? 0) * CHAR) / 2 + 2);
+        if (pin.side === "SOUTH") (y2 = Math.max(y2, pin.at.y + 40)), (x1 = Math.min(x1, pin.at.x - room)), (x2 = Math.max(x2, pin.at.x + room));
+        else if (pin.side === "NORTH") (y1 = Math.min(y1, pin.at.y - 40)), (x1 = Math.min(x1, pin.at.x - room)), (x2 = Math.max(x2, pin.at.x + room));
+        else if (pin.side === "WEST") (x1 = Math.min(x1, pin.at.x - 20 - 2 * room)), (y2 = Math.max(y2, pin.at.y + 40));
+        else (x2 = Math.max(x2, pin.at.x + 20 + 2 * room)), (y2 = Math.max(y2, pin.at.y + 40));
+      }
+      [x1, y1, x2, y2] = [Math.floor(x1 / 10) * 10 - 10, Math.floor(y1 / 10) * 10, Math.ceil(x2 / 10) * 10 + 10, Math.ceil(y2 / 10) * 10];
+      return { p, s, x1, y1, x2, y2 };
+    });
+    // Where a wire leaves the box for a pin: straight out from the pin to the edge of its node.
+    const edgeOf = (n: (typeof nodes)[number], pin: Pin): Point =>
+      pin.side === "WEST" ? { x: n.x1, y: pin.at.y } : pin.side === "EAST" ? { x: n.x2, y: pin.at.y }
+        : pin.side === "NORTH" ? { x: pin.at.x, y: n.y1 } : { x: pin.at.x, y: n.y2 };
+
+    const edges: { id: string; sources: string[]; targets: string[]; net: string }[] = [];
+    for (const n of signals) {
+      const pins = nodes.flatMap((node) => pinsOf(node.p).filter((k) => net(node.p, k) === n.name).map((k) => ({ node, k })));
+      // Wires start at an output if the net has one, else at the leftmost kind of pin.
+      const rank = ({ node, k }: (typeof pins)[number]) => (node.p.type === "opamp" && k === "out" ? 0 : node.s.pins[k]!.side === "EAST" ? 1 : node.s.pins[k]!.side === "WEST" ? 3 : 2);
+      pins.sort((a, b) => rank(a) - rank(b) || natural(a.node.p.ref, b.node.p.ref));
+      const [first, ...rest] = pins;
+      rest.forEach((to, i) => edges.push({ id: `${n.name}#${i}`, net: n.name, sources: [`${first!.node.p.ref}.${first!.k}`], targets: [`${to.node.p.ref}.${to.k}`] }));
+    }
+    const graph: ElkNode = {
+      id: "root",
+      layoutOptions: {
+        "elk.algorithm": "layered", "elk.direction": "RIGHT", "elk.edgeRouting": "ORTHOGONAL", "elk.randomSeed": "1",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "30", "elk.spacing.nodeNode": "30", "elk.spacing.edgeNode": "20",
+        "elk.spacing.edgeEdge": "20", "elk.layered.spacing.edgeNodeBetweenLayers": "20", "elk.layered.spacing.edgeEdgeBetweenLayers": "20",
+        "elk.layered.nodePlacement.strategy": "NETWORK_SIMPLEX", "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.separateConnectedComponents": "true", "elk.aspectRatio": "1.8",
+      },
+      children: nodes.map((n) => ({
+        id: n.p.ref, width: n.x2 - n.x1, height: n.y2 - n.y1, layoutOptions: { "elk.portConstraints": "FIXED_POS" },
+        ports: Object.entries(n.s.pins).filter(([k]) => !flag(net(n.p, k))).map(([k, pin]) => {
+          const at = edgeOf(n, pin);
+          return { id: `${n.p.ref}.${k}`, x: at.x - n.x1, y: at.y - n.y1, width: 0, height: 0, layoutOptions: { "elk.port.side": pin.side } };
+        }),
+      })),
+      edges: edges.map(({ id, sources, targets }) => ({ id, sources, targets })),
+    };
+    const laid = await (await layoutEngine()).layout(graph);
+
+    const g: string[] = [text(10, top + 20, `Board ${board}, sheet ${sheet}`, "start")];
+    const dx = 40, dy = top + 40;
+    const round = Math.round;
+    const origin = new Map(laid.children!.map((k) => [k.id, { x: dx + round(k.x!), y: dy + round(k.y!) }]));
+    const segments = new Map<string, [Point, Point][]>();
+    const join = (name: string, a: Point, b: Point) => {
+      if (a.x === b.x && a.y === b.y) return;
+      if (!segments.has(name)) segments.set(name, []);
+      segments.get(name)!.push([a, b]);
+    };
+    const label = (x: number, y: number, name: string, at: Point, anchor = "start") =>
+      text(x, y, name, anchor, ` data-net="${escape(name)}" data-at="${at.x} ${at.y}"`);
+    const ends = new Map<string, Point>(); // "REF.pin" -> where its wire leaves the node
+    let bottom = top + 60;
+    for (const n of nodes) {
+      const o = origin.get(n.p.ref)!, cx = o.x - n.x1, cy = o.y - n.y1;
+      const move = (q: Point) => ({ x: q.x + cx, y: q.y + cy });
+      const pins: Record<string, Point> = {};
+      let body = shape(n.p, cx, cy).body;
+      for (const [k, pin] of Object.entries(n.s.pins)) {
+        const at = (pins[k] = move(pin.at));
+        const name = net(n.p, k), d = OUT[pin.side];
+        if (name === undefined) body += cross(at);
+        else if (!flag(name)) {
+          const end = move(edgeOf(n, pin));
+          ends.set(`${n.p.ref}.${k}`, end);
+          join(name, at, end);
+        } else {
+          const up = !isGround(name) && supply.get(netKey(board, name)) === 1;
+          const vertical = up ? -1 : 1;
+          let tip = { x: at.x + 10 * d.x, y: at.y + 10 * d.y };
+          if (d.x) {
+            tip = { x: at.x + 20 * d.x, y: at.y };
+            join(name, at, tip);
+            const down = { x: tip.x, y: tip.y + 10 * vertical };
+            join(name, tip, down);
+            tip = down;
+          } else join(name, at, tip);
+          if (isGround(name)) {
+            if (d.y === -1) { // a ground pin facing up: go round to the side first
+              const side = { x: tip.x + 30, y: tip.y }, low = { x: tip.x + 30, y: tip.y + 10 };
+              join(name, tip, side), join(name, side, low), (tip = low);
+            }
+            g.push(ground(tip.x, tip.y));
+            rails.push({ net: name, board, sheet, y: tip.y, x1: tip.x, x2: tip.x });
+          } else {
+            g.push(`<path d="M${tip.x - 11} ${tip.y}L${tip.x + 11} ${tip.y}"/>`, label(tip.x, tip.y + (d.x ? (up ? -6 : 15) : d.y < 0 ? -6 : 15), name, tip, "middle"));
+            rails.push({ net: name, board, sheet, y: tip.y, x1: tip.x, x2: tip.x });
+          }
+        }
+      }
+      g.push(`<g data-ref="${escape(n.p.ref)}">${body}${Object.entries(pins).map(([k, at]) => pinMark(`${n.p.ref}.${k}`, at)).join("")}</g>`);
+      boxes.push({ ref: n.p.ref, x: o.x + 10, y: o.y, w: n.x2 - n.x1 - 20, h: n.y2 - n.y1, pins });
+      bottom = Math.max(bottom, o.y + n.y2 - n.y1);
+      width = Math.max(width, o.x + n.x2 - n.x1 + 40);
+    }
+
+    // The engine's routes. Their ends are set exactly on our pin leads, keeping every piece straight.
+    for (const e of laid.edges ?? []) {
+      const { net: name, sources: [from], targets: [to] } = edges.find((x) => x.id === e.id)!;
+      for (const section of e.sections ?? []) {
+        const move = (q: Point) => ({ x: dx + round(q.x), y: dy + round(q.y) });
+        const points = [section.startPoint, ...(section.bendPoints ?? []), section.endPoint].map(move);
+        const snap = (i: number, j: number, want: Point) => {
+          const here = points[i]!, next = points[j]!;
+          if (j >= 0 && next && here.x === next.x) next.x = want.x;
+          else if (next && here.y === next.y) next.y = want.y;
+          points[i] = { ...want };
+        };
+        snap(0, 1, ends.get(from!)!);
+        snap(points.length - 1, points.length - 2, ends.get(to!)!);
+        points.slice(1).forEach((q, i) => join(name, points[i]!, q));
+        for (const q of points) (bottom = Math.max(bottom, q.y)), (width = Math.max(width, q.x + 40));
+      }
+    }
+
+    // Cut each net's wires where they meet and drop doubled pieces, then put dots where three pieces join.
+    const named = new Set(c.goals.filter((goal) => goal.board === board).map((goal) => goal.net));
+    for (const [name, list] of segments) {
+      const points = list.flat();
+      const pieces = new Map<string, [Point, Point]>();
+      for (const [a, b] of list) {
+        const on = points.filter((q) => (a.x === b.x ? q.x === a.x && (q.y - a.y) * (q.y - b.y) <= 0 : q.y === a.y && (q.x - a.x) * (q.x - b.x) <= 0))
+          .sort((p, q) => p.x - q.x || p.y - q.y);
+        on.slice(1).forEach((q, i) => {
+          const p = on[i]!;
+          if (p.x !== q.x || p.y !== q.y) pieces.set(`${p.x} ${p.y} ${q.x} ${q.y}`, [p, q]);
+        });
+      }
+      const degree = new Map<string, number>();
+      for (const [a, b] of pieces.values()) for (const q of [a, b]) degree.set(`${q.x} ${q.y}`, (degree.get(`${q.x} ${q.y}`) ?? 0) + 1);
+      g.push([...pieces.values()].map(([a, b]) => wire(a, b)).join(""));
+      for (const [key, n] of degree) if (n >= 3) {
+        const [x, y] = key.split(" ");
+        g.push(`<circle class="dot" cx="${x}" cy="${y}" r="4"/>`);
+      }
+      if (named.has(name)) { // name the net on its longest flat piece that is long enough
+        const flat = [...pieces.values()].filter(([a, b]) => a.y === b.y && b.x - a.x >= name.length * CHAR + 8)
+          .sort(([a, b], [p, q]) => q.x - p.x - (b.x - a.x))[0];
+        if (flat) g.push(label(flat[0].x + 4, flat[0].y - 5, name, flat[0]));
+      }
+    }
+    out.push(`<g data-board="${escape(board)}">${g.join("")}</g>`);
+    top = bottom + 30;
+  }
+
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${top}" viewBox="0 0 ${width} ${top}" role="img" aria-label="Schematic">` +
+    `<style>path,rect,circle{fill:none;stroke:#111;stroke-width:1.6}circle.dot,path.f{fill:#111}text{font:13px monospace;fill:#111}</style>` +
+    `<rect width="${width}" height="${top}" style="fill:#fff;stroke:none"/>${out.join("")}</svg>`;
+  return { svg, parts: boxes, nets: rails, width, height: top };
+}

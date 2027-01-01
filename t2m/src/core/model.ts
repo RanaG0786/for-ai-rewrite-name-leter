@@ -15,6 +15,10 @@ export const PART_TYPES = {
   pnp: { pins: ["B", "C", "E"], base: null, letter: "Q" },
   nmos: { pins: ["G", "D", "S"], base: null, letter: "M" },
   pmos: { pins: ["G", "D", "S"], base: null, letter: "M" },
+  opamp: { pins: ["in+", "in-", "out", "v+", "v-"], base: null, letter: "B" },
+  potentiometer: { pins: ["1", "2", "3"], base: "ohm", letter: "R" }, // 2 is the wiper
+  switch: { pins: ["1", "2"], base: null, letter: "R" }, // simulated as a resistor
+  fuse: { pins: ["1", "2"], base: "A", letter: "R" }, // value: the current rating
 } as const satisfies Record<string, { pins: readonly string[]; base: Base | null; letter: string }>;
 
 export type PartType = keyof typeof PART_TYPES;
@@ -31,6 +35,8 @@ export interface Part {
   device?: string; // semiconductors only: the part number, or "UNKNOWN"
   generic?: boolean; // the author allows a textbook model in the simulator
   zenerV?: number; // zener only: breakdown voltage
+  position?: number; // potentiometer only: wiper, 0 (at pin 1) to 1 (at pin 3)
+  state?: "open" | "closed"; // switch only
   rating: Record<string, number>;
   block?: string; purpose?: string;
   evidence: Evidence;
@@ -55,7 +61,7 @@ export const pinsOf = (part: Part): string[] =>
     : part.type === "ic" ? Object.keys(part.pinTable ?? {}).sort(natural)
     : [...PART_TYPES[part.type].pins];
 
-export const isSemiconductor = (type: PartType): boolean => PART_TYPES[type].base === null && type !== "connector" && type !== "ic";
+export const isSemiconductor = (type: PartType): boolean => PART_TYPES[type].base === null && type !== "connector" && type !== "ic" && type !== "switch";
 export const isTransistor = (type: PartType): boolean => type === "npn" || type === "pnp" || type === "nmos" || type === "pmos";
 
 export const isGround = (net: string): boolean => net === "0" || net.toUpperCase() === "GND";

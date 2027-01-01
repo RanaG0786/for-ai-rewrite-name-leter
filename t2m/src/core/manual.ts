@@ -14,7 +14,7 @@ const table = (head: string[], rows: string[][]) =>
 export function manual(c: Circuit, hash: string, drawing: string, sim: SimResult, goals: GoalResult[], findings: Finding[], broken: Fault[] = []): string {
   const parts = c.parts.map((p) => {
     const base = PART_TYPES[p.type].base;
-    const value = p.device !== undefined ? `${p.device}${p.zenerV ? `, ${toText(p.zenerV, "V")}` : ""}` : base === null ? `${pinsOf(p).length} pins` : p.value === null ? "UNKNOWN" : toText(p.value, base);
+    const value = p.state ?? (p.position !== undefined ? `${p.value === null ? "UNKNOWN" : toText(p.value, "ohm")}, wiper at ${p.position}` : p.device !== undefined ? `${p.device}${p.zenerV ? `, ${toText(p.zenerV, "V")}` : ""}` : base === null ? `${pinsOf(p).length} pins` : p.value === null ? "UNKNOWN" : toText(p.value, base));
     const r = sim.parts[p.ref];
     const now = r ? `${toText(r.volts, "V")}${r.amps === null ? "" : `, ${toText(r.amps, "A")}`} SIMULATED` : "-";
     return [p.ref, p.type, value, p.purpose ?? "-", p.evidence, now];
