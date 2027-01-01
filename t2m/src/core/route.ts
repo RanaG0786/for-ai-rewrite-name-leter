@@ -89,7 +89,7 @@ export function route(nets: [string, Terminal[]][], solid: Rect[], wires: [strin
               let near = 0; // keep away from another net running the same way
               for (const side of [-2, -1, 1, 2]) {
                 const n = dx ? next + side * W : next + side;
-                if (owner[n] !== undefined && owner[next] !== net && shape[n]! & (dx ? 1 : 2)) near = 4;
+                if (owner[n] !== undefined && owner[n] !== net && shape[n]! & (dx ? 1 : 2)) near = 4;
               }
               push(next * 4 + e, now + 2 + (e !== d && prev.get(s) !== -1 ? 25 : 0) + (other ? 30 : 0) + near, s);
             }
