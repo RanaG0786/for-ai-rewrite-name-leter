@@ -35,6 +35,9 @@ short manual, command line (A1), web page, requirement tracker, self-review.
   ground line below, no joining by net name (`screenshots/all-wired.png`). Multi-sheet, multi-board,
   connector and over-30-part circuits keep the older drawing with supply and ground symbols.
 
+- Every drawing is finished as a sheet (`src/core/sheet.ts`): border with grid zones, title block, sans
+  lettering, bold part names, thin wires, zigzag resistors.
+
 ## Missing or weak
 - No transformers, relays, JFETs or bridge symbols. Chips other than op-amps have no simulation model.
 - The op-amp model is ideal. Large or unusual op-amp circuits may fall back to the less tidy elkjs drawing.
@@ -47,7 +50,7 @@ short manual, command line (A1), web page, requirement tracker, self-review.
 - Nothing is bench verified.
 
 ## Next step
-Rest of M2, in order: other W1 symbols (transformer, relay, JFET, bridge, ...) with W2 tests; W6 titles and grid squares; W5 measured text;
+Rest of M2, in order: other W1 symbols (transformer, relay, JFET, bridge, ...) with W2 tests; W5 measured text;
 W7 500 random circuits with all parts; viewer (V1-V4). Graphs belong to M4.
 
 ## Use

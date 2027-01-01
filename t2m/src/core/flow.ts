@@ -6,6 +6,7 @@ import { cross, draw, escape, pinMark, supplies, text, valueText, wire, type Box
 import { isGround, isTransistor, natural, pinsOf } from "./model.ts";
 import type { Circuit, Part } from "./model.ts";
 import { route, type Rect, type Terminal } from "./route.ts";
+import { finish } from "./sheet.ts";
 import { checkDrawing } from "./roundtrip.ts";
 import { netKey } from "./spice.ts";
 import { stage, type Hint, type Spot } from "./stage.ts";
@@ -29,7 +30,7 @@ const needsFlow = (c: Circuit) => c.parts.some((p) => p.type === "opamp" || p.ty
 
 // Takes the hand-written placer's positions, puts the supply sources on the left, and lets drawFlow wire
 // everything: one supply line on top, one ground line below, no pieces joined only by name.
-function wired(c: Circuit, base: Drawing): Map<string, Spot> {
+function wired(c: Circuit, base: Drawing, gap: number): Map<string, Spot> {
   const netOf = new Map(c.nets.flatMap((n) => n.pins.map((pin) => [pin, n.name])));
   const spots = new Map<string, Spot>(), supplySources: string[] = [];
   const power = supplies(c);
@@ -51,6 +52,13 @@ function wired(c: Circuit, base: Drawing): Map<string, Spot> {
       if (p.type === "vsource" && !p.acV && high !== undefined && power.has(netKey(p.board, high))) supplySources.push(p.ref);
     }
   }
+  let shift = 0, last: number | undefined;
+  for (const s of [...spots.values()].sort((a, b) => a.x - b.x)) { // columns further apart than gap move up
+    const x = s.x;
+    if (last !== undefined && x - last > gap) shift += x - last - gap;
+    last = x;
+    s.x = x - shift;
+  }
   const rest = [...spots].filter(([ref]) => !supplySources.includes(ref)).map(([, s]) => s);
   if (rest.length) {
     const left = Math.min(...rest.map((s) => s.x)), middle = rest.map((s) => s.y).sort((a, b) => a - b)[rest.length >> 1]!;
@@ -61,12 +69,20 @@ function wired(c: Circuit, base: Drawing): Map<string, Spot> {
 }
 
 export async function drawAny(c: Circuit, maxWidth = 2400): Promise<Drawing> {
+  return finish(await layOut(c, maxWidth), c);
+}
+
+async function layOut(c: Circuit, maxWidth: number): Promise<Drawing> {
   if (!needsFlow(c)) {
     const base = draw(c, maxWidth);
     // One sheet of moderate size; anything else keeps the drawing with supply and ground symbols.
     if (c.boards.length > 1 || c.boards[0]!.sheets.length > 1 || c.parts.length > 30) return base;
-    const whole = await drawFlow(c, true, wired(c, base));
-    return whole && !checkDrawing(c, whole.svg).length ? whole : base;
+    // First with long empty stretches closed up; as placed if that would crowd something.
+    for (const spots of [wired(c, base, 170), wired(c, base, Infinity)]) {
+      const whole = await drawFlow(c, true, spots);
+      if (whole && !checkDrawing(c, whole.svg).length) return whole;
+    }
+    return base;
   }
   // Rows around the op-amps where that works; the general layout engine for everything else, and if the
   // rows drawing does not read back as the circuit.
@@ -387,7 +403,7 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>)
         const y = up ? highest : lowest;
         if (up) highest -= 40;
         else lowest += 40;
-        const xs = list.map((t) => t.at.x), x1 = Math.min(...xs) - 30, x2 = Math.max(...xs);
+        const xs = list.map((t) => t.at.x), x1 = Math.min(...xs) - (isGround(name) ? 0 : 30), x2 = Math.max(...xs);
         segments.set(name, [...(segments.get(name) ?? []), [{ x: x1, y }, { x: x2, y }]]);
         anchor(name, { x: x1, y });
         rails.push({ net: name, board, sheet, y, x1, x2 });

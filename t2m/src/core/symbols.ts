@@ -39,12 +39,18 @@ function transistor(type: PartType, cx: number, cy: number): string {
   return body + (type === "nmos" ? arrow(channel, cy, cx + 15, cy, 9) : arrow(cx + 9, cy, channel, cy, 9));
 }
 
+// A resistor body between cx-24 and cx+24 (or upright between cy-24 and cy+24).
+const zigzag = (cx: number, cy: number, upright = false) => {
+  const points = [[-24, 0], [-20, -8], [-12, 8], [-4, -8], [4, 8], [12, -8], [20, 8], [24, 0]] as const;
+  return path("M" + points.map(([a, b]) => (upright ? `${cx + b} ${cy + a}` : `${cx + a} ${cy + b}`)).join("L"));
+};
+
 // turn: 0 = pin 1 left, 90 = pin 1 top, 180 = pin 1 right, 270 = pin 1 bottom.
 export function symbol(type: PartType, cx: number, cy: number, turn: 0 | 90 | 180 | 270): string {
   if (type === "npn" || type === "pnp" || type === "nmos" || type === "pmos") return transistor(type, cx, cy);
   const l = cx - 45, r = cx + 45;
   let g: string;
-  if (type === "resistor") g = path(line(l, cy, cx - 24, cy) + line(cx + 24, cy, r, cy)) + `<rect x="${cx - 24}" y="${cy - 9}" width="48" height="18"/>`;
+  if (type === "resistor") g = path(line(l, cy, cx - 24, cy) + line(cx + 24, cy, r, cy)) + zigzag(cx, cy);
   else if (type === "capacitor") g = path(line(l, cy, cx - 5, cy) + line(cx + 5, cy, r, cy) + line(cx - 5, cy - 14, cx - 5, cy + 14) + line(cx + 5, cy - 14, cx + 5, cy + 14));
   else if (type === "inductor") g = path(`M${l} ${cy}L${cx - 24} ${cy}` + "a8 8 0 0 1 16 0".repeat(3) + `L${r} ${cy}`);
   else if (type === "diode" || type === "led" || type === "zener") {
@@ -83,10 +89,10 @@ export function opamp(cx: number, cy: number, plusTop: boolean): string {
 export function potentiometer(cx: number, cy: number, turn: 0 | 90, wiperUp = false): string {
   if (turn === 90)
     return path(line(cx, cy - 45, cx, cy - 24) + line(cx, cy + 24, cx, cy + 45) + line(cx + 45, cy, cx + 17, cy)) +
-      `<rect x="${cx - 9}" y="${cy - 24}" width="18" height="48"/>` + arrow(cx + 9, cy, cx + 20, cy, 8);
+      zigzag(cx, cy, true) + arrow(cx + 9, cy, cx + 20, cy, 8);
   const d = wiperUp ? -1 : 1;
   return path(line(cx - 45, cy, cx - 24, cy) + line(cx + 24, cy, cx + 45, cy) + line(cx, cy + 45 * d, cx, cy + 17 * d)) +
-    `<rect x="${cx - 24}" y="${cy - 9}" width="48" height="18"/>` + arrow(cx, cy + 9 * d, cx, cy + 20 * d, 8);
+    zigzag(cx, cy) + arrow(cx, cy + 9 * d, cx, cy + 20 * d, 8);
 }
 
 export const ground = (x: number, y: number): string =>
