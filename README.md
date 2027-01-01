@@ -76,6 +76,15 @@ The built-in examples are low-voltage learning examples. Mains and high voltage 
 - `app.js`, `views.js`, `chart.js`, `styles.css`: browser workspace.
 - `server.js`, `cli.js`: HTTP API and command-line workflows.
 - `tests/`: repeatable Node tests; browser smoke tests are separate from the test suite.
+- `AGENTS.md`, `STATUS.md`, `DECISIONS.md`, `RESEARCH.md`, `NOTICE.md`: project memory and M0 evidence.
+
+## M0 verification and publication
+
+`npm run build` copies only browser assets to the ignored `build/site/` directory and writes CLI smoke output to `build/cli-smoke/`. `npm run trial:m0` checks a two-node `elkjs@0.12.2` layout and real RC operating-point/AC runs through `eecircuit-engine@2.2.0`.
+
+GitHub Pages publishes the static browser workspace from this branch. In M0, the UI simulation button requires `npm start`; static Pages does not provide that API. The ngspice trial itself runs in Node and CI. No `elkjs` or engine package is bundled into the Pages site.
+
+See `RESEARCH.md` for candidate licences and `NOTICE.md` for dependency distribution limits.
 
 ## Scope note
 

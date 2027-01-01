@@ -153,7 +153,7 @@ async function runSimulation() {
   if (!outputsReady()) return toast('Fix the circuit errors before simulating.', 'error');
   const button = document.querySelector('[data-action="run-simulation"]'); if (button) { button.disabled = true; button.textContent = 'Running…'; }
   try {
-    const response = await fetch('/api/simulate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ circuit: state.circuit, analysis: state.analysis }) });
+    const response = await fetch(new URL('api/simulate', document.baseURI), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ circuit: state.circuit, analysis: state.analysis }) });
     const result = await response.json();
     if (result.circuitHash && result.circuitHash !== state.report.hash) throw new Error('The simulation belongs to a different circuit revision.');
     state.simulation = result; renderAll(); setView('checks'); toast(result.ok ? 'Simulation completed with actual engine output.' : 'Simulation NOT RUN — see the exact error.', result.ok ? 'success' : 'error');
