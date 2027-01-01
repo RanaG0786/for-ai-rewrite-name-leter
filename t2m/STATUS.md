@@ -18,6 +18,14 @@ short manual, command line (A1), web page, requirement tracker, self-review.
 - The simulator worker is 24 MB: slow on first use on a phone. Fix by M7.
 - Nothing is bench verified.
 
+## Retest with more circuits
+14 hand-calculated circuits (`tests/circuits/`), screenshots at 1300 and 390 px, bad input and a
+120-part circuit. Fixed: high-pass frequency not checked, wrong message for two ground nets,
+pasted text with ``` fences or a look-alike Ω rejected, page order of boards and sheets, drawing
+size, labels. Added a "Full size" button.
+Still weak: wide drawings are unreadable at Fit (a long chain becomes a thin line); they do not
+wrap onto more rows yet. Band-pass corner frequencies are not checked (the page says so).
+
 ## Next step
 M2: all symbols, elkjs layout, round-trip check, viewer (W1–W7, V1–V4, X3, G8, G12). It is large:
 split it into tiny tasks here first.

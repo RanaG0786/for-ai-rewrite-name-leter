@@ -1,0 +1,118 @@
+{
+ "meta": {
+  "title": "Balanced bridge",
+  "rev": "A"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "sheets": [
+    "s"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "V1",
+   "board": "main",
+   "sheet": "s",
+   "type": "vsource",
+   "evidence": "USER",
+   "value": "10 V"
+  },
+  {
+   "ref": "R1",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "1k"
+  },
+  {
+   "ref": "R2",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "2k"
+  },
+  {
+   "ref": "R3",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "3k"
+  },
+  {
+   "ref": "R4",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "6k"
+  },
+  {
+   "ref": "R5",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "10k"
+  }
+ ],
+ "nets": [
+  {
+   "name": "TOP",
+   "board": "main",
+   "pins": [
+    "V1.p",
+    "R1.1",
+    "R3.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "LEFT",
+   "board": "main",
+   "pins": [
+    "R1.2",
+    "R2.1",
+    "R5.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "RIGHT",
+   "board": "main",
+   "pins": [
+    "R3.2",
+    "R4.1",
+    "R5.2"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "GND",
+   "board": "main",
+   "pins": [
+    "V1.n",
+    "R2.2",
+    "R4.2"
+   ],
+   "evidence": "USER"
+  }
+ ],
+ "goals": [
+  {
+   "net": "LEFT",
+   "dc_V": 6.666666666666667,
+   "tol_pct": 0.5
+  },
+  {
+   "net": "RIGHT",
+   "dc_V": 6.666666666666667,
+   "tol_pct": 0.5
+  }
+ ]
+}

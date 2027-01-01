@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "title": "Current source into two resistors",
+  "rev": "A"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "sheets": [
+    "s"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "I1",
+   "board": "main",
+   "sheet": "s",
+   "type": "isource",
+   "evidence": "USER",
+   "value": "2 mA"
+  },
+  {
+   "ref": "R1",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "1k"
+  },
+  {
+   "ref": "R2",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "1k"
+  }
+ ],
+ "nets": [
+  {
+   "name": "OUT",
+   "board": "main",
+   "pins": [
+    "I1.n",
+    "R1.1",
+    "R2.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "GND",
+   "board": "main",
+   "pins": [
+    "I1.p",
+    "R1.2",
+    "R2.2"
+   ],
+   "evidence": "USER"
+  }
+ ],
+ "goals": [
+  {
+   "net": "OUT",
+   "dc_V": 1,
+   "tol_pct": 0.5
+  }
+ ]
+}

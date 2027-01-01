@@ -65,7 +65,7 @@ async function main(): Promise<void> {
   const report = [
     ...lines, `simulation: ${built.sim.status}`, ...built.sim.why,
     ...Object.entries(built.sim.netVolts).map(([k, v]) => `${k}: ${Number(v.toPrecision(5))} V`),
-    ...built.goals.map((g) => `${g.status}: ${g.net} ${g.kind} wanted ${g.target}, got ${g.found === null ? "-" : Number(g.found.toPrecision(5))}`),
+    ...built.goals.map((g) => `${g.status}: ${g.net} ${g.kind} wanted ${Number(g.target.toPrecision(5))}, got ${g.found === null ? "-" : Number(g.found.toPrecision(5))}`),
   ].join("\n");
   const { ac, ...sim } = built.sim;
   return finish(ok ? 0 : 1, { ok, hash: built.hash, findings, sim: command === "sim" ? { ...sim, ac } : sim, goals: built.goals }, report);

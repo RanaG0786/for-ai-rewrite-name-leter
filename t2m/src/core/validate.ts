@@ -1,5 +1,5 @@
 // Turns untrusted JSON into a Circuit, or explains exactly what is wrong. Nothing is filled in by guess.
-import { EVIDENCE, PART_TYPES, natural, pinsOf } from "./model.ts";
+import { EVIDENCE, PART_TYPES, isGround, natural, pinsOf } from "./model.ts";
 import type { Circuit, Evidence, Finding, Goal, Net, Part, PartType } from "./model.ts";
 import { parseValue } from "./units.ts";
 
@@ -151,6 +151,11 @@ export function validate(input: unknown): Result {
     if (pins.length === 0) err("EMPTY_NET", `${at}.pins`, `net "${name}" has no pins`, "add pins or remove the net");
     return { name, board: boardId, pins: pins.filter(Boolean).sort(natural), evidence: evidence(n.evidence, `${at}.evidence`) };
   });
+  for (const b of boards) {
+    const names = nets.filter((n) => n.board === b.id && isGround(n.name)).map((n) => n.name);
+    if (names.length > 1)
+      err("TWO_GROUNDS", "nets", `board "${b.id}" has two ground nets (${names.join(" and ")})`, "use one net called GND");
+  }
   const noConnect = list(root.no_connect, "no_connect", true)
     .map((p, i) => claim(p, `no_connect[${i}]`, null, "no_connect")).filter(Boolean).sort(natural);
 
@@ -206,7 +211,7 @@ export function validate(input: unknown): Result {
     findings,
     circuit: {
       meta: { title, rev },
-      boards: [...boards].sort((a, b) => natural(a.id, b.id)),
+      boards, // the author's order is the order of the pages
       parts: [...parts].sort((a, b) => natural(a.ref, b.ref)),
       nets: [...nets].sort((a, b) => natural(a.board, b.board) || natural(a.name, b.name)),
       noConnect, questions,

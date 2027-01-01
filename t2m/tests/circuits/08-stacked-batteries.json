@@ -1,0 +1,81 @@
+{
+ "meta": {
+  "title": "Two batteries in series",
+  "rev": "A"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "sheets": [
+    "s"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "V1",
+   "board": "main",
+   "sheet": "s",
+   "type": "vsource",
+   "evidence": "USER",
+   "value": "9 V"
+  },
+  {
+   "ref": "V2",
+   "board": "main",
+   "sheet": "s",
+   "type": "vsource",
+   "evidence": "USER",
+   "value": "3 V"
+  },
+  {
+   "ref": "R1",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "1k"
+  }
+ ],
+ "nets": [
+  {
+   "name": "A",
+   "board": "main",
+   "pins": [
+    "V1.p",
+    "V2.n"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "B",
+   "board": "main",
+   "pins": [
+    "V2.p",
+    "R1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "GND",
+   "board": "main",
+   "pins": [
+    "V1.n",
+    "R1.2"
+   ],
+   "evidence": "USER"
+  }
+ ],
+ "goals": [
+  {
+   "net": "A",
+   "dc_V": 9,
+   "tol_pct": 0.5
+  },
+  {
+   "net": "B",
+   "dc_V": 12,
+   "tol_pct": 0.5
+  }
+ ]
+}

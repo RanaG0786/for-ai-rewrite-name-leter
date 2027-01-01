@@ -10,10 +10,14 @@ test("examples can be checked, drawn and simulated at 1300 px and 390 px", async
     await page.goto("/");
     await page.getByRole("button", { name: "divider" }).click();
     await page.locator("#run").click();
-    await expect(page.locator("#voltages")).toContainText("main/OUT: 6 V", { timeout: 60000 });
+    await expect(page.locator("#voltages")).toContainText("main/OUT: 6 V (DC", { timeout: 60000 });
     await expect(page.locator("#goals")).toContainText("PASS");
     await expect(page.getByAltText("Schematic")).toBeVisible();
     await expect.poll(() => page.getByAltText("Schematic").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+    const shown = () => page.getByAltText("Schematic").evaluate((i: HTMLImageElement) => [i.clientWidth, i.naturalWidth]);
+    await page.getByRole("button", { name: "Full size" }).click();
+    await expect.poll(async () => { const [now, full] = await shown(); return Math.abs(now! - full!); }).toBeLessThanOrEqual(1);
+    await page.getByRole("button", { name: "Fit" }).click();
     const download = page.waitForEvent("download");
     await page.getByText("Download manual").click();
     expect((await download).suggestedFilename()).toBe("manual.html");

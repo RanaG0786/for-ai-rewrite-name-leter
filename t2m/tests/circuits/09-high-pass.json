@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "title": "RC high-pass filter",
+  "rev": "A"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "sheets": [
+    "s"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "V1",
+   "board": "main",
+   "sheet": "s",
+   "type": "vsource",
+   "evidence": "USER",
+   "ac_V": 1,
+   "value": "0 V"
+  },
+  {
+   "ref": "C1",
+   "board": "main",
+   "sheet": "s",
+   "type": "capacitor",
+   "evidence": "USER",
+   "value": "100n"
+  },
+  {
+   "ref": "R1",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "1k"
+  }
+ ],
+ "nets": [
+  {
+   "name": "IN",
+   "board": "main",
+   "pins": [
+    "V1.p",
+    "C1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "OUT",
+   "board": "main",
+   "pins": [
+    "C1.2",
+    "R1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "GND",
+   "board": "main",
+   "pins": [
+    "V1.n",
+    "R1.2"
+   ],
+   "evidence": "USER"
+  }
+ ],
+ "goals": [
+  {
+   "net": "OUT",
+   "f3db_Hz": 1591.5,
+   "tol_pct": 1
+  }
+ ]
+}

@@ -17,6 +17,9 @@ function useFile(content: string, type: string): string {
 
 function Circuit({ built }: { built: Built }) {
   const [zoom, setZoom] = useState(1);
+  const [room, setRoom] = useState(0);
+  // "Fit" shrinks a wide drawing to the screen but never blows a small one up.
+  const fit = room ? Math.min(1, room / built.drawing.width) : 1;
   const drawing = useFile(built.drawing.svg, "image/svg+xml");
   const manual = useFile(built.manual, "text/html");
   const spice = useFile(built.spice, "text/plain");
@@ -26,10 +29,11 @@ function Circuit({ built }: { built: Built }) {
       <p>
         <button onClick={() => setZoom(zoom * 1.25)}>Zoom in</button>{" "}
         <button onClick={() => setZoom(zoom / 1.25)}>Zoom out</button>{" "}
-        <button onClick={() => setZoom(1)}>Fit</button>
+        <button onClick={() => setZoom(1)}>Fit</button>{" "}
+        <button onClick={() => setZoom(1 / fit)}>Full size</button>
       </p>
-      <div className="drawing">
-        <img src={drawing || undefined} alt="Schematic" style={{ width: `${zoom * 100}%`, maxWidth: "none" }} />
+      <div className="drawing" ref={(box) => { if (box && box.clientWidth !== room) setRoom(box.clientWidth); }}>
+        <img src={drawing || undefined} alt="Schematic" style={{ width: built.drawing.width * fit * zoom, maxWidth: "none" }} />
       </div>
       <h2>Simulation</h2>
       {built.sim.status === "NOT RUN" ? (
@@ -37,14 +41,14 @@ function Circuit({ built }: { built: Built }) {
       ) : (
         <ul id="voltages">
           {Object.entries(built.sim.netVolts).map(([net, volts]) => (
-            <li key={net}>{net}: {toText(volts, "V")} (simulated)</li>
+            <li key={net}>{net}: {toText(volts, "V")} (DC, simulated)</li>
           ))}
         </ul>
       )}
       <ul id="goals">
         {built.goals.map((g) => (
           <li key={g.net + g.kind} className={g.status === "PASS" ? "ok" : "error"}>
-            {g.status}: {g.net} wanted {g.target} {g.kind === "dc_V" ? "V" : "Hz"}, got{" "}
+            {g.status}: {g.net} wanted {Number(g.target.toPrecision(5))} {g.kind === "dc_V" ? "V" : "Hz"}, got{" "}
             {g.found === null ? "nothing" : Number(g.found.toPrecision(5))}
           </li>
         ))}

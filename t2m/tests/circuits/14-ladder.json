@@ -1,0 +1,150 @@
+{
+ "meta": {
+  "title": "R-2R ladder",
+  "rev": "A"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "sheets": [
+    "s"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "V1",
+   "board": "main",
+   "sheet": "s",
+   "type": "vsource",
+   "evidence": "USER",
+   "value": "8 V"
+  },
+  {
+   "ref": "R1",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "1k"
+  },
+  {
+   "ref": "R2",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "2k"
+  },
+  {
+   "ref": "R3",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "1k"
+  },
+  {
+   "ref": "R4",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "2k"
+  },
+  {
+   "ref": "R5",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "1k"
+  },
+  {
+   "ref": "R6",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "2k"
+  },
+  {
+   "ref": "R7",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "2k"
+  }
+ ],
+ "nets": [
+  {
+   "name": "N3",
+   "board": "main",
+   "pins": [
+    "V1.p",
+    "R1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "N2",
+   "board": "main",
+   "pins": [
+    "R1.2",
+    "R2.1",
+    "R3.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "N1",
+   "board": "main",
+   "pins": [
+    "R3.2",
+    "R4.1",
+    "R5.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "N0",
+   "board": "main",
+   "pins": [
+    "R5.2",
+    "R6.1",
+    "R7.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "GND",
+   "board": "main",
+   "pins": [
+    "V1.n",
+    "R2.2",
+    "R4.2",
+    "R6.2",
+    "R7.2"
+   ],
+   "evidence": "USER"
+  }
+ ],
+ "goals": [
+  {
+   "net": "N2",
+   "dc_V": 4,
+   "tol_pct": 0.5
+  },
+  {
+   "net": "N1",
+   "dc_V": 2,
+   "tol_pct": 0.5
+  },
+  {
+   "net": "N0",
+   "dc_V": 1,
+   "tol_pct": 0.5
+  }
+ ]
+}

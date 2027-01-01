@@ -1,0 +1,81 @@
+{
+ "meta": {
+  "title": "Negative supply",
+  "rev": "A"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "sheets": [
+    "s"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "V1",
+   "board": "main",
+   "sheet": "s",
+   "type": "vsource",
+   "evidence": "USER",
+   "value": "-15 V"
+  },
+  {
+   "ref": "R1",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "1k"
+  },
+  {
+   "ref": "R2",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "2k"
+  }
+ ],
+ "nets": [
+  {
+   "name": "NEG",
+   "board": "main",
+   "pins": [
+    "V1.p",
+    "R1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "MID",
+   "board": "main",
+   "pins": [
+    "R1.2",
+    "R2.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "GND",
+   "board": "main",
+   "pins": [
+    "V1.n",
+    "R2.2"
+   ],
+   "evidence": "USER"
+  }
+ ],
+ "goals": [
+  {
+   "net": "NEG",
+   "dc_V": -15,
+   "tol_pct": 0.5
+  },
+  {
+   "net": "MID",
+   "dc_V": -10,
+   "tol_pct": 0.5
+  }
+ ]
+}

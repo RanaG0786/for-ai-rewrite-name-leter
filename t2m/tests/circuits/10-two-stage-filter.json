@@ -1,0 +1,104 @@
+{
+ "meta": {
+  "title": "Two RC filters in a row",
+  "rev": "A"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "sheets": [
+    "s"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "V1",
+   "board": "main",
+   "sheet": "s",
+   "type": "vsource",
+   "evidence": "USER",
+   "ac_V": 1,
+   "value": "0 V"
+  },
+  {
+   "ref": "R1",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "1k"
+  },
+  {
+   "ref": "C1",
+   "board": "main",
+   "sheet": "s",
+   "type": "capacitor",
+   "evidence": "USER",
+   "value": "100n"
+  },
+  {
+   "ref": "R2",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "10k"
+  },
+  {
+   "ref": "C2",
+   "board": "main",
+   "sheet": "s",
+   "type": "capacitor",
+   "evidence": "USER",
+   "value": "10n"
+  }
+ ],
+ "nets": [
+  {
+   "name": "IN",
+   "board": "main",
+   "pins": [
+    "V1.p",
+    "R1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "MID",
+   "board": "main",
+   "pins": [
+    "R1.2",
+    "C1.1",
+    "R2.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "OUT",
+   "board": "main",
+   "pins": [
+    "R2.2",
+    "C2.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "GND",
+   "board": "main",
+   "pins": [
+    "V1.n",
+    "C1.2",
+    "C2.2"
+   ],
+   "evidence": "USER"
+  }
+ ],
+ "goals": [
+  {
+   "net": "OUT",
+   "f3db_Hz": 956.1,
+   "tol_pct": 1
+  }
+ ]
+}

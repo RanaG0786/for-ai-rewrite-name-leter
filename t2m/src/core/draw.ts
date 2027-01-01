@@ -48,7 +48,7 @@ export function draw(c: Circuit): Drawing {
   const netOf = new Map(c.nets.flatMap((n) => n.pins.map((pin) => [pin, n.name])));
   let top = 0, width = 360;
 
-  const sheets = c.boards.flatMap((b) => [...b.sheets].sort(natural).map((sheet) => ({ board: b.id, sheet })));
+  const sheets = c.boards.flatMap((b) => b.sheets.map((sheet) => ({ board: b.id, sheet })));
   for (const { board, sheet } of sheets) {
     const parts = c.parts.filter((p) => p.board === board && p.sheet === sheet);
     if (parts.length === 0) continue;
@@ -131,7 +131,7 @@ export function draw(c: Circuit): Drawing {
       x += net.length * CHAR + 24; // room for the net name
       g.push(text(start + 8, y - 6, net, "start", ` data-net="${escape(net)}" data-at="${start} ${y}"`));
       points.push(start);
-      for (const p of hanging[i]!) {
+      for (const p of [...hanging[i]!].sort((a, b) => Number(isSource(b)) - Number(isSource(a)))) {
         const keys = pinsOf(p);
         const onTop = signal(`${p.ref}.${keys[0]}`) === net ? 0 : 1;
         const cx = x + 20;

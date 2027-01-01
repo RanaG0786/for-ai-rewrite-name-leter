@@ -15,13 +15,13 @@ export function parseValue(input: unknown, base: Base): Parsed {
     const { n, unit, ...rest } = input as Record<string, unknown>;
     if (Object.keys(rest).length) return bad(`unknown field "${Object.keys(rest)[0]}" in value`);
     if (typeof n !== "number" || !Number.isFinite(n)) return bad("value.n must be a number");
-    const m = typeof unit === "string" ? /^([pnuµμmkKMG]?)(ohms?|Ω|F|H|V|A)$/.exec(unit) : null;
+    const m = typeof unit === "string" ? /^([pnuµμmkKMG]?)(ohms?|Ω|F|H|V|A)$/.exec(unit.normalize("NFKC")) : null;
     if (!m) return bad(`value.unit "${String(unit)}" is not a unit`);
     if (UNIT_WORD[m[2]!] !== base) return bad(`unit "${String(unit)}" does not fit; expected ${base}`);
     return finish(n * SCALE[m[1]!]!, m[1]!, base);
   }
-  if (typeof input !== "string") return bad("value must be text or {n, unit}");
-  const m = PATTERN.exec(input);
+  if (typeof input !== "string") return bad('write the value in quotes, for example "1k", or as {n, unit}');
+  const m = PATTERN.exec(input.normalize("NFKC")); // look-alike Ω and µ become the usual ones
   if (!m) return bad(`cannot read "${input}"`);
   const [, whole, prefix, decimals, word] = m as unknown as [string, string, string, string, string?];
   if (word && UNIT_WORD[word] !== base) return bad(`"${input}" has the wrong unit; expected ${base}`);

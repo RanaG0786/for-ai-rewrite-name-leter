@@ -46,7 +46,7 @@ function readOp(c: Circuit, deck: Deck, data: RunData): SimResult {
     if (id === "0") return 0;
     const v = column(data, `v(${id})`)?.[0];
     if (v === undefined || !Number.isFinite(real(v))) throw new Error(`no voltage for node ${id}`);
-    return real(v);
+    return Math.abs(real(v)) < 1e-12 ? 0 : real(v);
   };
   const netVolts = Object.fromEntries(Object.entries(deck.node).map(([key, id]) => [key, nodeVolts(id)]));
   const pinVolts = new Map(c.nets.flatMap((n) => n.pins.map((p) => [p, netVolts[netKey(n.board, n.name)]!])));
@@ -79,14 +79,18 @@ function readAc(deck: Deck, data: RunData): SimResult["ac"] {
   return { freq, gain };
 }
 
-// First frequency where the level has fallen 3 dB below its value at the lowest frequency.
+// The -3 dB frequency, measured from the end that passes the signal:
+// low-pass from the lowest frequency, high-pass from the highest.
+// null when neither end passes (band-pass) or the level never drops: then nothing is claimed.
 export function cornerHz(freq: number[], level: number[]): number | null {
-  const start = level[0];
-  if (!start) return null;
-  const limit = start / Math.SQRT2;
+  const low = level[0] ?? 0, high = level[level.length - 1] ?? 0;
+  const reference = Math.max(low, high);
+  if (!reference || reference < Math.max(...level) / 10) return null;
+  const limit = reference / Math.SQRT2;
+  const falling = low >= high;
   for (let i = 1; i < level.length; i++) {
     const a = level[i - 1]!, b = level[i]!;
-    if (a >= limit && b < limit) {
+    if (falling ? a >= limit && b < limit : a < limit && b >= limit) {
       const t = (a - limit) / (a - b);
       return freq[i - 1]! * (freq[i]! / freq[i - 1]!) ** t;
     }

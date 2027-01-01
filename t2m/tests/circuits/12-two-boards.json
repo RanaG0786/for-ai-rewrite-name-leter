@@ -1,0 +1,118 @@
+{
+ "meta": {
+  "title": "Supply board and load board",
+  "rev": "A"
+ },
+ "boards": [
+  {
+   "id": "psu",
+   "sheets": [
+    "s"
+   ]
+  },
+  {
+   "id": "load",
+   "sheets": [
+    "s"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "V1",
+   "board": "psu",
+   "sheet": "s",
+   "type": "vsource",
+   "evidence": "USER",
+   "value": "12 V"
+  },
+  {
+   "ref": "J1",
+   "board": "psu",
+   "sheet": "s",
+   "type": "connector",
+   "evidence": "USER",
+   "pin_count": 2,
+   "mate": "J2"
+  },
+  {
+   "ref": "J2",
+   "board": "load",
+   "sheet": "s",
+   "type": "connector",
+   "evidence": "USER",
+   "pin_count": 2,
+   "mate": "J1"
+  },
+  {
+   "ref": "R1",
+   "board": "load",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "1k"
+  },
+  {
+   "ref": "R2",
+   "board": "load",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "2k"
+  }
+ ],
+ "nets": [
+  {
+   "name": "+12V",
+   "board": "psu",
+   "pins": [
+    "V1.p",
+    "J1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "GND",
+   "board": "psu",
+   "pins": [
+    "V1.n",
+    "J1.2"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "+12V",
+   "board": "load",
+   "pins": [
+    "J2.1",
+    "R1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "OUT",
+   "board": "load",
+   "pins": [
+    "R1.2",
+    "R2.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "GND",
+   "board": "load",
+   "pins": [
+    "J2.2",
+    "R2.2"
+   ],
+   "evidence": "USER"
+  }
+ ],
+ "goals": [
+  {
+   "net": "OUT",
+   "dc_V": 8,
+   "tol_pct": 0.5
+  }
+ ]
+}
