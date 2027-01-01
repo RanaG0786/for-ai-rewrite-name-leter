@@ -1,4 +1,5 @@
 // The short M1 manual. The full service manual (SM1 to SM4) comes in M5.
+import { checkRatings } from "./checks.ts";
 import { FAULT_LIMIT, type Fault } from "./faults.ts";
 import { PART_TYPES, pinsOf } from "./model.ts";
 import type { Circuit, Finding } from "./model.ts";
@@ -36,14 +37,11 @@ export function manual(c: Circuit, hash: string, drawing: string, sim: SimResult
     highest === null ? "UNKNOWN: the voltages were not simulated."
       : `Highest simulated DC voltage: ${toText(highest, "V")}.${highest > 50 ? " DANGER: this can give a serious or fatal shock." : ""}`,
     "Mains wiring, stored charge, heat and fire risks are NOT checked.",
-    ...c.parts.flatMap((p) => {
-      const watts = sim.parts[p.ref]?.watts;
-      if (p.type !== "resistor" || watts === null || watts === undefined) return [];
-      const rated = p.rating.power_W;
-      if (rated === undefined) return watts > 0.1 ? [`${p.ref} turns ${toText(watts, "V").replace("V", "W")} into heat and has no power rating: CANNOT CHECK.`] : [];
-      return watts > rated * 0.6 ? [`${p.ref} runs at ${Math.round((100 * watts) / rated)} % of its power rating (keep below 60 %). Use a larger one.`] : [];
-    }),
   ];
+  const ratings = checkRatings(c, sim);
+  const ratingRows = ratings.findings.map((f) => [f.ref, f.status, f.problem, f.calculation, f.fix]);
+  const ratingSection = `<p>Resistor power, capacitor voltage and LED current only, from ratings in the circuit file. Only steady DC is checked, not signals or switch-on surges.${ratings.passed.length ? ` Within limits: ${escape(ratings.passed.join(", "))}.` : ""}</p>` +
+    (ratingRows.length ? table(["Part", "Result", "Problem", "Calculation", "Suggested fix"], ratingRows) : "<p>Nothing to report for these parts.</p>");
   const faultRows = broken.map((f) => [f.ref, f.fault,
     f.changes === null ? "could not be simulated" : f.changes.length === 0 ? "no DC voltage changes: test the part with a meter"
       : f.changes.map((x) => `${x.net}: ${toText(x.normal, "V")} → ${toText(x.faulty, "V")}`).join("; ")]);
@@ -57,6 +55,7 @@ td,th{border:1px solid #888;padding:4px 8px;text-align:left}.d{overflow:auto}svg
 <p>Revision ${escape(c.meta.rev)}. Circuit ${hash}. <strong>NOT BENCH VERIFIED.</strong></p>
 <p>Short manual: it has no theory of operation, adjustments or test procedure yet.
 Do not treat this circuit as safe.</p>
+<h2>Rating checks</h2>${ratingSection}
 <h2>Safety (basic)</h2><ul>${safety.map((s) => `<li>${escape(s)}</li>`).join("")}</ul>
 <p>First power-up: use a current-limited supply, and switch off at once if anything gets hot or smells.</p>
 ${sim.generic.length ? `<p><strong>Textbook (GENERIC) models were used for ${escape(sim.generic.join(", "))}.</strong> Real parts will give different numbers.</p>\n` : ""}<h2>Schematic</h2><div class="d">${drawing}</div>
@@ -64,6 +63,6 @@ ${sim.generic.length ? `<p><strong>Textbook (GENERIC) models were used for ${esc
 <h2>Nets</h2>${table(["Board", "Net", "Pins", "DC voltage"], nets)}
 <h2>Targets</h2>${goalRows.length ? table(["Net", "Wanted", "Got", "Result"], goalRows) : "<p>No targets given.</p>"}
 <h2>Fault finding</h2>${faultSection}
-<h2>Open questions and warnings</h2>${open.length ? `<ul>${open.map((o) => `<li>${escape(o)}</li>`).join("")}</ul>` : "<p>None listed. Mistake checks are not built yet.</p>"}
+<h2>Open questions and warnings</h2>${open.length ? `<ul>${open.map((o) => `<li>${escape(o)}</li>`).join("")}</ul>` : "<p>None listed. Only the rating checks above are built; other mistake checks are not.</p>"}
 </html>\n`;
 }

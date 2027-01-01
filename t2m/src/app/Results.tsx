@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Finding } from "../core/model.ts";
 import type { Move } from "../core/layout.ts";
+import { checkRatings } from "../core/checks.ts";
 import type { Built } from "../core/project.ts";
 import { toText } from "../core/units.ts";
 import { Viewer, type Drag, type Selection } from "./Viewer.tsx";
@@ -19,6 +20,28 @@ function useFile(content: string, type: string): string {
     return () => URL.revokeObjectURL(next);
   }, [content, type]);
   return url;
+}
+
+function Ratings({ built, show }: { built: Built; show: (where: string) => void }) {
+  const { findings, passed } = checkRatings(built.circuit, built.sim);
+  const count = (status: string) => findings.filter((f) => f.status === status).length;
+  const many = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  return (
+    <section id="checks">
+      <h2>Rating checks</h2>
+      <p><strong>{many(count("ERROR"), "error")}, {many(count("WARNING"), "warning")}, {count("CANNOT CHECK")} cannot be checked.</strong> {passed.length > 0 && `Within limits: ${passed.join(", ")}.`}</p>
+      <ul>
+        {findings.map((f) => (
+          <li key={f.ref} className={f.status === "ERROR" ? "error" : f.status === "WARNING" ? "warning" : ""}>
+            <Line onClick={() => show(f.ref)}>
+              <strong>{f.status} · {f.ref}</strong>: {f.problem}.<br />{f.calculation}<br />Fix: {f.fix}.
+            </Line>
+          </li>
+        ))}
+      </ul>
+      <p className="note">Checks resistor power, capacitor voltage and LED current. Only steady DC is checked, not signals or switch-on surges. Transistors, diodes, coils, fuses, sources and potentiometers are not checked yet.</p>
+    </section>
+  );
 }
 
 // A line of a list that can be tapped to show what it is about.
@@ -55,6 +78,7 @@ function Circuit({ built, selection, onSelect, show, drag }: {
           </li>
         ))}
       </ul>
+      <Ratings built={built} show={show} />
       <h2>Files</h2>
       <p>
         <a href={manual || undefined} download="manual.html">Download manual</a> ·{" "}

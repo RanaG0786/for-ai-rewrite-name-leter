@@ -43,7 +43,9 @@ short manual, command line (A1), web page, requirement tracker, self-review.
 - The op-amp model is ideal. Large or unusual op-amp circuits may fall back to the less tidy elkjs drawing.
 - Diode and transistor simulation uses textbook models only, and only when the file allows it.
 - Fault table does not cover transistor faults; skipped above 40 parts.
-- No mistake finder (M3), charts (M4) or full manual (M5).
+- Mistake finder (M3): only the rating checks (resistor power, capacitor voltage, LED current limit), on
+  steady DC. No connection, polarity or design checks yet. Transistors, diodes, coils, fuses, sources and
+  potentiometers are not rating-checked. No charts (M4) or full manual (M5).
 - Three placers: our own, op-amp rows, and elkjs as the fallback. Text boxes are estimated, not measured (W5). Viewer V1-V4 is partial.
 - The chatbot prompt has not been tried against real chatbots.
 - The simulator worker is 24 MB: slow on first use on a phone.
