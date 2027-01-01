@@ -5,7 +5,10 @@ import type { ELK, ElkNode } from "elkjs/lib/elk-api.js";
 import { cross, draw, escape, pinMark, supplies, text, valueText, wire, type Box, type Drawing, type Rail } from "./draw.ts";
 import { isGround, isTransistor, natural, pinsOf } from "./model.ts";
 import type { Circuit, Part } from "./model.ts";
+import { route, type Rect, type Terminal } from "./route.ts";
+import { checkDrawing } from "./roundtrip.ts";
 import { netKey } from "./spice.ts";
+import { stage, type Hint, type Spot } from "./stage.ts";
 import { ground, icSide, opamp, potentiometer, symbol, transistorPins } from "./symbols.ts";
 
 // In Node the bundled engine works as it is. Inside a browser worker it takes over the worker's messages
@@ -25,10 +28,14 @@ const OUT: Record<Side, Point> = { WEST: { x: -1, y: 0 }, EAST: { x: 1, y: 0 }, 
 const needsFlow = (c: Circuit) => c.parts.some((p) => p.type === "opamp" || p.type === "potentiometer");
 
 export async function drawAny(c: Circuit, maxWidth = 1200): Promise<Drawing> {
-  return needsFlow(c) ? drawFlow(c) : draw(c, maxWidth);
+  if (!needsFlow(c)) return draw(c, maxWidth);
+  // Rows around the op-amps where that works; the general layout engine for everything else, and if the
+  // rows drawing does not read back as the circuit.
+  const rows = await drawFlow(c, true);
+  return checkDrawing(c, rows.svg).length ? drawFlow(c, false) : rows;
 }
 
-async function drawFlow(c: Circuit): Promise<Drawing> {
+async function drawFlow(c: Circuit, useRows: boolean): Promise<Drawing> {
   const netOf = new Map(c.nets.flatMap((n) => n.pins.map((pin) => [pin, n.name])));
   const supply = supplies(c);
   for (const n of c.nets) if (/^[+-]\d|^V(CC|DD|EE|SS)$/i.test(n.name))
@@ -75,12 +82,12 @@ async function drawFlow(c: Circuit): Promise<Drawing> {
       parts.some((q) => q.type === "resistor" && pinsOf(q).some((k) => net(q, k) === n) && pinsOf(q).some((k) => isGround(net(q, k) ?? "")));
 
     // Drawn around (x0, y0); pins and box stay relative to that point.
-    const shape = (p: Part, x0 = 0, y0 = 0): Shape => {
+    const shape = (p: Part, x0 = 0, y0 = 0, hint: Hint = {}): Shape => {
       const words = Math.max(p.ref.length, valueText(p).length) * CHAR;
       const above = (y: number) => text(x0, y0 + y - 16, p.ref) + text(x0, y0 + y - 2, valueText(p));
       const beside = (x: number) => text(x0 + x, y0 - 3, p.ref, "start") + text(x0 + x, y0 + 12, valueText(p), "start");
       if (p.type === "opamp") {
-        const plusTop = !grounded(net(p, "in+"));
+        const plusTop = hint.plusTop ?? !grounded(net(p, "in+"));
         return {
           body: opamp(x0, y0, plusTop) + text(x0 + 22, y0 - 34, p.ref, "start") + text(x0 + 22, y0 - 20, valueText(p), "start"),
           x1: -45, y1: -48, x2: Math.max(45, 22 + words), y2: 45,
@@ -99,10 +106,12 @@ async function drawFlow(c: Circuit): Promise<Drawing> {
             pins: { [first]: { at: { x: 0, y: -45 }, side: "NORTH" }, "2": { at: { x: 45, y: 0 }, side: "EAST" }, [last]: { at: { x: 0, y: 45 }, side: "SOUTH" } },
           };
         }
-        const [left, right] = depth(p, "1") <= depth(p, "3") ? ["1", "3"] : ["3", "1"];
+        const [left, right] = hint.left ? [hint.left, hint.left === "1" ? "3" : "1"] : depth(p, "1") <= depth(p, "3") ? ["1", "3"] : ["3", "1"];
+        const flip = hint.wiperUp ?? false;
         return {
-          body: potentiometer(x0, y0, 0) + above(-14), x1: Math.min(-45, -words / 2), y1: -44, x2: Math.max(45, words / 2), y2: 45,
-          pins: { [left!]: { at: { x: -45, y: 0 }, side: "WEST" }, [right!]: { at: { x: 45, y: 0 }, side: "EAST" }, "2": { at: { x: 0, y: 45 }, side: "SOUTH" } },
+          body: potentiometer(x0, y0, 0, flip) + (flip ? text(x0, y0 + 24, p.ref) + text(x0, y0 + 38, valueText(p)) : above(-14)),
+          x1: Math.min(-45, -words / 2), y1: flip ? -45 : -44, x2: Math.max(45, words / 2), y2: 45,
+          pins: { [left!]: { at: { x: -45, y: 0 }, side: "WEST" }, [right!]: { at: { x: 45, y: 0 }, side: "EAST" }, "2": { at: { x: 0, y: flip ? -45 : 45 }, side: flip ? "NORTH" : "SOUTH" } },
         };
       }
       if (isTransistor(p.type)) {
@@ -139,16 +148,19 @@ async function drawFlow(c: Circuit): Promise<Drawing> {
           pins: { [up]: { at: { x: 0, y: -45 }, side: "NORTH" }, [down]: { at: { x: 0, y: 45 }, side: "SOUTH" } },
         };
       }
-      const [left, right] = depth(p, a) <= depth(p, b) ? [a, b] : [b, a];
+      const [left, right] = hint.left ? [hint.left, hint.left === a ? b : a] : depth(p, a) <= depth(p, b) ? [a, b] : [b, a];
       return {
         body: symbol(p.type, x0, y0, left === a ? 0 : 180) + above(-14), x1: Math.min(-45, -words / 2), y1: -44, x2: Math.max(45, words / 2), y2: 22,
         pins: { [left]: { at: { x: -45, y: 0 }, side: "WEST" }, [right]: { at: { x: 45, y: 0 }, side: "EAST" } },
       };
     };
 
+    const spots: Map<string, Spot> | null = useRows ? stage(parts, net, flag) : null;
+
     // Each node is the part plus, for ground and supply pins, room for the symbol.
     const nodes = parts.map((p) => {
-      const s = shape(p);
+      const hint: Hint = spots?.get(p.ref) ?? {};
+      const s = shape(p, 0, 0, hint);
       let { x1, y1, x2, y2 } = s;
       for (const [k, pin] of Object.entries(s.pins)) {
         const n = net(p, k);
@@ -160,7 +172,7 @@ async function drawFlow(c: Circuit): Promise<Drawing> {
         else (x2 = Math.max(x2, pin.at.x + 20 + 2 * room)), (y2 = Math.max(y2, pin.at.y + 40));
       }
       [x1, y1, x2, y2] = [Math.floor(x1 / 10) * 10 - 10, Math.floor(y1 / 10) * 10, Math.ceil(x2 / 10) * 10 + 10, Math.ceil(y2 / 10) * 10];
-      return { p, s, x1, y1, x2, y2 };
+      return { p, s, hint, x1, y1, x2, y2 };
     });
     // Where a wire leaves the box for a pin: straight out from the pin to the edge of its node.
     const edgeOf = (n: (typeof nodes)[number], pin: Pin): Point =>
@@ -194,12 +206,17 @@ async function drawFlow(c: Circuit): Promise<Drawing> {
       })),
       edges: edges.map(({ id, sources, targets }) => ({ id, sources, targets })),
     };
-    const laid = await (await layoutEngine()).layout(graph);
+    const laid: ElkNode = spots ? { id: "rows" } : await (await layoutEngine()).layout(graph);
 
     const g: string[] = [text(10, top + 20, `Board ${board}, sheet ${sheet}`, "start")];
     const dx = 40, dy = top + 40;
     const round = Math.round;
-    const origin = new Map(laid.children!.map((k) => [k.id, { x: dx + round(k.x!), y: dy + round(k.y!) }]));
+    const minX = spots ? Math.min(...nodes.map((n) => spots.get(n.p.ref)!.x + n.x1)) : 0;
+    const minY = spots ? Math.min(...nodes.map((n) => spots.get(n.p.ref)!.y + n.y1)) : 0;
+    // origin: the top left corner of each node.
+    const origin = new Map(spots
+      ? nodes.map((n) => { const q = spots.get(n.p.ref)!; return [n.p.ref, { x: dx + q.x + n.x1 - minX, y: dy + q.y + n.y1 - minY }]; })
+      : laid.children!.map((k) => [k.id, { x: dx + round(k.x!), y: dy + round(k.y!) }]));
     const segments = new Map<string, [Point, Point][]>();
     const join = (name: string, a: Point, b: Point) => {
       if (a.x === b.x && a.y === b.y) return;
@@ -209,12 +226,13 @@ async function drawFlow(c: Circuit): Promise<Drawing> {
     const label = (x: number, y: number, name: string, at: Point, anchor = "start") =>
       text(x, y, name, anchor, ` data-net="${escape(name)}" data-at="${at.x} ${at.y}"`);
     const ends = new Map<string, Point>(); // "REF.pin" -> where its wire leaves the node
+    const solid: Rect[] = [], terminals = new Map<string, Terminal[]>(); // for the rows drawing
     let bottom = top + 60;
     for (const n of nodes) {
       const o = origin.get(n.p.ref)!, cx = o.x - n.x1, cy = o.y - n.y1;
       const move = (q: Point) => ({ x: q.x + cx, y: q.y + cy });
       const pins: Record<string, Point> = {};
-      let body = shape(n.p, cx, cy).body;
+      let body = shape(n.p, cx, cy, n.hint).body;
       for (const [k, pin] of Object.entries(n.s.pins)) {
         const at = (pins[k] = move(pin.at));
         const name = net(n.p, k), d = OUT[pin.side];
@@ -222,7 +240,8 @@ async function drawFlow(c: Circuit): Promise<Drawing> {
         else if (!flag(name)) {
           const end = move(edgeOf(n, pin));
           ends.set(`${n.p.ref}.${k}`, end);
-          join(name, at, end);
+          if (spots) terminals.set(name, [...(terminals.get(name) ?? []), { at, out: d }]);
+          else join(name, at, end);
         } else {
           const up = !isGround(name) && supply.get(netKey(board, name)) === 1;
           const vertical = up ? -1 : 1;
@@ -240,6 +259,7 @@ async function drawFlow(c: Circuit): Promise<Drawing> {
               join(name, tip, side), join(name, side, low), (tip = low);
             }
             g.push(ground(tip.x, tip.y));
+            solid.push({ x1: tip.x - 13, y1: tip.y, x2: tip.x + 13, y2: tip.y + 20 });
             rails.push({ net: name, board, sheet, y: tip.y, x1: tip.x, x2: tip.x });
           } else {
             g.push(`<path d="M${tip.x - 11} ${tip.y}L${tip.x + 11} ${tip.y}"/>`, label(tip.x, tip.y + (d.x ? (up ? -6 : 15) : d.y < 0 ? -6 : 15), name, tip, "middle"));
@@ -251,6 +271,44 @@ async function drawFlow(c: Circuit): Promise<Drawing> {
       boxes.push({ ref: n.p.ref, x: o.x + 10, y: o.y, w: n.x2 - n.x1 - 20, h: n.y2 - n.y1, pins });
       bottom = Math.max(bottom, o.y + n.y2 - n.y1);
       width = Math.max(width, o.x + n.x2 - n.x1 + 40);
+    }
+
+    const anchors = new Map<string, Set<string>>(); // net -> points where a wire may end
+    const anchor = (name: string, q: Point) => anchors.set(name, (anchors.get(name) ?? new Set()).add(`${q.x} ${q.y}`));
+    if (spots) {
+      // The parts themselves, their leads, and every text are solid for the router.
+      for (const n of nodes) {
+        const o = origin.get(n.p.ref)!, cx = o.x - n.x1, cy = o.y - n.y1;
+        const flat = n.s.pins[Object.keys(n.s.pins)[0]!]!.side === "WEST" || n.s.pins[Object.keys(n.s.pins)[0]!]!.side === "EAST";
+        const [w, h] = n.p.type === "opamp" ? [45, 34] : n.p.type === "potentiometer" ? (flat ? [45, 14] : [16, 45]) : flat ? [45, 16] : [18, 45];
+        solid.push({ x1: cx - w, y1: cy - h, x2: cx + w, y2: cy + h });
+        const box = boxes.find((b) => b.ref === n.p.ref)!;
+        Object.assign(box, { x: cx - w + 5, y: cy - h, w: 2 * w - 10, h: 2 * h });
+        // Keep the feedback wire off the op-amp's output, leaving a stretch that can carry the net's name.
+        if (n.p.type === "opamp") for (const s of [-1, 1]) solid.push({ x1: cx + 45, y1: Math.min(cy + 4 * s, cy + 34 * s), x2: cx + 80, y2: Math.max(cy + 4 * s, cy + 34 * s) });
+      }
+      // Rows only suit some circuits: if parts or texts would land on each other, use the general engine.
+      const bodies = boxes.filter((b) => nodes.some((n) => n.p.ref === b.ref)).map((b) => ({ x1: b.x, y1: b.y, x2: b.x + b.w, y2: b.y + b.h }));
+      const words: Rect[] = [];
+      const hit = (a: Rect, b: Rect) => a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2;
+      if (bodies.some((a, i) => bodies.slice(i + 1).some((b) => hit(a, b)))) return drawFlow(c, false);
+      for (const m of g.join("").matchAll(/<text x="([-\d.]+)" y="([-\d.]+)" text-anchor="(\w+)"[^>]*>([^<]*)</g)) {
+        const x = +m[1]!, y = +m[2]!, w = m[4]!.length * CHAR, x1 = m[3] === "middle" ? x - w / 2 : m[3] === "end" ? x - w : x;
+        const word = { x1, y1: y - 10, x2: x1 + w, y2: y + 2 };
+        if (words.some((o) => hit(o, word))) return drawFlow(c, false);
+        words.push(word);
+        solid.push({ x1: x1 - 2, y1: y - 13, x2: x1 + w + 2, y2: y + 5 });
+      }
+      const drawn = [...segments].flatMap(([name, list]) => list.map(([a, b]): [string, Point, Point] => [name, a, b]));
+      for (const [name, list] of terminals) for (const t of list) anchor(name, t.at);
+      for (const [name, a, b] of drawn) anchor(name, a), anchor(name, b);
+      const routed = route([...terminals], solid, drawn);
+      if (!routed) return drawFlow(c, false);
+      segments.clear();
+      for (const [name, list] of routed) for (const [a, b] of list) {
+        join(name, a, b);
+        for (const q of [a, b]) (bottom = Math.max(bottom, q.y)), (width = Math.max(width, q.x + 40));
+      }
     }
 
     // The engine's routes. Their ends are set exactly on our pin leads, keeping every piece straight.
@@ -285,6 +343,14 @@ async function drawFlow(c: Circuit): Promise<Drawing> {
           if (p.x !== q.x || p.y !== q.y) pieces.set(`${p.x} ${p.y} ${q.x} ${q.y}`, [p, q]);
         });
       }
+      // Drop stray ends: a piece that stops at no pin, ground or supply symbol.
+      const key = (q: Point) => `${q.x} ${q.y}`, keep = anchors.get(name);
+      for (let more = !!spots; more;) {
+        more = false;
+        const ends = new Map<string, number>();
+        for (const piece of pieces.values()) for (const q of piece) ends.set(key(q), (ends.get(key(q)) ?? 0) + 1);
+        for (const [id, piece] of pieces) if (piece.some((q) => ends.get(key(q)) === 1 && !keep?.has(key(q)))) pieces.delete(id), (more = true);
+      }
       const degree = new Map<string, number>();
       for (const [a, b] of pieces.values()) for (const q of [a, b]) degree.set(`${q.x} ${q.y}`, (degree.get(`${q.x} ${q.y}`) ?? 0) + 1);
       g.push([...pieces.values()].map(([a, b]) => wire(a, b)).join(""));
@@ -293,7 +359,13 @@ async function drawFlow(c: Circuit): Promise<Drawing> {
         g.push(`<circle class="dot" cx="${x}" cy="${y}" r="4"/>`);
       }
       if (named.has(name)) { // name the net on its longest flat piece that is long enough
-        const flat = [...pieces.values()].filter(([a, b]) => a.y === b.y && b.x - a.x >= name.length * CHAR + 8)
+        const runs: [Point, Point][] = []; // touching flat pieces count as one
+        for (const [a, b] of [...pieces.values()].filter(([a, b]) => a.y === b.y).map(([a, b]): [Point, Point] => (a.x < b.x ? [a, b] : [b, a])).sort(([a], [b]) => a.y - b.y || a.x - b.x)) {
+          const last = runs[runs.length - 1];
+          if (last && last[1].x === a.x && last[1].y === a.y) last[1] = b;
+          else runs.push([a, b]);
+        }
+        const flat = runs.filter(([a, b]) => b.x - a.x >= name.length * CHAR + 8)
           .sort(([a, b], [p, q]) => q.x - p.x - (b.x - a.x))[0];
         if (flat) g.push(label(flat[0].x + 4, flat[0].y - 5, name, flat[0]));
       }

@@ -54,6 +54,44 @@ describe("op-amps, potentiometers, switches, fuses", () => {
       expect((await drawAny(load(name))).svg).toBe(d.svg);
     }
   });
+  test("[W3] op-amp circuits are drawn in rows: input straight in, feedback and other paths beside it", async () => {
+    const make = (parts: [string, string, string][], nets: Record<string, string>) => validate({
+      meta: { title: "rows", rev: "A" }, boards: [{ id: "b", sheets: ["s"] }],
+      parts: parts.map(([ref, type, value]) => ({ ref, board: "b", sheet: "s", type, value, evidence: "USER" })),
+      nets: Object.entries(nets).map(([name, pins]) => ({ name, board: "b", pins: pins.split(" "), evidence: "USER" })),
+      no_connect: parts.filter((p) => p[1] === "opamp").flatMap((p) => [`${p[0]}.v+`, `${p[0]}.v-`]),
+    }).circuit!;
+    const r = (ref: string): [string, string, string] => [ref, "resistor", "10k"], cap = (ref: string): [string, string, string] => [ref, "capacitor", "10n"];
+    const amp = (ref: string): [string, string, string] => [ref, "opamp", "TL072"], v = (ref: string): [string, string, string] => [ref, "vsource", "1 V"];
+    // For each circuit: the parts that must share the input's straight line, in order from the left.
+    const cases: [string, ReturnType<typeof make>, string[]][] = [
+      ["tone-control", load("tone-control"), ["R1", "U1"]],
+      ["second-order filter", make([v("V1"), r("R1"), r("R2"), cap("C1"), cap("C2"), amp("U1")],
+        { IN: "V1.p R1.1", A: "R1.2 R2.1 C1.1", B: "R2.2 C2.1 U1.in+", OUT: "U1.out U1.in- C1.2", GND: "V1.n C2.2" }), ["R1", "R2", "U1"]],
+      ["two stages", make([v("V1"), r("R1"), r("R2"), cap("C1"), r("R3"), r("R4"), amp("U1"), amp("U2")],
+        { IN: "V1.p R1.1", N1: "R1.2 R2.1 U1.in-", O1: "U1.out R2.2 C1.1", N2: "C1.2 R3.1", N3: "R3.2 R4.1 U2.in-", OUT: "U2.out R4.2", GND: "V1.n U1.in+ U2.in+" }), ["R1", "U1"]],
+      ["difference", make([v("V1"), v("V2"), r("R1"), r("R2"), r("R3"), r("R4"), amp("U1")],
+        { A: "V1.p R1.1", B: "V2.p R3.1", N: "R1.2 R2.1 U1.in-", P: "R3.2 R4.1 U1.in+", OUT: "U1.out R2.2", GND: "V1.n V2.n R4.2" }), ["R1", "U1"]],
+    ];
+    for (const [name, c, line] of cases) {
+      const d = await drawAny(c), at = (ref: string) => d.parts.find((p) => p.ref === ref)!;
+      expect(checkDrawing(c, d.svg), name).toEqual([]);
+      expect(crowded(d.svg), name).toEqual([]);
+      const signal = line.map((ref) => {
+        const pins = Object.entries(at(ref).pins);
+        return ref.startsWith("U") ? Math.min(...pins.filter(([k]) => k.startsWith("in")).map(([, p]) => p.y)) : pins[0]![1].y;
+      });
+      expect(new Set(signal.slice(0, -1)).size, name).toBeLessThanOrEqual(1);
+      const x = line.map((ref) => at(ref).x);
+      expect(x, name).toEqual([...x].sort((a, b) => a - b));
+    }
+    const tone = await drawAny(load("tone-control"));
+    const y = (ref: string) => tone.parts.find((p) => p.ref === ref)!.pins["1"]!.y;
+    expect(new Set([y("RB1"), y("VR1"), y("RB2")]).size).toBe(1);
+    expect(new Set([y("CT1"), y("RT1"), y("VR2"), y("RT2"), y("CT2")]).size).toBe(1);
+    expect(y("VR1")).toBeLessThan(y("R1"));
+    expect(y("VR2")).toBeGreaterThan(y("R1"));
+  });
   test("[G6] simulation: op-amp gain with a loaded volume control, switch open and closed", async () => {
     const built = await build(load("opamp-gain"), [], ngspice());
     expect(built.sim.netVolts["main/OUT"]).toBeCloseTo(-0.8, 2);
