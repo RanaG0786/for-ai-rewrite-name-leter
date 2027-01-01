@@ -12,6 +12,7 @@ eecircuit-engine were run (see `tests/`).
 | [circuitmark](https://github.com/kosys0224-spec/circuitmark) | reject | the author gives coordinates, which our law 2 forbids | MIT |
 | [tscircuit](https://github.com/tscircuit/tscircuit) | reject | a much larger PCB system in React | MIT |
 | [schematic-symbols](https://github.com/tscircuit/schematic-symbols) 0.0.252 | use shapes (checked 23 Dec 2026) | symbol geometry for parts we lack (op-amp, switch, fuse, JFET, SCR, triac, crystal, speaker, transformer); check each by eye: `potentiometer_horz` is drawn as a four-diode bridge. Picture: `screenshots/symbol-library.png` | MIT, copy notice with the shapes |
+| [electronic-symbols](https://github.com/chris-pikul/electronic-symbols) 9c22054 | first choice for shapes (checked 23 Dec 2026) | 116 clean symbols on one 150×150 grid, including op-amp, switches, fuse, pot, transformer with centre tap, relay, JFET, speaker, microphone, crystal; no bridge. Use schematic-symbols only for gaps. Picture: `screenshots/pikul-library.png` | MIT (Chris Pikul, 2022), copy notice with the shapes |
 | [SKiDL](https://github.com/devbisme/skidl) | idea | electrical rule checks on a netlist (Python) | MIT |
 | [schemdraw](https://github.com/cdelker/schemdraw) | idea | symbol shapes (Python, manual placement) | MIT |
 | [CircuitStudio](https://github.com/kaib89/CircuitStudio) | idea | circuit and layout in separate files, kept by part ID | Apache-2.0 |

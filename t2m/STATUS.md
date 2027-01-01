@@ -24,7 +24,7 @@ short manual, command line (A1), web page, requirement tracker, self-review.
 - Live page: https://ranag0786.github.io/for-ai-rewrite-name-leter/
 
 ## Missing or weak
-- No op-amp symbol with its feedback wire (shape from schematic-symbols, see RESEARCH.md), transformers, switches, relays or fuses. Chips have no simulation model.
+- No op-amp symbol with its feedback wire (shape from electronic-symbols, see RESEARCH.md), transformers, switches, relays or fuses. Chips have no simulation model.
 - Diode and transistor simulation uses textbook models only, and only when the file allows it.
 - Fault table does not cover transistor faults; skipped above 40 parts.
 - No mistake finder (M3), charts (M4) or full manual (M5).
