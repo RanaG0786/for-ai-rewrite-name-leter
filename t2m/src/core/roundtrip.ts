@@ -44,11 +44,26 @@ export function checkDrawing(c: Circuit, svg: string): string[] {
         const upright = s.ax === s.bx && t.ax === t.bx && s.ax === t.ax &&
           Math.min(Math.max(s.ay, s.by), Math.max(t.ay, t.by)) > Math.max(Math.min(s.ay, s.by), Math.min(t.ay, t.by));
         if (flat || upright) join(s.id, t.id); // two wires on one line look joined
-        for (const [x, y] of [[t.ax, t.ay], [t.bx, t.by]] as const)
-          if (inside(s, x, y) && !dotted.some(([dx, dy]) => dx === x && dy === y))
-            problems.push(`a wire ends on another wire without a dot at ${x},${y}`);
       }
       if (s.ax !== s.bx && s.ay !== s.by) problems.push("a wire is slanted");
+    }
+    // Dots. Where three or more meet (ways a wire leaves, a part's lead, a ground symbol) there must be one;
+    // where two wires only pass over each other there must be none.
+    const marks = [...chunk.matchAll(/data-(?:pin="[^"]*" data-at|gnd)="(\S+) (\S+)"/g)].map((m) => [+m[1]!, +m[2]!] as const);
+    const spots = [...segments.flatMap((s) => [[s.ax, s.ay], [s.bx, s.by]] as const), ...marks, ...dotted];
+    for (const [x, y] of new Map(spots.map((q) => [`${q[0]},${q[1]}`, q])).values()) {
+      const ways = new Set<string>();
+      let ends = 0;
+      for (const s of segments) {
+        const end = (s.ax === x && s.ay === y) || (s.bx === x && s.by === y);
+        if (!end && !inside(s, x, y)) continue;
+        if (end) ends++;
+        for (const [qx, qy] of [[s.ax, s.ay], [s.bx, s.by]] as const) if (qx !== x || qy !== y) ways.add(`${Math.sign(qx - x)} ${Math.sign(qy - y)}`);
+      }
+      const leads = marks.filter(([mx, my]) => mx === x && my === y).length;
+      const dot = dotted.some(([dx, dy]) => dx === x && dy === y);
+      if (!dot && ways.size > 0 && ways.size + leads >= 3) problems.push(`a junction has no dot at ${x},${y}`);
+      if (dot && !ends && !leads && ways.size === 4) problems.push(`a dot sits where two wires only cross at ${x},${y}`);
     }
     for (const m of chunk.matchAll(/data-gnd="(\S+) (\S+)"/g)) join(point(m[1]!, m[2]!), `ground:${board}`);
     for (const m of chunk.matchAll(/data-net="([^"]*)" data-at="(\S+) (\S+)"/g)) join(point(m[2]!, m[3]!), `label:${board}/${m[1]}`);

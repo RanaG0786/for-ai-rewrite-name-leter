@@ -2,7 +2,7 @@
 // it may only cross it at right angles. Parts and texts are solid.
 export type Point = { x: number; y: number };
 export type Rect = { x1: number; y1: number; x2: number; y2: number };
-export interface Terminal { at: Point; out: Point } // out: unit step away from the part
+export interface Terminal { at: Point; out: Point; lead?: number } // out: unit step away from the part
 
 const STEP = 5;
 const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]] as const;
@@ -21,6 +21,11 @@ export function route(nets: [string, Terminal[]][], solid: Rect[], wires: [strin
   const W = Math.ceil((Math.max(...all.map((p) => p.x)) + 100 - x0) / STEP), H = Math.ceil((Math.max(...all.map((p) => p.y)) + 100 - y0) / STEP);
   const cell = (p: Point) => Math.round((p.y - y0) / STEP) * W + Math.round((p.x - x0) / STEP);
   const point = (c: number): Point => ({ x: x0 + (c % W) * STEP, y: y0 + Math.floor(c / W) * STEP });
+
+  // Cells within 15 px of a pin: a crossing there can be read as a connection.
+  const byPin = new Uint8Array(W * H);
+  for (const p of [...nets.flatMap(([, t]) => t.map((q) => q.at)), ...wires.flatMap(([, a, b]) => [a, b])])
+    for (let dy = -3; dy <= 3; dy++) for (let dx = Math.abs(dy) - 3; dx <= 3 - Math.abs(dy); dx++) byPin[cell(p) + dy * W + dx] = 1;
 
   for (let attempt = 0; attempt < 6; attempt++) {
     const hard = new Uint8Array(W * H);
@@ -45,13 +50,27 @@ export function route(nets: [string, Terminal[]][], solid: Rect[], wires: [strin
     for (const [net, a, b] of wires) lay(net, a, b);
     const result = new Map<string, [Point, Point][]>(wires.map(([net]) => [net, []]));
     for (const [net, a, b] of wires) result.get(net)!.push([a, b]);
-    const stub = (t: Terminal) => ({ x: t.at.x + 10 * t.out.x, y: t.at.y + 10 * t.out.y });
+    const stub = (t: Terminal) => ({ x: t.at.x + t.lead! * t.out.x, y: t.at.y + t.lead! * t.out.y });
     const add = (net: string, a: Point, b: Point) => {
       lay(net, a, b);
       if (!result.has(net)) result.set(net, []);
       result.get(net)!.push([a, b]);
     };
-    for (const [net, terminals] of order) for (const t of terminals) add(net, t.at, stub(t));
+    // Each pin gets a short lead out of the part. Where two nets' leads would touch, both are made shorter;
+    // if they still touch, the parts are too close to be wired.
+    for (const [net, terminals] of order) for (const t of terminals) mark(net, cell(t.at), 3);
+    const pins = order.flatMap(([net, terminals]) => terminals.map((t) => ({ net, t })));
+    const reach = (t: Terminal, n: number) => [0, 5, 10].filter((d) => d <= n).map((d) => cell({ x: t.at.x + d * t.out.x, y: t.at.y + d * t.out.y }));
+    const claimed = pins.map(({ t }) => new Set(reach(t, 10)));
+    for (const [i, { net, t }] of pins.entries()) {
+      const near = pins.some((o, j) => o.net !== net && [...claimed[i]!].some((c) => claimed[j]!.has(c)));
+      t.lead = near ? 5 : 10;
+      if (reach(t, t.lead).some((c) => owner[c] !== undefined && owner[c] !== net)) {
+        unrouted.push(net);
+        return null;
+      }
+      add(net, t.at, stub(t));
+    }
 
     let failed: string | undefined;
     for (const [net, terminals] of order) {
@@ -91,7 +110,7 @@ export function route(nets: [string, Terminal[]][], solid: Rect[], wires: [strin
                 const n = dx ? next + side * W : next + side;
                 if (owner[n] !== undefined && owner[n] !== net && shape[n]! & (dx ? 1 : 2)) near = 4;
               }
-              push(next * 4 + e, now + 2 + (e !== d && prev.get(s) !== -1 ? 25 : 0) + (other ? 30 : 0) + near, s);
+              push(next * 4 + e, now + 2 + (e !== d && prev.get(s) !== -1 ? 25 : 0) + (other ? 30 + (byPin[next] ? 300 : 0) : 0) + near, s);
             }
           }
         if (found < 0) { failed = net; break; }

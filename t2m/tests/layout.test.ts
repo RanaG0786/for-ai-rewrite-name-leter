@@ -55,8 +55,11 @@ describe("parts moved with a layout file", () => {
     expect(readFileSync(file).equals(before)).toBe(true);
   };
 
-  test("[W1] command line: wiring fails", () => blocked("nopath", [{ ref: "SW1", x: 1465, y: 575 }], /no wire path could be found for net LOUD_NET/), 30000);
-  test("[W1] command line: the wires would join two nets", () => blocked("joined", [{ ref: "SW1", x: 1450, y: 575 }], /the drawing joins SW1\.2 to net/), 30000);
+  test("[W1] command line: wiring fails", () => blocked("nopath", [{ ref: "SW1", x: 1465, y: 575 }], /no wire path could be found for net VOL_WIPER/), 30000);
+  test("[W1] pins 20 px apart are wired without joining the two nets", async () => {
+    const d = await drawAny(circuit, 2400, [{ ref: "SW1", x: 1450, y: 575 }]);
+    expect(checkDrawing(circuit, d.svg)).toEqual([]);
+  }, 30000);
   test("[W1] command line: parts on top of each other", () => blocked("clash", [{ ref: "SW1", x: 1485, y: 575 }], /C_couple and SW1 are on top of each other/), 30000);
   test("[W1] command line: a part that does not exist", () => blocked("unknown", [{ ref: "R99", x: 10, y: 10 }], /places R99, which is not in the circuit/), 30000);
 

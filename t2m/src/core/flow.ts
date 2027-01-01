@@ -2,7 +2,7 @@
 // left to right and routes the signal wires. Ground and supplies are drawn as symbols at each pin, not as wires.
 // The method (layered layout, supply flags, then reading the drawing back) follows the Weave paper, see RESEARCH.md.
 import type { ELK, ElkNode } from "elkjs/lib/elk-api.js";
-import { cross, draw, escape, pinMark, supplies, text, valueText, wire, type Box, type Drawing, type Rail } from "./draw.ts";
+import { cross, dots, draw, escape, marksOf, pinMark, supplies, text, valueText, wire, type Box, type Drawing, type Rail } from "./draw.ts";
 import { isGround, isTransistor, natural, pinsOf } from "./model.ts";
 import type { Circuit, Part } from "./model.ts";
 import { route, type Rect, type Terminal } from "./route.ts";
@@ -479,7 +479,7 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>,
       }
     }
 
-    // Cut each net's wires where they meet and drop doubled pieces, then put dots where three pieces join.
+    // Cut each net's wires where they meet and drop doubled pieces, then put dots where three things meet.
     const named = new Set(c.goals.filter((goal) => goal.board === board).map((goal) => goal.net));
     for (const [name, list] of segments) {
       const points = list.flat();
@@ -500,13 +500,8 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>,
         for (const piece of pieces.values()) for (const q of piece) ends.set(key(q), (ends.get(key(q)) ?? 0) + 1);
         for (const [id, piece] of pieces) if (piece.some((q) => ends.get(key(q)) === 1 && !keep?.has(key(q)))) pieces.delete(id), (more = true);
       }
-      const degree = new Map<string, number>();
-      for (const [a, b] of pieces.values()) for (const q of [a, b]) degree.set(`${q.x} ${q.y}`, (degree.get(`${q.x} ${q.y}`) ?? 0) + 1);
       g.push([...pieces.values()].map(([a, b]) => wire(a, b)).join(""));
-      for (const [key, n] of degree) if (n >= 3) {
-        const [x, y] = key.split(" ");
-        g.push(`<circle class="dot" cx="${x}" cy="${y}" r="4"/>`);
-      }
+      g.push(dots([...pieces.values()], marksOf(boxes, g.join(""))));
       if (named.has(name) || (asLines && /^(IN|OUT)\d*$/i.test(name))) { // name the net on its longest flat piece that is long enough
         const runs: [Point, Point][] = []; // touching flat pieces count as one
         for (const [a, b] of [...pieces.values()].filter(([a, b]) => a.y === b.y).map(([a, b]): [Point, Point] => (a.x < b.x ? [a, b] : [b, a])).sort(([a], [b]) => a.y - b.y || a.x - b.x)) {

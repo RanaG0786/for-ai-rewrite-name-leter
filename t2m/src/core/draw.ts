@@ -38,19 +38,27 @@ export const valueText = (p: Part): string => {
 };
 const labelWidth = (p: Part) => Math.max(p.ref.length, valueText(p).length) * CHAR;
 
-// A dot wherever three or more wire ends (a passing wire counts twice) meet.
-function dots(segments: [Point, Point][]): string {
-  const points = new Map(segments.flat().map((p) => [`${p.x} ${p.y}`, p]));
+// A dot wherever three or more things meet on a wire: each direction a wire leaves in, each part's own lead
+// (a pin) and each ground symbol counts once. "marks" are the pins and ground symbols.
+export function dots(segments: [Point, Point][], marks: Point[]): string {
+  const key = (p: Point) => `${p.x} ${p.y}`;
+  const points = new Map([...segments.flat(), ...marks].map((p) => [key(p), p]));
   return [...points.values()].filter((p) => {
-    let n = 0;
+    const ways = new Set<string>();
     for (const [a, b] of segments) {
-      if ((a.x === p.x && a.y === p.y) || (b.x === p.x && b.y === p.y)) n += 1;
-      else if (a.y === p.y && b.y === p.y && (a.x - p.x) * (b.x - p.x) < 0) n += 2;
-      else if (a.x === p.x && b.x === p.x && (a.y - p.y) * (b.y - p.y) < 0) n += 2;
+      const flat = a.y === b.y && a.y === p.y, upright = a.x === b.x && a.x === p.x;
+      if (flat && (p.x - a.x) * (p.x - b.x) <= 0) for (const q of [a, b]) if (q.x !== p.x) ways.add(q.x > p.x ? "E" : "W");
+      if (upright && (p.y - a.y) * (p.y - b.y) <= 0) for (const q of [a, b]) if (q.y !== p.y) ways.add(q.y > p.y ? "S" : "N");
     }
-    return n >= 3;
+    return ways.size > 0 && ways.size + marks.filter((m) => key(m) === key(p)).length >= 3;
   }).map((p) => `<circle class="dot" cx="${p.x}" cy="${p.y}" r="4"/>`).join("");
 }
+
+// The pins and ground symbols of what has been drawn so far.
+export const marksOf = (boxes: Box[], svg: string): Point[] => [
+  ...boxes.flatMap((b) => Object.values(b.pins)),
+  ...[...svg.matchAll(/data-gnd="(\S+) (\S+)"/g)].map((m) => ({ x: +m[1]!, y: +m[2]! })),
+];
 
 // A supply is a net that a DC source holds above or below ground. It is drawn as a named bar, not a long wire.
 // Only where that helps: the net is named like a supply, or it feeds two or more parts next to a transistor.
@@ -295,7 +303,7 @@ export function draw(c: Circuit, maxWidth = 2400): Drawing {
     const columns = findColumns(parts, signalOrGround, (n) => rail(n) !== undefined && rail(n) === 1);
     if (columns) {
       const bottom = drawColumns(columns);
-      for (const segments of wires.values()) g.push(segments.map(([a, b]) => wire(a, b)).join("") + dots(segments));
+      for (const segments of wires.values()) g.push(segments.map(([a, b]) => wire(a, b)).join("") + dots(segments, marksOf(boxes, g.join(""))));
       out.push(`<g data-board="${escape(board)}">${g.join("")}</g>`);
       top = bottom + 20;
       continue;
@@ -835,7 +843,7 @@ export function draw(c: Circuit, maxWidth = 2400): Drawing {
       bottom = Math.max(bottom, cy + h + 20);
     }
 
-    for (const segments of wires.values()) g.push(segments.map(([a, b]) => wire(a, b)).join("") + dots(segments));
+    for (const segments of wires.values()) g.push(segments.map(([a, b]) => wire(a, b)).join("") + dots(segments, marksOf(boxes, g.join(""))));
     out.push(`<g data-board="${escape(board)}">${g.join("")}</g>`);
     top = bottom + 20;
   }
