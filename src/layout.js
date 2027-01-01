@@ -1,6 +1,7 @@
 import { PART_TYPES, partPinNames, pinoutEntries } from './model.js';
 import { libraryLocalPins, variantForPart } from './tscircuit.js';
 import { analyzeWireLayout, wireKey, WIRE_EPSILON } from './wire-semantics.js';
+import { generalLayout } from './general-router.js';
 
 const TWO_TERMINAL = new Set(['resistor', 'capacitor', 'capacitor_polar', 'inductor', 'diode', 'led', 'zener', 'battery', 'dc_source', 'ac_source', 'switch', 'fuse', 'speaker']);
 const LOCAL_TWO_TERMINAL = new Set([...TWO_TERMINAL, 'current_source', 'microphone']);
@@ -249,8 +250,11 @@ export function makeLayout(circuit) {
   const candidates = [tryRc(circuit, parts), tryDivider(circuit, parts), trySeries(circuit, parts)]
     .filter((candidate) => candidate && candidate.placements.every((item) => routerCompatible(item.part)));
   // A recognized topology is not enough: only use it if every pin is landed.
-  // Otherwise retain the explicit labeled-pin fallback instead of drawing false wires.
-  return candidates.find((candidate) => validateLayout(circuit, candidate).length === 0) || labeledLayout(circuit, parts);
+  // The general candidate is also validated before it can replace the fallback.
+  const specialized = candidates.find((candidate) => validateLayout(circuit, candidate).length === 0);
+  if (specialized) return specialized;
+  const general = generalLayout(circuit, (item, pin) => pinPosition(item, pin), (candidate) => validateLayout(circuit, candidate));
+  return general || labeledLayout(circuit, parts);
 }
 
 function pointKey(point) { return wireKey(point); }

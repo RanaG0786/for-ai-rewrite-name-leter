@@ -1,0 +1,311 @@
+import { partPinNames } from './model.js';
+
+// A deliberately small, deterministic prototype router. It uses a 5 px grid,
+// one placement per grid cell, and a shortest-path search for each net. It does
+// not import the renderer or the independent SVG reader.
+const GRID = 5;
+const ROUTE_MARGIN = 120;
+const MAX_PARTS = 40;
+const MAX_GRID_NODES = 250_000;
+const MAX_EXPANSIONS = 120_000;
+const DIRECTIONS = [
+  { dx: 1, dy: 0, direction: 1 },
+  { dx: -1, dy: 0, direction: 2 },
+  { dx: 0, dy: 1, direction: 3 },
+  { dx: 0, dy: -1, direction: 4 },
+];
+const NO_DIRECTION = 0;
+
+function ceilGrid(value) { return Math.ceil(value / GRID) * GRID; }
+function floorGrid(value) { return Math.floor(value / GRID) * GRID; }
+function aligned(value) { return Math.abs(value / GRID - Math.round(value / GRID)) <= 1e-6; }
+function compareText(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+
+function placementExtents(parts, pinPosition) {
+  const extents = [];
+  for (const part of parts) {
+    const item = { ref: part.ref, type: part.type, x: 0, y: 0, rotation: 0, part };
+    const points = [];
+    for (const pin of partPinNames(part)) {
+      const point = pinPosition(item, pin);
+      if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) return null;
+      points.push(point);
+    }
+    extents.push({
+      left: Math.max(0, ...points.map((point) => -point.x)),
+      right: Math.max(0, ...points.map((point) => point.x)),
+      top: Math.max(0, ...points.map((point) => -point.y)),
+      bottom: Math.max(0, ...points.map((point) => point.y)),
+    });
+  }
+  return extents;
+}
+
+function makePlacements(circuit, pinPosition) {
+  const parts = circuit.parts;
+  if (!Array.isArray(parts) || parts.length === 0 || parts.length > MAX_PARTS) return null;
+  const extents = placementExtents(parts, pinPosition);
+  if (!extents) return null;
+  const maxLeft = Math.max(...extents.map((item) => item.left));
+  const maxRight = Math.max(...extents.map((item) => item.right));
+  const maxTop = Math.max(...extents.map((item) => item.top));
+  const maxBottom = Math.max(...extents.map((item) => item.bottom));
+  const cellWidth = ceilGrid(Math.max(360, maxLeft + maxRight + 160));
+  const cellHeight = ceilGrid(Math.max(300, maxTop + maxBottom + 160));
+  const columns = Math.min(4, Math.max(1, Math.ceil(Math.sqrt(parts.length))));
+  const rows = Math.ceil(parts.length / columns);
+  const marginX = ceilGrid(Math.max(240, maxLeft + 100));
+  const marginY = ceilGrid(Math.max(220, maxTop + 100));
+  const placements = parts.map((part, index) => ({
+    ref: part.ref,
+    type: part.type,
+    x: marginX + (index % columns) * cellWidth,
+    y: marginY + Math.floor(index / columns) * cellHeight,
+    rotation: 0,
+    part,
+  }));
+  return {
+    placements,
+    width: Math.max(650, marginX + (columns - 1) * cellWidth + maxRight + 180),
+    height: Math.max(420, marginY + (rows - 1) * cellHeight + maxBottom + 180),
+  };
+}
+
+function makeGrid(circuit, placements, pinPosition) {
+  const pins = [];
+  const pinNodes = new Map(), pinNets = new Map();
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const item of placements) {
+    for (const pin of partPinNames(item.part)) {
+      const point = pinPosition(item, pin);
+      if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y) || !aligned(point.x) || !aligned(point.y)) return null;
+      const endpoint = `${item.ref}.${pin}`;
+      const net = item.part.pins?.[pin];
+      pins.push({ endpoint, ref: item.ref, pin, net, point });
+      minX = Math.min(minX, point.x); maxX = Math.max(maxX, point.x);
+      minY = Math.min(minY, point.y); maxY = Math.max(maxY, point.y);
+    }
+  }
+  if (!pins.length) return null;
+  const left = Math.max(0, floorGrid(minX - ROUTE_MARGIN));
+  const right = ceilGrid(maxX + ROUTE_MARGIN);
+  const top = Math.max(0, floorGrid(minY - ROUTE_MARGIN));
+  const bottom = ceilGrid(maxY + ROUTE_MARGIN);
+  const columns = Math.round((right - left) / GRID) + 1;
+  const rows = Math.round((bottom - top) / GRID) + 1;
+  if (columns < 2 || rows < 2 || columns * rows > MAX_GRID_NODES) return null;
+  const nodeAt = (point) => {
+    const x = Math.round((point.x - left) / GRID), y = Math.round((point.y - top) / GRID);
+    return y * columns + x;
+  };
+  for (const pin of pins) {
+    const node = nodeAt(pin.point);
+    pin.endpointNode = node;
+    if (pinNodes.has(node) && pinNodes.get(node) !== pin.endpoint) return null;
+    pinNodes.set(node, pin.endpoint);
+    if (!pinNets.has(node)) pinNets.set(node, new Set());
+    pinNets.get(node).add(pin.net);
+  }
+  return { left, top, right, bottom, columns, rows, pins, pinNodes, pinNets, nodeAt };
+}
+
+function pointAt(grid, node) {
+  return { x: grid.left + (node % grid.columns) * GRID, y: grid.top + Math.floor(node / grid.columns) * GRID };
+}
+
+function compress(nodes, grid) {
+  const points = nodes.map((node) => pointAt(grid, node));
+  if (points.length < 2) return points;
+  const result = [points[0]];
+  for (let index = 1; index < points.length - 1; index++) {
+    const previous = result.at(-1), current = points[index], next = points[index + 1];
+    const straight = (previous.x === current.x && current.x === next.x) || (previous.y === current.y && current.y === next.y);
+    if (!straight) result.push(current);
+  }
+  result.push(points.at(-1));
+  return result.filter((point, index) => index === 0 || point.x !== result[index - 1].x || point.y !== result[index - 1].y);
+}
+
+class MinHeap {
+  constructor() { this.items = []; }
+  get length() { return this.items.length; }
+  push(item) {
+    const items = this.items;
+    items.push(item);
+    let index = items.length - 1;
+    while (index > 0) {
+      const parent = Math.floor((index - 1) / 2);
+      if (compare(items[parent], item) <= 0) break;
+      items[index] = items[parent]; index = parent;
+    }
+    items[index] = item;
+  }
+  pop() {
+    const items = this.items;
+    if (!items.length) return null;
+    const first = items[0], last = items.pop();
+    if (items.length) {
+      let index = 0;
+      while (true) {
+        const left = index * 2 + 1, right = left + 1;
+        if (left >= items.length) break;
+        let child = left;
+        if (right < items.length && compare(items[right], items[left]) < 0) child = right;
+        if (compare(last, items[child]) <= 0) break;
+        items[index] = items[child]; index = child;
+      }
+      items[index] = last;
+    }
+    return first;
+  }
+}
+
+function compare(a, b) {
+  return a.priority - b.priority || a.node - b.node || a.direction - b.direction || a.cost - b.cost;
+}
+
+function treeBounds(tree, grid) {
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const node of tree) {
+    const x = node % grid.columns, y = Math.floor(node / grid.columns);
+    minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+    minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+  }
+  return { minX, maxX, minY, maxY };
+}
+
+function findPath(start, tree, net, grid, owners, expansions) {
+  if (tree.has(start)) return [start];
+  const bounds = treeBounds(tree, grid);
+  const heuristic = (node) => {
+    const x = node % grid.columns, y = Math.floor(node / grid.columns);
+    const dx = Math.max(bounds.minX - x, 0, x - bounds.maxX);
+    const dy = Math.max(bounds.minY - y, 0, y - bounds.maxY);
+    return (dx + dy) * 10;
+  };
+  const startKey = start * 5 + NO_DIRECTION;
+  const scores = new Map([[startKey, 0]]), previous = new Map();
+  const heap = new MinHeap();
+  heap.push({ node: start, direction: NO_DIRECTION, cost: 0, priority: heuristic(start) });
+  let count = 0;
+  while (heap.length) {
+    const current = heap.pop();
+    const key = current.node * 5 + current.direction;
+    if (current.cost !== scores.get(key)) continue;
+    if (tree.has(current.node)) {
+      const nodes = [];
+      let cursor = key;
+      while (cursor !== undefined) {
+        nodes.push(Math.floor(cursor / 5));
+        cursor = previous.get(cursor);
+      }
+      nodes.reverse();
+      return nodes;
+    }
+    if (++count > expansions.limit) return null;
+    const x = current.node % grid.columns, y = Math.floor(current.node / grid.columns);
+    for (const direction of DIRECTIONS) {
+      const nx = x + direction.dx, ny = y + direction.dy;
+      if (nx < 0 || ny < 0 || nx >= grid.columns || ny >= grid.rows) continue;
+      const node = ny * grid.columns + nx;
+      const nets = grid.pinNets.get(node);
+      if (nets && [...nets].some((candidate) => candidate !== net)) continue;
+      const owner = owners.get(node);
+      if (owner !== undefined && owner !== net) continue;
+      const cost = current.cost + 10 + (current.direction !== NO_DIRECTION && current.direction !== direction.direction ? 3 : 0);
+      const nextKey = node * 5 + direction.direction;
+      if (cost >= (scores.get(nextKey) ?? Infinity)) continue;
+      scores.set(nextKey, cost); previous.set(nextKey, key);
+      heap.push({ node, direction: direction.direction, cost, priority: cost + heuristic(node) });
+    }
+  }
+  return null;
+}
+
+function netOrderings(groups) {
+  const names = [...groups.keys()].sort(compareText);
+  const bySize = [...names].sort((a, b) => groups.get(b).length - groups.get(a).length || compareText(a, b));
+  const byReverseSize = [...names].sort((a, b) => groups.get(a).length - groups.get(b).length || compareText(a, b));
+  return [names, bySize, byReverseSize, [...names].reverse()]
+    .filter((order, index, all) => all.findIndex((candidate) => candidate.join('\u0000') === order.join('\u0000')) === index);
+}
+
+function buildCandidate(circuit, grid, order) {
+  const groups = new Map();
+  for (const pin of grid.pins) {
+    if (pin.net === undefined || pin.net === circuit.ground) continue;
+    if (!groups.has(pin.net)) groups.set(pin.net, []);
+    groups.get(pin.net).push(pin);
+  }
+  for (const endpoints of groups.values()) endpoints.sort((a, b) => compareText(a.endpoint, b.endpoint));
+  const orderedNames = order.filter((name) => groups.has(name));
+  if (orderedNames.length !== groups.size || [...groups.values()].some((endpoints) => endpoints.length < 2)) return null;
+
+  const owners = new Map(), wires = [], junctions = [];
+  for (const net of orderedNames) {
+    const endpoints = groups.get(net), tree = new Set(), nodePaths = new Map();
+    let pathId = 0;
+    const addPath = (nodes) => {
+      const id = pathId++;
+      for (const node of nodes) {
+        const owner = owners.get(node);
+        if (owner !== undefined && owner !== net) return false;
+        owners.set(node, net); tree.add(node);
+        if (!nodePaths.has(node)) nodePaths.set(node, new Set());
+        nodePaths.get(node).add(id);
+      }
+      wires.push({ net, points: compress(nodes, grid) });
+      return true;
+    };
+    tree.add(endpoints[0].endpointNode);
+    for (const endpoint of endpoints.slice(1)) {
+      if (tree.has(endpoint.endpointNode)) continue;
+      const path = findPath(endpoint.endpointNode, tree, net, grid, owners, { limit: MAX_EXPANSIONS });
+      if (!path || !addPath(path)) return null;
+    }
+    if (endpoints.some((endpoint) => !tree.has(endpoint.endpointNode))) return null;
+    for (const [node, paths] of nodePaths) {
+      if (paths.size < 2) continue;
+      const point = pointAt(grid, node);
+      junctions.push({ x: point.x, y: point.y, net });
+    }
+  }
+
+  const grounds = grid.pins.filter((pin) => pin.net === circuit.ground).map((pin) => ({
+    net: circuit.ground, ref: pin.ref, pin: pin.pin, x: pin.point.x, y: pin.point.y,
+  }));
+  return {
+    mode: 'wired',
+    width: Math.max(650, grid.right + ROUTE_MARGIN),
+    height: Math.max(420, grid.bottom + ROUTE_MARGIN),
+    placements: grid.placements,
+    wires,
+    grounds,
+    junctions,
+  };
+}
+
+/**
+ * Build a general wired candidate. The caller supplies the layout's pin
+ * geometry and validator; no candidate is returned unless that validator
+ * accepts the complete layout. Null means use labeled-pin fallback.
+ */
+export function generalLayout(circuit, pinPosition, validate) {
+  if (typeof pinPosition !== 'function' || typeof validate !== 'function') return null;
+  const placed = makePlacements(circuit, pinPosition);
+  if (!placed) return null;
+  const grid = makeGrid(circuit, placed.placements, pinPosition);
+  if (!grid) return null;
+  grid.placements = placed.placements;
+  const groups = new Map();
+  for (const pin of grid.pins) {
+    if (pin.net === undefined || pin.net === circuit.ground) continue;
+    if (!groups.has(pin.net)) groups.set(pin.net, []);
+    groups.get(pin.net).push(pin);
+  }
+  for (const order of netOrderings(groups)) {
+    const candidate = buildCandidate(circuit, grid, order);
+    if (candidate && validate(candidate).length === 0) return candidate;
+  }
+  return null;
+}

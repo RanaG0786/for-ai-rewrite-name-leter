@@ -67,8 +67,12 @@ test('[W4] independent geometry rebuilds every supplied wired and labeled-pin ci
 });
 
 test('[W4] labeled-pin fallback is read and tampered pin net labels fail closed', () => {
-  const { report, svg } = drawing(COMPLEX_EXAMPLE.circuit);
-  assert.equal(makeLayout(report.circuit).mode, 'labeled-pin');
+  const { report, layout } = drawing(COMPLEX_EXAMPLE.circuit);
+  // Keep an explicit labeled-pin drawing in the regression suite even when
+  // the general router successfully wires this example by default.
+  const labeled = { ...layout, mode: 'labeled-pin', wires: [], grounds: [], junctions: [] };
+  assert.deepEqual(validateLayout(report.circuit, labeled), []);
+  const svg = renderSchematic(report.circuit, labeled, { hash: report.hash });
   const label = svg.match(/<g class="net-label" data-net="IN"[\s\S]*?<\/g>/)?.[0];
   assert.ok(label, 'the labeled-pin drawing has an IN net label');
   const changedLabel = label.replace('data-net="IN"', 'data-net="WRONG"').replace('>IN<', '>WRONG<');

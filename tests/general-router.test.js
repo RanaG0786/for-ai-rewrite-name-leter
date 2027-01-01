@@ -1,0 +1,124 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { COMPLEX_EXAMPLE, getExample } from '../src/examples.js';
+import { validateCircuit } from '../src/validate.js';
+import { generalLayout } from '../src/general-router.js';
+import { makeLayout, pinPosition, validateLayout } from '../src/layout.js';
+import { renderSchematic } from '../src/render.js';
+import { roundTripSchematic } from '../src/roundtrip.js';
+
+function verify(circuit, expectedMode = null) {
+  const report = validateCircuit(circuit);
+  assert.equal(report.ok, true, JSON.stringify(report.errors));
+  const layout = makeLayout(report.circuit);
+  if (expectedMode) assert.equal(layout.mode, expectedMode);
+  assert.deepEqual(validateLayout(report.circuit, layout), []);
+  const svg = renderSchematic(report.circuit, layout, { hash: report.hash });
+  const roundTrip = roundTripSchematic(svg, report.circuit);
+  assert.equal(roundTrip.ok, true, JSON.stringify(roundTrip.errors));
+  assert.deepEqual(roundTrip.circuit, report.circuit);
+  return { report, layout, svg, roundTrip };
+}
+
+function resistor(ref, a, b) {
+  return { ref, type: 'resistor', value: { number: 1, unit: 'kΩ' }, pins: { a, b }, provenance: 'general router test' };
+}
+function circuit(parts) {
+  return { schema: 'circuitlens/1', title: 'general router fixture', revision: 'A', ground: 'GND', parts };
+}
+function source() {
+  return { ref: 'V1', type: 'dc_source', value: { number: 9, unit: 'V' }, pins: { p: 'VCC', n: 'GND' }, provenance: 'general router test' };
+}
+
+const bridge = () => circuit([
+  source(),
+  { ref: 'D1', type: 'bridge', value: { text: 'bridge' }, pins: { ac1: 'AC1', ac2: 'AC2', '+': 'P', '-': 'GND' }, provenance: 'general router test' },
+  resistor('R1', 'VCC', 'AC1'), resistor('R2', 'AC2', 'P'), resistor('R3', 'P', 'GND'), resistor('R4', 'AC1', 'AC2'),
+]);
+const opamp = () => circuit([
+  source(),
+  { ref: 'U1', type: 'opamp', value: { text: 'opamp' }, pins: { 'in+': 'INP', 'in-': 'INN', out: 'OUT', VCC: 'VCC', VEE: 'GND' }, provenance: 'general router test' },
+  resistor('R1', 'INP', 'GND'), resistor('R2', 'INN', 'OUT'), resistor('R3', 'OUT', 'GND'), resistor('R4', 'INP', 'OUT'),
+]);
+
+test('[W3] general router wires complex and multi-pin circuits with orthogonal wires and explicit junctions', () => {
+  for (const input of [COMPLEX_EXAMPLE.circuit, bridge(), opamp()]) {
+    const { layout, svg } = verify(input, 'wired');
+    assert.ok(layout.wires.length > 0);
+    for (const wire of layout.wires) {
+      for (let index = 1; index < wire.points.length; index++) {
+        const a = wire.points[index - 1], b = wire.points[index];
+        assert.ok(a.x === b.x || a.y === b.y, `${wire.net} contains a diagonal segment`);
+      }
+    }
+    assert.match(svg, /data-layout="wired"/);
+    assert.match(svg, /class="wire"/);
+  }
+  const complex = verify(COMPLEX_EXAMPLE.circuit, 'wired');
+  assert.ok(complex.layout.junctions.length > 0, 'the multi-pin fixture exercises explicit junctions');
+  assert.match(complex.svg, /class="junction"/);
+});
+
+test('[W4] general router preserves no-connect markers without inventing wires', () => {
+  const input = structuredClone(getExample('divider').circuit);
+  delete input.parts[2].pins.b;
+  input.no_connect = ['R2.b'];
+  const { layout, svg } = verify(input, 'wired');
+  assert.match(svg, /class="no-connect"/);
+  assert.match(svg, /data-ref="R2" data-pin="b"/);
+  assert.ok(layout.wires.every((wire) => wire.net !== undefined));
+});
+
+test('[W4] general router is deterministic and refuses candidates rejected by validation', () => {
+  const report = validateCircuit(COMPLEX_EXAMPLE.circuit);
+  const first = makeLayout(report.circuit), second = makeLayout(report.circuit);
+  assert.deepEqual(first, second);
+  assert.equal(renderSchematic(report.circuit, first, { hash: report.hash }), renderSchematic(report.circuit, second, { hash: report.hash }));
+  let validations = 0;
+  const rejected = generalLayout(report.circuit, (item, pin) => pinPosition(item, pin), () => { validations++; return [{ rule: 'TEST-REJECT' }]; });
+  assert.equal(rejected, null);
+  assert.ok(validations > 0);
+  assert.equal(generalLayout(report.circuit, () => null, () => []), null, 'unresolved pin geometry must fail closed');
+});
+
+// A small deterministic sample keeps the test suite fast while exercising
+// branches, feedback-like net fan-out, and labeled-pin fallback. It is evidence
+// for this prototype, not a claim that every possible circuit is routed.
+function generatedCircuit(seed, count) {
+  let state = seed >>> 0;
+  const random = () => { state = (Math.imul(state, 1664525) + 1013904223) >>> 0; return state / 2 ** 32; };
+  const types = [
+    ['resistor', 'R', () => ({ number: 1, unit: 'kΩ' })],
+    ['capacitor', 'C', () => ({ number: 100, unit: 'nF' })],
+    ['inductor', 'L', () => ({ number: 10, unit: 'mH' })],
+  ];
+  for (let attempt = 0; attempt < 500; attempt++) {
+    const nets = ['VCC', 'GND', ...Array.from({ length: Math.max(2, Math.ceil(count / 2)) }, (_, index) => `N${index + 1}`)];
+    const parts = [source()];
+    const degree = new Map(nets.map((net) => [net, 0]));
+    degree.set('VCC', 1); degree.set('GND', 1);
+    for (let index = 0; index < count; index++) {
+      const [type, prefix, value] = types[Math.floor(random() * types.length)];
+      let a = nets[Math.floor(random() * nets.length)], b = nets[Math.floor(random() * nets.length)];
+      if (a === b) b = nets[(nets.indexOf(a) + 1 + Math.floor(random() * (nets.length - 1))) % nets.length];
+      parts.push({ ref: `${prefix}${index + 1}`, type, value: value(), pins: { a, b }, provenance: 'generated router test' });
+      degree.set(a, degree.get(a) + 1); degree.set(b, degree.get(b) + 1);
+    }
+    if (nets.some((net) => !['GND', 'VCC'].includes(net) && degree.get(net) < 2)) continue;
+    const input = circuit(parts);
+    if (validateCircuit(input).ok) return input;
+  }
+  throw new Error('Could not generate a valid router fixture');
+}
+
+test('[W4] generated valid netlists never emit an unverified wired drawing', () => {
+  let wired = 0, labeled = 0;
+  for (let index = 0; index < 12; index++) {
+    const input = generatedCircuit(0x51f15e + index * 7919, 5 + (index % 6));
+    const { layout } = verify(input);
+    if (layout.mode === 'wired') wired++; else { assert.equal(layout.mode, 'labeled-pin'); labeled++; }
+  }
+  assert.ok(wired > 0, 'the sample must exercise the general router');
+  assert.ok(labeled > 0, 'the sample must exercise labeled-pin fallback');
+  assert.equal(wired + labeled, 12);
+});

@@ -6,8 +6,9 @@ import { validateCircuit } from '../src/validate.js';
 import { makeLayout, validateLayout } from '../src/layout.js';
 import { renderSchematic } from '../src/render.js';
 import { runSimulation } from '../src/simulation.js';
+import { roundTripSchematic } from '../src/roundtrip.js';
 
-test('complex RC demo exposes its JSON structure, labeled-pin drawing, and AC evidence', async () => {
+test('complex RC demo exposes its JSON structure, wired drawing, and AC evidence', async () => {
   assert.equal(getExample('complex-rc'), COMPLEX_EXAMPLE);
   const parsed = parseText(COMPLEX_EXAMPLE.text);
   assert.equal(parsed.ok, true, JSON.stringify(parsed.errors));
@@ -18,12 +19,16 @@ test('complex RC demo exposes its JSON structure, labeled-pin drawing, and AC ev
   assert.equal(report.nets.length, 4);
   assert.deepEqual(report.nets.map((net) => net.name).sort(), ['GND', 'IN', 'OUT', 'STAGE1']);
   const layout = makeLayout(report.circuit);
-  assert.equal(layout.mode, 'labeled-pin');
+  assert.equal(layout.mode, 'wired');
   assert.deepEqual(validateLayout(report.circuit, layout), []);
   const svg = renderSchematic(report.circuit, layout, { hash: report.hash });
-  assert.match(svg, /data-layout="labeled-pin"/);
+  assert.match(svg, /data-layout="wired"/);
+  assert.match(svg, /class="wire"/);
   assert.match(svg, /data-net="STAGE1"/);
   assert.doesNotMatch(svg, /NaN|undefined/);
+  const roundTrip = roundTripSchematic(svg, report.circuit);
+  assert.equal(roundTrip.ok, true, JSON.stringify(roundTrip.errors));
+  assert.deepEqual(roundTrip.circuit, report.circuit);
   const simulation = await runSimulation(report.circuit, 'ac');
   assert.equal(simulation.ok, true, JSON.stringify(simulation.errors));
   assert.equal(simulation.x.length, 401);

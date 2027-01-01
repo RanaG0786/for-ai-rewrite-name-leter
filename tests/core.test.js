@@ -136,17 +136,23 @@ test('supplied net arrays are checked for completeness instead of silently losin
   assert.match(validateCircuit(metadata).errors.map((error) => error.rule).join(','), /JSON-004/);
 });
 
-test('labeled-pin fallback does not invent wires or reject a valid extra part', () => {
+test('general router handles a valid extra part and labeled-pin fallback stays available', () => {
   const input = structuredClone(getExample('divider').circuit);
   input.parts.push({ ref: 'TP1', type: 'testpoint', value: { text: 'OUT' }, pins: { 1: 'OUT' }, provenance: 'test' });
   const report = normalized(input);
   const layout = makeLayout(report.circuit);
-  assert.equal(layout.mode, 'labeled-pin');
+  assert.equal(layout.mode, 'wired');
   assert.deepEqual(validateLayout(report.circuit, layout), []);
-  assert.equal(layout.wires.length, 0);
+  assert.ok(layout.wires.length > 0);
   const svg = renderSchematic(report.circuit, layout, { hash: report.hash });
-  assert.match(svg, /data-layout="labeled-pin"/);
+  assert.match(svg, /data-layout="wired"/);
   assert.match(svg, /data-net="OUT"/);
+
+  const labeled = { ...layout, mode: 'labeled-pin', wires: [], grounds: [], junctions: [] };
+  assert.deepEqual(validateLayout(report.circuit, labeled), []);
+  const labeledSvg = renderSchematic(report.circuit, labeled, { hash: report.hash });
+  assert.match(labeledSvg, /data-layout="labeled-pin"/);
+  assert.match(labeledSvg, /data-net="OUT"/);
 });
 
 test('calculations are formula evidence and rating exceedances remain visible', () => {

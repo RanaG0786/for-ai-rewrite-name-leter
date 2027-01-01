@@ -9,6 +9,7 @@ import { catalogVariants, getTscircuitVariant, libraryLocalPins, resolveLibraryP
 import { TSCIRCUIT_LIBRARY } from '../src/tscircuit-catalog.js';
 import { renderLibraryPreview } from '../src/tscircuit-render.js';
 import { validateCircuit } from '../src/validate.js';
+import { roundTripSchematic } from '../src/roundtrip.js';
 
 const sourceCommit = '964517cd52d0345f83ae27b111aa58aef052a995';
 
@@ -146,7 +147,12 @@ test('[W1] source-verified battery and inductor mappings preserve nets and routi
   verticalBattery.parts.find((part) => part.ref === 'V1').properties.symbol_variant = 'battery_up';
   const verticalBatteryReport = validateCircuit(verticalBattery);
   assert.equal(verticalBatteryReport.ok, true, JSON.stringify(verticalBatteryReport.errors));
-  assert.equal(makeLayout(verticalBatteryReport.circuit).mode, 'labeled-pin');
+  const verticalBatteryLayout = makeLayout(verticalBatteryReport.circuit);
+  assert.equal(verticalBatteryLayout.mode, 'wired');
+  assert.deepEqual(validateLayout(verticalBatteryReport.circuit, verticalBatteryLayout), []);
+  const verticalBatterySvg = renderSchematic(verticalBatteryReport.circuit, verticalBatteryLayout, { hash: verticalBatteryReport.hash });
+  const verticalBatteryRoundTrip = roundTripSchematic(verticalBatterySvg, verticalBatteryReport.circuit);
+  assert.equal(verticalBatteryRoundTrip.ok, true, JSON.stringify(verticalBatteryRoundTrip.errors));
 
   const inductorInput = loadedCircuit([
     { ref: 'V1', type: 'battery', value: { number: 9, unit: 'V' }, pins: { p: 'IN', n: 'GND' }, provenance: 'test source' },
