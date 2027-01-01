@@ -1,0 +1,112 @@
+{
+ "meta": {
+  "title": "Two op-amp buffers (uses the elkjs fallback)",
+  "rev": "A"
+ },
+ "boards": [
+  {
+   "id": "b",
+   "sheets": [
+    "s"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "V1",
+   "board": "b",
+   "sheet": "s",
+   "type": "vsource",
+   "evidence": "USER",
+   "value": "1 V"
+  },
+  {
+   "ref": "U1",
+   "board": "b",
+   "sheet": "s",
+   "type": "opamp",
+   "evidence": "USER",
+   "value": "NE5532"
+  },
+  {
+   "ref": "R1",
+   "board": "b",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "10k"
+  },
+  {
+   "ref": "U3",
+   "board": "b",
+   "sheet": "s",
+   "type": "opamp",
+   "evidence": "USER",
+   "value": "NE5532"
+  },
+  {
+   "ref": "R3",
+   "board": "b",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "10k"
+  }
+ ],
+ "nets": [
+  {
+   "name": "GND",
+   "board": "b",
+   "pins": [
+    "V1.n",
+    "U1.in+",
+    "R1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "IN",
+   "board": "b",
+   "pins": [
+    "V1.p",
+    "R3.2"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "A",
+   "board": "b",
+   "pins": [
+    "U3.in+",
+    "R3.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "B",
+   "board": "b",
+   "pins": [
+    "U3.in-",
+    "U3.out"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "OUT",
+   "board": "b",
+   "pins": [
+    "U1.in-",
+    "U1.out",
+    "R1.2"
+   ],
+   "evidence": "USER"
+  }
+ ],
+ "goals": [],
+ "no_connect": [
+  "U1.v+",
+  "U1.v-",
+  "U3.v+",
+  "U3.v-"
+ ]
+}

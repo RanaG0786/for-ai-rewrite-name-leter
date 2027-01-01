@@ -4,7 +4,7 @@ import type { Built } from "../core/project.ts";
 import { toText } from "../core/units.ts";
 import { Viewer } from "./Viewer.tsx";
 
-export interface Answer { findings: Finding[]; built: Built | null; crash?: string }
+export interface Answer { findings: Finding[]; built: Built | null; crash?: string; blocked?: string[] }
 
 function useFile(content: string, type: string): string {
   const [url, setUrl] = useState("");
@@ -58,10 +58,20 @@ function Circuit({ built }: { built: Built }) {
 export function Results({ answer }: { answer: Answer }) {
   return (
     <section id="results">
+      {answer.blocked && (
+        <div id="blocked" className="error">
+          <h2>Drawing blocked</h2>
+          <p>
+            The app drew your circuit, read the drawing back, and found that it does not connect the parts the way your file says.
+            Nothing was exported: no drawing, manual or SPICE file. Your circuit file was not changed. This is a fault in the app's drawing.
+          </p>
+          <ul>{answer.blocked.map((reason) => <li key={reason}>{reason}</li>)}</ul>
+        </div>
+      )}
       {answer.crash && <p className="error">The app failed: {answer.crash}</p>}
       {answer.findings.length > 0 && (
         <>
-          <h2>{answer.built ? "Warnings" : "Problems to fix"}</h2>
+          <h2>{answer.built || answer.blocked ? "Warnings" : "Problems to fix"}</h2>
           <ul id="findings">
             {answer.findings.map((f, i) => (
               <li key={i} className={f.severity === "error" ? "error" : ""}>

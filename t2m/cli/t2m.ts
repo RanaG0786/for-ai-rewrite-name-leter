@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { drawAny } from "../src/core/flow.ts";
 import { build, load } from "../src/core/project.ts";
-import { checkDrawing } from "../src/core/roundtrip.ts";
+import { checkDrawing, DrawingError } from "../src/core/roundtrip.ts";
 import { netKey } from "../src/core/spice.ts";
 import { ngspice } from "../src/engine.ts";
 
@@ -71,4 +71,7 @@ async function main(): Promise<void> {
   return finish(ok ? 0 : 1, { ok, hash: built.hash, findings, sim: command === "sim" ? { ...sim, ac } : sim, goals: built.goals }, report);
 }
 
-await main();
+await main().catch((error) => {
+  if (!(error instanceof DrawingError)) throw error;
+  finish(1, { ok: false, wrong: error.reasons }, ["BLOCKED: the drawing does not match the circuit, so nothing is exported.", ...error.reasons].join("\n"));
+});

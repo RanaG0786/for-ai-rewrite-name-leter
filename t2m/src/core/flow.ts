@@ -7,7 +7,7 @@ import { isGround, isTransistor, natural, pinsOf } from "./model.ts";
 import type { Circuit, Part } from "./model.ts";
 import { route, type Rect, type Terminal } from "./route.ts";
 import { finish } from "./sheet.ts";
-import { checkDrawing } from "./roundtrip.ts";
+import { checkDrawing, DrawingError } from "./roundtrip.ts";
 import { netKey } from "./spice.ts";
 import { stage, type Hint, type Spot } from "./stage.ts";
 import { ground, icSide, opamp, potentiometer, symbol, transistorPins } from "./symbols.ts";
@@ -87,7 +87,11 @@ async function layOut(c: Circuit, maxWidth: number): Promise<Drawing> {
   // Rows around the op-amps where that works; the general layout engine for everything else, and if the
   // rows drawing does not read back as the circuit.
   const rows = (await drawFlow(c, true))!;
-  return checkDrawing(c, rows.svg).length ? (await drawFlow(c, false))! : rows;
+  if (!checkDrawing(c, rows.svg).length) return rows;
+  const general = (await drawFlow(c, false))!;
+  const wrong = checkDrawing(c, general.svg);
+  if (wrong.length) throw new DrawingError(wrong);
+  return general;
 }
 
 // fixed: positions to keep, wired with supply and ground lines; returns null if that cannot be done.

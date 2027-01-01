@@ -6,6 +6,16 @@ import type { Circuit } from "./model.ts";
 type Segment = { ax: number; ay: number; bx: number; by: number; id: string };
 const unescape = (s: string) => s.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 
+// A drawing that does not say what the circuit says. Nothing is made from it.
+export class DrawingError extends Error {
+  readonly reasons: string[];
+  constructor(reasons: string[]) {
+    super(`the drawing does not match the circuit, so nothing is exported: ${reasons.join("; ")}`);
+    this.name = "DrawingError";
+    this.reasons = reasons;
+  }
+}
+
 export function checkDrawing(c: Circuit, svg: string): string[] {
   const parent = new Map<string, string>();
   const find = (k: string): string => {
