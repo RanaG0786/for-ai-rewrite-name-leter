@@ -62,7 +62,7 @@ export function validate(input: unknown): Result {
   list(root.parts, "parts").forEach((raw, i) => {
     const at = `parts[${i}]`;
     const p = object(raw, at,
-      ["ref", "board", "sheet", "type", "value", "ac_V", "pin_count", "mate", "model", "zener_V", "rating", "block", "purpose", "evidence"]);
+      ["ref", "board", "sheet", "type", "value", "ac_V", "pin_count", "mate", "pin_table", "model", "zener_V", "rating", "block", "purpose", "evidence"]);
     const ref = text(p.ref, `${at}.ref`, REF);
     const type = p.type as PartType;
     if (!Object.hasOwn(PART_TYPES, String(p.type))) {
@@ -86,7 +86,18 @@ export function validate(input: unknown): Result {
     const semi = isSemiconductor(type);
     for (const [k, only] of [["model", semi], ["zener_V", type === "zener"]] as const)
       if (p[k] !== undefined && !only) err("SCHEMA", `${at}.${k}`, `a ${type} has no ${k}`, "remove it");
-    if (semi) {
+    if (p.pin_table !== undefined && type !== "ic") err("SCHEMA", `${at}.pin_table`, "only an ic has a pin_table", "remove it");
+    if (type === "ic") {
+      for (const k of ["pin_count", "mate"])
+        if (p[k] !== undefined) err("SCHEMA", `${at}.${k}`, `only connectors have ${k}`, "remove it");
+      if (p.value === undefined)
+        err("MISSING_VALUE", `${at}.value`, `${ref} has no value`, 'write the part number, for example "NE555", or "UNKNOWN"');
+      else part.device = text(p.value, `${at}.value`);
+      const table = isObj(p.pin_table) ? Object.entries(p.pin_table) : [];
+      if (table.length < 2 || table.length > 200 || !table.every(([n, name]) => /^[1-9]\d{0,2}$/.test(n) && typeof name === "string" && NAME.test(name) && name.length <= 20))
+        err("SCHEMA", `${at}.pin_table`, `${ref} needs a pin_table of 2 to 200 pins, number: name`, 'write for example {"1": "GND", "2": "TRIG"}, copied from the datasheet');
+      else part.pinTable = Object.fromEntries(table) as Record<string, string>;
+    } else if (semi) {
       for (const k of ["pin_count", "mate"])
         if (p[k] !== undefined) err("SCHEMA", `${at}.${k}`, `only connectors have ${k}`, "remove it");
       if (p.value === undefined)
@@ -220,7 +231,7 @@ export function validate(input: unknown): Result {
   const rev = text(meta.rev, "meta.rev");
   if (parts.length === 0) err("NO_PARTS", "parts", "the circuit has no parts", "add parts");
   for (const part of parts)
-    if (part.value === null && part.type !== "connector" && !isSemiconductor(part.type) && !findings.some((f) => f.message.startsWith(`${part.ref} has no value`) || f.message.startsWith(`${part.ref}:`)))
+    if (part.value === null && part.type !== "connector" && part.type !== "ic" && !isSemiconductor(part.type) && !findings.some((f) => f.message.startsWith(`${part.ref} has no value`) || f.message.startsWith(`${part.ref}:`)))
       findings.push({ code: "UNKNOWN_VALUE", severity: "warning", where: part.ref,
         message: `value of ${part.ref} is UNKNOWN`, fix: "enter the value to simulate" });
 

@@ -16,11 +16,12 @@ export const EXAMPLE = `{"meta": {"title": "LED on 5 V", "rev": "A"},
  "questions": []}`;
 
 export function chatbotPrompt(words: string): string {
-  const pins = Object.entries(PART_TYPES).map(([type, t]) => `${type}: ${t.pins.join(" ") || "1 2 3 ... (give pin_count)"}`).join("; ");
+  const pins = Object.entries(PART_TYPES).map(([type, t]) => `${type}: ${t.pins.join(" ") || (type === "ic" ? "the numbers in its pin_table" : "1 2 3 ... (give pin_count)")}`).join("; ");
   return `Turn my description into a circuit file. Reply with ONLY the JSON, nothing else.
 
 Rules:
-- Use only these part types and pin names: ${pins}. No other types (no ICs or op-amps yet).
+- Use only these part types and pin names: ${pins}. No other types.
+- A chip is type "ic": "value" is the part number and "pin_table" is {"1": "GND", "2": "TRIG", ...} with every pin, copied from its datasheet. If you are not sure of the pinout, ask me.
 - Every pin is in exactly one net, or in "no_connect": ["R1.2"]. Name the ground net GND.
 - Name supply nets like +5V or +12V. Every circuit needs its sources (vsource). A signal input is a vsource with "ac_V": 1.
 - Values: "4k7", "100n", "10u", "9 V", "2 mA". Write "UNKNOWN" if you cannot tell. Never invent part numbers.

@@ -7,6 +7,7 @@ export const PART_TYPES = {
   vsource: { pins: ["p", "n"], base: "V", letter: "V" },
   isource: { pins: ["p", "n"], base: "A", letter: "I" },
   connector: { pins: [], base: null, letter: "J" },
+  ic: { pins: [], base: null, letter: "U" }, // pins come from the part's own pin table
   diode: { pins: ["A", "K"], base: null, letter: "D" },
   zener: { pins: ["A", "K"], base: null, letter: "D" },
   led: { pins: ["A", "K"], base: null, letter: "D" },
@@ -26,6 +27,7 @@ export interface Part {
   value: number | null; // SI units; null means UNKNOWN (or a connector, which has none)
   acV?: number; // sources only: AC amplitude for frequency response
   pinCount?: number; mate?: string; // connectors only
+  pinTable?: Record<string, string>; // ICs only: pin number -> pin name
   device?: string; // semiconductors only: the part number, or "UNKNOWN"
   generic?: boolean; // the author allows a textbook model in the simulator
   zenerV?: number; // zener only: breakdown voltage
@@ -50,9 +52,10 @@ export interface Finding {
 export const pinsOf = (part: Part): string[] =>
   part.type === "connector"
     ? Array.from({ length: part.pinCount ?? 0 }, (_, i) => String(i + 1))
+    : part.type === "ic" ? Object.keys(part.pinTable ?? {}).sort(natural)
     : [...PART_TYPES[part.type].pins];
 
-export const isSemiconductor = (type: PartType): boolean => PART_TYPES[type].base === null && type !== "connector";
+export const isSemiconductor = (type: PartType): boolean => PART_TYPES[type].base === null && type !== "connector" && type !== "ic";
 export const isTransistor = (type: PartType): boolean => type === "npn" || type === "pnp" || type === "nmos" || type === "pmos";
 
 export const isGround = (net: string): boolean => net === "0" || net.toUpperCase() === "GND";

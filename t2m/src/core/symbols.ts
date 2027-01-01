@@ -67,3 +67,10 @@ export function symbol(type: PartType, cx: number, cy: number, turn: 0 | 90 | 18
 
 export const ground = (x: number, y: number): string =>
   `<g data-gnd="${x} ${y}">` + path(line(x, y, x, y + 8) + line(x - 11, y + 8, x + 11, y + 8) + line(x - 7, y + 13, x + 7, y + 13) + line(x - 3, y + 18, x + 3, y + 18)) + "</g>";
+
+// Which side of an IC box a pin goes on. This only places the pin; it never changes what it connects to.
+export function icSide(name: string): "left" | "right" | "top" | "bottom" {
+  if (/^([ADP]?GND|VSS|VEE|V-|COM)$/i.test(name)) return "bottom";
+  if (/^([AD]?V(CC|DD)|V\+|VIN|VBAT)$/i.test(name)) return "top";
+  return /^(OUT(PUT)?|Q|Y)[0-9]*$/i.test(name) ? "right" : "left";
+}

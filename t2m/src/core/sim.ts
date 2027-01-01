@@ -57,7 +57,7 @@ function readOp(c: Circuit, deck: Deck, data: RunData): SimResult {
     // A transistor reports collector-emitter or drain-source voltage.
     const [x, y] = isTransistor(part.type) ? PART_TYPES[part.type].pins.slice(1) : PART_TYPES[part.type].pins;
     const a = pinVolts.get(`${part.ref}.${x}`), b = pinVolts.get(`${part.ref}.${y}`);
-    if (part.type === "connector" || a === undefined || b === undefined) continue; // unconnected pin
+    if (part.type === "connector" || part.type === "ic" || a === undefined || b === undefined) continue; // unconnected pin
     const volts = a - b;
     let amps: number | null = null;
     if (part.type === "resistor") amps = volts / part.value!;

@@ -5,10 +5,13 @@ M1 tiny tasks: values (D2, G5), checker (D1, D3, X1), SPICE and simulation (G1, 
 short manual, command line (A1), web page, requirement tracker, self-review.
 
 ## Works (proof)
-- `npm test`: 60 tests. 21 hand-calculated circuits in `tests/circuits/`.
+- `npm test`: 65 tests. 21 hand-calculated circuits in `tests/circuits/`.
 - Parts: R, C, L, sources, connectors, diode, zener, LED, NPN, PNP, N and P MOSFET.
 - Drawing: textbook transistor stages, supply bars, rows that wrap to the screen width. 2000 random
   circuits pass the read-back check with no text on text or wires and no part lying on another.
+- Chips (M2 step 1): drawn from their own pin table with real pin numbers; `examples/ne555.json`
+  (gates G8 and G12 pass). A chip circuit is NOT RUN in the simulator. The chip connects to the other
+  parts by net names, not yet by drawn wires.
 - Goals: DC voltage, low/high-pass corner, both edges of a band-pass.
 - Manual: short, with basic safety notes and a simulated open/short fault table.
 - Plain words: the page builds a prompt for any chatbot and checks the answer (T1).
@@ -16,7 +19,7 @@ short manual, command line (A1), web page, requirement tracker, self-review.
 - Live page: https://ranag0786.github.io/for-ai-rewrite-name-leter/
 
 ## Missing or weak
-- No ICs, op-amps, transformers, switches, relays or fuses. No pin-table symbols (X3).
+- No op-amp symbol, transformers, switches, relays or fuses. Chips have no simulation model.
 - Diode and transistor simulation uses textbook models only, and only when the file allows it.
 - Fault table does not cover transistor faults; skipped above 40 parts.
 - No mistake finder (M3), charts (M4) or full manual (M5).
@@ -26,7 +29,9 @@ short manual, command line (A1), web page, requirement tracker, self-review.
 - Nothing is bench verified.
 
 ## Next step
-Rest of M2: op-amp and IC symbols from pin tables (W1, X3, G12), measured text (W5), G8, viewer (V1-V4).
+Rest of M2, in order: wire parts next to chip pins; op-amp symbol; other W1 symbols (switch, fuse, pot,
+transformer, relay, JFET, bridge, ...) with W2 tests; W6 titles and grid squares; W5 measured text;
+W7 500 random circuits with all parts; viewer (V1-V4). Graphs belong to M4.
 
 ## Use
     cd t2m && npm ci && npm run dev

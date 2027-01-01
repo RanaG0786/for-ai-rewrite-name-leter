@@ -1,5 +1,5 @@
 // SPICE netlist, generated from the circuit only.
-import { PART_TYPES, isGround, isSemiconductor, isTransistor, natural } from "./model.ts";
+import { PART_TYPES, isGround, isSemiconductor, isTransistor, natural, pinsOf } from "./model.ts";
 import type { Circuit } from "./model.ts";
 import { toSpice } from "./units.ts";
 
@@ -75,7 +75,10 @@ export function makeDeck(c: Circuit): Deck {
     taken.add(element.toUpperCase());
     name[part.ref] = element;
     const [a, b] = PART_TYPES[part.type].pins.map((p) => pinNode.get(`${part.ref}.${p}`));
-    if (isSemiconductor(part.type)) {
+    if (part.type === "ic") {
+      lines.push(`* ${element} ${pinsOf(part).map((p) => pinNode.get(`${part.ref}.${p}`)).join(" ")} ${part.device} (no model)`);
+      blocked.push(`no model for ${part.ref} (${part.device}): ICs cannot be simulated yet`);
+    } else if (isSemiconductor(part.type)) {
       const nodes = (ORDER[part.type] ?? ["A", "K"]).map((p) => pinNode.get(`${part.ref}.${p}`)).join(" ");
       const missing = !part.generic ? `no model for ${part.ref} (${part.device}): add "model": "generic" to try a textbook ${part.type}`
         : part.type === "zener" && part.zenerV === undefined ? `${part.ref} needs zener_V, its breakdown voltage` : null;
@@ -93,7 +96,8 @@ export function makeDeck(c: Circuit): Deck {
       lines.push(`${element} ${a} ${b} DC ${toSpice(part.value)}${part.acV ? ` AC ${toSpice(part.acV)}` : ""}`);
     } else lines.push(`${element} ${a} ${b} ${toSpice(part.value)}`);
   }
-  blocked.push(...circuitProblems(c, pinNode, new Set(Object.values(node))));
+  // An IC has unknown paths inside, so loop and DC-path checks would only guess.
+  if (!c.parts.some((p) => p.type === "ic")) blocked.push(...circuitProblems(c, pinNode, new Set(Object.values(node))));
   return { lines, node, name, blocked };
 }
 

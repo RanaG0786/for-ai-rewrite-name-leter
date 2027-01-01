@@ -4,7 +4,7 @@
 // Every part has its own column, so nothing lies on top of anything else.
 import { PART_TYPES, isGround, isSemiconductor, isTransistor, natural, pinsOf } from "./model.ts";
 import type { Circuit, Part } from "./model.ts";
-import { ground, symbol, transistorPins } from "./symbols.ts";
+import { ground, icSide, symbol, transistorPins } from "./symbols.ts";
 import { netKey } from "./spice.ts";
 import { toText } from "./units.ts";
 
@@ -24,6 +24,7 @@ const cross = (p: Point) => `<path d="M${p.x - 5} ${p.y - 5}L${p.x + 5} ${p.y + 
 const valueText = (p: Part): string => {
   if (p.device !== undefined) return p.zenerV ? `${p.device} ${toText(p.zenerV, "V")}` : p.device;
   const base = PART_TYPES[p.type].base;
+  if (p.type === "ic") return p.device!;
   if (base === null) return p.mate ? `to ${p.mate}` : "connector";
   const dc = p.value === null ? "UNKNOWN" : toText(p.value, base);
   return p.acV ? `${dc} + ${toText(p.acV, "V")} AC` : dc;
@@ -85,7 +86,7 @@ export function draw(c: Circuit, maxWidth = 900): Drawing {
     const keyOf = (p: Part, pin: string) => `${p.ref}.${pin}`;
     const ends = (p: Part) => pinsOf(p).map((pin) => signal(keyOf(p, pin)));
     const isSource = (p: Part) => p.type === "vsource" || p.type === "isource";
-    const twoPin = parts.filter((p) => p.type !== "connector" && !isTransistor(p.type));
+    const twoPin = parts.filter((p) => p.type !== "connector" && p.type !== "ic" && !isTransistor(p.type));
 
     // For a two-pin part: the end that stays on the signal line, if the other end is ground, open or a supply.
     const leg = (p: Part): { net: string; near: number; dir: 1 | -1 } | null => {
@@ -488,6 +489,55 @@ export function draw(c: Circuit, maxWidth = 900): Drawing {
     width = Math.max(width, x + 20);
 
     let low = top + 30;
+    // ICs: a box with the real pin numbers. Each pin gets a stub with its net name (same name = joined).
+    let icTop = low;
+    for (const p of parts.filter((q) => q.type === "ic")) {
+      const table = p.pinTable!;
+      const side = { left: [] as string[], right: [] as string[], top: [] as string[], bottom: [] as string[] };
+      for (const n of pinsOf(p)) side[icSide(table[n]!)].push(n);
+      const longest = (pins: string[], of: (n: string) => string) => Math.max(0, ...pins.map((n) => of(n).length)) * CHAR;
+      const netName = (n: string) => signal(keyOf(p, n)) ?? "";
+      const across = [...side.top, ...side.bottom];
+      const slot = Math.max(60, longest(across, netName) + 16, longest(across, (n) => table[n]!) + 12);
+      const w = Math.max(labelWidth(p) + 20, longest(side.left, (n) => table[n]!) + longest(side.right, (n) => table[n]!) + labelWidth(p) + 40, slot * Math.max(side.top.length, side.bottom.length) + 20);
+      const h = Math.max(side.left.length, side.right.length, 2) * 40 + 60;
+      const leftRoom = longest(side.left, netName) + 60, rightRoom = longest(side.right, netName) + 60;
+      const x0 = 10 + leftRoom, y0 = icTop + 60;
+      const pins: Record<string, Point> = {};
+      // The part name sits inside the box, between the top and bottom pin names.
+      const mid = y0 + h / 2;
+      let body = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}"/>`;
+      const stub = (n: string, at: Point, dx: number, dy: number) => {
+        pins[n] = at;
+        const out = { x: at.x + 24 * dx, y: at.y + 24 * dy };
+        const net = netOf.get(keyOf(p, n));
+        if (net === undefined) return void (body += cross(at));
+        body += wire(at, out);
+        if (isGround(net)) {
+          body += ground(out.x, out.y);
+          rails.push({ net, board, sheet, y: out.y, x1: out.x, x2: out.x });
+        } else if (dy) body += label(out.x, out.y + (dy < 0 ? -6 : 14), net, out, "middle");
+        else body += label(out.x + 4 * dx, out.y + 4, net, out, dx < 0 ? "end" : "start");
+      };
+      (["left", "right"] as const).forEach((where) => side[where].forEach((n, i) => {
+        const dx = where === "left" ? -1 : 1;
+        const at = { x: where === "left" ? x0 : x0 + w, y: y0 + 50 + i * 40 };
+        body += text(at.x - 6 * dx, at.y + 4, table[n]!, where === "left" ? "start" : "end") + text(at.x + 8 * dx, at.y - 5, n);
+        stub(n, at, dx, 0);
+      }));
+      (["top", "bottom"] as const).forEach((where) => side[where].forEach((n, i) => {
+        const dy = where === "top" ? -1 : 1;
+        const at = { x: x0 + w / 2 + (i - (side[where].length - 1) / 2) * slot, y: where === "top" ? y0 : y0 + h };
+        body += text(at.x, at.y - 16 * dy + (where === "top" ? 4 : 0), table[n]!) + text(at.x + 5, at.y + 14 * dy + (where === "top" ? 4 : 0), n, "start");
+        stub(n, at, 0, dy);
+      }));
+      body += text(x0 + w / 2, mid - 3, p.ref) + text(x0 + w / 2, mid + 13, valueText(p));
+      place(p, body, pins, x0, y0, w, h);
+      width = Math.max(width, x0 + w + rightRoom + 10);
+      icTop = y0 + h + 70;
+      low = icTop;
+    }
+
     for (const r of rows) {
       if (!r.ops.length) continue;
       const y = low + r.up;

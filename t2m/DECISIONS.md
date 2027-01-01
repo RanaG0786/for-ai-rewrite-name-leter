@@ -22,3 +22,6 @@
   names mean joined, and the read-back check confirms it.
 - The screen drawing is laid out for the screen width; downloaded files always use one fixed width.
 - Semiconductors are simulated only with `"model": "generic"` written in the file, and are labelled.
+
+- Chips are type `ic` with a `pin_table` (number to name) in the circuit file. Box side comes from the pin
+  name (supply top, ground bottom, OUT right, rest left); it only places pins, never changes connections.
