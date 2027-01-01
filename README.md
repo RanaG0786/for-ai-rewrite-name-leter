@@ -82,7 +82,7 @@ The built-in examples are low-voltage learning examples. Mains and high voltage 
 
 `npm run build` copies only browser assets to the ignored `build/site/` directory and writes CLI smoke output to `build/cli-smoke/`. `npm run trial:m0` checks a two-node `elkjs@0.12.2` layout and real RC operating-point/AC runs through `eecircuit-engine@2.2.0`.
 
-The static site is ready for GitHub Pages, but public Pages deployment is not done: the current GitHub connection cannot change the `github-pages` environment branch policy. The verified live preview is the Arena **CircuitLens Website** on port 3000. In M0, the UI simulation button requires `npm start`; a static site does not provide that API. The ngspice trial itself runs in Node and CI. No `elkjs` or engine package is bundled into the static site.
+The owner has chosen **Arena preview only** for M0; GitHub Pages is not used. The verified live preview is the Arena **CircuitLens Website** on port 3000, started with `npm start`. That server also provides the UI simulation API. The ngspice trial itself runs in Node and CI. No `elkjs` or engine package is bundled into the static site.
 
 See `RESEARCH.md` for candidate licences and `NOTICE.md` for dependency distribution limits.
 
