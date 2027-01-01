@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Finding } from "../core/model.ts";
 import type { Built } from "../core/project.ts";
 import { toText } from "../core/units.ts";
-import { Viewer, type Selection } from "./Viewer.tsx";
+import { Viewer, type Drag, type Selection } from "./Viewer.tsx";
 import { targetOf, type Target } from "./pick.ts";
 
 export interface Answer { findings: Finding[]; built: Built | null; crash?: string; blocked?: string[] }
@@ -20,8 +20,8 @@ function useFile(content: string, type: string): string {
 // A line of a list that can be tapped to show what it is about.
 const Line = ({ onClick, children }: { onClick: () => void; children: React.ReactNode }) => <button className="line" onClick={onClick}>{children}</button>;
 
-function Circuit({ built, selection, onSelect, show }: {
-  built: Built; selection: Selection | null; onSelect: (target: Target | null) => void; show: (where: string) => void;
+function Circuit({ built, selection, onSelect, show, drag }: {
+  drag?: Drag; built: Built; selection: Selection | null; onSelect: (target: Target | null) => void; show: (where: string) => void;
 }) {
   const drawing = useFile(built.drawing.svg, "image/svg+xml");
   const manual = useFile(built.manual, "text/html");
@@ -29,7 +29,7 @@ function Circuit({ built, selection, onSelect, show }: {
   return (
     <>
       <h2>Drawing</h2>
-      <Viewer url={drawing} built={built} selection={selection} onSelect={onSelect} />
+      <Viewer url={drawing} built={built} selection={selection} onSelect={onSelect} drag={drag} />
       <h2>Simulation</h2>
       {built.sim.generic.length > 0 && (
         <p className="error">Textbook (generic) models were used for {built.sim.generic.join(", ")}. Real parts will give different numbers.</p>
@@ -62,7 +62,7 @@ function Circuit({ built, selection, onSelect, show }: {
 }
 
 // "locate" selects the place of a problem in the circuit text.
-export function Results({ answer, locate }: { answer: Answer; locate?: (where: string, message: string) => void }) {
+export function Results({ answer, locate, drag }: { drag?: Drag; answer: Answer; locate?: (where: string, message: string) => void }) {
   const [selection, setSelection] = useState<Selection | null>(null);
   const times = useRef(0);
   const onSelect = (target: Target | null) => setSelection(target && { target, zoom: 0 });
@@ -101,7 +101,7 @@ export function Results({ answer, locate }: { answer: Answer; locate?: (where: s
           </ul>
         </>
       )}
-      {answer.built && <Circuit built={answer.built} selection={selection} onSelect={onSelect} show={show} />}
+      {answer.built && <Circuit built={answer.built} selection={selection} onSelect={onSelect} show={show} drag={drag} />}
     </section>
   );
 }

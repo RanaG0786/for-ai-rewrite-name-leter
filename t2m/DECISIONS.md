@@ -18,9 +18,9 @@
 
 ## Layout and models (drawing rewrite 2)
 - Own layout kept instead of elkjs: textbook placement (collector resistor above, emitter parts below,
-  supply bars) is easier to state as rules than to get from a general graph layout. Rows wrap; equal net
-  names mean joined, and the read-back check confirms it.
-- The screen drawing is laid out for the screen width; downloaded files always use one fixed width.
+  supply bars) is easier to state as rules than to get from a general graph layout. Equal net names mean
+  joined, and the read-back check confirms it.
+- Wired drawings are never wrapped into rows, on any screen (owner approved, 23 Dec 2026). Signals stay left to right; a narrow screen shows the whole sheet small and the reader zooms. The screen and the downloaded files use the same drawing. This replaces the earlier rule that the screen drawing was laid out for the screen width.
 - Semiconductors are simulated only with `"model": "generic"` written in the file, and are labelled.
 
 - Chips are type `ic` with a `pin_table` (number to name) in the circuit file. Box side comes from the pin
@@ -35,4 +35,5 @@
 - Pin leads that would touch another net's are shortened to 5 px; if they still touch, wiring fails. A crossing within 15 px of a pin costs 300 in the router (avoided, not forbidden). elkjs's own wires are not covered by that cost.
 - Every push to the branch runs test, build, deploy, then a check of the published page. The build writes the commit and date into the page and into `version.json`; the page compares them and offers a reload, never reloading by itself. Typed text is kept in browser storage.
 - Taps are worked out from the finished SVG (`netShapes`, sharing the reader `checkDrawing` uses) and the parts' boxes. A problem with no drawing to show (an error stops drawing) selects its place in the circuit text instead. The highlight is a layer over the drawing; the drawing file itself is not changed.
-- A wired drawing takes its places from a layout without row breaks, whatever width was asked for. Rows are only for the fallback that joins pieces by net names.
+- So a wired drawing takes its places from a layout without row breaks, whatever width is asked for. Rows remain only in the fallback that is not fully wired and joins pieces by net names.
+- Dragging a part (finger or mouse) redraws on release, through the same reroute-and-check path as the layout file; nothing is simulated again. A spot that cannot be drawn is refused with the reason. Moved places live only on the screen until saving is built (task 2b). Several boards or sheets and connectors cannot be moved yet.

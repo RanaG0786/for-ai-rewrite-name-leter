@@ -5,7 +5,8 @@ import { valueText } from "../core/draw.ts";
 import { pinsOf } from "../core/model.ts";
 import type { Built } from "../core/project.ts";
 import { netShapes } from "../core/roundtrip.ts";
-import { boundsOf, hit, type Target } from "./pick.ts";
+import { onStep } from "../core/layout.ts";
+import { boundsOf, hit, partAt, type Target } from "./pick.ts";
 
 const READABLE = 0.8; // 13 px lettering is still about 10 px
 const LARGEST = 4;
@@ -13,8 +14,14 @@ const LARGEST = 4;
 interface View { s: number; x: number; y: number } // scale, and where the drawing's corner is in the window
 export interface Selection { target: Target; zoom: number } // "zoom" changes when the view should go there
 
-export function Viewer({ url, built, selection, onSelect }: {
-  url: string; built: Built; selection: Selection | null; onSelect: (target: Target | null) => void;
+// Moving parts. The drawing is redone when the finger lets go.
+export interface Drag {
+  busy: boolean; refused: string[]; moved: boolean;
+  drop: (ref: string, dx: number, dy: number) => void; reset: () => void;
+}
+
+export function Viewer({ url, built, selection, onSelect, drag }: {
+  drag?: Drag; url: string; built: Built; selection: Selection | null; onSelect: (target: Target | null) => void;
 }) {
   const { width, height, svg, parts } = built.drawing;
   const nets = useMemo(() => netShapes(built.circuit, svg), [built]);
@@ -25,6 +32,8 @@ export function Viewer({ url, built, selection, onSelect }: {
   const [full, setFull] = useState(false);
   const fingers = useRef(new Map<number, { x: number; y: number }>());
   const tap = useRef<{ x: number; y: number } | null>(null); // null once the touch has become a drag or pinch
+  const held = useRef<{ ref: string; x: number; y: number } | null>(null); // the part under the first finger
+  const [ghost, setGhost] = useState<{ ref: string; dx: number; dy: number } | null>(null); // where it is going
 
   const start = Math.max(Math.min(1, room.w / width || 1), READABLE);
   const fit = room.w ? Math.min(1, room.w / width, room.h / height) : 1;
@@ -37,6 +46,7 @@ export function Viewer({ url, built, selection, onSelect }: {
     return { s: scale, x: along(x, width * scale, room.w), y: along(y, height * scale, room.h) };
   };
   const shown = keep(view ?? { s: start, x: 0, y: 0 });
+  const units = (p: { x: number; y: number }) => ({ x: (p.x - shown.x) / shown.s + origin[0]!, y: (p.y - shown.y) / shown.s + origin[1]! });
 
   // Zoom so that the window's point (px, py) stays on the same spot of the drawing.
   const zoomed = (v: View, factor: number, px: number, py: number): View => {
@@ -70,6 +80,24 @@ export function Viewer({ url, built, selection, onSelect }: {
     return () => b.removeEventListener("wheel", turn);
   }, []);
 
+  // A redraw is over: the outline goes. If the whole sheet had to shift to make room, shift the view back.
+  const before = useRef(built);
+  useLayoutEffect(() => {
+    const old = before.current;
+    before.current = built;
+    if (old === built) return;
+    const steady = built.drawing.parts.map((b) => {
+      const was = old.drawing.parts.find((p) => p.ref === b.ref);
+      return was && `${b.x - was.x} ${b.y - was.y}`;
+    });
+    // The shift that most parts share; the dragged one is the exception.
+    const [dx = 0, dy = 0] = (steady.sort((a, b) => steady.filter((s) => s === b).length - steady.filter((s) => s === a).length)[0] ?? "0 0").split(" ").map(Number);
+    const wasFit = room.w ? Math.min(1, room.w / old.drawing.width, room.h / old.drawing.height) : 1;
+    // A view that showed everything goes on showing everything; a closer one stays where it was.
+    setView((v) => v && (v.s <= wasFit * 1.01 ? { s: 0, x: 0, y: 0 } : { ...v, x: v.x - dx * v.s, y: v.y - dy * v.s }));
+  }, [built]);
+  useEffect(() => { if (!drag?.busy) setGhost(null); }, [drag?.busy]);
+
   // A problem or goal was tapped in a list: go to it.
   useEffect(() => {
     const area = selection?.zoom ? boundsOf(selection.target, nets, parts) : null;
@@ -88,6 +116,9 @@ export function Viewer({ url, built, selection, onSelect }: {
     e.currentTarget.setPointerCapture(e.pointerId);
     fingers.current.set(e.pointerId, spot(e));
     tap.current = fingers.current.size === 1 ? spot(e) : null;
+    const ref = tap.current && drag && !drag.busy ? partAt(parts, units(tap.current), 8 / shown.s) : null;
+    held.current = ref ? { ref, ...spot(e) } : null; // a second finger lets go of the part
+    if (!drag?.busy) setGhost(null);
   }
   function move(e: PointerEvent) {
     const was = fingers.current.get(e.pointerId);
@@ -96,6 +127,8 @@ export function Viewer({ url, built, selection, onSelect }: {
     if (tap.current && Math.hypot(now.x - tap.current.x, now.y - tap.current.y) < 8) return; // a finger is never quite still
     tap.current = null;
     fingers.current.set(e.pointerId, now);
+    const part = held.current;
+    if (part) return setGhost({ ref: part.ref, dx: onStep((now.x - part.x) / shown.s), dy: onStep((now.y - part.y) / shown.s) });
     setView((v) => {
       const from = v ? keep(v) : shown;
       if (!other) return keep({ ...from, x: from.x + now.x - was.x, y: from.y + now.y - was.y });
@@ -106,15 +139,20 @@ export function Viewer({ url, built, selection, onSelect }: {
   }
   function up(e: PointerEvent) {
     fingers.current.delete(e.pointerId);
-    if (tap.current && e.type === "pointerup")
-      onSelect(hit(nets, parts, { x: (tap.current.x - shown.x) / shown.s + origin[0]!, y: (tap.current.y - shown.y) / shown.s + origin[1]! }, shown.s));
-    tap.current = null;
+    if (tap.current && e.type === "pointerup") onSelect(hit(nets, parts, units(tap.current), shown.s));
+    else if (held.current && ghost && e.type === "pointerup" && (ghost.dx || ghost.dy)) {
+      setView(shown); // the new drawing must not move the view
+      drag!.drop(ghost.ref, ghost.dx, ghost.dy);
+    } else if (held.current) setGhost(null);
+    tap.current = held.current = null;
   }
 
   const size = { width: width * shown.s, height: height * shown.s, transform: `translate(${shown.x}px, ${shown.y}px)` };
   const target = selection?.target;
   const net = target?.kind === "net" ? nets.get(target.key) : undefined;
   const area = target?.kind === "part" ? boundsOf(target, nets, parts) : null;
+
+  const going = ghost && parts.find((b) => b.ref === ghost.ref);
 
   return (
     <div className={full ? "viewer full" : "viewer"}>
@@ -123,18 +161,30 @@ export function Viewer({ url, built, selection, onSelect }: {
         <button onClick={() => zoom(0.8)}>Zoom out</button>{" "}
         <button onClick={() => setView({ s: fit, x: 0, y: 0 })}>Fit</button>{" "}
         <button onClick={() => scaleTo(1)}>Full size</button>{" "}
-        <button onClick={() => (setFull(!full), setView(null))}>{full ? "Close" : "Full screen"}</button>
+        <button onClick={() => (setFull(!full), setView(null))}>{full ? "Close" : "Full screen"}</button>{" "}
+        {drag && <button onClick={drag.reset} disabled={!drag.moved || drag.busy}>Reset to automatic</button>}
+        {drag?.busy && <span role="status"> Updating…</span>}
       </p>
+      <div className="stage">
       <div className="drawing" ref={box} style={{ height: tall }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
         <img src={url || undefined} alt="Schematic" draggable={false} style={size} />
         <svg className="marks" viewBox={`${origin[0]} ${origin[1]} ${width} ${height}`} style={size}>
           {net?.lines.map(([x1, y1, x2, y2], i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} />)}
           {net?.points.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={7} />)}
+          {going && <rect className="ghost" x={going.x + ghost.dx} y={going.y + ghost.dy} width={going.w} height={going.h} rx={4} />}
           {area && <rect x={area.x - 6} y={area.y - 6} width={area.w + 12} height={area.h + 12} rx={6} />}
         </svg>
       </div>
+      {/* On top of the drawing, so that it is seen where the part was let go. */}
+      {!!drag?.refused.length && (
+        <div id="refused" className="error" role="alert">
+          <strong>Not moved.</strong> The part is back where it was, because there:
+          <ul>{drag.refused.slice(0, 3).map((reason) => <li key={reason}>{reason}</li>)}</ul>
+        </div>
+      )}
+      </div>
       <Picked built={built} target={target} />
-      <p>Tap a part or a wire. Drag to move around. Pinch, use the wheel or the buttons to zoom.</p>
+      <p>Tap a part or a wire. Drag a part to move it, or drag empty space to move around. Pinch, use the wheel or the buttons to zoom.</p>
     </div>
   );
 }

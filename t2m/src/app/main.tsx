@@ -4,6 +4,10 @@ import { chatbotPrompt, fixPrompt } from "../core/prompt.ts";
 import { CopyButton } from "./CopyButton.tsx";
 import { loadDraft, saveDraft } from "./draft.ts";
 import { locate } from "./locate.ts";
+import { dragged } from "./pick.ts";
+import type { Moved } from "./answer.ts";
+import type { Move } from "../core/layout.ts";
+import type { Spot } from "../core/stage.ts";
 import { Results, type Answer } from "./Results.tsx";
 import { UpdateNotice, Version } from "./update.tsx";
 
@@ -22,21 +26,66 @@ function App() {
 
   useEffect(() => { saveDraft({ text, words }); }, [text, words]);
 
+  const wanted = useRef(0); // the number of the request whose reply is still wanted
+  const auto = useRef<Map<string, Spot> | undefined>(undefined); // the automatic places of the parts
+  const [moves, setMoves] = useState<Move[]>([]); // parts dragged elsewhere; never part of the circuit
+  const [moving, setMoving] = useState(false);
+  const [refused, setRefused] = useState<string[]>([]);
+
   useEffect(() => () => worker.current?.terminate(), []);
 
-  function run() {
+  function send(message: { text: string } | { moves: Move[] }, asked?: Move[]) {
+    const id = ++wanted.current;
     worker.current ??= new Worker(new URL("./build.worker.ts", import.meta.url), { type: "module" });
-    worker.current.onmessage = (event: MessageEvent<Answer>) => { setAnswer(event.data); setBusy(false); };
+    worker.current.onmessage = ({ data }: MessageEvent<{ id: number; answer?: Answer; moved?: Moved }>) => {
+      if (data.id !== wanted.current) return;
+      if (data.answer) {
+        auto.current = data.answer.built?.drawing.spots;
+        setAnswer(data.answer);
+        setBusy(false);
+        return;
+      }
+      setMoving(false);
+      const moved = data.moved!;
+      if ("blocked" in moved) return setRefused(moved.blocked); // the part stays where it was
+      setAnswer((now) => now && { ...now, built: moved.built });
+      setMoves(asked ?? []);
+    };
     worker.current.onerror = (event) => {
       setAnswer({ findings: [], built: null, crash: event.message || "could not load the simulator" });
       setBusy(false);
+      setMoving(false);
       worker.current = null;
     };
+    worker.current.postMessage({ id, ...message });
+  }
+
+  // Nothing of an earlier circuit stays: results, moved parts, or a reply still on its way.
+  function clear() {
+    wanted.current++;
+    setAnswer(null);
+    setMoves([]);
+    setMoving(false);
+    setRefused([]);
+  }
+
+  function run() {
+    clear();
     setBusy(true);
     setRuns(runs + 1); // new results start with nothing selected
-    setAnswer(null);
-    worker.current.postMessage({ text });
+    send({ text });
   }
+
+  function place(next: Move[]) {
+    setRefused([]);
+    setMoving(true);
+    send({ moves: next }, next);
+  }
+  const drag = {
+    busy: moving, refused, moved: moves.length > 0,
+    drop: (ref: string, dx: number, dy: number) => place(dragged(auto.current, moves, ref, dx, dy)),
+    reset: () => place([]),
+  };
 
   // Selects the place of a problem in the circuit text and brings it into view.
   function show(where: string, message: string) {
@@ -53,7 +102,7 @@ function App() {
     box.scrollIntoView({ block: "center" });
   }
 
-  const edit = (next: string) => { setText(next); setAnswer(null); }; // old results never stay next to new text
+  const edit = (next: string) => { setText(next); clear(); }; // old results never stay next to new text
 
   return (
     <main>
@@ -85,7 +134,7 @@ function App() {
       {answer && answer.findings.length > 0 && (
         <p><CopyButton label="Copy these problems for the chatbot" text={fixPrompt(answer.findings)} /></p>
       )}
-      {answer && <Results key={runs} answer={answer} locate={show} />}
+      {answer && <Results key={runs} answer={answer} locate={show} drag={drag} />}
       <Version />
       {/* A failed load can mean the old files are gone, so a crash asks again. */}
       <UpdateNotice save={() => saveDraft({ text, words })} check={answer?.crash} />

@@ -1,6 +1,8 @@
 // Which part or net a point of the drawing belongs to, and where on the drawing a part or net is.
 import type { Circuit } from "../core/model.ts";
 import type { Box } from "../core/draw.ts";
+import { onStep, type Move } from "../core/layout.ts";
+import type { Spot } from "../core/stage.ts";
 import type { NetShapes } from "../core/roundtrip.ts";
 
 export type Target = { kind: "part"; ref: string } | { kind: "net"; key: string }; // key: "board/net"
@@ -20,12 +22,26 @@ export function hit(nets: NetShapes, parts: Box[], p: { x: number; y: number }, 
     if (away < netAway) [net, netAway] = [key, away];
   }
   for (const b of parts) {
-    const away = Math.hypot(Math.max(b.x - p.x, 0, p.x - b.x - b.w), Math.max(b.y - p.y, 0, p.y - b.y - b.h));
-    if (away < partAway) [part, partAway] = [b.ref, away];
+    const d = away(b, p);
+    if (d < partAway) [part, partAway] = [b.ref, d];
   }
   if (netAway <= 6 / scale) return { kind: "net", key: net };
   if (partAway <= 16 / scale) return { kind: "part", ref: part };
   return netAway <= 16 / scale ? { kind: "net", key: net } : null;
+}
+
+const away = (b: Box, p: { x: number; y: number }) => Math.hypot(Math.max(b.x - p.x, 0, p.x - b.x - b.w), Math.max(b.y - p.y, 0, p.y - b.y - b.h));
+
+// The part a drag would take hold of: the nearest one within reach.
+export function partAt(parts: Box[], p: { x: number; y: number }, reach: number): string | null {
+  const best = parts.map((b) => ({ ref: b.ref, d: away(b, p) })).sort((a, b) => a.d - b.d)[0];
+  return best && best.d <= reach ? best.ref : null;
+}
+
+// The list of moved parts after one more drag. "auto" holds the automatic places.
+export function dragged(auto: Map<string, Spot> | undefined, moves: Move[], ref: string, dx: number, dy: number): Move[] {
+  const from = moves.find((m) => m.ref === ref) ?? auto?.get(ref) ?? { x: 0, y: 0 };
+  return [...moves.filter((m) => m.ref !== ref), { ref, x: onStep(from.x + dx), y: onStep(from.y + dy) }];
 }
 
 export function boundsOf(target: Target, nets: NetShapes, parts: Box[]): Area | null {
