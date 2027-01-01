@@ -7,7 +7,7 @@ test("examples can be checked, drawn and simulated at 1300 px and 390 px", async
   page.on("pageerror", (e) => errors.push(e.message));
   for (const width of [1300, 390]) {
     await page.setViewportSize({ width, height: 700 });
-    await page.goto("/");
+    await page.goto("./");
     await page.getByRole("button", { name: "divider" }).click();
     await page.locator("#run").click();
     await expect(page.locator("#voltages")).toContainText("main/OUT: 6 V (DC", { timeout: 60000 });

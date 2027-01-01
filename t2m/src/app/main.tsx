@@ -2,17 +2,22 @@ import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { chatbotPrompt, fixPrompt } from "../core/prompt.ts";
 import { CopyButton } from "./CopyButton.tsx";
+import { loadDraft, saveDraft } from "./draft.ts";
 import { Results, type Answer } from "./Results.tsx";
+import { UpdateNotice, Version } from "./update.tsx";
 
 const files = import.meta.glob<string>("../../examples/*.json", { query: "?raw", import: "default", eager: true });
 const examples = Object.entries(files).map(([path, text]) => ({ name: path.split("/").pop()!.replace(".json", ""), text }));
 
 function App() {
-  const [text, setText] = useState(examples[0]?.text ?? "");
+  const [draft] = useState(loadDraft);
+  const [text, setText] = useState(draft?.text ?? examples[0]?.text ?? "");
   const [busy, setBusy] = useState(false);
   const [answer, setAnswer] = useState<Answer | null>(null);
   const worker = useRef<Worker | null>(null);
-  const [words, setWords] = useState("");
+  const [words, setWords] = useState(draft?.words ?? "");
+
+  useEffect(() => { saveDraft({ text, words }); }, [text, words]);
 
   useEffect(() => () => worker.current?.terminate(), []);
 
@@ -62,6 +67,9 @@ function App() {
         <p><CopyButton label="Copy these problems for the chatbot" text={fixPrompt(answer.findings)} /></p>
       )}
       {answer && <Results answer={answer} />}
+      <Version />
+      {/* A failed load can mean the old files are gone, so a crash asks again. */}
+      <UpdateNotice save={() => saveDraft({ text, words })} check={answer?.crash} />
     </main>
   );
 }
