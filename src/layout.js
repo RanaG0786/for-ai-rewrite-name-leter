@@ -1,34 +1,13 @@
-import { PART_TYPES, partPinNames, pinoutEntries } from './model.js';
+import { PART_TYPES, partPinNames } from './model.js';
 import { libraryLocalPins, variantForPart } from './tscircuit.js';
 import { analyzeWireLayout, wireKey, WIRE_EPSILON } from './wire-semantics.js';
 import { generalLayout } from './general-router.js';
+import { boxGeometry, mirrorScale, mirrorPoint, rotatePoint, placementBody, segmentHitsBody, isTerminalPart } from './part-geometry.js';
+
+export { boxGeometry, mirrorScale, mirrorPoint, rotatePoint } from './part-geometry.js';
 
 const TWO_TERMINAL = new Set(['resistor', 'capacitor', 'capacitor_polar', 'inductor', 'diode', 'led', 'zener', 'battery', 'dc_source', 'ac_source', 'switch', 'fuse', 'speaker']);
 const LOCAL_TWO_TERMINAL = new Set([...TWO_TERMINAL, 'current_source', 'microphone']);
-
-// Shared geometry for user-defined IC and connector boxes. The pin names come
-// from the supplied pin table; their positions are generated, not guessed.
-export function boxGeometry(part) {
-  const entries = pinoutEntries(part) || [];
-  const leftCount = Math.ceil(entries.length / 2);
-  const rightCount = Math.floor(entries.length / 2);
-  const rows = Math.max(1, leftCount, rightCount);
-  const width = 120;
-  const height = Math.max(80, rows * 28 + 20);
-  const pins = {}, edges = {};
-  const place = (sideEntries, side) => {
-    const externalX = side === 'left' ? -width / 2 - 20 : width / 2 + 20;
-    const edgeX = side === 'left' ? -width / 2 : width / 2;
-    sideEntries.forEach((entry, index) => {
-      const y = (index - (sideEntries.length - 1) / 2) * 28;
-      pins[entry.name] = { x: externalX, y };
-      edges[entry.name] = { x: edgeX, y };
-    });
-  };
-  place(entries.slice(0, leftCount), 'left');
-  place(entries.slice(leftCount), 'right');
-  return { width, height, entries, pins, edges };
-}
 
 export function localPins(type, part = null) {
   if (!PART_TYPES[type]) return {};
@@ -56,32 +35,6 @@ export function localPins(type, part = null) {
   if (type === 'relay') return { 'coil+': { x: -65, y: -30 }, 'coil-': { x: -65, y: 30 }, sw1: { x: 65, y: -30 }, sw2: { x: 65, y: 30 } };
   if (type === 'port' || type === 'testpoint') return { 1: { x: -60, y: 0 } };
   return {};
-}
-
-export function mirrorScale(mirror = false) {
-  if (mirror === undefined || mirror === null || mirror === false) return { x: 1, y: 1 };
-  if (mirror === true || mirror === 'x' || mirror === 'horizontal') return { x: -1, y: 1 };
-  if (mirror === 'y' || mirror === 'vertical') return { x: 1, y: -1 };
-  if (mirror === 'both') return { x: -1, y: -1 };
-  return null;
-}
-
-export function mirrorPoint(point, mirror = false) {
-  const scale = mirrorScale(mirror);
-  return scale ? { x: point.x * scale.x, y: point.y * scale.y } : { x: NaN, y: NaN };
-}
-
-export function rotatePoint(point, rotation = 0) {
-  const numeric = Number(rotation);
-  if (!Number.isFinite(numeric)) return { x: NaN, y: NaN };
-  const angle = ((numeric % 360) + 360) % 360;
-  if (angle === 90) return { x: -point.y, y: point.x };
-  if (angle === 180) return { x: -point.x, y: -point.y };
-  if (angle === 270) return { x: point.y, y: -point.x };
-  if (angle === 0) return { x: point.x, y: point.y };
-  const radians = angle * Math.PI / 180;
-  const cosine = Math.cos(radians), sine = Math.sin(radians);
-  return { x: point.x * cosine - point.y * sine, y: point.x * sine + point.y * cosine };
 }
 
 export function pinPosition(placement, pin) {
@@ -358,6 +311,34 @@ export function validateLayout(circuit, layout) {
   // Do not build a graph from malformed geometry or unknown nets. The located
   // structural errors are the useful failure; no partial drawing is accepted.
   if (errors.length) return errors;
+
+  const bodies = [];
+  for (const item of layout.placements) {
+    const part = circuit.parts.find((candidate) => candidate.ref === item.ref) || item.part;
+    // Single-pin terminals are connection markers, not component bodies. This
+    // also preserves the existing W3/W4 terminal-crossing geometry fixtures.
+    if (isTerminalPart(part)) continue;
+    const body = placementBody(part, item);
+    if (!body) {
+      errors.push({ rule: 'LAY-014', message: `Cannot determine the body bounds for part ${item.ref}.`, where: item.ref });
+      continue;
+    }
+    bodies.push({ ref: item.ref, body });
+  }
+  if (errors.length) return errors;
+  const reportedCrossings = new Set();
+  for (const [wireIndex, wire] of layout.wires.entries()) {
+    for (let segmentIndex = 1; segmentIndex < wire.points.length; segmentIndex++) {
+      const a = wire.points[segmentIndex - 1], b = wire.points[segmentIndex];
+      for (const { ref, body } of bodies) {
+        const key = `${wireIndex}:${ref}`;
+        if (!reportedCrossings.has(key) && segmentHitsBody(a, b, body)) {
+          errors.push({ rule: 'LAY-014', message: `Wire ${wireIndex} crosses part ${ref} body.`, where: `wires.${wireIndex}.points.${segmentIndex}` });
+          reportedCrossings.add(key);
+        }
+      }
+    }
+  }
 
   const analysis = analyzeWireLayout(layout, pins, { groundNet: circuit.ground, groundPoints });
   errors.push(...analysis.errors);

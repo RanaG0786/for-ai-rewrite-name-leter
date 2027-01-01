@@ -1,4 +1,5 @@
 import { partPinNames } from './model.js';
+import { placementBody, pointInBody, segmentHitsBody, isTerminalPart } from './part-geometry.js';
 
 // A deliberately small, deterministic prototype router. It uses a 5 px grid,
 // one placement per grid cell, and a shortest-path search for each net. It does
@@ -106,11 +107,41 @@ function makeGrid(circuit, placements, pinPosition) {
     if (!pinNets.has(node)) pinNets.set(node, new Set());
     pinNets.get(node).add(pin.net);
   }
-  return { left, top, right, bottom, columns, rows, pins, pinNodes, pinNets, nodeAt };
+  const grid = {
+    left, top, right, bottom, columns, rows, pins, pinNodes, pinNets, nodeAt,
+    bodies: [], blockedNodes: new Set(), blockedEdges: new Set(),
+  };
+  for (const item of placements) {
+    if (isTerminalPart(item.part)) continue;
+    const body = placementBody(item.part, item);
+    if (!body) return null;
+    grid.bodies.push(body);
+  }
+  for (const body of grid.bodies) {
+    const minColumn = Math.max(0, Math.floor((body.minX - left) / GRID) - 1);
+    const maxColumn = Math.min(columns - 1, Math.ceil((body.maxX - left) / GRID) + 1);
+    const minRow = Math.max(0, Math.floor((body.minY - top) / GRID) - 1);
+    const maxRow = Math.min(rows - 1, Math.ceil((body.maxY - top) / GRID) + 1);
+    for (let row = minRow; row <= maxRow; row++) for (let column = minColumn; column <= maxColumn; column++) {
+      const node = row * columns + column, point = pointAt(grid, node);
+      if (pointInBody(point, body)) grid.blockedNodes.add(node);
+      if (column < columns - 1 && segmentHitsBody(point, pointAt(grid, node + 1), body)) grid.blockedEdges.add(edgeKey(node, node + 1));
+      if (row < rows - 1 && segmentHitsBody(point, pointAt(grid, node + columns), body)) grid.blockedEdges.add(edgeKey(node, node + columns));
+    }
+  }
+  // A pin buried inside artwork has no safe external landing. Reject the
+  // candidate rather than routing a wire through the symbol to reach it.
+  if (pins.some((pin) => grid.blockedNodes.has(pin.endpointNode))) return null;
+  return grid;
 }
 
 function pointAt(grid, node) {
   return { x: grid.left + (node % grid.columns) * GRID, y: grid.top + Math.floor(node / grid.columns) * GRID };
+}
+
+function edgeKey(a, b) {
+  const low = Math.min(a, b), high = Math.max(a, b);
+  return low * 2 + (high - low === 1 ? 0 : 1);
 }
 
 function compress(nodes, grid) {
@@ -175,6 +206,7 @@ function treeBounds(tree, grid) {
 }
 
 function findPath(start, tree, net, grid, owners, expansions) {
+  if (grid.blockedNodes.has(start)) return null;
   if (tree.has(start)) return [start];
   const bounds = treeBounds(tree, grid);
   const heuristic = (node) => {
@@ -208,6 +240,7 @@ function findPath(start, tree, net, grid, owners, expansions) {
       const nx = x + direction.dx, ny = y + direction.dy;
       if (nx < 0 || ny < 0 || nx >= grid.columns || ny >= grid.rows) continue;
       const node = ny * grid.columns + nx;
+      if (grid.blockedNodes.has(node) || grid.blockedEdges.has(edgeKey(current.node, node))) continue;
       const nets = grid.pinNets.get(node);
       if (nets && [...nets].some((candidate) => candidate !== net)) continue;
       const owner = owners.get(node);

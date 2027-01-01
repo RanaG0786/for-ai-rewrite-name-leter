@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getExample } from '../src/examples.js';
+import { COMPLEX_EXAMPLE, getExample } from '../src/examples.js';
 import { makeLayout, validateLayout } from '../src/layout.js';
 import { renderSchematic } from '../src/render.js';
 import { validateCircuit } from '../src/validate.js';
@@ -37,6 +37,25 @@ test('[W1] layout part coverage fails closed instead of dropping or crashing on 
   assert.deepEqual(validateLayout(report.circuit, layout), []);
   const svg = renderSchematic(report.circuit, layout);
   for (const part of report.circuit.parts) assert.match(svg, new RegExp(`data-ref="${part.ref}"`));
+});
+
+test('[W3] wires through part bodies are rejected instead of trusted', () => {
+  const report = validateCircuit(structuredClone(COMPLEX_EXAMPLE.circuit));
+  const base = makeLayout(report.circuit);
+  const source = base.placements.find((item) => item.ref === 'V1');
+  assert.ok(source, 'the fixture must contain V1');
+  const crossing = {
+    ...base,
+    mode: 'wired',
+    wires: [{ net: 'IN', points: [{ x: source.x - 60, y: source.y }, { x: source.x + 60, y: source.y }] }],
+    grounds: [],
+    junctions: [],
+  };
+  const errors = validateLayout(report.circuit, crossing);
+  assert.ok(errors.some((error) => error.rule === 'LAY-014'), JSON.stringify(errors));
+
+  const automatic = makeLayout(report.circuit);
+  assert.ok(!validateLayout(report.circuit, automatic).some((error) => error.rule === 'LAY-014'));
 });
 
 test('[W1] labeled-pin net labels are complete and false wiring claims are blocked', () => {
