@@ -142,11 +142,14 @@ export function Viewer({ url, built, selection, onSelect, drag }: {
   }
   function up(e: PointerEvent) {
     fingers.current.delete(e.pointerId);
+    // Where it was let go, not where the outline was last drawn: that can be a step behind.
+    const part = held.current, dx = part ? onStep((spot(e).x - part.x) / shown.s) : 0, dy = part ? onStep((spot(e).y - part.y) / shown.s) : 0;
     if (tap.current && e.type === "pointerup") onSelect(hit(nets, parts, units(tap.current), shown.s));
-    else if (held.current && ghost && e.type === "pointerup" && (ghost.dx || ghost.dy)) {
+    else if (part && e.type === "pointerup" && (dx || dy)) {
+      setGhost({ ref: part.ref, dx, dy });
       setView(shown); // the new drawing must not move the view
-      drag!.drop(ghost.ref, ghost.dx, ghost.dy);
-    } else if (held.current) setGhost(null);
+      drag!.drop(part.ref, dx, dy);
+    } else if (part) setGhost(null);
     tap.current = held.current = null;
   }
 

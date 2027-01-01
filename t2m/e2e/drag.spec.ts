@@ -38,10 +38,15 @@ test("at phone width: drag a part by finger and mouse, drag the view, get refuse
     await drawing.scrollIntoViewIfNeeded();
     const from = await screen(await middle(ref)), s = await scale(), to = { x: from.x + dx * s, y: from.y + dy * s };
     if (mouse) {
-      await page.mouse.move(from.x, from.y);
-      await page.mouse.down();
-      await page.mouse.move(to.x, to.y, { steps: 5 });
-      await page.mouse.up();
+      // Let go somewhere other than the last movement seen, as a quick flick does on a busy phone:
+      // the part belongs where it was released.
+      const cdp = await page.context().newCDPSession(page);
+      const send = (type: "mouseMoved" | "mousePressed" | "mouseReleased", share: number, buttons: number) =>
+        cdp.send("Input.dispatchMouseEvent", { type, x: from.x + (to.x - from.x) * share, y: from.y + (to.y - from.y) * share, button: "left", buttons, clickCount: 1 });
+      await send("mouseMoved", 0, 0);
+      await send("mousePressed", 0, 1);
+      await send("mouseMoved", 2, 1);
+      await send("mouseReleased", 1, 0);
     } else await finger(page, from, to);
   };
 
