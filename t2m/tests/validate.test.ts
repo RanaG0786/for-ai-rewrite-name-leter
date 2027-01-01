@@ -1,3 +1,4 @@
+import { chatbotPrompt } from "../src/core/prompt.ts";
 import { describe, expect, test } from "vitest";
 import { draw } from "../src/core/draw.ts";
 import { manual } from "../src/core/manual.ts";
@@ -67,5 +68,30 @@ describe("checking the circuit file", () => {
     expect(validate(c).findings).toEqual([]);
     c.parts[3].mate = "R1";
     expect(validate(c).findings.map((f) => f.code)).toContain("BAD_MATE");
+  });
+
+  test("a bad mate gives one error that says what mate is, and no second one", () => {
+    const c = example("divider");
+    const j1: any = { ref: "J1", board: "main", sheet: c.parts[0].sheet, type: "connector", pin_count: 1, evidence: "USER" };
+    c.parts.push(j1);
+    c.nets[1].pins.push("J1.1");
+    // Not a ref at all, not a part, not a connector, itself, not even text.
+    for (const mate of ["4-pin solder pads (VGH, VGL, GND, 12V)", "J9", "R1", "J1", 7, ""]) {
+      j1.mate = mate;
+      const found = validate(c).findings;
+      expect(found.map((f) => `${f.code} ${f.where}`), String(mate)).toEqual(["BAD_MATE J1.mate"]);
+      expect(found[0]!.message).toContain("mate must be the ref of another connector, such as J2");
+      expect(found[0]!.fix).toContain("remove it if nothing plugs in");
+    }
+    // The partner of a connector with a bad mate is not blamed as well.
+    c.parts.push({ ...j1, ref: "J2", mate: "J1" });
+    c.nets[1].pins.push("J2.1");
+    j1.mate = "solder pads";
+    expect(validate(c).findings.map((f) => f.where)).toEqual(["J1.mate"]);
+  });
+  test("the chatbot prompt says mate is optional and where descriptions go", () => {
+    const prompt = chatbotPrompt("a lamp");
+    expect(prompt).toContain('"mate" is optional');
+    expect(prompt).toContain('Put descriptions in "purpose"');
   });
 });

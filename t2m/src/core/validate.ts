@@ -57,6 +57,11 @@ export function validate(input: unknown): Result {
     return id;
   };
 
+  const refused = new Set<string>(); // connectors whose mate has been reported already
+  const badMate = (ref: string, mate: unknown) =>
+    err("BAD_MATE", `${ref}.mate`, `mate must be the ref of another connector, such as J2, not "${String(mate).slice(0, 80)}"`,
+      'remove it if nothing plugs in; a description goes in "purpose"');
+
   const parts: Part[] = [];
   const seenRefs = new Map<string, string>();
   list(root.parts, "parts").forEach((raw, i) => {
@@ -122,7 +127,8 @@ export function validate(input: unknown): Result {
       if (Number.isInteger(p.pin_count) && (p.pin_count as number) >= 1 && (p.pin_count as number) <= 200)
         part.pinCount = p.pin_count as number;
       else err("SCHEMA", `${at}.pin_count`, "connector needs pin_count 1 to 200", "add pin_count");
-      if (p.mate !== undefined) part.mate = text(p.mate, `${at}.mate`, REF);
+      if (typeof p.mate === "string" && REF.test(p.mate) && p.mate.length <= 200) part.mate = p.mate;
+      else if (p.mate !== undefined) { badMate(ref, p.mate); refused.add(ref); }
     } else {
       for (const k of ["pin_count", "mate"])
         if (p[k] !== undefined) err("SCHEMA", `${at}.${k}`, `only connectors have ${k}`, "remove it");
@@ -206,7 +212,8 @@ export function validate(input: unknown): Result {
   for (const part of parts) {
     if (part.mate === undefined) continue;
     const other = byRef.get(part.mate);
-    if (other?.type !== "connector" || other.mate !== part.ref || other.pinCount !== part.pinCount || other === part)
+    if (other?.type !== "connector" || other === part) badMate(part.ref, part.mate);
+    else if (!refused.has(other.ref) && (other.mate !== part.ref || other.pinCount !== part.pinCount))
       err("BAD_MATE", `${part.ref}.mate`, `${part.ref} and ${part.mate} do not mate`,
         "both must be connectors with the same pin_count that name each other");
   }

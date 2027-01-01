@@ -1,0 +1,313 @@
+{
+ "meta": {
+  "title": "CA-869K-2.0 Dual VGH VGL Circuit",
+  "rev": "A"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "sheets": [
+    "1"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "V1",
+   "board": "main",
+   "sheet": "1",
+   "type": "vsource",
+   "value": "12 V",
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "ref": "J1",
+   "board": "main",
+   "sheet": "1",
+   "type": "connector",
+   "pin_count": 4,
+   "purpose": "4-pin solder pads (VGH, VGL, GND, 12V)",
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "ref": "U1",
+   "board": "main",
+   "sheet": "1",
+   "type": "ic",
+   "value": "XL6009",
+   "pin_table": {
+    "1": "GND",
+    "2": "EN",
+    "3": "SW",
+    "4": "VIN",
+    "5": "FB"
+   },
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "ref": "C1",
+   "board": "main",
+   "sheet": "1",
+   "type": "capacitor",
+   "value": "47u",
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "ref": "L1",
+   "board": "main",
+   "sheet": "1",
+   "type": "inductor",
+   "value": "47u",
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "ref": "D1",
+   "board": "main",
+   "sheet": "1",
+   "type": "diode",
+   "value": "SS34",
+   "model": "generic",
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "ref": "C2",
+   "board": "main",
+   "sheet": "1",
+   "type": "capacitor",
+   "value": "47u",
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "ref": "R1",
+   "board": "main",
+   "sheet": "1",
+   "type": "resistor",
+   "value": "75k",
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "ref": "RV1",
+   "board": "main",
+   "sheet": "1",
+   "type": "potentiometer",
+   "value": "10000",
+   "position": 0.36,
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "ref": "U2",
+   "board": "main",
+   "sheet": "1",
+   "type": "ic",
+   "value": "XL6009",
+   "pin_table": {
+    "1": "GND",
+    "2": "EN",
+    "3": "SW",
+    "4": "VIN",
+    "5": "FB"
+   },
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "ref": "C3",
+   "board": "main",
+   "sheet": "1",
+   "type": "capacitor",
+   "value": "47u",
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "ref": "L2A",
+   "board": "main",
+   "sheet": "1",
+   "type": "inductor",
+   "value": "47u",
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "ref": "C_COUP",
+   "board": "main",
+   "sheet": "1",
+   "type": "capacitor",
+   "value": "10u",
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "ref": "L2B",
+   "board": "main",
+   "sheet": "1",
+   "type": "inductor",
+   "value": "47u",
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "ref": "D2",
+   "board": "main",
+   "sheet": "1",
+   "type": "diode",
+   "value": "SS34",
+   "model": "generic",
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "ref": "C4",
+   "board": "main",
+   "sheet": "1",
+   "type": "capacitor",
+   "value": "47u",
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "ref": "RV2",
+   "board": "main",
+   "sheet": "1",
+   "type": "potentiometer",
+   "value": "10000",
+   "position": 0.62,
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "ref": "R2",
+   "board": "main",
+   "sheet": "1",
+   "type": "resistor",
+   "value": "6k8",
+   "evidence": "UNCONFIRMED"
+  }
+ ],
+ "nets": [
+  {
+   "name": "+12V",
+   "board": "main",
+   "pins": [
+    "V1.p",
+    "J1.4",
+    "C1.1",
+    "U1.4",
+    "U1.2",
+    "L1.1",
+    "C3.1",
+    "U2.4",
+    "U2.2",
+    "L2A.1",
+    "RV2.1"
+   ],
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "name": "GND",
+   "board": "main",
+   "pins": [
+    "V1.n",
+    "J1.3",
+    "C1.2",
+    "U1.1",
+    "C2.2",
+    "RV1.3",
+    "C3.2",
+    "U2.1",
+    "L2B.2",
+    "C4.1"
+   ],
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "name": "SW1",
+   "board": "main",
+   "pins": [
+    "L1.2",
+    "U1.3",
+    "D1.A"
+   ],
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "name": "VGH",
+   "board": "main",
+   "pins": [
+    "D1.K",
+    "C2.1",
+    "R1.1",
+    "J1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "FB1",
+   "board": "main",
+   "pins": [
+    "R1.2",
+    "RV1.1",
+    "RV1.2",
+    "U1.5"
+   ],
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "name": "SW2",
+   "board": "main",
+   "pins": [
+    "L2A.2",
+    "U2.3",
+    "C_COUP.1"
+   ],
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "name": "INV_NODE",
+   "board": "main",
+   "pins": [
+    "C_COUP.2",
+    "L2B.1",
+    "D2.K"
+   ],
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "name": "VGL",
+   "board": "main",
+   "pins": [
+    "D2.A",
+    "C4.2",
+    "R2.2",
+    "J1.2"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "FB2",
+   "board": "main",
+   "pins": [
+    "RV2.2",
+    "U2.5"
+   ],
+   "evidence": "UNCONFIRMED"
+  },
+  {
+   "name": "VGL_DIV_MID",
+   "board": "main",
+   "pins": [
+    "RV2.3",
+    "R2.1"
+   ],
+   "evidence": "UNCONFIRMED"
+  }
+ ],
+ "goals": [
+  {
+   "net": "VGH",
+   "dc_V": 27.3,
+   "tol_pct": 10
+  },
+  {
+   "net": "VGL",
+   "dc_V": -7.5,
+   "tol_pct": 10
+  }
+ ],
+ "questions": [
+  "What exact target DC voltages do you need on VGH (+15V to +40V) and VGL (-5V to -28V) for your LCD panel?",
+  "What is the expected load current (in mA) on the VGH and VGL rails?"
+ ]
+}

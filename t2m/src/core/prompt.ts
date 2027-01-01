@@ -27,7 +27,7 @@ Rules:
 - Values: "4k7", "100n", "10u", "9 V", "2 mA". Write "UNKNOWN" if you cannot tell. Never invent part numbers.
 - diode, zener, led, npn, pnp, nmos, pmos: "value" is the part name, and "model": "generic". A zener also needs "zener_V": "5.1 V".
 - opamp: "value" is the part name, "model": "generic", and its supply pins v+ and v- must be in nets. potentiometer: "value" in ohms and "position" 0 to 1. switch: "state" is "open" or "closed" and no "value". fuse: "value" is its current rating, like "2 A".
-- Connectors have "pin_count" and "mate" and no "value".
+- Connectors have "pin_count" and no "value". "mate" is optional: it is only the ref of another connector that plugs into this one, such as "J2". Leave it out if nothing plugs in. Put descriptions in "purpose".
 - "evidence" is "USER" for what I said, "UNCONFIRMED" for what you chose yourself.
 - "goals": what the circuit should do, with "tol_pct"; each goal has one of ${GOAL_KINDS.join(", ")}.
 - If something important is missing (supply voltage, load, signal level), ask me first instead of guessing.

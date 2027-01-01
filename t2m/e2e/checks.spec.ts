@@ -40,6 +40,12 @@ test("at phone width: a tiny resistor rating is reported with its calculation an
   await expect(checks).toContainText("D1 has no current limit", { timeout: 60000 });
   await expect(checks).toContainText("With RV1 turned to zero resistance");
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+  // A connector whose "mate" is a description: one message, and it says what to do.
+  await box.fill((await box.inputValue()).replace('"parts":[', '"parts":[{"ref":"J1","board":"main","sheet":"1","type":"connector","pin_count":1,"mate":"solder pads","evidence":"USER"},').replace('"V1.p"', '"V1.p","J1.1"'));
+  await page.locator("#run").click();
+  await expect(page.locator("#findings li")).toHaveCount(1);
+  await expect(page.locator("#findings")).toContainText("mate must be the ref of another connector, such as J2");
+  await expect(page.locator("#findings")).toContainText("remove it if nothing plugs in");
   expect(errors).toEqual([]);
-  console.log(`::notice title=Rating checks at 390 px::${page.url()} passed: good divider clean; tiny rating gives ERROR with calculation and fix; tap zooms to R1; LED behind a potentiometer is an error`);
+  console.log(`::notice title=Rating checks at 390 px::${page.url()} passed: good divider clean; tiny rating gives ERROR with calculation and fix; tap zooms to R1; LED behind a potentiometer is an error; a bad mate gives one clear message`);
 });
