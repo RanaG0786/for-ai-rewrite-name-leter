@@ -8,12 +8,15 @@ export interface RunData { names: string[]; columns: Sample[][] }
 export interface Engine { run(netlist: string): Promise<RunData> }
 
 export interface PartResult { volts: number; amps: number | null; watts: number | null }
+// The most current an LED draws with each potentiometer at either end of its travel, and where they were.
+export interface Worst { amps: number; at: string }
 export interface SimResult {
   status: "SIMULATED" | "NOT RUN";
   why: string[];
   netVolts: Record<string, number>; // "board/net" -> DC volts
   parts: Record<string, PartResult>;
   generic: string[]; // parts simulated with a textbook model
+  ledWorst?: Record<string, Worst | null>; // only with potentiometers; null: could not be worked out
   ac: { freq: number[]; gain: Record<string, number[]> } | null; // magnitude in volts
 }
 export interface GoalResult {
@@ -33,7 +36,9 @@ export async function simulate(c: Circuit, engine: Engine): Promise<SimResult> {
   const deck = makeDeck(c);
   if (deck.blocked.length) return notRun(deck.blocked);
   try {
-    const result = readOp(c, deck, await engine.run(withAnalysis(deck, ".op")));
+    const result = readOp(c, deck, await engine.run(withAnalysis(probed(c, deck), ".op")));
+    const worst = await ledWorst(c, result, engine);
+    if (worst) result.ledWorst = worst;
     if (c.parts.some((p) => p.acV)) result.ac = readAc(deck, await engine.run(withAnalysis(deck, ".ac dec 200 0.1 10MEG")));
     return result;
   } catch (error) {
@@ -41,6 +46,46 @@ export async function simulate(c: Circuit, engine: Engine): Promise<SimResult> {
     const reason = /(?:Fatal error|Error):(?! Simulation produced)\s*([^\n]+)/.exec(log)?.[1] ?? log.split("\n")[0]!;
     return notRun([`the simulator stopped: ${reason.replace(/^Warning: /, "").slice(0, 200)}`]);
   }
+}
+
+// An ammeter (a 0 V source) in front of every LED, so that its current is read and not guessed.
+// Only for our own runs; the SPICE file that is offered for download stays as it is.
+function probed(c: Circuit, deck: Deck): Deck {
+  const lines = [...deck.lines];
+  for (const { ref } of c.parts.filter((p) => p.type === "led")) {
+    const element = deck.name[ref]!, i = lines.findIndex((l) => l.startsWith(`${element} `));
+    const [, anode, cathode, model] = lines[i]!.split(" ");
+    lines.splice(i, 1, `Vsense_${element} ${anode} sense_${element} DC 0`, `${element} sense_${element} ${cathode} ${model}`);
+  }
+  return { ...deck, lines };
+}
+
+const MOST_POTS = 6; // 64 runs
+async function ledWorst(c: Circuit, set: SimResult, engine: Engine): Promise<SimResult["ledWorst"]> {
+  const leds = c.parts.filter((p) => p.type === "led"), pots = c.parts.filter((p) => p.type === "potentiometer");
+  if (!leds.length || !pots.length) return undefined;
+  const unknown = Object.fromEntries(leds.map((p) => [p.ref, null]));
+  if (pots.length > MOST_POTS) return unknown;
+  const worst: Record<string, Worst> = {};
+  const note = (parts: SimResult["parts"], at: string) => {
+    for (const { ref } of leds) {
+      const amps = parts[ref]?.amps;
+      if (amps != null && Math.abs(amps) > (worst[ref]?.amps ?? -1)) worst[ref] = { amps: Math.abs(amps), at };
+    }
+  };
+  note(set.parts, "as set in the file");
+  try {
+    for (let ends = 0; ends < 2 ** pots.length; ends++) {
+      const position = new Map(pots.map((p, i) => [p.ref, (ends >> i) & 1]));
+      const turned = { ...c, parts: c.parts.map((p) => position.has(p.ref) ? { ...p, position: position.get(p.ref)! } : p) };
+      const deck = makeDeck(turned);
+      const run = readOp(turned, deck, await engine.run(withAnalysis(probed(turned, deck), ".op")));
+      note(run.parts, [...position].map(([ref, at]) => `${ref} at position ${at}`).join(", "));
+    }
+  } catch {
+    return unknown; // a setting that does not simulate: nothing is claimed
+  }
+  return worst;
 }
 
 function readOp(c: Circuit, deck: Deck, data: RunData): SimResult {
@@ -63,8 +108,8 @@ function readOp(c: Circuit, deck: Deck, data: RunData): SimResult {
     if (part.type === "resistor") amps = volts / part.value!;
     if (part.type === "capacitor") amps = 0;
     if (part.type === "isource") amps = part.value!;
-    if (part.type === "vsource" || part.type === "inductor") {
-      const i = column(data, `i(${deck.name[part.ref]!})`)?.[0];
+    if (part.type === "vsource" || part.type === "inductor" || part.type === "led") {
+      const i = column(data, `i(${part.type === "led" ? "vsense_" : ""}${deck.name[part.ref]!})`)?.[0];
       // SPICE counts current into the + pin; for a source we report what it delivers.
       if (i !== undefined) amps = part.type === "vsource" ? -real(i) : real(i);
     }

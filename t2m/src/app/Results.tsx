@@ -39,7 +39,7 @@ function Ratings({ built, show }: { built: Built; show: (where: string) => void 
           </li>
         ))}
       </ul>
-      <p className="note">Checks resistor power, capacitor voltage and LED current. Only steady DC is checked, not signals or switch-on surges. Transistors, diodes, coils, fuses, sources and potentiometers are not checked yet.</p>
+      <p className="note">Checks resistor power, capacitor voltage and LED current. Only steady DC is checked, not signals or switch-on surges. An LED is checked with every potentiometer at either end of its travel. Transistors, diodes, coils, fuses, sources and the potentiometers' own power are not checked yet.</p>
     </section>
   );
 }

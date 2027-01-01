@@ -13,10 +13,30 @@ const volts = (v: number) => toText(v, "V");
 const percent = (v: number, of: number) => Math.round((100 * v) / of);
 const above = (v: number, limit: number) => v > limit * (1 + 1e-9);
 
-// Can current run from a supply through the LED with nothing in the way that limits it?
-// Only the wiring is looked at: a resistor or current source limits; a switch, fuse, coil, diode or
-// transistor does not. Diodes, transistors and the LED itself are followed in the forward direction.
-function unlimited(c: Circuit, led: Part): { supply: string } | { driver: string } | null {
+// Can current run from a supply through the LED with nothing in the way that limits it? Only the wiring is
+// looked at: a resistor or current source limits; a switch, fuse, coil, diode or transistor does not.
+// Diodes, transistors and the LED itself are followed in the forward direction. A potentiometer can be turned
+// until one side of its wiper is a plain wire, so every combination of sides is tried. The whole track
+// (end to end) always has its full resistance.
+type Path = ({ supply: string } | { driver: string }) & { pots: string[] };
+function unlimited(c: Circuit, led: Part): Path | null {
+  const pots = c.parts.filter((p) => p.type === "potentiometer");
+  for (let sides = 0; sides < 2 ** Math.min(pots.length, 16); sides++) {
+    const shorted = new Map(pots.map((p, i) => [p.ref, (sides >> i) & 1 ? ["2", "3"] : ["1", "2"]]));
+    const found = pathThrough(c, led, shorted);
+    if (!found) continue;
+    // Name only the potentiometers that the path needs.
+    const needed = [...shorted.keys()].filter((ref) => {
+      const without = new Map(shorted);
+      without.delete(ref);
+      return !pathThrough(c, led, without);
+    });
+    return { ...found, pots: needed };
+  }
+  return null;
+}
+
+function pathThrough(c: Circuit, led: Part, shorted: Map<string, string[]>): { supply: string } | { driver: string } | null {
   const net = new Map(c.nets.flatMap((n) => n.pins.map((pin) => [pin, `${n.board}/${n.name}`])));
   const at = (p: Part | string, pin: string) => net.get(`${typeof p === "string" ? p : p.ref}.${pin}`);
   const next = new Map<string, string[]>();
@@ -33,6 +53,7 @@ function unlimited(c: Circuit, led: Part): { supply: string } | { driver: string
     else if (p.type === "pnp") edge(at(p, "E"), at(p, "C"));
     else if (p.type === "nmos") edge(at(p, "D"), at(p, "S"));
     else if (p.type === "pmos") edge(at(p, "S"), at(p, "D"));
+    else if (shorted.has(p.ref)) edge(at(p, shorted.get(p.ref)![0]!), at(p, shorted.get(p.ref)![1]!), true);
     else if (p.type === "connector" && p.mate) for (let i = 1; i <= (p.pinCount ?? 0); i++) edge(at(p, String(i)), at(p.mate, String(i)), true);
   }
   const reaches = (from: string, to: string) => {
@@ -96,30 +117,21 @@ export function checkRatings(c: Circuit, sim: SimResult): Checks {
 
     if (type === "led") {
       const path = unlimited(c, part), rated = rating.current_A;
-      // The LED's current is what flows in the resistors on it; the simulator does not report it directly.
-      const amps = ledAmps(c, sim, part);
+      // With potentiometers, the current at their worst end positions; otherwise the current as built.
+      const worst = sim.ledWorst?.[ref];
+      const amps = sim.ledWorst ? worst?.amps : result?.amps == null ? undefined : Math.abs(result.amps);
+      const where = worst ? `, the most with the potentiometers at their ends (${worst.at})` : "";
+      const turned = path?.pots.length ? `With ${path.pots.join(" and ")} turned to zero resistance, current` : "Current";
       if (path && "supply" in path)
-        add("ERROR", `${ref} has no current limit`, `From ${path.supply}, current can run through ${ref} without passing a resistor.`, `put a resistor in series with ${ref}`);
+        add("ERROR", `${ref} has no current limit`, `${turned} can run from ${path.supply} through ${ref} without passing a resistor.`, `put a fixed resistor in series with ${ref}`);
       else if (path && "driver" in path)
-        add("CANNOT CHECK", `${ref} has no resistor; only ${path.driver}'s output could limit its current, and that is not known`, `No resistor between ${path.driver} and ${ref}.`, `put a resistor in series with ${ref}`);
-      else if (amps === undefined) add("CANNOT CHECK", sim.status === "NOT RUN" ? noSim(ref) : `the current of ${ref} could not be worked out`, "Current not known.", "work out the current by hand");
-      else if (rated === undefined) add("CANNOT CHECK", `${ref} has no current rating in the circuit file`, `I = ${toText(amps, "A")}${model}`, `read the LED's rating and add "rating": {"current_A": …}`);
-      else if (above(amps, rated)) add("ERROR", `${ref} gets more current than it is rated for`, `I = ${toText(amps, "A")}${model}, ${percent(amps, rated)} % of its ${toText(rated, "A")} rating`, "use a larger series resistor");
+        add("CANNOT CHECK", `${ref} has no resistor; only ${path.driver}'s output could limit its current, and that is not known`, `No fixed resistor between ${path.driver} and ${ref}.`, `put a resistor in series with ${ref}`);
+      else if (amps === undefined) add("CANNOT CHECK", sim.status === "NOT RUN" || !result ? noSim(ref) : `the current of ${ref} could not be worked out with the potentiometers at their ends`, "Current not known.", "work out the current by hand");
+      else if (rated === undefined) add("CANNOT CHECK", `${ref} has no current rating in the circuit file`, `I = ${toText(amps, "A")}${model}${where}`, `read the LED's rating and add "rating": {"current_A": …}`);
+      else if (above(amps, rated)) add("ERROR", `${ref} gets more current than it is rated for`, `I = ${toText(amps, "A")}${model}${where}, ${percent(amps, rated)} % of its ${toText(rated, "A")} rating`, "use a larger fixed resistor in series");
       else passed.push(ref);
     }
   }
   const order = { ERROR: 0, WARNING: 1, "CANNOT CHECK": 2 };
   return { findings: findings.sort((a, b) => order[a.status] - order[b.status]), passed };
-}
-
-// The current through an LED, read from a resistor in series with it: one of the LED's nets holds just the LED and that resistor.
-function ledAmps(c: Circuit, sim: SimResult, led: Part): number | undefined {
-  for (const pin of ["A", "K"]) {
-    const net = c.nets.find((n) => n.pins.includes(`${led.ref}.${pin}`));
-    if (net?.pins.length !== 2) continue;
-    const other = net.pins.find((p) => p !== `${led.ref}.${pin}`)!.split(".")[0]!;
-    const amps = sim.parts[other]?.amps;
-    if (amps != null && c.parts.find((p) => p.ref === other)!.type === "resistor") return Math.abs(amps);
-  }
-  return undefined;
 }

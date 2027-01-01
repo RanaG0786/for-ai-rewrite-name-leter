@@ -28,6 +28,18 @@ test("at phone width: a tiny resistor rating is reported with its calculation an
   await checks.scrollIntoViewIfNeeded();
   await page.screenshot({ path: "test-results/checks-list.png" });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+
+  // An LED behind a potentiometer, set to its highest resistance: still an error, because it can be turned down.
+  const part = (ref: string, type: string, extra: object) => ({ ref, board: "main", sheet: "1", type, evidence: "USER", ...extra });
+  const net = (name: string, ...pins: string[]) => ({ name, board: "main", pins, evidence: "USER" });
+  await box.fill(JSON.stringify({ meta: { title: "LED dimmer", rev: "A" }, boards: [{ id: "main", sheets: ["1"] }],
+    parts: [part("V1", "vsource", { value: "9 V" }), part("RV1", "potentiometer", { value: "10k", position: 1 }), part("D1", "led", { value: "red", model: "generic" })],
+    nets: [net("A", "V1.p", "RV1.1"), net("X", "RV1.2", "D1.A"), net("GND", "V1.n", "D1.K")],
+    no_connect: ["RV1.3"] }));
+  await page.locator("#run").click();
+  await expect(checks).toContainText("D1 has no current limit", { timeout: 60000 });
+  await expect(checks).toContainText("With RV1 turned to zero resistance");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
   expect(errors).toEqual([]);
-  console.log(`::notice title=Rating checks at 390 px::${page.url()} passed: good divider clean; tiny rating gives ERROR with calculation and fix; tap zooms to R1`);
+  console.log(`::notice title=Rating checks at 390 px::${page.url()} passed: good divider clean; tiny rating gives ERROR with calculation and fix; tap zooms to R1; LED behind a potentiometer is an error`);
 });
