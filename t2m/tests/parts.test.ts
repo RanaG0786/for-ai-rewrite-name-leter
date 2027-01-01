@@ -60,3 +60,15 @@ describe("models", () => {
     expect(built.manual).toContain("GENERIC");
   }, 60000);
 });
+
+describe("manual", () => {
+  const engine = ngspice();
+  test("[S2] the fault table gives the voltages of a broken divider", async () => {
+    const text = readFileSync(new URL("../examples/divider.json", import.meta.url), "utf8");
+    const { manual } = await build(load(text).circuit!, [], engine);
+    // By hand: R1 open leaves OUT at 0 V; R2 open leaves OUT at the supply, 9 V.
+    expect(manual).toContain("<td>R1</td><td>open</td><td>main/OUT: 6 V → 0 V</td>");
+    expect(manual).toContain("<td>R2</td><td>open</td><td>main/OUT: 6 V → 9 V</td>");
+    expect(manual).toContain("Highest simulated DC voltage: 9 V");
+  }, 60000);
+});

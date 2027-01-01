@@ -1,4 +1,5 @@
 // The whole path: text -> check -> draw -> simulate -> manual.
+import { faults } from "./faults.ts";
 import { hashOf } from "./canonical.ts";
 import { draw, type Drawing } from "./draw.ts";
 import { parseJson } from "./json.ts";
@@ -16,19 +17,21 @@ export function load(text: string): { circuit?: Circuit; findings: Finding[] } {
 }
 
 export interface Built {
-  hash: string; drawing: Drawing; spice: string; sim: SimResult; goals: GoalResult[]; manual: string;
+  hash: string; drawing: Drawing; screen: Drawing; spice: string; sim: SimResult; goals: GoalResult[]; manual: string;
 }
 
-export async function build(circuit: Circuit, findings: Finding[], engine: Engine): Promise<Built> {
+// screenWidth: lay the on-screen drawing out for that width. Files are always laid out the same way.
+export async function build(circuit: Circuit, findings: Finding[], engine: Engine, screenWidth?: number): Promise<Built> {
   const hash = hashOf(circuit);
   const drawing = draw(circuit);
-  const wrong = checkDrawing(circuit, drawing.svg);
+  const screen = screenWidth ? draw(circuit, screenWidth) : drawing;
+  const wrong = [...checkDrawing(circuit, drawing.svg), ...checkDrawing(circuit, screen.svg)];
   if (wrong.length) throw new Error(`the drawing does not match the circuit, so nothing is exported: ${wrong[0]}`);
   const sim = await simulate(circuit, engine);
   const goals = checkGoals(circuit, sim);
   return {
-    hash, drawing, sim, goals,
+    hash, drawing, screen, sim, goals,
     spice: withAnalysis(makeDeck(circuit), ".op"),
-    manual: manual(circuit, hash, drawing.svg, sim, goals, findings),
+    manual: manual(circuit, hash, drawing.svg, sim, goals, findings, await faults(circuit, sim, engine)),
   };
 }

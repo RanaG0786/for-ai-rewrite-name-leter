@@ -4,10 +4,10 @@ import { ngspice } from "../engine.ts";
 
 const engine = ngspice();
 
-self.onmessage = async (event: MessageEvent<string>) => {
+self.onmessage = async (event: MessageEvent<{ text: string; width: number }>) => {
   try {
-    const { circuit, findings } = load(event.data);
-    self.postMessage({ findings, built: circuit ? await build(circuit, findings, engine) : null });
+    const { circuit, findings } = load(event.data.text);
+    self.postMessage({ findings, built: circuit ? await build(circuit, findings, engine, event.data.width) : null });
   } catch (error) {
     self.postMessage({ findings: [], built: null, crash: String(error) });
   }

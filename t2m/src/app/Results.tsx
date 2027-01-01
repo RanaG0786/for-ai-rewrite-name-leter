@@ -19,7 +19,8 @@ function Circuit({ built }: { built: Built }) {
   const [zoom, setZoom] = useState(1);
   const [room, setRoom] = useState(0);
   // "Fit" shrinks a wide drawing to the screen but never blows a small one up.
-  const fit = room ? Math.min(1, room / built.drawing.width) : 1;
+  const fit = room ? Math.min(1, room / built.screen.width) : 1;
+  const shown = useFile(built.screen.svg, "image/svg+xml");
   const drawing = useFile(built.drawing.svg, "image/svg+xml");
   const manual = useFile(built.manual, "text/html");
   const spice = useFile(built.spice, "text/plain");
@@ -33,7 +34,7 @@ function Circuit({ built }: { built: Built }) {
         <button onClick={() => setZoom(1 / fit)}>Full size</button>
       </p>
       <div className="drawing" ref={(box) => { if (box && box.clientWidth !== room) setRoom(box.clientWidth); }}>
-        <img src={drawing || undefined} alt="Schematic" style={{ width: built.drawing.width * fit * zoom, maxWidth: "none" }} />
+        <img src={shown || undefined} alt="Schematic" style={{ width: built.screen.width * fit * zoom, maxWidth: "none" }} />
       </div>
       <h2>Simulation</h2>
       {built.sim.generic.length > 0 && (
