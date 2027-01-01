@@ -6,6 +6,6 @@
 - [x] 3 project files (package.json, TypeScript)
 - [x] 4 elkjs trial
 - [x] 5 ngspice trial
-- [ ] 6 web page
+- [x] 6 web page
 - [ ] 7 CI and live page
 - [ ] 8 fresh-clone check and report
