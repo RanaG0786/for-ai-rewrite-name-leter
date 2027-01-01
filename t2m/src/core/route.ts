@@ -56,8 +56,10 @@ export function route(nets: [string, Terminal[]][], solid: Rect[], wires: [strin
     let failed: string | undefined;
     for (const [net, terminals] of order) {
       const cellsOf = (t: Terminal) => [cell(t.at), cell({ x: t.at.x + 5 * t.out.x, y: t.at.y + 5 * t.out.y }), cell(stub(t))];
-      const tree = new Set(cellsOf(terminals[0]!));
-      let open = terminals.slice(1);
+      const tree = new Set(wires.some(([name]) => name === net) ? [] : cellsOf(terminals[0]!));
+      for (const [name, a, b] of wires) // a supply or ground line laid beforehand belongs to the tree
+        if (name === net) for (let c = cell(a), step = (a.y === b.y ? 1 : W) * Math.sign(cell(b) - c); ; c += step) { tree.add(c); if (c === cell(b) || !step) break; }
+      let open = wires.some(([name]) => name === net) ? [...terminals] : terminals.slice(1);
       // Pins along a row are joined first, so taps from above and below then drop straight onto the row.
       while (open.length && failed === undefined) {
         const along = open.filter((t) => t.out.y === 0);
@@ -103,7 +105,8 @@ export function route(nets: [string, Terminal[]][], solid: Rect[], wires: [strin
             start = i;
           }
         const reached = targets.get(cells[cells.length - 1]!)!;
-        for (const c of [...cells, ...cellsOf(reached)]) tree.add(c);
+        // With a supply or ground line every pin goes straight to the line, not to its neighbour's wire.
+        if (!wires.some(([name]) => name === net)) for (const c of [...cells, ...cellsOf(reached)]) tree.add(c);
         open = open.filter((t) => t !== reached);
       }
       if (failed !== undefined) break;

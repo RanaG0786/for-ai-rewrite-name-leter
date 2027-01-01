@@ -28,3 +28,4 @@
 
 - Placement stays automatic (owner, 23 Dec 2026). Known shapes get their own rule: bridges and series strings from a supply are drawn as upright columns (`src/core/columns.ts`). Other circuits use the general placer.
 - Op-amp circuits are drawn in rows, following the owner's tone-control reference (`src/core/stage.ts`, own router `route.ts`), because elkjs scattered the parts; elkjs is the fallback for those and for pot circuits. The op-amp model is ideal (very high gain, limited by its supplies, no bandwidth limit).
+- Owner saw the drawings as "in pieces". Non-op-amp circuits keep the hand-written placement but are wired by `route.ts` with real supply and ground lines (`wired()` in `flow.ts`), checked by reading the drawing back. Op-amp circuits keep supply and ground symbols, as in the owner's reference.

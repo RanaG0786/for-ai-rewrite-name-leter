@@ -31,6 +31,10 @@ short manual, command line (A1), web page, requirement tracker, self-review.
   straight into the op-amp, feedback beside it, every other path in its own row. Where rows would collide,
   and for pot circuits without an op-amp, elkjs places the parts instead.
 
+- Circuits without an op-amp are now wired completely: battery on the left, one supply line on top, one
+  ground line below, no joining by net name (`screenshots/all-wired.png`). Multi-sheet, multi-board,
+  connector and over-30-part circuits keep the older drawing with supply and ground symbols.
+
 ## Missing or weak
 - No transformers, relays, JFETs or bridge symbols. Chips other than op-amps have no simulation model.
 - The op-amp model is ideal. Large or unusual op-amp circuits may fall back to the less tidy elkjs drawing.

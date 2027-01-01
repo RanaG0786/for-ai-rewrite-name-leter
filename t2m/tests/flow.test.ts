@@ -107,3 +107,18 @@ describe("op-amps, potentiometers, switches, fuses", () => {
     }
   });
 });
+
+describe("one connected drawing", () => {
+  test("[W3] transistor, chip and simple examples are wired up without joining anything by name", async () => {
+    for (const name of ["amplifier", "divider", "lowpass", "ne555"]) {
+      const c = load(name), d = await drawAny(c);
+      expect(checkDrawing(c, d.svg), name).toEqual([]);
+      // With the ground symbols and net names taken away, the wires alone must still connect every net.
+      const bare = d.svg.replace(/ data-(gnd|net)="[^"]*"( data-at="[^"]*")?/g, "");
+      expect(checkDrawing(c, bare), name).toEqual([]);
+      expect(d.svg.match(/data-gnd=/g), name).toHaveLength(1);
+      expect(crowded(d.svg), name).toEqual([]);
+      expect((await drawAny(load(name))).svg).toBe(d.svg);
+    }
+  });
+});

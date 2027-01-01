@@ -5,7 +5,10 @@ import { isGround, natural, pinsOf } from "./model.ts";
 import type { Part } from "./model.ts";
 
 // How a part is to be turned. left/top name the pin on that side.
-export interface Hint { plusTop?: boolean; left?: string; top?: string; wiperUp?: boolean }
+export interface Hint {
+  plusTop?: boolean; left?: string; top?: string; wiperUp?: boolean;
+  pins?: Record<string, { x: number; y: number; side: "WEST" | "EAST" | "NORTH" | "SOUTH" }>; // a chip's pins, from its centre
+}
 export interface Spot extends Hint { x: number; y: number }
 
 const SLOT = 130, ROW = 110;
