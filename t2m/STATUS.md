@@ -13,7 +13,8 @@ short manual, command line (A1), web page, requirement tracker, self-review.
 - No typing in plain words (M6). Circuits are JSON files.
 - Only R, C, L, sources and connectors. No diodes, transistors or ICs yet (symbols are M2).
 - No mistake finder (M3). No charts (M4). The manual is short, not the full one (M5).
-- Drawing is simple rows and lines; full layout, round-trip check and viewer are M2.
+- Drawing redone as a normal schematic with a read-back check (M2 started). Still to do for M2: other
+  symbols, elkjs or a better layout for large circuits, measured text boxes (W5), viewer (V1–V4).
 - The simulator worker is 24 MB: slow on first use on a phone. Fix by M7.
 - Nothing is bench verified.
 

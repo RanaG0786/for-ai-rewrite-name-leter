@@ -2,6 +2,7 @@
 import { hashOf } from "./canonical.ts";
 import { draw, type Drawing } from "./draw.ts";
 import { parseJson } from "./json.ts";
+import { checkDrawing } from "./roundtrip.ts";
 import { manual } from "./manual.ts";
 import type { Circuit, Finding } from "./model.ts";
 import { checkGoals, simulate, type Engine, type GoalResult, type SimResult } from "./sim.ts";
@@ -21,6 +22,8 @@ export interface Built {
 export async function build(circuit: Circuit, findings: Finding[], engine: Engine): Promise<Built> {
   const hash = hashOf(circuit);
   const drawing = draw(circuit);
+  const wrong = checkDrawing(circuit, drawing.svg);
+  if (wrong.length) throw new Error(`the drawing does not match the circuit, so nothing is exported: ${wrong[0]}`);
   const sim = await simulate(circuit, engine);
   const goals = checkGoals(circuit, sim);
   return {

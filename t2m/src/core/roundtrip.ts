@@ -1,0 +1,63 @@
+// Reads the finished drawing back and works out what it connects. It uses only the SVG,
+// never the router's own data, so a drawing that disagrees with the circuit is caught.
+import { isGround, pinsOf } from "./model.ts";
+import type { Circuit } from "./model.ts";
+
+type Segment = { ax: number; ay: number; bx: number; by: number; id: string };
+const unescape = (s: string) => s.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+
+export function checkDrawing(c: Circuit, svg: string): string[] {
+  const parent = new Map<string, string>();
+  const find = (k: string): string => {
+    const p = parent.get(k);
+    return p === undefined ? k : find(p);
+  };
+  const join = (a: string, b: string) => { if (find(a) !== find(b)) parent.set(find(a), find(b)); };
+  const problems: string[] = [];
+  const pins: string[] = [];
+
+  svg.split("<g data-board=").slice(1).forEach((chunk, sheet) => {
+    const board = unescape(/^"([^"]*)"/.exec(chunk)![1]!);
+    const point = (x: number | string, y: number | string) => `${sheet}:${x},${y}`;
+    const segments: Segment[] = [...chunk.matchAll(/<path class="w" d="M(\S+) (\S+?)L(\S+) (\S+?)"/g)]
+      .map((m) => ({ ax: +m[1]!, ay: +m[2]!, bx: +m[3]!, by: +m[4]!, id: point(m[1]!, m[2]!) }));
+    for (const s of segments) join(s.id, point(s.bx, s.by));
+    const inside = (s: Segment, x: number, y: number) =>
+      (s.ay === y && s.by === y && (s.ax - x) * (s.bx - x) < 0) || (s.ax === x && s.bx === x && (s.ay - y) * (s.by - y) < 0);
+    const dotted = [...chunk.matchAll(/<circle class="dot" cx="(\S+)" cy="(\S+)"/g)].map((m) => [+m[1]!, +m[2]!] as const);
+    for (const [x, y] of dotted)
+      for (const s of segments) if (inside(s, x, y)) join(point(x, y), s.id);
+    for (const s of segments) {
+      for (const t of segments) {
+        const flat = s.ay === s.by && t.ay === t.by && s.ay === t.ay &&
+          Math.min(Math.max(s.ax, s.bx), Math.max(t.ax, t.bx)) > Math.max(Math.min(s.ax, s.bx), Math.min(t.ax, t.bx));
+        const upright = s.ax === s.bx && t.ax === t.bx && s.ax === t.ax &&
+          Math.min(Math.max(s.ay, s.by), Math.max(t.ay, t.by)) > Math.max(Math.min(s.ay, s.by), Math.min(t.ay, t.by));
+        if (flat || upright) join(s.id, t.id); // two wires on one line look joined
+        for (const [x, y] of [[t.ax, t.ay], [t.bx, t.by]] as const)
+          if (inside(s, x, y) && !dotted.some(([dx, dy]) => dx === x && dy === y))
+            problems.push(`a wire ends on another wire without a dot at ${x},${y}`);
+      }
+      if (s.ax !== s.bx && s.ay !== s.by) problems.push("a wire is slanted");
+    }
+    for (const m of chunk.matchAll(/data-gnd="(\S+) (\S+)"/g)) join(point(m[1]!, m[2]!), `ground:${board}`);
+    for (const m of chunk.matchAll(/data-net="([^"]*)" data-at="(\S+) (\S+)"/g)) join(point(m[2]!, m[3]!), `label:${board}/${m[1]}`);
+    for (const m of chunk.matchAll(/data-pin="([^"]*)" data-at="(\S+) (\S+)"/g)) {
+      pins.push(unescape(m[1]!));
+      join(`pin:${unescape(m[1]!)}`, point(m[2]!, m[3]!));
+    }
+  });
+
+  const expected = c.parts.flatMap((p) => pinsOf(p).map((k) => `${p.ref}.${k}`));
+  if ([...pins].sort().join() !== [...expected].sort().join()) problems.push("the drawing does not show every pin exactly once");
+  const netOf = new Map(c.nets.flatMap((n) => n.pins.map((pin) => [pin, `${n.board}/${isGround(n.name) ? "ground" : n.name}`])));
+  const drawn = new Map<string, string>(), wanted = new Map<string, string>();
+  for (const pin of expected) {
+    const group = find(`pin:${pin}`), net = netOf.get(pin) ?? `alone:${pin}`;
+    if ((drawn.get(group) ?? net) !== net) problems.push(`the drawing joins ${pin} to net ${drawn.get(group)}`);
+    if ((wanted.get(net) ?? group) !== group) problems.push(`the drawing leaves ${pin} apart from its net ${net}`);
+    drawn.set(group, net);
+    wanted.set(net, group);
+  }
+  return [...new Set(problems)];
+}

@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { draw } from "../src/core/draw.ts";
 import { build, load } from "../src/core/project.ts";
+import { checkDrawing } from "../src/core/roundtrip.ts";
 import { netKey } from "../src/core/spice.ts";
 import { ngspice } from "../src/engine.ts";
 
@@ -44,7 +45,11 @@ async function main(): Promise<void> {
     if (output) writeFileSync(output, content);
     return finish(0, { ok: true, findings, ...(output ? { file: output } : { content }) }, output ? `written ${output}` : content);
   };
-  if (command === "draw") return save(draw(circuit).svg);
+  if (command === "draw") {
+    const svg = draw(circuit).svg;
+    const wrong = checkDrawing(circuit, svg);
+    return wrong.length ? finish(1, { ok: false, wrong }, wrong.join("\n")) : save(svg);
+  }
   if (command === "inspect") {
     const d = draw(circuit);
     const parts = d.parts.filter((p) => p.ref === target);

@@ -1,10 +1,54 @@
 import { describe, expect, test } from "vitest";
 import { draw } from "../src/core/draw.ts";
+import { checkDrawing } from "../src/core/roundtrip.ts";
 import { makeDeck } from "../src/core/spice.ts";
 import { validate } from "../src/core/validate.ts";
 import { example } from "./helpers.ts";
 
 const load = (name: string) => validate(example(name)).circuit!;
+
+// Repeatable random numbers.
+let seed = 1;
+const random = (n: number) => (seed = (seed * 48271) % 2147483647) % n;
+
+function randomCircuit() {
+  const types = ["resistor", "capacitor", "inductor", "vsource", "isource", "connector"];
+  const parts = Array.from({ length: 1 + random(9) }, (_, i) => {
+    const type = types[random(types.length)]!;
+    const base = { ref: `X${i + 1}`, board: "b", sheet: "s", type, evidence: "USER" };
+    return type === "connector" ? { ...base, pin_count: 1 + random(4) } : { ...base, value: type === "vsource" ? "5 V" : type === "isource" ? "1 mA" : type === "resistor" ? "1k" : type === "capacitor" ? "1u" : "1m" };
+  });
+  const names = ["GND", "A", "B", "C", "LONG_NET_NAME", "E", "F"].slice(0, 2 + random(6));
+  const nets = names.map((name) => ({ name, board: "b", pins: [] as string[], evidence: "USER" }));
+  const no_connect: string[] = [];
+  for (const p of parts) {
+    const count = "pin_count" in p ? p.pin_count : 2;
+    const keys = "pin_count" in p ? Array.from({ length: count }, (_, i) => String(i + 1)) : p.type.endsWith("source") ? ["p", "n"] : ["1", "2"];
+    for (const k of keys) (random(12) === 0 ? no_connect : nets[random(nets.length)]!.pins).push(`${p.ref}.${k}`);
+  }
+  return { meta: { title: "random", rev: "A" }, boards: [{ id: "b", sheets: ["s"] }], parts, nets: nets.filter((n) => n.pins.length), no_connect };
+}
+
+type Rect = { x1: number; y1: number; x2: number; y2: number };
+const overlap = (a: Rect, b: Rect) => a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2;
+
+// Estimated from the monospace font size, not measured in a browser.
+function crowded(svg: string): string[] {
+  const texts = [...svg.matchAll(/<text x="(\S+)" y="(\S+)" text-anchor="(\w+)"[^>]*>([^<]*)</g)].map((m) => {
+    const w = m[4]!.length * 7.8, x = +m[1]! - (m[3] === "middle" ? w / 2 : m[3] === "end" ? w : 0);
+    return { s: m[4]!, x1: x, x2: x + w, y1: +m[2]! - 10, y2: +m[2]! + 2 };
+  });
+  const wires = [...svg.matchAll(/<path class="w" d="M(\S+) (\S+?)L(\S+) (\S+?)"/g)].map((m) => ({
+    x1: Math.min(+m[1]!, +m[3]!) - 0.5, x2: Math.max(+m[1]!, +m[3]!) + 0.5,
+    y1: Math.min(+m[2]!, +m[4]!) - 0.5, y2: Math.max(+m[2]!, +m[4]!) + 0.5,
+  }));
+  const bad: string[] = [];
+  texts.forEach((t, i) => {
+    if (texts.slice(i + 1).some((u) => overlap(t, u))) bad.push(`text on text: ${t.s}`);
+    if (wires.some((w) => overlap(t, w))) bad.push(`wire through text: ${t.s}`);
+  });
+  return bad;
+}
 
 describe("drawing", () => {
   test("[D4] every part is drawn once and in SPICE, and drawing twice gives the same bytes", () => {
@@ -16,13 +60,38 @@ describe("drawing", () => {
       expect(draw(load(name)).svg).toBe(d.svg);
     }
   });
-  test("[D3] drawn wires join exactly the pins of each net", () => {
-    const c = load("divider"), d = draw(c);
-    const columns = d.parts.flatMap((p) => Object.entries(p.pins).map(([pin, at]) => ({ x: at.x, key: `${p.ref}.${pin}` })));
-    expect(new Set(columns.map((p) => p.x)).size).toBe(columns.length); // no two wires share a column
-    for (const net of c.nets) {
-      const rail = d.nets.find((r) => r.net === net.name)!;
-      expect(rail.drops.map((x) => columns.find((p) => p.x === x)!.key).sort()).toEqual([...net.pins].sort());
+  test("[D3] the divider is drawn the textbook way", () => {
+    const d = draw(load("divider"));
+    const at = (ref: string) => d.parts.find((p) => p.ref === ref)!.pins;
+    expect(at("V1").p!.x).toBe(at("V1").n!.x); // upright, + on top
+    expect(at("V1").p!.y).toBeLessThan(at("V1").n!.y);
+    expect(at("R1")["1"]!.y).toBe(at("R1")["2"]!.y); // in the signal line
+    expect(at("R2")["1"]!.y).toBeLessThan(at("R2")["2"]!.y); // down to ground
+    expect(d.svg.match(/data-gnd=/g)).toHaveLength(2);
+  });
+  test("[D3] 2000 random circuits: the drawing connects exactly what the circuit says", () => {
+    seed = 1;
+    let checked = 0;
+    while (checked < 2000) {
+      const c = validate(randomCircuit()).circuit;
+      if (!c) continue;
+      checked++;
+      const d = draw(c), where = JSON.stringify(c);
+      expect(checkDrawing(c, d.svg), where).toEqual([]);
+      expect(crowded(d.svg), where).toEqual([]);
+      for (const part of d.parts.filter((p) => p.h !== 0))
+        for (const m of d.svg.matchAll(/<path class="w" d="M(\S+) (\S+?)L(\S+) (\S+?)"/g)) {
+          const w = { x1: Math.min(+m[1]!, +m[3]!), x2: Math.max(+m[1]!, +m[3]!), y1: Math.min(+m[2]!, +m[4]!), y2: Math.max(+m[2]!, +m[4]!) };
+          const body = { x1: part.x + 1, x2: part.x + part.w - 1, y1: part.y + 1, y2: part.y + part.h - 1 };
+          expect(overlap(body, { x1: w.x1 - 0.5, x2: w.x2 + 0.5, y1: w.y1 - 0.5, y2: w.y2 + 0.5 }), `wire through ${part.ref} ${where}`).toBe(false);
+        }
     }
+  }, 120000);
+  test("[D3] a damaged drawing is caught", () => {
+    const c = load("divider"), svg = draw(c).svg;
+    expect(checkDrawing(c, svg)).toEqual([]);
+    expect(checkDrawing(c, svg.replace(/<path class="w"[^>]*\/>/, ""))).not.toEqual([]);
+    expect(checkDrawing(c, svg.replace(/<g data-pin="R2.2"[^>]*><\/g>/, ""))).not.toEqual([]);
+    expect(checkDrawing(c, svg.replace(/<g data-gnd="[^"]*">/, "<g>"))).not.toEqual([]);
   });
 });
