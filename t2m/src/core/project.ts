@@ -1,0 +1,31 @@
+// The whole path: text -> check -> draw -> simulate -> manual.
+import { hashOf } from "./canonical.ts";
+import { draw, type Drawing } from "./draw.ts";
+import { parseJson } from "./json.ts";
+import { manual } from "./manual.ts";
+import type { Circuit, Finding } from "./model.ts";
+import { checkGoals, simulate, type Engine, type GoalResult, type SimResult } from "./sim.ts";
+import { makeDeck, withAnalysis } from "./spice.ts";
+import { validate } from "./validate.ts";
+
+export function load(text: string): { circuit?: Circuit; findings: Finding[] } {
+  const json = parseJson(text);
+  if (json.ok) return validate(json.data);
+  return { findings: [{ code: "BAD_JSON", severity: "error", where: "file", message: json.why, fix: "check commas, quotes and brackets" }] };
+}
+
+export interface Built {
+  hash: string; drawing: Drawing; spice: string; sim: SimResult; goals: GoalResult[]; manual: string;
+}
+
+export async function build(circuit: Circuit, findings: Finding[], engine: Engine): Promise<Built> {
+  const hash = hashOf(circuit);
+  const drawing = draw(circuit);
+  const sim = await simulate(circuit, engine);
+  const goals = checkGoals(circuit, sim);
+  return {
+    hash, drawing, sim, goals,
+    spice: withAnalysis(makeDeck(circuit), ".op"),
+    manual: manual(circuit, hash, drawing.svg, sim, goals, findings),
+  };
+}
