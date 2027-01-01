@@ -17,7 +17,7 @@ test("examples can be checked, drawn and simulated at 1300 px and 390 px", async
     const shown = () => page.getByAltText("Schematic").evaluate((i: HTMLImageElement) => [i.clientWidth, i.naturalWidth, i.parentElement!.clientWidth]);
     await page.getByRole("button", { name: "Full size" }).click();
     await expect.poll(async () => { const [now, full] = await shown(); return Math.abs(now! - full!); }).toBeLessThanOrEqual(1);
-    await page.getByRole("button", { name: "Whole circuit" }).click();
+    await page.getByRole("button", { name: "Fit", exact: true }).click();
     await expect.poll(async () => { const [now, , room] = await shown(); return now! - room!; }).toBeLessThanOrEqual(1);
     const download = page.waitForEvent("download");
     await page.getByText("Download manual").click();

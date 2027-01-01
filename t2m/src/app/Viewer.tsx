@@ -1,75 +1,163 @@
 // The drawing is never cut up to suit the screen. It is shown whole, at a size that can be read, and the
-// reader moves around it: drag, pinch, zoom buttons and full screen.
-import { useEffect, useLayoutEffect, useRef, useState, type TouchEvent } from "react";
+// reader moves around it: drag, pinch, wheel, Fit. A tap picks a part or a net and lights it up.
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { valueText } from "../core/draw.ts";
+import { pinsOf } from "../core/model.ts";
+import type { Built } from "../core/project.ts";
+import { netShapes } from "../core/roundtrip.ts";
+import { boundsOf, hit, type Target } from "./pick.ts";
 
 const READABLE = 0.8; // 13 px lettering is still about 10 px
+const LARGEST = 4;
 
-export function Viewer({ url, width, height }: { url: string; width: number; height: number }) {
+interface View { s: number; x: number; y: number } // scale, and where the drawing's corner is in the window
+export interface Selection { target: Target; zoom: number } // "zoom" changes when the view should go there
+
+export function Viewer({ url, built, selection, onSelect }: {
+  url: string; built: Built; selection: Selection | null; onSelect: (target: Target | null) => void;
+}) {
+  const { width, height, svg, parts } = built.drawing;
+  const nets = useMemo(() => netShapes(built.circuit, svg), [built]);
+  const origin = useMemo(() => /viewBox="(\S+) (\S+)/.exec(svg)!.slice(1).map(Number), [svg]);
   const box = useRef<HTMLDivElement>(null);
-  const [room, setRoom] = useState(0);
-  const [scale, setScale] = useState<number | null>(null); // null: the starting size
+  const [room, setRoom] = useState({ w: 0, h: 0 });
+  const [view, setView] = useState<View | null>(null); // null: the starting view
   const [full, setFull] = useState(false);
-  const pinch = useRef<{ apart: number; scale: number } | null>(null);
-  const drag = useRef<{ x: number; y: number } | null>(null);
-  const before = useRef(0);
+  const fingers = useRef(new Map<number, { x: number; y: number }>());
+  const tap = useRef<{ x: number; y: number } | null>(null); // null once the touch has become a drag or pinch
 
-  const fit = room ? Math.min(1, room / width) : 1;
-  const shown = scale ?? Math.max(fit, READABLE);
-  const zoom = (next: number) => setScale(Math.min(4, Math.max(fit, next)));
+  const start = Math.max(Math.min(1, room.w / width || 1), READABLE);
+  const fit = room.w ? Math.min(1, room.w / width, room.h / height) : 1;
+  const tall = full ? undefined : Math.max(260, Math.min(height * start, innerHeight * 0.7));
 
-  useEffect(() => {
-    const measure = () => box.current && setRoom(box.current.clientWidth);
-    measure();
-    addEventListener("resize", measure);
-    return () => removeEventListener("resize", measure);
-  }, [full]);
+  // Kept so that the drawing cannot be dragged out of sight; one that fits is centred.
+  const keep = ({ s, x, y }: View): View => {
+    const scale = Math.min(LARGEST, Math.max(fit, s));
+    const along = (at: number, size: number, space: number) => (size <= space ? (space - size) / 2 : Math.min(0, Math.max(space - size, at)));
+    return { s: scale, x: along(x, width * scale, room.w), y: along(y, height * scale, room.h) };
+  };
+  const shown = keep(view ?? { s: start, x: 0, y: 0 });
+
+  // Zoom so that the window's point (px, py) stays on the same spot of the drawing.
+  const zoomed = (v: View, factor: number, px: number, py: number): View => {
+    const s = Math.min(LARGEST, Math.max(fit, v.s * factor));
+    return keep({ s, x: px - ((px - v.x) * s) / v.s, y: py - ((py - v.y) * s) / v.s });
+  };
+  const zoom = (factor: number) => setView(zoomed(shown, factor, room.w / 2, room.h / 2));
+  const scaleTo = (s: number) => setView(zoomed(shown, s / shown.s, room.w / 2, room.h / 2));
+
+  useLayoutEffect(() => {
+    const b = box.current!;
+    const watch = new ResizeObserver(() => setRoom({ w: b.clientWidth, h: b.clientHeight }));
+    watch.observe(b);
+    return () => watch.disconnect();
+  }, []);
   useEffect(() => {
     const leave = (e: KeyboardEvent) => e.key === "Escape" && setFull(false);
     addEventListener("keydown", leave);
     return () => removeEventListener("keydown", leave);
   }, []);
-  // Zooming keeps the middle of the view where it was.
-  useLayoutEffect(() => {
-    const b = box.current;
-    if (b && before.current && before.current !== shown) {
-      const ratio = shown / before.current;
-      b.scrollLeft = (b.scrollLeft + b.clientWidth / 2) * ratio - b.clientWidth / 2;
-      b.scrollTop = (b.scrollTop + b.clientHeight / 2) * ratio - b.clientHeight / 2;
-    }
-    before.current = shown;
-  }, [shown]);
+  // The wheel zooms the drawing instead of scrolling the page. React's own wheel handler cannot stop that.
+  const onWheel = useRef((_: WheelEvent) => {});
+  onWheel.current = (e: WheelEvent) => {
+    e.preventDefault();
+    const at = box.current!.getBoundingClientRect();
+    setView(zoomed(shown, Math.exp(-e.deltaY * (e.deltaMode ? 16 : 1) * 0.0015), e.clientX - at.left, e.clientY - at.top));
+  };
+  useEffect(() => {
+    const b = box.current!, turn = (e: WheelEvent) => onWheel.current(e);
+    b.addEventListener("wheel", turn, { passive: false });
+    return () => b.removeEventListener("wheel", turn);
+  }, []);
 
-  const apart = (e: TouchEvent) => Math.hypot(e.touches[0]!.clientX - e.touches[1]!.clientX, e.touches[0]!.clientY - e.touches[1]!.clientY);
+  // A problem or goal was tapped in a list: go to it.
+  useEffect(() => {
+    const area = selection?.zoom ? boundsOf(selection.target, nets, parts) : null;
+    if (!area || !room.w) return;
+    const s = Math.min(LARGEST, Math.max(fit, Math.min(1.5, room.w / (area.w + 100), room.h / (area.h + 100))));
+    setView(keep({ s, x: room.w / 2 - (area.x + area.w / 2 - origin[0]!) * s, y: room.h / 2 - (area.y + area.h / 2 - origin[1]!) * s }));
+    box.current!.scrollIntoView({ block: "center" });
+  }, [selection?.zoom]);
+
+  const spot = (e: PointerEvent) => {
+    const at = box.current!.getBoundingClientRect();
+    return { x: e.clientX - at.left, y: e.clientY - at.top };
+  };
+  function down(e: PointerEvent) {
+    if (e.button !== 0) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    fingers.current.set(e.pointerId, spot(e));
+    tap.current = fingers.current.size === 1 ? spot(e) : null;
+  }
+  function move(e: PointerEvent) {
+    const was = fingers.current.get(e.pointerId);
+    if (!was) return;
+    const now = spot(e), other = [...fingers.current].find(([id]) => id !== e.pointerId)?.[1];
+    if (tap.current && Math.hypot(now.x - tap.current.x, now.y - tap.current.y) < 8) return; // a finger is never quite still
+    tap.current = null;
+    fingers.current.set(e.pointerId, now);
+    setView((v) => {
+      const from = v ? keep(v) : shown;
+      if (!other) return keep({ ...from, x: from.x + now.x - was.x, y: from.y + now.y - was.y });
+      // Two fingers: the point between them follows them, and their distance sets the size.
+      const moved = keep({ ...from, x: from.x + (now.x - was.x) / 2, y: from.y + (now.y - was.y) / 2 });
+      return zoomed(moved, Math.hypot(now.x - other.x, now.y - other.y) / (Math.hypot(was.x - other.x, was.y - other.y) || 1), (now.x + other.x) / 2, (now.y + other.y) / 2);
+    });
+  }
+  function up(e: PointerEvent) {
+    fingers.current.delete(e.pointerId);
+    if (tap.current && e.type === "pointerup")
+      onSelect(hit(nets, parts, { x: (tap.current.x - shown.x) / shown.s + origin[0]!, y: (tap.current.y - shown.y) / shown.s + origin[1]! }, shown.s));
+    tap.current = null;
+  }
+
+  const size = { width: width * shown.s, height: height * shown.s, transform: `translate(${shown.x}px, ${shown.y}px)` };
+  const target = selection?.target;
+  const net = target?.kind === "net" ? nets.get(target.key) : undefined;
+  const area = target?.kind === "part" ? boundsOf(target, nets, parts) : null;
 
   return (
     <div className={full ? "viewer full" : "viewer"}>
       <p>
-        <button onClick={() => zoom(shown * 1.25)}>Zoom in</button>{" "}
-        <button onClick={() => zoom(shown / 1.25)}>Zoom out</button>{" "}
-        <button onClick={() => setScale(fit)}>Whole circuit</button>{" "}
-        <button onClick={() => setScale(1)}>Full size</button>{" "}
-        <button onClick={() => (setFull(!full), setScale(null))}>{full ? "Close" : "Full screen"}</button>
+        <button onClick={() => zoom(1.25)}>Zoom in</button>{" "}
+        <button onClick={() => zoom(0.8)}>Zoom out</button>{" "}
+        <button onClick={() => setView({ s: fit, x: 0, y: 0 })}>Fit</button>{" "}
+        <button onClick={() => scaleTo(1)}>Full size</button>{" "}
+        <button onClick={() => (setFull(!full), setView(null))}>{full ? "Close" : "Full screen"}</button>
       </p>
-      <div
-        className="drawing" ref={box}
-        onTouchStart={(e) => { if (e.touches.length === 2) pinch.current = { apart: apart(e), scale: shown }; }}
-        onTouchMove={(e) => { if (e.touches.length === 2 && pinch.current) zoom((pinch.current.scale * apart(e)) / pinch.current.apart); }}
-        onTouchEnd={() => (pinch.current = null)}
-        onPointerDown={(e) => {
-          if (e.pointerType !== "mouse") return; // fingers already scroll
-          drag.current = { x: e.clientX, y: e.clientY };
-          e.currentTarget.setPointerCapture(e.pointerId);
-        }}
-        onPointerMove={(e) => {
-          if (!drag.current) return;
-          e.currentTarget.scrollBy(drag.current.x - e.clientX, drag.current.y - e.clientY);
-          drag.current = { x: e.clientX, y: e.clientY };
-        }}
-        onPointerUp={() => (drag.current = null)}
-      >
-        <img src={url || undefined} alt="Schematic" draggable={false} style={{ width: width * shown, height: height * shown, maxWidth: "none" }} />
+      <div className="drawing" ref={box} style={{ height: tall }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+        <img src={url || undefined} alt="Schematic" draggable={false} style={size} />
+        <svg className="marks" viewBox={`${origin[0]} ${origin[1]} ${width} ${height}`} style={size}>
+          {net?.lines.map(([x1, y1, x2, y2], i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} />)}
+          {net?.points.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={7} />)}
+          {area && <rect x={area.x - 6} y={area.y - 6} width={area.w + 12} height={area.h + 12} rx={6} />}
+        </svg>
       </div>
-      <p>Drag to move around. Pinch or use the buttons to zoom. On a phone, turning it sideways shows more.</p>
+      <Picked built={built} target={target} />
+      <p>Tap a part or a wire. Drag to move around. Pinch, use the wheel or the buttons to zoom.</p>
+    </div>
+  );
+}
+
+// What the tapped thing is.
+function Picked({ built, target }: { built: Built; target?: Target }) {
+  const { parts, nets } = built.circuit;
+  if (target?.kind === "net") {
+    const net = nets.find((n) => `${n.board}/${n.name}` === target.key);
+    if (net) return <div id="picked"><strong>Net {net.name}</strong> joins {net.pins.join(", ")}</div>;
+  }
+  const part = target?.kind === "part" ? parts.find((p) => p.ref === target.ref) : undefined;
+  if (!part) return null;
+  return (
+    <div id="picked">
+      <strong>{part.ref}</strong> · {part.type} · {valueText(part)}
+      <ul>
+        {pinsOf(part).map((pin) => (
+          <li key={pin}>
+            pin {pin}{part.pinTable?.[pin] ? ` (${part.pinTable[pin]})` : ""}: {nets.find((n) => n.pins.includes(`${part.ref}.${pin}`))?.name ?? "not connected"}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

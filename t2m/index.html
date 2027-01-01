@@ -11,8 +11,11 @@
       textarea { box-sizing: border-box; width: 100%; font: 12px/1.4 monospace; }
       button { font: inherit; padding: 0.3rem 0.8rem; }
       .viewer { width: min(94vw, 90rem); position: relative; left: 50%; transform: translateX(-50%); }
-      .drawing { overflow: auto; border: 1px solid #ccc; background: #fff; touch-action: pan-x pan-y; cursor: grab; }
-      .drawing img { display: block; margin: 0 auto; user-select: none; }
+      .drawing { position: relative; overflow: hidden; border: 1px solid #ccc; background: #fff; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+      .drawing img, .marks { position: absolute; left: 0; top: 0; max-width: none; }
+      .marks { pointer-events: none; fill: none; stroke: #f08000; stroke-width: 5; stroke-linecap: round; opacity: 0.65; }
+      #picked { border-left: 4px solid #f08000; padding: 0 0.6rem; margin-top: 0.5rem; overflow-wrap: anywhere; }
+      button.line { display: block; width: 100%; padding: 0.2rem 0; border: 0; background: none; color: inherit; text-align: left; text-decoration: underline dotted; cursor: pointer; }
       .viewer.full { position: fixed; inset: 0; z-index: 1; width: auto; left: 0; transform: none; display: flex; flex-direction: column; background: #fff; padding: 0 0.5rem; }
       .viewer.full .drawing { flex: 1; }
       .error { color: #a00000; }

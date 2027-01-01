@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { chatbotPrompt, fixPrompt } from "../core/prompt.ts";
 import { CopyButton } from "./CopyButton.tsx";
 import { loadDraft, saveDraft } from "./draft.ts";
+import { locate } from "./locate.ts";
 import { Results, type Answer } from "./Results.tsx";
 import { UpdateNotice, Version } from "./update.tsx";
 
@@ -15,6 +16,8 @@ function App() {
   const [busy, setBusy] = useState(false);
   const [answer, setAnswer] = useState<Answer | null>(null);
   const worker = useRef<Worker | null>(null);
+  const file = useRef<HTMLTextAreaElement>(null);
+  const [runs, setRuns] = useState(0);
   const [words, setWords] = useState(draft?.words ?? "");
 
   useEffect(() => { saveDraft({ text, words }); }, [text, words]);
@@ -30,8 +33,24 @@ function App() {
       worker.current = null;
     };
     setBusy(true);
+    setRuns(runs + 1); // new results start with nothing selected
     setAnswer(null);
     worker.current.postMessage({ text });
+  }
+
+  // Selects the place of a problem in the circuit text and brings it into view.
+  function show(where: string, message: string) {
+    const box = file.current, at = locate(text, where, message);
+    if (!box || !at) return;
+    box.value = text.slice(0, at[0]); // measures how far down the place is, wrapped lines included
+    box.style.height = "0";
+    const down = box.scrollHeight;
+    box.style.height = "";
+    box.value = text;
+    box.focus({ preventScroll: true });
+    box.setSelectionRange(...at);
+    box.scrollTop = down - box.clientHeight / 2;
+    box.scrollIntoView({ block: "center" });
   }
 
   const edit = (next: string) => { setText(next); setAnswer(null); }; // old results never stay next to new text
@@ -59,14 +78,14 @@ function App() {
         ))}{" "}
         or paste a circuit file below.
       </p>
-      <textarea aria-label="Circuit file" value={text} onChange={(e) => edit(e.target.value)} disabled={busy} rows={12} spellCheck={false} />
+      <textarea ref={file} aria-label="Circuit file" value={text} onChange={(e) => edit(e.target.value)} disabled={busy} rows={12} spellCheck={false} />
       <p>
         2. <button id="run" onClick={run} disabled={busy}>{busy ? "Working…" : "Check and draw"}</button>
       </p>
       {answer && answer.findings.length > 0 && (
         <p><CopyButton label="Copy these problems for the chatbot" text={fixPrompt(answer.findings)} /></p>
       )}
-      {answer && <Results answer={answer} />}
+      {answer && <Results key={runs} answer={answer} locate={show} />}
       <Version />
       {/* A failed load can mean the old files are gone, so a crash asks again. */}
       <UpdateNotice save={() => saveDraft({ text, words })} check={answer?.crash} />

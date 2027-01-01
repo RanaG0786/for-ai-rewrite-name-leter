@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Finding } from "../core/model.ts";
 import type { Built } from "../core/project.ts";
 import { toText } from "../core/units.ts";
-import { Viewer } from "./Viewer.tsx";
+import { Viewer, type Selection } from "./Viewer.tsx";
+import { targetOf, type Target } from "./pick.ts";
 
 export interface Answer { findings: Finding[]; built: Built | null; crash?: string; blocked?: string[] }
 
@@ -16,14 +17,19 @@ function useFile(content: string, type: string): string {
   return url;
 }
 
-function Circuit({ built }: { built: Built }) {
+// A line of a list that can be tapped to show what it is about.
+const Line = ({ onClick, children }: { onClick: () => void; children: React.ReactNode }) => <button className="line" onClick={onClick}>{children}</button>;
+
+function Circuit({ built, selection, onSelect, show }: {
+  built: Built; selection: Selection | null; onSelect: (target: Target | null) => void; show: (where: string) => void;
+}) {
   const drawing = useFile(built.drawing.svg, "image/svg+xml");
   const manual = useFile(built.manual, "text/html");
   const spice = useFile(built.spice, "text/plain");
   return (
     <>
       <h2>Drawing</h2>
-      <Viewer url={drawing} width={built.drawing.width} height={built.drawing.height} />
+      <Viewer url={drawing} built={built} selection={selection} onSelect={onSelect} />
       <h2>Simulation</h2>
       {built.sim.generic.length > 0 && (
         <p className="error">Textbook (generic) models were used for {built.sim.generic.join(", ")}. Real parts will give different numbers.</p>
@@ -33,15 +39,15 @@ function Circuit({ built }: { built: Built }) {
       ) : (
         <ul id="voltages">
           {Object.entries(built.sim.netVolts).map(([net, volts]) => (
-            <li key={net}>{net}: {toText(volts, "V")} (DC, simulated)</li>
+            <li key={net}><Line onClick={() => show(net)}>{net}: {toText(volts, "V")} (DC, simulated)</Line></li>
           ))}
         </ul>
       )}
       <ul id="goals">
         {built.goals.map((g) => (
-          <li key={g.net + g.kind} className={g.status === "PASS" ? "ok" : "error"}>
+          <li key={g.net + g.kind} className={g.status === "PASS" ? "ok" : "error"}><Line onClick={() => show(g.net)}>
             {g.status}: {g.net}{{ dc_V: "", f3db_Hz: " corner", f_low_Hz: " lower edge", f_high_Hz: " upper edge" }[g.kind]} wanted {Number(g.target.toPrecision(5))} {g.kind === "dc_V" ? "V" : "Hz"}, got{" "}
-            {g.found === null ? "nothing" : Number(g.found.toPrecision(5))}
+            {g.found === null ? "nothing" : Number(g.found.toPrecision(5))}</Line>
           </li>
         ))}
       </ul>
@@ -55,7 +61,17 @@ function Circuit({ built }: { built: Built }) {
   );
 }
 
-export function Results({ answer }: { answer: Answer }) {
+// "locate" selects the place of a problem in the circuit text.
+export function Results({ answer, locate }: { answer: Answer; locate?: (where: string, message: string) => void }) {
+  const [selection, setSelection] = useState<Selection | null>(null);
+  const times = useRef(0);
+  const onSelect = (target: Target | null) => setSelection(target && { target, zoom: 0 });
+  // On the drawing if there is one and it shows the thing; otherwise in the text.
+  function show(where: string, message = "") {
+    const target = answer.built && targetOf(answer.built.circuit, where);
+    if (target) setSelection({ target, zoom: ++times.current });
+    else locate?.(where, message);
+  }
   return (
     <section id="results">
       {answer.blocked && (
@@ -65,7 +81,11 @@ export function Results({ answer }: { answer: Answer }) {
             The app drew your circuit, read the drawing back, and found that it does not connect the parts the way your file says.
             Nothing was exported: no drawing, manual or SPICE file. Your circuit file was not changed. This is a fault in the app's drawing.
           </p>
-          <ul>{answer.blocked.map((reason) => <li key={reason}>{reason}</li>)}</ul>
+          <ul>
+            {answer.blocked.map((reason) => (
+              <li key={reason}><Line onClick={() => locate?.(/[\w+-]+\.[\w+-]+/.exec(reason)?.[0] ?? /net (\S+?)(:|$)/.exec(reason)?.[1] ?? "", "")}>{reason}</Line></li>
+            ))}
+          </ul>
         </div>
       )}
       {answer.crash && <p className="error">The app failed: {answer.crash}</p>}
@@ -75,13 +95,13 @@ export function Results({ answer }: { answer: Answer }) {
           <ul id="findings">
             {answer.findings.map((f, i) => (
               <li key={i} className={f.severity === "error" ? "error" : ""}>
-                <strong>{f.where}</strong>: {f.message}. Fix: {f.fix}.
+                <Line onClick={() => show(f.where, f.message)}><strong>{f.where}</strong>: {f.message}. Fix: {f.fix}.</Line>
               </li>
             ))}
           </ul>
         </>
       )}
-      {answer.built && <Circuit built={answer.built} />}
+      {answer.built && <Circuit built={answer.built} selection={selection} onSelect={onSelect} show={show} />}
     </section>
   );
 }

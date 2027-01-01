@@ -16,7 +16,8 @@ export class DrawingError extends Error {
   }
 }
 
-export function checkDrawing(c: Circuit, svg: string): string[] {
+// Everything the SVG says about what touches what.
+function read(svg: string) {
   const parent = new Map<string, string>();
   const find = (k: string): string => {
     const p = parent.get(k);
@@ -25,6 +26,9 @@ export function checkDrawing(c: Circuit, svg: string): string[] {
   const join = (a: string, b: string) => { if (find(a) !== find(b)) parent.set(find(a), find(b)); };
   const problems: string[] = [];
   const pins: string[] = [];
+  const lines: (Segment & { from: string })[] = [];
+  const dotsAt: { x: number; y: number; id: string }[] = [];
+  const pinsAt: { key: string; x: number; y: number }[] = [];
 
   svg.split("<g data-board=").slice(1).forEach((chunk, sheet) => {
     const board = unescape(/^"([^"]*)"/.exec(chunk)![1]!);
@@ -32,9 +36,11 @@ export function checkDrawing(c: Circuit, svg: string): string[] {
     const segments: Segment[] = [...chunk.matchAll(/<path class="w" d="M(\S+) (\S+?)L(\S+) (\S+?)"/g)]
       .map((m) => ({ ax: +m[1]!, ay: +m[2]!, bx: +m[3]!, by: +m[4]!, id: point(m[1]!, m[2]!) }));
     for (const s of segments) join(s.id, point(s.bx, s.by));
+    for (const s of segments) lines.push({ ...s, from: s.id });
     const inside = (s: Segment, x: number, y: number) =>
       (s.ay === y && s.by === y && (s.ax - x) * (s.bx - x) < 0) || (s.ax === x && s.bx === x && (s.ay - y) * (s.by - y) < 0);
     const dotted = [...chunk.matchAll(/<circle class="dot" cx="(\S+)" cy="(\S+)"/g)].map((m) => [+m[1]!, +m[2]!] as const);
+    for (const [x, y] of dotted) dotsAt.push({ x, y, id: point(x, y) });
     for (const [x, y] of dotted)
       for (const s of segments) if (inside(s, x, y)) join(point(x, y), s.id);
     for (const s of segments) {
@@ -69,9 +75,29 @@ export function checkDrawing(c: Circuit, svg: string): string[] {
     for (const m of chunk.matchAll(/data-net="([^"]*)" data-at="(\S+) (\S+)"/g)) join(point(m[2]!, m[3]!), `label:${board}/${m[1]}`);
     for (const m of chunk.matchAll(/data-pin="([^"]*)" data-at="(\S+) (\S+)"/g)) {
       pins.push(unescape(m[1]!));
+      pinsAt.push({ key: unescape(m[1]!), x: +m[2]!, y: +m[3]! });
       join(`pin:${unescape(m[1]!)}`, point(m[2]!, m[3]!));
     }
   });
+  return { find, problems, pins, lines, dotsAt, pinsAt };
+}
+
+export type NetShapes = Map<string, { lines: [number, number, number, number][]; points: [number, number][] }>;
+
+// The wires, pins and dots of each net ("board/net"), as the drawing itself connects them.
+export function netShapes(c: Circuit, svg: string): NetShapes {
+  const d = read(svg);
+  return new Map(c.nets.map((n) => {
+    const groups = new Set(n.pins.map((pin) => d.find(`pin:${pin}`)));
+    return [`${n.board}/${n.name}`, {
+      lines: d.lines.filter((s) => groups.has(d.find(s.from))).map((s): [number, number, number, number] => [s.ax, s.ay, s.bx, s.by]),
+      points: [...d.pinsAt.filter((p) => n.pins.includes(p.key)), ...d.dotsAt.filter((q) => groups.has(d.find(q.id)))].map((p): [number, number] => [p.x, p.y]),
+    }];
+  }));
+}
+
+export function checkDrawing(c: Circuit, svg: string): string[] {
+  const { find, problems, pins } = read(svg);
 
   const expected = c.parts.flatMap((p) => pinsOf(p).map((k) => `${p.ref}.${k}`));
   if ([...pins].sort().join() !== [...expected].sort().join()) problems.push("the drawing does not show every pin exactly once");
