@@ -1,0 +1,192 @@
+{
+ "meta": {
+  "title": "Common emitter amplifier",
+  "rev": "A"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "sheets": [
+    "s"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "V1",
+   "board": "main",
+   "sheet": "s",
+   "type": "vsource",
+   "value": "12 V",
+   "evidence": "USER"
+  },
+  {
+   "ref": "V2",
+   "board": "main",
+   "sheet": "s",
+   "type": "vsource",
+   "value": "0 V",
+   "evidence": "USER",
+   "ac_V": 0.01
+  },
+  {
+   "ref": "C1",
+   "board": "main",
+   "sheet": "s",
+   "type": "capacitor",
+   "value": "10u",
+   "evidence": "USER"
+  },
+  {
+   "ref": "R1",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "value": "47k",
+   "evidence": "USER"
+  },
+  {
+   "ref": "R2",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "value": "10k",
+   "evidence": "USER"
+  },
+  {
+   "ref": "R3",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "value": "4k7",
+   "evidence": "USER"
+  },
+  {
+   "ref": "R4",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "value": "1k",
+   "evidence": "USER"
+  },
+  {
+   "ref": "C2",
+   "board": "main",
+   "sheet": "s",
+   "type": "capacitor",
+   "value": "100u",
+   "evidence": "USER"
+  },
+  {
+   "ref": "Q1",
+   "board": "main",
+   "sheet": "s",
+   "type": "npn",
+   "value": "BC547",
+   "evidence": "USER",
+   "model": "generic"
+  },
+  {
+   "ref": "C3",
+   "board": "main",
+   "sheet": "s",
+   "type": "capacitor",
+   "value": "10u",
+   "evidence": "USER"
+  },
+  {
+   "ref": "R5",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "value": "100k",
+   "evidence": "USER"
+  }
+ ],
+ "nets": [
+  {
+   "name": "+12V",
+   "board": "main",
+   "pins": [
+    "V1.p",
+    "R1.1",
+    "R3.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "IN",
+   "board": "main",
+   "pins": [
+    "V2.p",
+    "C1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "BASE",
+   "board": "main",
+   "pins": [
+    "C1.2",
+    "R1.2",
+    "R2.1",
+    "Q1.B"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "COL",
+   "board": "main",
+   "pins": [
+    "Q1.C",
+    "R3.2",
+    "C3.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "EMIT",
+   "board": "main",
+   "pins": [
+    "Q1.E",
+    "R4.1",
+    "C2.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "OUT",
+   "board": "main",
+   "pins": [
+    "C3.2",
+    "R5.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "GND",
+   "board": "main",
+   "pins": [
+    "V1.n",
+    "V2.n",
+    "R2.2",
+    "R4.2",
+    "C2.2",
+    "R5.2"
+   ],
+   "evidence": "USER"
+  }
+ ],
+ "goals": [
+  {
+   "net": "EMIT",
+   "dc_V": 1.34,
+   "tol_pct": 6
+  },
+  {
+   "net": "COL",
+   "dc_V": 5.7,
+   "tol_pct": 6
+  }
+ ]
+}

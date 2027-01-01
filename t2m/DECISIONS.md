@@ -15,3 +15,10 @@
 - The command line runs on Node's built-in TypeScript support, so imports end in `.ts`.
 - Vitest 5 writes its JSON report to a file; `npm run trace` reads that file.
 - The finished SVG is read back (src/core/roundtrip.ts); a drawing that differs from the circuit is not exported.
+
+## Layout and models (drawing rewrite 2)
+- Own layout kept instead of elkjs: textbook placement (collector resistor above, emitter parts below,
+  supply bars) is easier to state as rules than to get from a general graph layout. Rows wrap; equal net
+  names mean joined, and the read-back check confirms it.
+- The screen drawing is laid out for the screen width; downloaded files always use one fixed width.
+- Semiconductors are simulated only with `"model": "generic"` written in the file, and are labelled.

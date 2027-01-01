@@ -4,6 +4,7 @@ import { describe, expect, test } from "vitest";
 import { draw } from "../src/core/draw.ts";
 import { build, load } from "../src/core/project.ts";
 import { symbol, transistorPins } from "../src/core/symbols.ts";
+import { chatbotPrompt, EXAMPLE } from "../src/core/prompt.ts";
 import { ngspice } from "../src/engine.ts";
 
 const circuit = (name: string) => JSON.parse(readFileSync(new URL(`circuits/${name}.json`, import.meta.url), "utf8"));
@@ -70,5 +71,14 @@ describe("manual", () => {
     expect(manual).toContain("<td>R1</td><td>open</td><td>main/OUT: 6 V → 0 V</td>");
     expect(manual).toContain("<td>R2</td><td>open</td><td>main/OUT: 6 V → 9 V</td>");
     expect(manual).toContain("Highest simulated DC voltage: 9 V");
+  }, 60000);
+});
+
+describe("the chatbot prompt", () => {
+  test("[D1] its own example is a correct circuit, and it carries the user's words", async () => {
+    const built = await build(load(EXAMPLE).circuit!, [], ngspice());
+    expect(load(EXAMPLE).findings).toEqual([]);
+    expect(built.goals.map((g) => g.status)).toEqual(["PASS"]);
+    expect(chatbotPrompt("a 9 V lamp")).toContain("My description:\na 9 V lamp");
   }, 60000);
 });

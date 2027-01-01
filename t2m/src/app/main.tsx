@@ -1,5 +1,7 @@
 import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { chatbotPrompt, fixPrompt } from "../core/prompt.ts";
+import { CopyButton } from "./CopyButton.tsx";
 import { Results, type Answer } from "./Results.tsx";
 
 const files = import.meta.glob<string>("../../examples/*.json", { query: "?raw", import: "default", eager: true });
@@ -10,6 +12,7 @@ function App() {
   const [busy, setBusy] = useState(false);
   const [answer, setAnswer] = useState<Answer | null>(null);
   const worker = useRef<Worker | null>(null);
+  const [words, setWords] = useState("");
 
   useEffect(() => () => worker.current?.terminate(), []);
 
@@ -34,9 +37,18 @@ function App() {
     <main>
       <h1>Text → Circuit → Service Manual</h1>
       <p>
-        Early version (step M1). It handles resistors, capacitors, coils, sources and connectors, given as a circuit
-        file. Typing in plain words comes later (step M6). Nothing here is bench tested.
+        Early version. It handles resistors, capacitors, coils, diodes, LEDs, zeners, transistors, sources and
+        connectors. No ICs or op-amps yet. Nothing here is bench tested.
       </p>
+      <details>
+        <summary>Describe a circuit in your own words</summary>
+        <textarea aria-label="Your description" value={words} onChange={(e) => setWords(e.target.value)} rows={3}
+          placeholder="Example: an LED lamp that runs from a 9 V battery" />
+        <p>
+          <CopyButton label="Copy prompt for a chatbot" text={chatbotPrompt(words)} disabled={!words.trim()} />
+        </p>
+        <p>Paste it into any AI chatbot, then paste its answer into the circuit file box below. The app checks the answer.</p>
+      </details>
       <p>
         1. Pick an example:{" "}
         {examples.map((e) => (
@@ -48,6 +60,9 @@ function App() {
       <p>
         2. <button id="run" onClick={run} disabled={busy}>{busy ? "Working…" : "Check and draw"}</button>
       </p>
+      {answer && answer.findings.length > 0 && (
+        <p><CopyButton label="Copy these problems for the chatbot" text={fixPrompt(answer.findings)} /></p>
+      )}
       {answer && <Results answer={answer} />}
     </main>
   );

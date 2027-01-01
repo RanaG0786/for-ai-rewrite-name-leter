@@ -1,34 +1,32 @@
 # Status
 
-## M0: done. M1: done
+## M0: done. M1: done. M2: partly done
 M1 tiny tasks: values (D2, G5), checker (D1, D3, X1), SPICE and simulation (G1, G2, D4), drawing,
 short manual, command line (A1), web page, requirement tracker, self-review.
 
 ## Works (proof)
-- `npm run trace`: D1–D4, A1, X1, G1, G2, G5 all pass; 24 tests in total.
-- `npm run e2e`: both examples in a real browser at 1300 and 390 px.
+- `npm test`: 60 tests. 21 hand-calculated circuits in `tests/circuits/`.
+- Parts: R, C, L, sources, connectors, diode, zener, LED, NPN, PNP, N and P MOSFET.
+- Drawing: textbook transistor stages, supply bars, rows that wrap to the screen width. 2000 random
+  circuits pass the read-back check with no text on text or wires and no part lying on another.
+- Goals: DC voltage, low/high-pass corner, both edges of a band-pass.
+- Manual: short, with basic safety notes and a simulated open/short fault table.
+- Plain words: the page builds a prompt for any chatbot and checks the answer (T1).
+- `npm run e2e`: real browser at 1300 and 390 px.
 - Live page: https://ranag0786.github.io/for-ai-rewrite-name-leter/
 
 ## Missing or weak
-- No typing in plain words (M6). Circuits are JSON files.
-- Only R, C, L, sources and connectors. No diodes, transistors or ICs yet (symbols are M2).
-- No mistake finder (M3). No charts (M4). The manual is short, not the full one (M5).
-- Drawing redone as a normal schematic with a read-back check (M2 started). Still to do for M2: other
-  symbols, elkjs or a better layout for large circuits, measured text boxes (W5), viewer (V1–V4).
-- The simulator worker is 24 MB: slow on first use on a phone. Fix by M7.
+- No ICs, op-amps, transformers, switches, relays or fuses. No pin-table symbols (X3).
+- Diode and transistor simulation uses textbook models only, and only when the file allows it.
+- Fault table does not cover transistor faults; skipped above 40 parts.
+- No mistake finder (M3), charts (M4) or full manual (M5).
+- Layout is our own, not elkjs. Text boxes are estimated, not measured (W5). Viewer V1-V4 is partial.
+- The chatbot prompt has not been tried against real chatbots.
+- The simulator worker is 24 MB: slow on first use on a phone.
 - Nothing is bench verified.
 
-## Retest with more circuits
-14 hand-calculated circuits (`tests/circuits/`), screenshots at 1300 and 390 px, bad input and a
-120-part circuit. Fixed: high-pass frequency not checked, wrong message for two ground nets,
-pasted text with ``` fences or a look-alike Ω rejected, page order of boards and sheets, drawing
-size, labels. Added a "Full size" button.
-Still weak: wide drawings are unreadable at Fit (a long chain becomes a thin line); they do not
-wrap onto more rows yet. Band-pass corner frequencies are not checked (the page says so).
-
 ## Next step
-M2: all symbols, elkjs layout, round-trip check, viewer (W1–W7, V1–V4, X3, G8, G12). It is large:
-split it into tiny tasks here first.
+Rest of M2: op-amp and IC symbols from pin tables (W1, X3, G12), measured text (W5), G8, viewer (V1-V4).
 
 ## Use
     cd t2m && npm ci && npm run dev
