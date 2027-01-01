@@ -2,7 +2,8 @@
 // left to right and routes the signal wires. Ground and supplies are drawn as symbols at each pin, not as wires.
 // The method (layered layout, supply flags, then reading the drawing back) follows the Weave paper, see RESEARCH.md.
 import type { ELK, ElkNode } from "elkjs/lib/elk-api.js";
-import { tidy } from "./tidy.ts";
+import { chips, VARIANTS } from "./chips.ts";
+import { tidy, wireScore } from "./tidy.ts";
 import { cross, dots, draw, escape, marksOf, pinMark, supplies, text, valueText, wire, type Box, type Drawing, type Rail } from "./draw.ts";
 import { isGround, isTransistor, natural, pinsOf, turnable } from "./model.ts";
 import type { Circuit, Part } from "./model.ts";
@@ -110,6 +111,8 @@ async function layOut(c: Circuit, maxWidth: number): Promise<Drawing> {
     for (const spots of [wired(c, line, 170), wired(c, line, Infinity)]) {
       const whole = await drawFlow(c, true, spots);
       if (!whole || checkDrawing(c, whole.svg).length) continue;
+      const blocks = await chipDrawing(c, whole);
+      if (blocks) return blocks;
       const rails = supplies(c);
       return tidy(c, whole, async (moved) => {
         for (const s of moved.values()) (s.x = onStep(s.x)), (s.y = onStep(s.y));
@@ -117,16 +120,41 @@ async function layOut(c: Circuit, maxWidth: number): Promise<Drawing> {
         return d && !checkDrawing(c, d.svg).length ? d : null;
       }, (board, name) => rails.has(netKey(board, name)));
     }
-    return base;
+    return (await chipDrawing(c, null)) ?? base; // base joins some pins by name only: any full wiring is better
   }
   // Rows around the op-amps where that works; the general layout engine for everything else, and if the
   // rows drawing does not read back as the circuit.
   const rows = (await drawFlow(c, true))!;
-  if (!checkDrawing(c, rows.svg).length) return rows;
+  if (!checkDrawing(c, rows.svg).length) return (await chipDrawing(c, rows)) ?? rows;
   const general = (await drawFlow(c, false))!;
   const wrong = checkDrawing(c, general.svg);
   if (wrong.length) throw new DrawingError(wrong);
-  return general;
+  return (await chipDrawing(c, general)) ?? general;
+}
+
+// The drawing by chip blocks (chips.ts). A variant is used only if it can be made and has no more crossings and
+// no more bends than the other wired drawing, if there is one; among those, fewest crossings, then bends, then shortest wires.
+async function chipDrawing(c: Circuit, than: Drawing | null): Promise<Drawing | null> {
+  if (c.boards.length > 1 || c.boards[0]!.sheets.length > 1 || c.parts.length > 30) return null;
+  const netOf = new Map(c.nets.flatMap((n) => n.pins.map((pin) => [pin, n.name])));
+  const rails = supplies(c), board = c.boards[0]!.id;
+  const net = (p: Part, pin: string) => netOf.get(`${p.ref}.${pin}`);
+  const flag = (n: string | undefined) => n === undefined || isGround(n) || rails.has(netKey(board, n));
+  const limit = than ? wireScore(than.svg) : { crossings: Infinity, bends: Infinity, length: Infinity };
+  let best: Drawing | null = null, score = limit;
+  for (const how of VARIANTS) {
+    const spots = chips(c.parts, net, flag, how);
+    if (!spots) return null;
+    try {
+      const d = (await drawFlow(c, true, undefined, { spots, lines: false }))!, now = wireScore(d.svg);
+      if (checkDrawing(c, d.svg).length || now.crossings > limit.crossings || now.bends > limit.bends) continue;
+      if (best && (now.crossings - score.crossings || now.bends - score.bends || now.length - score.length) >= 0) continue;
+      (best = d), (score = now);
+    } catch (e) {
+      if (!(e instanceof DrawingError)) throw e; // a variant that cannot be wired is simply not used
+    }
+  }
+  return best;
 }
 
 // fixed: positions to keep, wired with supply and ground lines; returns null if that cannot be done.
@@ -245,7 +273,7 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>,
       }
       if (p.type === "connector" || p.type === "ic") {
         const names = pinsOf(p);
-        const where = (k: string): Side => p.type === "connector" ? "EAST" : icSide(p.pinTable![k]!) === "right" ? "EAST" : "WEST";
+        const where = (k: string): Side => p.type === "connector" ? (hint.pins ? "WEST" : "EAST") : icSide(p.pinTable![k]!) === "right" ? "EAST" : "WEST";
         const label = (k: string) => (p.type === "ic" ? `${k} ${p.pinTable![k]}` : k);
         const longest = Math.max(...names.map((k) => label(k).length)) * CHAR;
         const half = Math.ceil(Math.max(words, longest * 2 + 30) / 2);

@@ -1,0 +1,154 @@
+{
+ "meta": {
+  "title": "Boost regulator",
+  "rev": "A"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "sheets": [
+    "s"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "V1",
+   "board": "main",
+   "sheet": "s",
+   "type": "vsource",
+   "evidence": "USER",
+   "value": "5 V"
+  },
+  {
+   "ref": "U1",
+   "board": "main",
+   "sheet": "s",
+   "type": "ic",
+   "evidence": "USER",
+   "value": "XL6009",
+   "pin_table": {
+    "1": "GND",
+    "2": "EN",
+    "3": "SW",
+    "4": "VIN",
+    "5": "FB"
+   }
+  },
+  {
+   "ref": "C1",
+   "board": "main",
+   "sheet": "s",
+   "type": "capacitor",
+   "evidence": "USER",
+   "value": "100u"
+  },
+  {
+   "ref": "L1",
+   "board": "main",
+   "sheet": "s",
+   "type": "inductor",
+   "evidence": "USER",
+   "value": "47u"
+  },
+  {
+   "ref": "D1",
+   "board": "main",
+   "sheet": "s",
+   "type": "diode",
+   "evidence": "USER",
+   "value": "SS34",
+   "model": "generic"
+  },
+  {
+   "ref": "R1",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "27k"
+  },
+  {
+   "ref": "R2",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "2.7k"
+  },
+  {
+   "ref": "C2",
+   "board": "main",
+   "sheet": "s",
+   "type": "capacitor",
+   "evidence": "USER",
+   "value": "100u"
+  },
+  {
+   "ref": "RL",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "evidence": "USER",
+   "value": "1k"
+  }
+ ],
+ "nets": [
+  {
+   "name": "+5V",
+   "board": "main",
+   "pins": [
+    "V1.p",
+    "C1.1",
+    "U1.4",
+    "U1.2",
+    "L1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "SW",
+   "board": "main",
+   "pins": [
+    "L1.2",
+    "U1.3",
+    "D1.A"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "VOUT",
+   "board": "main",
+   "pins": [
+    "D1.K",
+    "R1.1",
+    "C2.1",
+    "RL.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "FB",
+   "board": "main",
+   "pins": [
+    "R1.2",
+    "R2.1",
+    "U1.5"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "GND",
+   "board": "main",
+   "pins": [
+    "V1.n",
+    "C1.2",
+    "U1.1",
+    "R2.2",
+    "C2.2",
+    "RL.2"
+   ],
+   "evidence": "USER"
+  }
+ ]
+}

@@ -30,3 +30,14 @@ Schematic viewers keep the drawing whole and let the reader move: pan, pinch, fi
 (KiCad Web Viewer https://climbers.net/sbc/kicad-web-viewer/, Web-Circuit-Viewer
 https://github.com/RolandThsive/Web-Circuit-Viewer, CircuitLab https://www.circuitlab.com/docs/touch/).
 Taken as ideas; no code copied. Cutting the circuit into rows for narrow screens was removed.
+
+## Projects read for drawing chip circuits (December 2026)
+
+- tscircuit/matchpack (MIT): one block of surrounding parts per chip, then pack the blocks; parts wired only to
+  supply and ground set apart. **Used** in `src/core/chips.ts` (the idea only, no code).
+- flxkrlv/NetlistDraw (MIT): recognise a structure from its connections, lay it out by its own rule, fall back
+  to a general engine. **Used** as the same shape: `chips.ts` returns null for what it does not understand.
+- tscircuit/schematic-trace-solver (MIT): a clean-up pass after routing that removes extra bends. Not used yet.
+- nturley/netlistsvg (MIT): ELK, which this app already uses. SeimSoft/Netlist2Schematic (MIT): placement learned
+  from corrections, needs Python. Neither used.
+- None of these were run here; they were read.
