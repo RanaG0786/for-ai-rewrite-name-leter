@@ -23,6 +23,8 @@ npm run trace            # enforce the due-ID bracketed tests
 node cli.js build divider --out /tmp/circuitlens-divider
 ```
 
+The **Complex RC** example button loads a six-part, two-stage JSON circuit with four named nets. Its topology uses the existing **labeled-pin** drawing fallback, so the parts and net connections are visible without inventing automatic wire routes. The same demo is available as `complex-rc` in the CLI.
+
 The `t2m` adapter also supports `validate`, `check`, `draw`, `sim`, `manual`, and `inspect`; the original `node cli.js` commands remain available. The CLI `build` command writes `circuit.json`, `sheet.svg`, `bom.csv`, `netlist.json`, `manual.md`, `manual.html`, and `report.json`. A requested successful simulation also writes `results.json`.
 
 ## Input

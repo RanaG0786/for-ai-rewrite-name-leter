@@ -48,6 +48,28 @@ export const EXAMPLES = [
   },
 ];
 
+const complexCircuit = {
+  schema: 'circuitlens/1', title: 'Two-stage RC filter with load', revision: 'A',
+  description: 'An ideal demonstration circuit with two cascaded RC stages and a resistive load.',
+  ground: 'GND', source: { type: 'built-in example', reference: 'CircuitLens complex RC demonstration; ideal components' },
+  parts: [
+    { ref: 'V1', type: 'ac_source', value: { number: 1, unit: 'V' }, pins: { p: 'IN', n: 'GND' }, purpose: 'Provides the input signal', provenance: 'User-supplied example source', waveform: { type: 'pulse', unit: 's', initial: 0, high: 1, delay: 0, rise: 0.001, fall: 0.001, width: 0.01, period: 0.02, provenance: 'User-supplied example waveform' } },
+    { ref: 'R1', type: 'resistor', value: { number: 1, unit: 'kΩ' }, pins: { a: 'IN', b: 'STAGE1' }, purpose: 'First series resistor', rating: { power_W: 0.25 }, provenance: 'User-supplied example value' },
+    { ref: 'C1', type: 'capacitor', value: { number: 100, unit: 'nF' }, pins: { a: 'STAGE1', b: 'GND' }, purpose: 'First shunt capacitor', rating: { voltage_V: 25 }, provenance: 'User-supplied example value' },
+    { ref: 'R2', type: 'resistor', value: { number: 2, unit: 'kΩ' }, pins: { a: 'STAGE1', b: 'OUT' }, purpose: 'Couples the first stage to the output', rating: { power_W: 0.25 }, provenance: 'User-supplied example value' },
+    { ref: 'C2', type: 'capacitor', value: { number: 47, unit: 'nF' }, pins: { a: 'OUT', b: 'GND' }, purpose: 'Second shunt capacitor', rating: { voltage_V: 25 }, provenance: 'User-supplied example value' },
+    { ref: 'R3', type: 'resistor', value: { number: 10, unit: 'kΩ' }, pins: { a: 'OUT', b: 'GND' }, purpose: 'Represents a resistive load', rating: { power_W: 0.25 }, provenance: 'User-supplied example value' },
+  ],
+  simulation: { ac: { start_Hz: 10, stop_Hz: 100000, points_per_decade: 100 }, transient: { step_s: 0.0001, stop_s: 0.02 } },
+  questions: ['Ideal components are used; loading, tolerances, and parasitics are not modelled.'],
+};
+
+export const COMPLEX_EXAMPLE = {
+  id: 'complex-rc', label: 'Complex RC', short: '6 parts · 4 nets', mode: 'json',
+  text: JSON.stringify(complexCircuit), circuit: complexCircuit,
+};
+export const ALL_EXAMPLES = [...EXAMPLES, COMPLEX_EXAMPLE];
+
 export function getExample(id) {
-  return EXAMPLES.find((example) => example.id === id);
+  return ALL_EXAMPLES.find((example) => example.id === id);
 }

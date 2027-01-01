@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
-import { EXAMPLES, getExample } from './src/examples.js';
+import { ALL_EXAMPLES, getExample } from './src/examples.js';
 import { parseText } from './src/parser.js';
 import { validateCircuit } from './src/validate.js';
 import { makeLayout, validateLayout } from './src/layout.js';
@@ -22,7 +22,7 @@ function usage() {
   t2m inspect <example|file.json> [--json]
   t2m build <example|file.json> --out <directory> [--simulate op]
 
-Examples: led, rc, divider. Use - to read JSON from stdin.`);
+Examples: led, rc, divider, complex-rc. Use - to read JSON from stdin.`);
 }
 
 function parseArgs(argv) {
@@ -104,7 +104,7 @@ function writeFile(filename, content) {
 async function main() {
   const { command, input: argument, options } = parseArgs(process.argv.slice(2));
   if (command === 'help' || command === '--help' || options.help) { usage(); return; }
-  if (command === 'examples') { print(EXAMPLES.map(({ id, label, text }) => ({ id, label, text }))); return; }
+  if (command === 'examples') { print(ALL_EXAMPLES.map(({ id, label, text }) => ({ id, label, text }))); return; }
   if (command === 'parse') { print(parseText(argument || '')); return; }
 
   const input = inputFrom(argument);

@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { COMPLEX_EXAMPLE, getExample } from '../src/examples.js';
+import { parseText } from '../src/parser.js';
+import { validateCircuit } from '../src/validate.js';
+import { makeLayout, validateLayout } from '../src/layout.js';
+import { renderSchematic } from '../src/render.js';
+import { runSimulation } from '../src/simulation.js';
+
+test('complex RC demo exposes its JSON structure, labeled-pin drawing, and AC evidence', async () => {
+  assert.equal(getExample('complex-rc'), COMPLEX_EXAMPLE);
+  const parsed = parseText(COMPLEX_EXAMPLE.text);
+  assert.equal(parsed.ok, true, JSON.stringify(parsed.errors));
+  assert.deepEqual(parsed.circuit, COMPLEX_EXAMPLE.circuit);
+  const report = validateCircuit(parsed.circuit);
+  assert.equal(report.ok, true, JSON.stringify(report.errors));
+  assert.equal(report.circuit.parts.length, 6);
+  assert.equal(report.nets.length, 4);
+  assert.deepEqual(report.nets.map((net) => net.name).sort(), ['GND', 'IN', 'OUT', 'STAGE1']);
+  const layout = makeLayout(report.circuit);
+  assert.equal(layout.mode, 'labeled-pin');
+  assert.deepEqual(validateLayout(report.circuit, layout), []);
+  const svg = renderSchematic(report.circuit, layout, { hash: report.hash });
+  assert.match(svg, /data-layout="labeled-pin"/);
+  assert.match(svg, /data-net="STAGE1"/);
+  assert.doesNotMatch(svg, /NaN|undefined/);
+  const simulation = await runSimulation(report.circuit, 'ac');
+  assert.equal(simulation.ok, true, JSON.stringify(simulation.errors));
+  assert.equal(simulation.x.length, 401);
+  assert.ok(simulation.traces.some((trace) => trace.name === 'v(STAGE1)'));
+  assert.ok(simulation.traces.some((trace) => trace.name === 'v(OUT)'));
+});

@@ -1,4 +1,4 @@
-import { EXAMPLES, getExample } from './src/examples.js';
+import { ALL_EXAMPLES, getExample } from './src/examples.js';
 import { parseText, DSL_HELP } from './src/parser.js';
 import { validateCircuit } from './src/validate.js';
 import { makeLayout, validateLayout } from './src/layout.js';
@@ -92,7 +92,7 @@ function buildFromInput() {
 }
 function loadExample(id) {
   const example = getExample(id); if (!example) return;
-  setInput(example.text, 'describe'); loadCircuit(example.circuit, { record: true, resetView: true }); toast(`${example.label} loaded.`, 'success');
+  setInput(example.text, example.mode || 'describe'); loadCircuit(example.circuit, { record: true, resetView: true }); toast(`${example.label} loaded.`, 'success');
 }
 function selectPart(ref) { state.selectedRef = ref; if (state.svg && state.report?.ok) state.svg = renderSchematic(state.circuit, state.layout, { hash: state.report.hash, selectedRef: ref }); renderAll(); }
 function restoreHistory(index) {
@@ -162,7 +162,7 @@ async function runSimulation() {
 }
 
 // Input, examples, and workspace events.
-$('#exampleButtons').innerHTML = EXAMPLES.map((example) => `<button class="example-button" data-example="${example.id}"><span class="example-icon">${example.id === 'led' ? 'D' : example.id === 'rc' ? 'RC' : '÷'}</span><span><strong>${example.label}</strong><small>${example.short}</small></span></button>`).join('');
+$('#exampleButtons').innerHTML = ALL_EXAMPLES.map((example) => `<button class="example-button" data-example="${example.id}"><span class="example-icon">${example.id === 'led' ? 'D' : example.id.includes('rc') ? 'RC' : '÷'}</span><span><strong>${example.label}</strong><small>${example.short}</small></span></button>`).join('');
 $('#dslHelp').textContent = DSL_HELP;
 document.querySelectorAll('[data-example]').forEach((button) => button.addEventListener('click', () => loadExample(button.dataset.example)));
 $('#buildBtn').addEventListener('click', buildFromInput);
