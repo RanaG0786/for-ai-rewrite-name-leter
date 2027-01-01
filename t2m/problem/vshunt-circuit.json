@@ -1,0 +1,567 @@
+{
+ "meta": {
+  "title": "V-SHUNT tone and volume board",
+  "rev": "A"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "sheets": [
+    "s"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "V1",
+   "type": "vsource",
+   "value": "0 V",
+   "ac_V": 1,
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER"
+  },
+  {
+   "ref": "V2",
+   "type": "vsource",
+   "value": "15 V",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER"
+  },
+  {
+   "ref": "V3",
+   "type": "vsource",
+   "value": "-15 V",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER"
+  },
+  {
+   "ref": "C_in",
+   "type": "capacitor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "1u"
+  },
+  {
+   "ref": "R_bias1",
+   "type": "resistor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "47k"
+  },
+  {
+   "ref": "U1a",
+   "type": "opamp",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "NE5532"
+  },
+  {
+   "ref": "Rs_b1",
+   "type": "resistor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "6.8k"
+  },
+  {
+   "ref": "VR1",
+   "type": "potentiometer",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "50k",
+   "position": 0.5
+  },
+  {
+   "ref": "Rs_b2",
+   "type": "resistor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "6.8k"
+  },
+  {
+   "ref": "Cb",
+   "type": "capacitor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "100n"
+  },
+  {
+   "ref": "R1",
+   "type": "resistor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "18k"
+  },
+  {
+   "ref": "R2",
+   "type": "resistor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "18k"
+  },
+  {
+   "ref": "U1b",
+   "type": "opamp",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "NE5532"
+  },
+  {
+   "ref": "R_bias2",
+   "type": "resistor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "4.7k"
+  },
+  {
+   "ref": "Ct1",
+   "type": "capacitor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "5.6n"
+  },
+  {
+   "ref": "Rs_t1",
+   "type": "resistor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "6.8k"
+  },
+  {
+   "ref": "VR2",
+   "type": "potentiometer",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "50k",
+   "position": 0.5
+  },
+  {
+   "ref": "Rs_t2",
+   "type": "resistor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "6.8k"
+  },
+  {
+   "ref": "Ct2",
+   "type": "capacitor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "5.6n"
+  },
+  {
+   "ref": "C_LB",
+   "type": "capacitor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "150n"
+  },
+  {
+   "ref": "R_LB2",
+   "type": "resistor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "8.2k"
+  },
+  {
+   "ref": "R_LB3",
+   "type": "resistor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "5.6k"
+  },
+  {
+   "ref": "R_LB",
+   "type": "resistor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "12k"
+  },
+  {
+   "ref": "C_LT",
+   "type": "capacitor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "470p"
+  },
+  {
+   "ref": "R_LT",
+   "type": "resistor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "39k"
+  },
+  {
+   "ref": "SW1",
+   "type": "switch",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "state": "closed"
+  },
+  {
+   "ref": "VR3",
+   "type": "potentiometer",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "50k",
+   "position": 0.5
+  },
+  {
+   "ref": "C_couple",
+   "type": "capacitor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "10u"
+  },
+  {
+   "ref": "Rg",
+   "type": "resistor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "8.2k"
+  },
+  {
+   "ref": "Rf",
+   "type": "resistor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "16k"
+  },
+  {
+   "ref": "U2a",
+   "type": "opamp",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "NE5532"
+  },
+  {
+   "ref": "R_bias3",
+   "type": "resistor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "16k"
+  },
+  {
+   "ref": "R_out",
+   "type": "resistor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "100"
+  },
+  {
+   "ref": "C_out",
+   "type": "capacitor",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER",
+   "value": "4.7u"
+  },
+  {
+   "ref": "RL",
+   "type": "resistor",
+   "value": "100k",
+   "board": "main",
+   "sheet": "s",
+   "evidence": "USER"
+  }
+ ],
+ "nets": [
+  {
+   "name": "L_IN",
+   "board": "main",
+   "pins": [
+    "V1.p",
+    "C_in.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "U1A_INP",
+   "board": "main",
+   "pins": [
+    "C_in.2",
+    "R_bias1.1",
+    "U1a.in+"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "GND",
+   "board": "main",
+   "pins": [
+    "R_bias1.2",
+    "R_bias2.2",
+    "VR3.1",
+    "R_bias3.2",
+    "R_LB3.2",
+    "V1.n",
+    "V2.n",
+    "V3.n",
+    "RL.2"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "NODE_A",
+   "board": "main",
+   "pins": [
+    "U1a.in-",
+    "U1a.out",
+    "R1.1",
+    "Rs_b1.1",
+    "Ct1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "U1B_INN",
+   "board": "main",
+   "pins": [
+    "R1.2",
+    "R2.1",
+    "U1b.in-",
+    "VR1.2",
+    "VR2.2"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "NODE_B",
+   "board": "main",
+   "pins": [
+    "R2.2",
+    "U1b.out",
+    "VR3.3",
+    "Rs_b2.2",
+    "Ct2.2",
+    "C_LT.1",
+    "R_LB.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "U1B_INP",
+   "board": "main",
+   "pins": [
+    "U1b.in+",
+    "R_bias2.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "BASS_L",
+   "board": "main",
+   "pins": [
+    "VR1.1",
+    "Rs_b1.2",
+    "Cb.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "BASS_R",
+   "board": "main",
+   "pins": [
+    "VR1.3",
+    "Rs_b2.1",
+    "Cb.2"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "TREB_L",
+   "board": "main",
+   "pins": [
+    "VR2.1",
+    "Rs_t1.2"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "TREB_R",
+   "board": "main",
+   "pins": [
+    "VR2.3",
+    "Rs_t2.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "VOL_WIPER",
+   "board": "main",
+   "pins": [
+    "VR3.2",
+    "C_couple.1",
+    "SW1.2"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "RG_IN",
+   "board": "main",
+   "pins": [
+    "C_couple.2",
+    "Rg.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "LOUD_NET",
+   "board": "main",
+   "pins": [
+    "SW1.1",
+    "R_LB2.2",
+    "R_LT.2"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "U2A_INN",
+   "board": "main",
+   "pins": [
+    "Rg.2",
+    "Rf.1",
+    "U2a.in-"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "U2A_OUT",
+   "board": "main",
+   "pins": [
+    "Rf.2",
+    "U2a.out",
+    "R_out.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "U2A_INP",
+   "board": "main",
+   "pins": [
+    "U2a.in+",
+    "R_bias3.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "COUT_IN",
+   "board": "main",
+   "pins": [
+    "R_out.2",
+    "C_out.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "L_OUT",
+   "board": "main",
+   "pins": [
+    "C_out.2",
+    "RL.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "TREB_C1",
+   "board": "main",
+   "pins": [
+    "Ct1.2",
+    "Rs_t1.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "TREB_C2",
+   "board": "main",
+   "pins": [
+    "Rs_t2.2",
+    "Ct2.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "LB_MID",
+   "board": "main",
+   "pins": [
+    "R_LB.2",
+    "C_LB.1",
+    "R_LB2.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "LT_MID",
+   "board": "main",
+   "pins": [
+    "C_LT.2",
+    "R_LT.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "LB_C",
+   "board": "main",
+   "pins": [
+    "C_LB.2",
+    "R_LB3.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "+15V",
+   "board": "main",
+   "pins": [
+    "V2.p",
+    "U1a.v+",
+    "U1b.v+",
+    "U2a.v+"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "-15V",
+   "board": "main",
+   "pins": [
+    "V3.p",
+    "U1a.v-",
+    "U1b.v-",
+    "U2a.v-"
+   ],
+   "evidence": "USER"
+  }
+ ],
+ "goals": []
+}
