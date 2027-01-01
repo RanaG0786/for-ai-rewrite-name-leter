@@ -272,7 +272,7 @@ export function draw(c: Circuit, maxWidth = 2400): Drawing {
     const lying = (p: Part, cx: number, cy: number, flip: boolean) => {
       const [k1, k2] = pinsOf(p) as [string, string];
       const pins = { [k1]: { x: cx + (flip ? 45 : -45), y: cy }, [k2]: { x: cx + (flip ? -45 : 45), y: cy } };
-      place(p, symbol(p.type, cx, cy, flip ? 180 : 0) + text(cx, cy - 34, p.ref) + text(cx, cy - 20, valueText(p)), pins, cx - 45, cy - 18, 90, 36);
+      place(p, symbol(p.type, cx, cy, flip ? 180 : 0, !!p.acV) + text(cx, cy - 34, p.ref) + text(cx, cy - 20, valueText(p)), pins, cx - 45, cy - 18, 90, 36);
       return pins;
     };
     // A two-pin part standing in a column, starting at y and going down (dir 1) or up (dir -1).
@@ -280,7 +280,7 @@ export function draw(c: Circuit, maxWidth = 2400): Drawing {
       const keys = pinsOf(p);
       const a = { x: cx, y: y + 10 * dir }, b = { x: cx, y: y + 100 * dir }, middle = y + 55 * dir;
       const turn = (dir === 1) === (near === 0) ? 90 : 270;
-      place(p, symbol(p.type, cx, middle, turn) + text(cx + 22, middle - 3, p.ref, "start") + text(cx + 22, middle + 12, valueText(p), "start"),
+      place(p, symbol(p.type, cx, middle, turn, !!p.acV) + text(cx + 22, middle - 3, p.ref, "start") + text(cx + 22, middle + 12, valueText(p), "start"),
         { [keys[near]!]: a, [keys[1 - near]!]: b }, cx - 16, middle - 24, 32, 48);
       if (last) end(keyOf(p, keys[1 - near]!), b, dir);
       return a;
@@ -581,7 +581,7 @@ export function draw(c: Circuit, maxWidth = 2400): Drawing {
     // A transistor with all three pins: used inline above, or alone below.
     function drawTransistor(p: Part, cx: number, cy: number): Record<string, Point> {
       const pins = Object.fromEntries(Object.entries(transistorPins(p.type)).map(([k, [dx, dy]]) => [k, { x: cx + dx, y: cy + dy }]));
-      place(p, symbol(p.type, cx, cy, 0) + text(cx + 24, cy - 2, p.ref, "start") + text(cx + 24, cy + 13, valueText(p), "start"), pins, cx - 30, cy - 40, 45, 80);
+      place(p, symbol(p.type, cx, cy, 0) + text(cx + 32, cy - 2, p.ref, "start") + text(cx + 32, cy + 13, valueText(p), "start"), pins, cx - 30, cy - 40, 45, 80);
       return pins;
     }
     // Transistors that do not sit on the signal line, and parts with no signal end: named stubs.

@@ -173,7 +173,7 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>)
       if (isTransistor(p.type)) {
         const pins = Object.fromEntries(Object.entries(transistorPins(p.type)).map(([k, [x, y]]) =>
           [k, { at: { x, y }, side: (x < 0 ? "WEST" : y < 0 ? "NORTH" : "SOUTH") as Side }]));
-        return { body: symbol(p.type, x0, y0, 0) + beside(24), x1: -30, y1: -40, x2: 24 + words, y2: 40, pins };
+        return { body: symbol(p.type, x0, y0, 0) + beside(32), x1: -30, y1: -40, x2: 32 + words, y2: 40, pins };
       }
       if (p.type === "ic" && hint.pins) {
         const all = Object.values(hint.pins);
@@ -226,20 +226,20 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>)
         const [up, down] = rank(a) >= rank(b) ? [a, b] : [b, a];
         const turn = up === a ? 90 : 270;
         return {
-          body: symbol(p.type, x0, y0, turn) + beside(22), x1: -22, y1: -45, x2: 22 + words, y2: 45,
+          body: symbol(p.type, x0, y0, turn, !!p.acV) + beside(22), x1: p.type === "led" ? -34 : -22, y1: -45, x2: 22 + words, y2: 45,
           pins: { [up]: { at: { x: 0, y: -45 }, side: "NORTH" }, [down]: { at: { x: 0, y: 45 }, side: "SOUTH" } },
         };
       }
       if (hint.top) {
         const down = hint.top === a ? b : a;
         return {
-          body: symbol(p.type, x0, y0, hint.top === a ? 90 : 270) + beside(22), x1: -22, y1: -45, x2: 22 + words, y2: 45,
+          body: symbol(p.type, x0, y0, hint.top === a ? 90 : 270, !!p.acV) + beside(22), x1: p.type === "led" ? -34 : -22, y1: -45, x2: 22 + words, y2: 45,
           pins: { [hint.top]: { at: { x: 0, y: -45 }, side: "NORTH" }, [down]: { at: { x: 0, y: 45 }, side: "SOUTH" } },
         };
       }
       const [left, right] = hint.left ? [hint.left, hint.left === a ? b : a] : depth(p, a) <= depth(p, b) ? [a, b] : [b, a];
       return {
-        body: symbol(p.type, x0, y0, left === a ? 0 : 180) + above(-14), x1: Math.min(-45, -words / 2), y1: -44, x2: Math.max(45, words / 2), y2: 22,
+        body: symbol(p.type, x0, y0, left === a ? 0 : 180, !!p.acV) + above(-14), x1: Math.min(-45, -words / 2), y1: -44, x2: Math.max(45, words / 2), y2: 22,
         pins: { [left]: { at: { x: -45, y: 0 }, side: "WEST" }, [right]: { at: { x: 45, y: 0 }, side: "EAST" } },
       };
     };

@@ -29,8 +29,12 @@ describe("symbol shapes", () => {
     expect(transistorPins("pnp").E![1]).toBeLessThan(0);
   });
   test("[D3] a diode points from pin A to pin K", () => {
-    const tip = /M-9 -10L-9 10L(\S+) 0Z/.exec(symbol("diode", 0, 0, 0));
-    expect(Number(tip![1])).toBeGreaterThan(0); // pin K is on the right
+    // The two slanted sides of the triangle meet at its point.
+    const sides = [...symbol("diode", 0, 0, 0).matchAll(/M(\S+) (\S+?)L([\d.-]+) ([\d.-]+)/g)]
+      .map((m) => [[+m[1]!, +m[2]!], [+m[3]!, +m[4]!]]).filter(([a, b]) => a![0] !== b![0] && a![1] !== b![1]);
+    expect(sides.length).toBe(2);
+    const point = sides[0]!.find((p) => sides[1]!.some((q) => q[0] === p[0] && q[1] === p[1]))!;
+    expect(point[0]).toBeGreaterThan(0); // pin K is on the right
   });
 });
 

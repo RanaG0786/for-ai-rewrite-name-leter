@@ -1,6 +1,7 @@
 // Part symbols. A two-pin body is drawn along x around (cx, cy), with leads out to cx-45 and cx+45.
 // A transistor is always drawn upright: base or gate on the left, the other two pins above and below.
 import type { PartType } from "./model.ts";
+import { SHAPES } from "./shapes.ts";
 
 const path = (d: string) => `<path d="${d}"/>`;
 const line = (x1: number, y1: number, x2: number, y2: number) => `M${x1} ${y1}L${x2} ${y2}`;
@@ -20,60 +21,34 @@ export function transistorPins(type: PartType): Record<string, [number, number]>
   return { [type === "npn" || type === "pnp" ? "B" : "G"]: [-30, 0], [top!]: [15, -40], [bottom!]: [15, 40] };
 }
 
-function transistor(type: PartType, cx: number, cy: number): string {
-  if (type === "npn" || type === "pnp") {
-    const bar = cx - 8;
-    const body = path(line(cx - 30, cy, bar, cy) + line(bar, cy - 16, bar, cy + 16) +
-      line(bar, cy - 7, cx + 15, cy - 22) + line(cx + 15, cy - 22, cx + 15, cy - 40) +
-      line(bar, cy + 7, cx + 15, cy + 22) + line(cx + 15, cy + 22, cx + 15, cy + 40));
-    // The arrow is on the emitter: NPN (emitter below) points out, PNP (emitter above) points in.
-    return body + (type === "npn" ? arrow(cx + 12, cy + 20, bar, cy + 7, 9) : arrow(bar + 3, cy - 9, cx + 15, cy - 22, 9));
-  }
-  const gate = cx - 12, channel = cx - 6;
-  const source = type === "nmos" ? cy + 14 : cy - 14;
-  const body = path(line(cx - 30, cy, gate, cy) + line(gate, cy - 14, gate, cy + 14) + line(channel, cy - 18, channel, cy + 18) +
-    line(channel, cy - 14, cx + 15, cy - 14) + line(cx + 15, cy - 14, cx + 15, cy - 40) +
-    line(channel, cy + 14, cx + 15, cy + 14) + line(cx + 15, cy + 14, cx + 15, cy + 40) +
-    line(channel, cy, cx + 15, cy) + line(cx + 15, cy, cx + 15, source));
-  // Body arrow: towards the channel for N, away from it for P.
-  return body + (type === "nmos" ? arrow(channel, cy, cx + 15, cy, 9) : arrow(cx + 9, cy, channel, cy, 9));
+// A library shape placed at (cx, cy). Arrow heads are drawn here so each one records its direction.
+function shape(name: string, cx: number, cy: number): string {
+  const s = SHAPES[name]!, n = (v: number) => Number(v.toFixed(2));
+  const d = s.lines.map((l) => "M" + l.map(([x, y]) => `${n(cx + x!)} ${n(cy + y!)}`).join("L")).join("");
+  return s.circles.map(([x, y, r]) => `<circle cx="${n(cx + x!)}" cy="${n(cy + y!)}" r="${r}"/>`).join("") + path(d) +
+    s.arrows.map(([tip, tail]) => arrow(cx + tip![0]!, cy + tip![1]!, cx + tail![0]!, cy + tail![1]!,
+      Math.hypot(tip![0]! - tail![0]!, tip![1]! - tail![1]!))).join("");
 }
 
-// A resistor body between cx-24 and cx+24 (or upright between cy-24 and cy+24).
-const zigzag = (cx: number, cy: number, upright = false) => {
-  const points = [[-24, 0], [-20, -8], [-12, 8], [-4, -8], [4, 8], [12, -8], [20, 8], [24, 0]] as const;
-  return path("M" + points.map(([a, b]) => (upright ? `${cx + b} ${cy + a}` : `${cx + a} ${cy + b}`)).join("L"));
-};
-
 // turn: 0 = pin 1 left, 90 = pin 1 top, 180 = pin 1 right, 270 = pin 1 bottom.
-export function symbol(type: PartType, cx: number, cy: number, turn: 0 | 90 | 180 | 270): string {
-  if (type === "npn" || type === "pnp" || type === "nmos" || type === "pmos") return transistor(type, cx, cy);
+// ac: a signal source (circle with a sine) instead of a battery.
+export function symbol(type: PartType, cx: number, cy: number, turn: 0 | 90 | 180 | 270, ac = false): string {
+  if (type === "npn" || type === "pnp" || type === "nmos" || type === "pmos") return shape(type, cx, cy);
   const l = cx - 45, r = cx + 45;
   let g: string;
-  if (type === "resistor") g = path(line(l, cy, cx - 24, cy) + line(cx + 24, cy, r, cy)) + zigzag(cx, cy);
-  else if (type === "capacitor") g = path(line(l, cy, cx - 5, cy) + line(cx + 5, cy, r, cy) + line(cx - 5, cy - 14, cx - 5, cy + 14) + line(cx + 5, cy - 14, cx + 5, cy + 14));
-  else if (type === "inductor") g = path(`M${l} ${cy}L${cx - 24} ${cy}` + "a8 8 0 0 1 16 0".repeat(3) + `L${r} ${cy}`);
-  else if (type === "diode" || type === "led" || type === "zener") {
-    // Pin 1 is the anode: the triangle points at the cathode bar.
-    g = path(line(l, cy, cx - 9, cy) + line(cx + 9, cy, r, cy) + line(cx + 9, cy - 11, cx + 9, cy + 11) +
-      (type === "zener" ? line(cx + 9, cy - 11, cx + 15, cy - 11) + line(cx + 9, cy + 11, cx + 3, cy + 11) : "")) +
-      `<path d="M${cx - 9} ${cy - 10}L${cx - 9} ${cy + 10}L${cx + 9} ${cy}Z"/>`;
-    if (type === "led") for (const x of [cx - 5, cx + 6]) g += path(line(x, cy + 13, x + 6, cy + 20)) + arrow(x + 8, cy + 22, x, cy + 13, 5);
-  } else if (type === "switch") { // shapes of switch, fuse, potentiometer and op-amp: see THIRD_PARTY.md
+  if (type === "switch") {
     g = `<circle cx="${cx - 18}" cy="${cy}" r="4"/><circle cx="${cx + 18}" cy="${cy}" r="4"/>` +
       path(line(l, cy, cx - 22, cy) + line(cx + 22, cy, r, cy) + line(cx - 15, cy - 2, cx + 16, cy - 20));
-  } else if (type === "fuse") {
-    g = path(line(l, cy, r, cy)) + `<rect x="${cx - 24}" y="${cy - 10}" width="48" height="20"/>`;
-  } else {
-    g = `<circle cx="${cx}" cy="${cy}" r="16"/>` + path(line(l, cy, cx - 16, cy) + line(cx + 16, cy, r, cy));
-    if (type === "isource") g += path(line(cx - 9, cy, cx + 9, cy) + line(cx + 9, cy, cx + 3, cy - 5) + line(cx + 9, cy, cx + 3, cy + 5)); // p to n
-  }
+  } else if (type === "vsource" && ac) {
+    g = `<circle cx="${cx}" cy="${cy}" r="18"/>` + path(line(l, cy, cx - 18, cy) + line(cx + 18, cy, r, cy));
+  } else g = shape(type === "vsource" ? "battery" : type, cx, cy);
   g = turn ? `<g transform="rotate(${turn} ${cx} ${cy})">${g}</g>` : g;
   if (type !== "vsource") return g;
-  // The signs are placed, not rotated, so "−" stays a minus.
+  // Drawn unrotated, so the wave stays level and the plus stays upright.
+  if (ac) return g + path(`M${cx - 10} ${cy}q5 -12 10 0q5 12 10 0`);
   const [dx, dy] = { 0: [-1, 0], 90: [0, -1], 180: [1, 0], 270: [0, 1] }[turn] as [number, number];
-  const px = cx + dx * 8, py = cy + dy * 8, nx = cx - dx * 8, ny = cy - dy * 8;
-  return g + path(line(px - 4, py, px + 4, py) + line(px, py - 4, px, py + 4) + line(nx - 4, ny, nx + 4, ny));
+  const px = cx + dx * 16 - (dy ? 13 : 0), py = cy + dy * 16 - (dx ? 13 : 0);
+  return g + path(line(px - 4, py, px + 4, py) + line(px, py - 4, px, py + 4));
 }
 
 // Pins: in on the left at cy∓15, out at (cx+45, cy), supplies at (cx, cy∓45). plusTop puts in+ above in-.
@@ -88,11 +63,9 @@ export function opamp(cx: number, cy: number, plusTop: boolean): string {
 // A resistor body with the wiper arrow. turn 0: pin 1 left, wiper below; turn 90: pin 1 top, wiper right.
 export function potentiometer(cx: number, cy: number, turn: 0 | 90, wiperUp = false): string {
   if (turn === 90)
-    return path(line(cx, cy - 45, cx, cy - 24) + line(cx, cy + 24, cx, cy + 45) + line(cx + 45, cy, cx + 17, cy)) +
-      zigzag(cx, cy, true) + arrow(cx + 9, cy, cx + 20, cy, 8);
+    return symbol("resistor", cx, cy, 90) + path(line(cx + 45, cy, cx + 17, cy)) + arrow(cx + 9, cy, cx + 20, cy, 8);
   const d = wiperUp ? -1 : 1;
-  return path(line(cx - 45, cy, cx - 24, cy) + line(cx + 24, cy, cx + 45, cy) + line(cx, cy + 45 * d, cx, cy + 17 * d)) +
-    zigzag(cx, cy) + arrow(cx, cy + 9 * d, cx, cy + 20 * d, 8);
+  return symbol("resistor", cx, cy, 0) + path(line(cx, cy + 45 * d, cx, cy + 17 * d)) + arrow(cx, cy + 9 * d, cx, cy + 20 * d, 8);
 }
 
 export const ground = (x: number, y: number): string =>
