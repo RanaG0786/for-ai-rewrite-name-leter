@@ -94,8 +94,11 @@ async function layOut(c: Circuit, maxWidth: number): Promise<Drawing> {
     const base = draw(c, maxWidth);
     // One sheet of moderate size; anything else keeps the drawing with supply and ground symbols.
     if (c.boards.length > 1 || c.boards[0]!.sheets.length > 1 || c.parts.length > 30) return base;
+    // The places come from the drawing without row breaks: a wired drawing is one picture, and a part moved to a
+    // new row would end up left of what feeds it, with its wire running all the way back.
+    const line = draw(c, Infinity);
     // First with long empty stretches closed up; as placed if that would crowd something.
-    for (const spots of [wired(c, base, 170), wired(c, base, Infinity)]) {
+    for (const spots of [wired(c, line, 170), wired(c, line, Infinity)]) {
       const whole = await drawFlow(c, true, spots);
       if (whole && !checkDrawing(c, whole.svg).length) return whole;
     }

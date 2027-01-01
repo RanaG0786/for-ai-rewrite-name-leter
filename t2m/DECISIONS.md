@@ -35,3 +35,4 @@
 - Pin leads that would touch another net's are shortened to 5 px; if they still touch, wiring fails. A crossing within 15 px of a pin costs 300 in the router (avoided, not forbidden). elkjs's own wires are not covered by that cost.
 - Every push to the branch runs test, build, deploy, then a check of the published page. The build writes the commit and date into the page and into `version.json`; the page compares them and offers a reload, never reloading by itself. Typed text is kept in browser storage.
 - Taps are worked out from the finished SVG (`netShapes`, sharing the reader `checkDrawing` uses) and the parts' boxes. A problem with no drawing to show (an error stops drawing) selects its place in the circuit text instead. The highlight is a layer over the drawing; the drawing file itself is not changed.
+- A wired drawing takes its places from a layout without row breaks, whatever width was asked for. Rows are only for the fallback that joins pieces by net names.
