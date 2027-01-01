@@ -9,7 +9,7 @@ const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]] as const;
 
 // wires: pieces already drawn (ground and supply stubs). Returns the pieces per net, or null if a net
 // cannot be routed.
-export function route(nets: [string, Terminal[]][], solid: Rect[], wires: [string, Point, Point][]): Map<string, [Point, Point][]> | null {
+export function route(nets: [string, Terminal[]][], solid: Rect[], wires: [string, Point, Point][], unrouted: string[] = []): Map<string, [Point, Point][]> | null {
   const span = ([, t]: [string, Terminal[]]) => {
     const xs = t.map((p) => p.at.x), ys = t.map((p) => p.at.y);
     return Math.max(...xs) - Math.min(...xs) + Math.max(...ys) - Math.min(...ys);
@@ -114,5 +114,6 @@ export function route(nets: [string, Terminal[]][], solid: Rect[], wires: [strin
     if (failed === undefined) return result;
     order.sort((a, b) => Number(b[0] === failed) - Number(a[0] === failed));
   }
+  if (order[0]) unrouted.push(order[0][0]); // the net that failed last is first in line
   return null;
 }

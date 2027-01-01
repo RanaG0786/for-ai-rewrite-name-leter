@@ -1,6 +1,8 @@
 // Command line: node cli/t2m.ts <command> <circuit.json> [--json]
 import { readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { drawAny } from "../src/core/flow.ts";
+import { onStep, parseLayout } from "../src/core/layout.ts";
 import { build, load } from "../src/core/project.ts";
 import { checkDrawing, DrawingError } from "../src/core/roundtrip.ts";
 import { netKey } from "../src/core/spice.ts";
@@ -10,6 +12,8 @@ const USAGE = `usage: node cli/t2m.ts <command> <circuit.json> [--json]
   validate FILE            is the file complete and correct?
   check FILE               validate, simulate and compare with the goals
   draw FILE [-o x.svg]     drawing
+  positions FILE           where each part is, in the layout file's format
+                           draw and positions take --layout layout.json to move parts
   sim FILE                 simulation results
   manual FILE [-o x.html]  short manual
   inspect FILE NAME        where a part or net is in the drawing
@@ -24,12 +28,28 @@ const args = process.argv.slice(2);
 const json = args.includes("--json");
 const o = args.indexOf("-o");
 const output = o >= 0 ? args[o + 1] : undefined;
-const [command, file, target] = args.filter((a, i) => a !== "--json" && (o < 0 || (i !== o && i !== o + 1)));
+const l = args.indexOf("--layout");
+const layout = l >= 0 ? args[l + 1] : undefined;
+const taken = [o, l].flatMap((i) => (i < 0 ? [] : [i, i + 1]));
+const [command, file, target] = args.filter((a, i) => a !== "--json" && !taken.includes(i));
 
 async function main(): Promise<void> {
-  const known = ["validate", "check", "draw", "sim", "manual", "inspect"];
-  if (!command || !known.includes(command) || !file || (command === "inspect" && !target) || (o >= 0 && !output))
+  const known = ["validate", "check", "draw", "positions", "sim", "manual", "inspect"];
+  if (!command || !known.includes(command) || !file || (command === "inspect" && !target) || (o >= 0 && !output) || (l >= 0 && (!layout || !["draw", "positions"].includes(command))))
     return finish(2, { error: "usage", usage: USAGE }, USAGE);
+  // The circuit and layout files are only read. Never write over them.
+  if (output && [file, layout].some((input) => input && resolve(input) === resolve(output)))
+    return finish(2, { error: "-o must not be an input file" }, "-o must not be an input file");
+  let moves: ReturnType<typeof parseLayout> = [];
+  if (layout) {
+    let placing: string;
+    try {
+      placing = readFileSync(layout, "utf8");
+    } catch {
+      return finish(2, { error: `cannot read ${layout}` }, `cannot read ${layout}`);
+    }
+    moves = parseLayout(placing);
+  }
   let source: string;
   try {
     source = readFileSync(file, "utf8");
@@ -46,9 +66,15 @@ async function main(): Promise<void> {
     return finish(0, { ok: true, findings, ...(output ? { file: output } : { content }) }, output ? `written ${output}` : content);
   };
   if (command === "draw") {
-    const svg = (await drawAny(circuit)).svg;
+    const svg = (await drawAny(circuit, undefined, moves)).svg;
     const wrong = checkDrawing(circuit, svg);
     return wrong.length ? finish(1, { ok: false, wrong }, wrong.join("\n")) : save(svg);
+  }
+  if (command === "positions") {
+    const { spots } = await drawAny(circuit, undefined, moves);
+    if (!spots) return finish(1, { ok: false }, "parts cannot be moved in this kind of drawing yet");
+    const positions = [...spots].map(([ref, s]) => ({ ref, x: onStep(s.x), y: onStep(s.y) }));
+    return save(JSON.stringify({ positions }, null, 1));
   }
   if (command === "inspect") {
     const d = await drawAny(circuit);
@@ -73,5 +99,5 @@ async function main(): Promise<void> {
 
 await main().catch((error) => {
   if (!(error instanceof DrawingError)) throw error;
-  finish(1, { ok: false, wrong: error.reasons }, ["BLOCKED: the drawing does not match the circuit, so nothing is exported.", ...error.reasons].join("\n"));
+  finish(1, { ok: false, wrong: error.reasons }, ["Drawing blocked. Nothing was written.", ...error.reasons.map((r) => `- ${r}`)].join("\n"));
 });

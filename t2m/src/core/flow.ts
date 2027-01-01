@@ -6,6 +6,7 @@ import { cross, draw, escape, pinMark, supplies, text, valueText, wire, type Box
 import { isGround, isTransistor, natural, pinsOf } from "./model.ts";
 import type { Circuit, Part } from "./model.ts";
 import { route, type Rect, type Terminal } from "./route.ts";
+import { onStep, STEP, type Move } from "./layout.ts";
 import { finish } from "./sheet.ts";
 import { checkDrawing, DrawingError } from "./roundtrip.ts";
 import { netKey } from "./spice.ts";
@@ -68,8 +69,24 @@ function wired(c: Circuit, base: Drawing, gap: number): Map<string, Spot> {
   return spots;
 }
 
-export async function drawAny(c: Circuit, maxWidth = 2400): Promise<Drawing> {
-  return finish(await layOut(c, maxWidth), c);
+// moves: parts the user has put somewhere. The others stay where they are placed automatically.
+export async function drawAny(c: Circuit, maxWidth = 2400, moves: Move[] = []): Promise<Drawing> {
+  const auto = await layOut(c, maxWidth);
+  return finish(moves.length ? await moved(c, auto, moves) : auto, c);
+}
+
+// Keeps the automatic places and turns, applies the moves, and wires everything again with our router.
+async function moved(c: Circuit, auto: Drawing, moves: Move[]): Promise<Drawing> {
+  if (!auto.spots || c.boards.length > 1 || c.boards[0]!.sheets.length > 1)
+    throw new DrawingError(["parts cannot be moved in this kind of drawing yet (several boards or sheets, connectors, or more than 30 parts)"]);
+  const spots = new Map([...auto.spots].map(([ref, s]) => [ref, { ...s, x: onStep(s.x), y: onStep(s.y) }]));
+  const unknown = moves.filter((m) => !spots.has(m.ref)).map((m) => `the layout file places ${m.ref}, which is not in the circuit`);
+  if (unknown.length) throw new DrawingError(unknown);
+  for (const m of moves) Object.assign(spots.get(m.ref)!, { x: onStep(m.x), y: onStep(m.y) });
+  const d = (await drawFlow(c, true, undefined, { spots, lines: !!auto.lines }))!;
+  const wrong = checkDrawing(c, d.svg);
+  if (wrong.length) throw new DrawingError(wrong);
+  return d;
 }
 
 async function layOut(c: Circuit, maxWidth: number): Promise<Drawing> {
@@ -95,7 +112,10 @@ async function layOut(c: Circuit, maxWidth: number): Promise<Drawing> {
 }
 
 // fixed: positions to keep, wired with supply and ground lines; returns null if that cannot be done.
-async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>): Promise<Drawing | null> {
+// manual: positions the user chose; anything that cannot be drawn there is a DrawingError saying why.
+async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>, manual?: { spots: Map<string, Spot>; lines: boolean }): Promise<Drawing | null> {
+  const asLines = manual ? manual.lines : !!fixed;
+  const placed = new Map<string, Spot>();
   const netOf = new Map(c.nets.flatMap((n) => n.pins.map((pin) => [pin, n.name])));
   const supply = supplies(c);
   for (const n of c.nets) if (/^[+-]\d|^V(CC|DD|EE|SS)$/i.test(n.name))
@@ -248,7 +268,7 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>)
       };
     };
 
-    const spots: Map<string, Spot> | null = fixed ?? (useRows ? stage(parts, net, flag) : null);
+    const spots: Map<string, Spot> | null = manual?.spots ?? fixed ?? (useRows ? stage(parts, net, flag) : null);
     const lines = new Map<string, Terminal[]>(); // ground and supply nets drawn as lines
 
     // Each node is the part plus, for ground and supply pins, room for the symbol.
@@ -303,15 +323,19 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>)
     const laid: ElkNode = spots ? { id: "rows" } : await (await layoutEngine()).layout(graph);
 
     const g: string[] = [text(10, top + 20, `Board ${board}, sheet ${sheet}`, "start")];
-    const lineOnTop = !!fixed && parts.some((p) => pinsOf(p).some((k) => supply.get(netKey(board, net(p, k) ?? "")) === 1));
+    const lineOnTop = asLines && parts.some((p) => pinsOf(p).some((k) => supply.get(netKey(board, net(p, k) ?? "")) === 1));
     const dx = 40, dy = top + 40 + (lineOnTop ? 55 : 0); // room for the supply line on top
     const round = Math.round;
     const onGrid = (v: number) => Math.floor(v / 5) * 5;
     const minX = spots ? onGrid(Math.min(...nodes.map((n) => spots.get(n.p.ref)!.x + n.x1))) : 0;
     const minY = spots ? onGrid(Math.min(...nodes.map((n) => spots.get(n.p.ref)!.y + n.y1))) : 0;
+    // The user's positions are drawing positions: everything shifts only if something would leave the sheet.
+    const fit = (edge: number, want: number) => Math.max(0, Math.ceil((want - 10 - edge) / STEP) * STEP);
+    const sx = manual ? fit(Math.min(...nodes.map((n) => manual.spots.get(n.p.ref)!.x + n.x1)), dx) : dx - minX;
+    const sy = manual ? fit(Math.min(...nodes.map((n) => manual.spots.get(n.p.ref)!.y + n.y1)), dy) : dy - minY;
     // origin: the top left corner of each node.
     const origin = new Map(spots
-      ? nodes.map((n) => { const q = spots.get(n.p.ref)!; return [n.p.ref, { x: dx + q.x + n.x1 - minX, y: dy + q.y + n.y1 - minY }]; })
+      ? nodes.map((n) => { const q = spots.get(n.p.ref)!; return [n.p.ref, { x: q.x + n.x1 + sx, y: q.y + n.y1 + sy }]; })
       : laid.children!.map((k) => [k.id, { x: dx + round(k.x!), y: dy + round(k.y!) }]));
     const segments = new Map<string, [Point, Point][]>();
     const join = (name: string, a: Point, b: Point) => {
@@ -327,6 +351,7 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>)
     for (const n of nodes) {
       const o = origin.get(n.p.ref)!, cx = o.x - n.x1, cy = o.y - n.y1;
       const move = (q: Point) => ({ x: q.x + cx, y: q.y + cy });
+      placed.set(n.p.ref, { ...n.hint, x: cx, y: cy });
       const pins: Record<string, Point> = {};
       let body = shape(n.p, cx, cy, n.hint).body;
       for (const [k, pin] of Object.entries(n.s.pins)) {
@@ -338,7 +363,7 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>)
           ends.set(`${n.p.ref}.${k}`, end);
           if (spots) terminals.set(name, [...(terminals.get(name) ?? []), { at, out: d }]);
           else join(name, at, end);
-        } else if (fixed) {
+        } else if (asLines) {
           lines.set(name, [...(lines.get(name) ?? []), { at, out: d }]);
         } else {
           const up = !isGround(name) && supply.get(netKey(board, name)) === 1;
@@ -391,11 +416,16 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>)
       const bodies = boxes.filter((b) => nodes.some((n) => n.p.ref === b.ref)).map((b) => ({ x1: b.x, y1: b.y, x2: b.x + b.w, y2: b.y + b.h }));
       const words: Rect[] = [];
       const hit = (a: Rect, b: Rect) => a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2;
-      if (bodies.some((a, i) => bodies.slice(i + 1).some((b) => hit(a, b)))) return fixed ? null : drawFlow(c, false);
+      const on = boxes.filter((b) => nodes.some((n) => n.p.ref === b.ref));
+      const clashes = bodies.flatMap((a, i) => bodies.slice(i + 1).flatMap((b, j) => (hit(a, b) ? [`${on[i]!.ref} and ${on[i + 1 + j]!.ref} are on top of each other`] : [])));
+      if (clashes.length && manual) throw new DrawingError(clashes);
+      if (clashes.length) return fixed ? null : drawFlow(c, false);
       for (const m of g.join("").matchAll(/<text x="([-\d.]+)" y="([-\d.]+)" text-anchor="(\w+)"[^>]*>([^<]*)</g)) {
         const x = +m[1]!, y = +m[2]!, w = m[4]!.length * CHAR, x1 = m[3] === "middle" ? x - w / 2 : m[3] === "end" ? x - w : x;
         const word = { x1, y1: y - 10, x2: x1 + w, y2: y + 2 };
-        if (words.some((o) => hit(o, word))) return fixed ? null : drawFlow(c, false);
+        const other = words.findIndex((o) => hit(o, word));
+        if (other >= 0 && manual) throw new DrawingError([`the texts "${[...g.join("").matchAll(/<text [^>]*>([^<]*)</g)].map((t) => t[1])[other]}" and "${m[4]}" are on top of each other at ${x},${y}`]);
+        if (other >= 0) return fixed ? null : drawFlow(c, false);
         words.push(word);
         solid.push({ x1: x1 - 2, y1: y - 13, x2: x1 + w + 2, y2: y + 5 });
       }
@@ -419,7 +449,9 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>)
       const drawn = [...segments].flatMap(([name, list]) => list.map(([a, b]): [string, Point, Point] => [name, a, b]));
       for (const [name, list] of terminals) for (const t of list) anchor(name, t.at);
       for (const [name, a, b] of drawn) anchor(name, a), anchor(name, b);
-      const routed = route([...terminals], solid, drawn);
+      const unrouted: string[] = [];
+      const routed = route([...terminals], solid, drawn, unrouted);
+      if (!routed && manual) throw new DrawingError([`no wire path could be found for net ${unrouted[0]}: move the parts on it further apart`]);
       if (!routed) return fixed ? null : drawFlow(c, false);
       segments.clear();
       for (const [name, list] of routed) for (const [a, b] of list) {
@@ -475,7 +507,7 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>)
         const [x, y] = key.split(" ");
         g.push(`<circle class="dot" cx="${x}" cy="${y}" r="4"/>`);
       }
-      if (named.has(name) || (fixed && /^(IN|OUT)\d*$/i.test(name))) { // name the net on its longest flat piece that is long enough
+      if (named.has(name) || (asLines && /^(IN|OUT)\d*$/i.test(name))) { // name the net on its longest flat piece that is long enough
         const runs: [Point, Point][] = []; // touching flat pieces count as one
         for (const [a, b] of [...pieces.values()].filter(([a, b]) => a.y === b.y).map(([a, b]): [Point, Point] => (a.x < b.x ? [a, b] : [b, a])).sort(([a], [b]) => a.y - b.y || a.x - b.x)) {
           const last = runs[runs.length - 1];
@@ -488,7 +520,7 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>)
       }
     }
     // Supply sources of an op-amp drawing stand apart, as usual; say what they are.
-    const feed = useRows && !fixed ? boxes.filter((b) => parts.some((p) => p.ref === b.ref && p.type === "vsource" && pinsOf(p).every((k) => flag(net(p, k))))) : [];
+    const feed = useRows && !fixed && !manual ? boxes.filter((b) => parts.some((p) => p.ref === b.ref && p.type === "vsource" && pinsOf(p).every((k) => flag(net(p, k))))) : [];
     if (spots && feed.length) g.push(text(Math.min(...feed.map((b) => b.x)), Math.min(...feed.map((b) => b.y)) - 38, "Power supply", "start"));
     out.push(`<g data-board="${escape(board)}">${g.join("")}</g>`);
     top = bottom + 30;
@@ -498,5 +530,5 @@ async function drawFlow(c: Circuit, useRows: boolean, fixed?: Map<string, Spot>)
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${top}" viewBox="0 0 ${width} ${top}" role="img" aria-label="Schematic">` +
     `<style>path,rect,circle{fill:none;stroke:#111;stroke-width:1.6}circle.dot,path.f{fill:#111}text{font:13px monospace;fill:#111}</style>` +
     `<rect width="${width}" height="${top}" style="fill:#fff;stroke:none"/>${out.join("")}</svg>`;
-  return { svg, parts: boxes, nets: rails, width, height: top };
+  return { svg, parts: boxes, nets: rails, width, height: top, spots: placed, lines: asLines };
 }

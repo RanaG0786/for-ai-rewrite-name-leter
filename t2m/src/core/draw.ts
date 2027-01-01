@@ -4,6 +4,7 @@
 // Every part has its own column, so nothing lies on top of anything else.
 import { PART_TYPES, isGround, isSemiconductor, isTransistor, natural, pinsOf } from "./model.ts";
 import type { Circuit, Part } from "./model.ts";
+import type { Spot } from "./stage.ts";
 import { ground, icSide, symbol, transistorPins } from "./symbols.ts";
 import { netKey } from "./spice.ts";
 import { findColumns, type Columns } from "./columns.ts";
@@ -12,7 +13,11 @@ import { toText } from "./units.ts";
 type Point = { x: number; y: number };
 export interface Box { ref: string; x: number; y: number; w: number; h: number; pins: Record<string, Point> }
 export interface Rail { net: string; board: string; sheet: string; y: number; x1: number; x2: number }
-export interface Drawing { svg: string; parts: Box[]; nets: Rail[]; width: number; height: number }
+export interface Drawing {
+  svg: string; parts: Box[]; nets: Rail[]; width: number; height: number;
+  spots?: Map<string, Spot>; // where each part's centre is and how it is turned; absent if parts cannot be moved
+  lines?: boolean; // supply and ground are drawn as lines, not symbols
+}
 
 const CHAR = 8; // width of one character of the 13px monospace font, rounded up
 export const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
