@@ -1,0 +1,19 @@
+{
+  "name": "circuitlens-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Netlist-first text-to-schematic, validation, simulation, export, and complete service-manual workspace.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "cli": "node cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "eecircuit-engine": "2.2.0"
+  },
+  "license": "MIT"
+}

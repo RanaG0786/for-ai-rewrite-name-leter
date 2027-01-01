@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="CircuitLens">
+  <rect width="512" height="512" rx="112" fill="#5b5bd6"/>
+  <path d="M92 256h82l42-112 70 224 42-112h92" fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="92" cy="256" r="18" fill="#fff"/><circle cx="420" cy="256" r="18" fill="#fff"/>
+</svg>

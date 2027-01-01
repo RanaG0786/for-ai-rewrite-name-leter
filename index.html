@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5b5bd6">
+  <title>CircuitLens · Text to checked circuit</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CircuitLens home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M7 18h6l3-8 5 16 3-8h5"/><circle cx="7" cy="18" r="2"/><circle cx="29" cy="18" r="2"/></svg></span>
+        <span class="brand-type">CircuitLens<small>NETLIST-FIRST STUDIO</small></span>
+      </a>
+      <div class="topbar-project"><span class="eyebrow">CURRENT CIRCUIT</span><input id="projectTitle" aria-label="Circuit title" value="9 V LED driver"></div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+        <button class="icon-button" id="redoBtn" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button>
+        <details class="export-menu"><summary class="button secondary">Export <span>⌄</span></summary><div class="export-dropdown">
+          <button data-export="json">Circuit JSON</button><button data-export="svg">Schematic SVG</button><button data-export="png">Schematic PNG</button><button data-export="bom">BOM CSV</button><button data-export="netlist">Netlist JSON</button><button data-export="spice">SPICE deck</button><button data-export="manual-md">Manual Markdown</button><button data-export="manual-html">Manual HTML</button><button data-export="report">Validation report</button>
+        </div></details>
+        <button class="button primary top-manual" id="manualTop">Service manual <span>↗</span></button>
+      </div>
+    </header>
+
+    <div class="app-grid">
+      <aside class="input-panel">
+        <div class="panel-kicker">01 / INPUT</div>
+        <h1>Describe it.<br><span>Check it.</span></h1>
+        <p class="intro">Turn a circuit description into a checked drawing, parts list, and complete service record.</p>
+        <div class="mode-switch" role="tablist" aria-label="Input mode"><button class="active" data-mode="describe" role="tab">Describe</button><button data-mode="json" role="tab">JSON / DSL</button></div>
+        <label class="field-label" for="inputText">Circuit description</label>
+        <textarea id="inputText" spellcheck="false" placeholder="Example: A 9V battery powers a red LED through a 330 ohm resistor in series."></textarea>
+        <div class="input-meta"><span id="inputModeHint">Plain text, DSL, or JSON</span><span id="charCount">0</span></div>
+        <button class="button primary build-button" id="buildBtn">Build circuit <span>→</span></button>
+        <div class="example-block"><div class="section-label">TRY AN EXAMPLE</div><div id="exampleButtons" class="example-buttons"></div></div>
+        <details class="format-help"><summary>Input formats & safety <span>＋</span></summary><div><p><strong>Describe:</strong> try the examples, or use a clear series LED, RC low-pass, or voltage-divider sentence.</p><p><strong>JSON / DSL:</strong> paste the canonical circuit JSON or line-based DSL. Every value and connection is checked before export.</p><pre id="dslHelp"></pre><p class="safety-copy">Low-voltage learning examples only. Mains and high voltage need qualified review. Never build from an unchecked AI drawing.</p></div></details>
+        <div class="privacy-note"><span class="privacy-dot"></span> No API key. No circuit uploads. Local-first workspace.</div>
+      </aside>
+
+      <main class="workspace">
+        <div class="workspace-top"><nav class="tabs" aria-label="Workspace views"><button class="active" data-view="schematic">Schematic</button><button data-view="checks">Checks <span id="checkCount" class="tab-count">0</span></button><button data-view="parts">Parts & nets</button><button data-view="manual">Service manual</button></nav><span class="status-pill" id="buildStatus">READY</span></div>
+        <section class="view" id="view-schematic">
+          <div class="canvas-toolbar"><div class="canvas-heading"><span class="layout-badge" id="layoutBadge">SERIES</span><strong id="canvasTitle">9 V LED driver</strong></div><div class="zoom-controls"><button id="zoomOut" aria-label="Zoom out">−</button><span id="zoomLabel">100%</span><button id="zoomIn" aria-label="Zoom in">＋</button><button id="fitBtn">Fit</button></div></div>
+          <div class="schematic-canvas" id="schematicCanvas"><div id="svgHost"></div><div class="canvas-empty" id="canvasEmpty" hidden>Fix the input errors to generate a schematic.</div></div>
+          <div class="canvas-footer"><span id="canvasHint">Click a component to inspect its complete record · scroll to zoom · drag to pan</span><span id="hashLabel">—</span></div>
+        </section>
+        <section class="view" id="view-checks" hidden><div id="checksContent"></div></section>
+        <section class="view" id="view-parts" hidden><div id="partsContent"></div></section>
+        <section class="view manual-view" id="view-manual" hidden><div class="manual-toolbar"><div><span class="section-label">COMPLETE CIRCUIT RECORD</span><h2>Service manual</h2></div><div><button class="button secondary" id="downloadManual">Download</button><button class="button primary" id="printManual">Print / PDF</button></div></div><div id="manualContent"></div></section>
+      </main>
+
+      <aside class="inspector">
+        <div class="panel-kicker">02 / REVIEW</div><h2>Circuit health</h2>
+        <div class="health-card" id="healthCard"></div>
+        <div class="stat-grid"><div><strong id="partCount">0</strong><span>parts</span></div><div><strong id="netCount">0</strong><span>nets</span></div><div><strong id="errorCount">0</strong><span>errors</span></div></div>
+        <div id="selectionPanel" class="selection-panel"></div>
+        <div id="questionsPanel" class="questions-panel"></div>
+        <div class="inspector-note"><span class="note-icon">i</span><p>Every drawing, export, and manual page comes from the same validated circuit record.</p></div>
+      </aside>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
