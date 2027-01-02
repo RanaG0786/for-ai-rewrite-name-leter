@@ -72,6 +72,94 @@ function makePlacements(circuit, pinPosition) {
   };
 }
 
+// Build an additional placement for signal-flow netlists. AC sources provide
+// input ranks, DC sources define supply rails, and parts are grouped by graph
+// distance. No reference designator or circuit-specific name is used here.
+function signalRankedPlacements(circuit, pinPosition) {
+  const parts = circuit.parts;
+  const supplyRefs = new Set(), railNets = new Set([circuit.ground]);
+  for (const part of parts) {
+    if (!['battery', 'dc_source'].includes(part.type)) continue;
+    supplyRefs.add(part.ref);
+    for (const net of Object.values(part.pins || {})) {
+      if (typeof net === 'string' && net !== circuit.ground) railNets.add(net);
+    }
+  }
+  const signalNets = new Set();
+  for (const part of parts) for (const net of Object.values(part.pins || {})) {
+    if (typeof net === 'string' && !railNets.has(net)) signalNets.add(net);
+  }
+  const ranks = new Map(), queue = [];
+  for (const part of parts) {
+    if (part.type !== 'ac_source') continue;
+    for (const net of Object.values(part.pins || {})) {
+      if (typeof net === 'string' && !railNets.has(net) && !ranks.has(net)) {
+        ranks.set(net, 0); queue.push(net);
+      }
+    }
+  }
+  if (!queue.length) return null;
+  // Propagate ranks through parts, not through supply or ground rails.
+  for (let cursor = 0; cursor < queue.length; cursor++) {
+    const net = queue[cursor], rank = ranks.get(net);
+    for (const part of parts) {
+      const pins = Object.entries(part.pins || {}).filter(([, candidate]) => typeof candidate === 'string' && !railNets.has(candidate));
+      if (!pins.some(([, candidate]) => candidate === net)) continue;
+      for (const [, candidate] of pins) {
+        if (!ranks.has(candidate)) { ranks.set(candidate, rank + 1); queue.push(candidate); }
+      }
+    }
+  }
+  // An unranked signal net makes this candidate unsafe to use.
+  if ([...signalNets].some((net) => !ranks.has(net))) return null;
+  const infos = parts.map((part, index) => {
+    const signalPins = Object.entries(part.pins || {}).filter(([, net]) => typeof net === 'string' && !railNets.has(net));
+    const supply = supplyRefs.has(part.ref);
+    if (!supply && signalPins.length === 0) return null;
+    const rank = signalPins.length
+      ? signalPins.reduce((sum, [, net]) => sum + ranks.get(net), 0) / signalPins.length
+      : 0;
+    return { part, index, rank, stage: Math.max(0, Math.round(rank)), supply };
+  });
+  if (infos.some((info) => !info)) return null;
+  const groups = new Map();
+  for (const info of infos) {
+    if (!groups.has(info.stage)) groups.set(info.stage, []);
+    groups.get(info.stage).push(info);
+  }
+  const stages = [...groups.keys()].sort((a, b) => a - b);
+  if (stages.length > 6) return null;
+  for (const group of groups.values()) {
+    group.sort((a, b) => Number(a.supply) - Number(b.supply) || a.rank - b.rank || a.index - b.index);
+  }
+  const rows = Math.max(...[...groups.values()].map((group) => group.length));
+  const extents = placementExtents(parts, pinPosition);
+  if (!extents) return null;
+  const maxLeft = Math.max(...extents.map((item) => item.left));
+  const maxRight = Math.max(...extents.map((item) => item.right));
+  const maxTop = Math.max(...extents.map((item) => item.top));
+  const maxBottom = Math.max(...extents.map((item) => item.bottom));
+  const cellWidth = ceilGrid(Math.max(360, maxLeft + maxRight + 160));
+  const cellHeight = ceilGrid(Math.max(300, maxTop + maxBottom + 160));
+  const marginX = ceilGrid(Math.max(240, maxLeft + 100));
+  const marginY = ceilGrid(Math.max(220, maxTop + 100));
+  const positions = new Map();
+  stages.forEach((stage, column) => {
+    groups.get(stage).forEach((info, row) => {
+      positions.set(info.part.ref, { x: marginX + column * cellWidth, y: marginY + row * cellHeight });
+    });
+  });
+  const placements = parts.map((part) => {
+    const position = positions.get(part.ref);
+    return { ref: part.ref, type: part.type, x: position.x, y: position.y, rotation: 0, part };
+  });
+  return {
+    placements,
+    width: Math.max(650, marginX + (stages.length - 1) * cellWidth + maxRight + 180),
+    height: Math.max(420, marginY + (rows - 1) * cellHeight + maxBottom + 180),
+  };
+}
+
 function makeGrid(circuit, placements, pinPosition) {
   const pins = [];
   const pinNodes = new Map(), pinNets = new Map();
@@ -318,15 +406,7 @@ function buildCandidate(circuit, grid, order) {
   };
 }
 
-/**
- * Build a general wired candidate. The caller supplies the layout's pin
- * geometry and validator; no candidate is returned unless that validator
- * accepts the complete layout. Null means use labeled-pin fallback.
- */
-export function generalLayout(circuit, pinPosition, validate) {
-  if (typeof pinPosition !== 'function' || typeof validate !== 'function') return null;
-  const placed = makePlacements(circuit, pinPosition);
-  if (!placed) return null;
+function firstRoutedCandidate(circuit, placed, pinPosition, validate) {
   const grid = makeGrid(circuit, placed.placements, pinPosition);
   if (!grid) return null;
   grid.placements = placed.placements;
@@ -341,4 +421,38 @@ export function generalLayout(circuit, pinPosition, validate) {
     if (candidate && validate(candidate).length === 0) return candidate;
   }
   return null;
+}
+
+function routeCost(layout) {
+  let length = 0, bends = 0;
+  for (const wire of layout.wires) {
+    let previousDirection = null;
+    for (let index = 1; index < wire.points.length; index++) {
+      const a = wire.points[index - 1], b = wire.points[index];
+      const horizontal = a.y === b.y;
+      length += Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+      if (previousDirection && previousDirection !== horizontal) bends++;
+      previousDirection = horizontal;
+    }
+  }
+  return length + bends * 80 + layout.width * layout.height * 0.001;
+}
+
+/**
+ * Build a general wired candidate. The caller supplies the layout's pin
+ * geometry and validator; no candidate is returned unless that validator
+ * accepts the complete layout. Null means use labeled-pin fallback.
+ */
+export function generalLayout(circuit, pinPosition, validate) {
+  if (typeof pinPosition !== 'function' || typeof validate !== 'function') return null;
+  const placed = makePlacements(circuit, pinPosition);
+  if (!placed) return null;
+  const original = firstRoutedCandidate(circuit, placed, pinPosition, validate);
+  const rankedPlaced = signalRankedPlacements(circuit, pinPosition);
+  const ranked = rankedPlaced ? firstRoutedCandidate(circuit, rankedPlaced, pinPosition, validate) : null;
+  if (!original) return ranked;
+  if (!ranked) return original;
+  // Keep the original candidate on ties so existing drawings do not move
+  // unless the connectivity-based candidate is measurably better.
+  return routeCost(ranked) < routeCost(original) ? ranked : original;
 }

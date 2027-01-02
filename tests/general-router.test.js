@@ -30,6 +30,20 @@ function circuit(parts) {
 function source() {
   return { ref: 'V1', type: 'dc_source', value: { number: 9, unit: 'V' }, pins: { p: 'VCC', n: 'GND' }, provenance: 'general router test' };
 }
+function amplifierCircuit() {
+  const part = (ref, type, value, pins) => ({ ref, type, value, pins, provenance: 'amplifier placement regression' });
+  return circuit([
+    part('V1', 'dc_source', { number: 12, unit: 'V' }, { p: 'VCC', n: 'GND' }),
+    part('V2', 'ac_source', { number: 1, unit: 'V' }, { p: 'IN', n: 'GND' }),
+    part('Q1', 'npn', { text: 'NPN transistor' }, { B: 'BASE', C: 'COLLECTOR', E: 'EMITTER' }),
+    part('R1', 'resistor', { number: 47, unit: 'kΩ' }, { a: 'VCC', b: 'BASE' }),
+    part('R2', 'resistor', { number: 4.7, unit: 'kΩ' }, { a: 'VCC', b: 'COLLECTOR' }),
+    part('R3', 'resistor', { number: 1, unit: 'kΩ' }, { a: 'EMITTER', b: 'GND' }),
+    part('C1', 'capacitor', { number: 10, unit: 'µF' }, { a: 'IN', b: 'BASE' }),
+    part('C2', 'capacitor', { number: 10, unit: 'µF' }, { a: 'COLLECTOR', b: 'OUT' }),
+    part('R4', 'resistor', { number: 100, unit: 'kΩ' }, { a: 'OUT', b: 'GND' }),
+  ]);
+}
 
 const bridge = () => circuit([
   source(),
@@ -152,4 +166,16 @@ test('[W3] automatic wired routes avoid single-pin terminal artwork without chan
       }
     }
   }
+});
+
+test('[W3] general placement follows amplifier signal flow and reduces wire length', () => {
+  const { layout } = verify(amplifierCircuit(), 'wired');
+  const at = (ref) => layout.placements.find((item) => item.ref === ref);
+  assert.ok(at('V2').x < at('C1').x, 'the input source must be left of the input coupling capacitor');
+  assert.ok(at('C2').x > at('Q1').x, 'the output coupling capacitor must be right of the transistor');
+  const length = layout.wires.reduce((total, wire) => total + wire.points.slice(1).reduce((sum, point, index) => {
+    const previous = wire.points[index];
+    return sum + Math.abs(point.x - previous.x) + Math.abs(point.y - previous.y);
+  }, 0), 0);
+  assert.ok(length < 6000, `amplifier routing should be shorter than the grid baseline; got ${length}`);
 });
