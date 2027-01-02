@@ -82,6 +82,8 @@ Do the first unfinished step only.
 4. [ ] **Add and delete parts, connect pins by tapping.** Split into small tasks first.
 5. [ ] **Audio amplifier blocks:** differential pair, push-pull output, drawn symmetrically. Use a new
    block only where it has no more crossings and bends than before.
+   Test circuit: `t2m/problem/diffpair.json`; ours is bad on it, NetlistDraw's is good
+   (`t2m/screenshots/other-tools-diffpair.png`). Start from NetlistDraw's rule for mirrored pairs (MIT).
 6. [ ] **Drawing leftovers:** RV1 crowded dots, NE555 CTRL crossing, tone control, output marks.
 7. [ ] **Step 1, Smart layout** (only when the owner says). Add beside Classic with a switch; Classic stays
    default and unchanged. Worker, progress, Cancel. Prototype results on 23 Dec 2026: mostly worse than

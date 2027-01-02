@@ -1,0 +1,214 @@
+{
+ "meta": {
+  "title": "Differential pair",
+  "rev": "A"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "sheets": [
+    "s"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "ref": "V1",
+   "board": "main",
+   "sheet": "s",
+   "type": "vsource",
+   "value": "15 V",
+   "evidence": "USER"
+  },
+  {
+   "ref": "V2",
+   "board": "main",
+   "sheet": "s",
+   "type": "vsource",
+   "value": "-15 V",
+   "evidence": "USER"
+  },
+  {
+   "ref": "Q1",
+   "board": "main",
+   "sheet": "s",
+   "type": "npn",
+   "value": "BC547",
+   "evidence": "USER",
+   "model": "generic"
+  },
+  {
+   "ref": "Q2",
+   "board": "main",
+   "sheet": "s",
+   "type": "npn",
+   "value": "BC547",
+   "evidence": "USER",
+   "model": "generic"
+  },
+  {
+   "ref": "Q3",
+   "board": "main",
+   "sheet": "s",
+   "type": "npn",
+   "value": "BC547",
+   "evidence": "USER",
+   "model": "generic"
+  },
+  {
+   "ref": "R1",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "value": "10k",
+   "evidence": "USER"
+  },
+  {
+   "ref": "R2",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "value": "10k",
+   "evidence": "USER"
+  },
+  {
+   "ref": "R3",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "value": "4.7k",
+   "evidence": "USER"
+  },
+  {
+   "ref": "R4",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "value": "10k",
+   "evidence": "USER"
+  },
+  {
+   "ref": "R5",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "value": "10k",
+   "evidence": "USER"
+  },
+  {
+   "ref": "R6",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "value": "10k",
+   "evidence": "USER"
+  },
+  {
+   "ref": "R7",
+   "board": "main",
+   "sheet": "s",
+   "type": "resistor",
+   "value": "1k",
+   "evidence": "USER"
+  }
+ ],
+ "nets": [
+  {
+   "name": "+15V",
+   "board": "main",
+   "pins": [
+    "V1.p",
+    "R1.1",
+    "R2.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "-15V",
+   "board": "main",
+   "pins": [
+    "V2.n",
+    "R3.2",
+    "R7.2"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "C1N",
+   "board": "main",
+   "pins": [
+    "R1.2",
+    "Q1.C"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "OUT",
+   "board": "main",
+   "pins": [
+    "R2.2",
+    "Q2.C"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "TAIL",
+   "board": "main",
+   "pins": [
+    "Q1.E",
+    "Q2.E",
+    "Q3.C"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "IN1",
+   "board": "main",
+   "pins": [
+    "Q1.B",
+    "R4.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "IN2",
+   "board": "main",
+   "pins": [
+    "Q2.B",
+    "R5.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "BIAS",
+   "board": "main",
+   "pins": [
+    "Q3.B",
+    "R6.1",
+    "R7.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "EM",
+   "board": "main",
+   "pins": [
+    "Q3.E",
+    "R3.1"
+   ],
+   "evidence": "USER"
+  },
+  {
+   "name": "GND",
+   "board": "main",
+   "pins": [
+    "V1.n",
+    "V2.p",
+    "R4.2",
+    "R5.2",
+    "R6.2"
+   ],
+   "evidence": "USER"
+  }
+ ]
+}

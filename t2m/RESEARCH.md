@@ -40,4 +40,8 @@ Taken as ideas; no code copied. Cutting the circuit into rows for narrow screens
 - tscircuit/schematic-trace-solver (MIT): a clean-up pass after routing that removes extra bends. Not used yet.
 - nturley/netlistsvg (MIT): ELK, which this app already uses. SeimSoft/Netlist2Schematic (MIT): placement learned
   from corrections, needs Python. Neither used.
-- None of these were run here; they were read.
+- netlistdraw 0.2.4 and netlistsvg 1.0.2 were later run on our circuits, outside the project, with quick
+  input converters and default settings (so not necessarily their best). On the amplifier, NE555, CA-869K and
+  35-part circuit our drawing read better (`screenshots/other-tools-ca869k.png`). On a differential pair
+  (`problem/diffpair.json`) NetlistDraw was clearly better: pair mirrored, loads above, tail below
+  (`screenshots/other-tools-diffpair.png`). NetlistDraw drops a chip unless the netlist declares a `.subckt`.
