@@ -73,9 +73,9 @@ Drawing quality, by circuit type:
 
 Do the first unfinished step only.
 
-1. [ ] **Make `main` the home branch.** Open a pull request from this branch into `main` (ask the owner
-   before merging). Until then a new chat on a new branch will **not deploy**: add its branch name to
-   `.github/workflows/t2m.yml`. Done when: a push to `main` publishes the live page.
+1. [-] **Skipped: the owner said no** (23 Dec 2026) to a pull request into `main`. Do not open one or touch
+   `main` unless the owner asks. Continue on this branch. A new chat on a different branch will **not
+   deploy** until its branch name is added to `.github/workflows/t2m.yml`: tell the owner when that happens.
 2. [ ] **Live redraw** while typing (wait for a pause; keep the last good drawing while the text is
    broken). Done when: a phone-width browser test edits a value and sees it without pressing the button.
 3. [ ] **Change a value by tapping the part.** The circuit file stays the only source of truth.
