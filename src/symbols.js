@@ -173,6 +173,9 @@ function labelPosition(item, part = item.part) {
   else if (type === 'potentiometer') horizontal = 80;
   else if (['ic', 'ic_unit', 'connector'].includes(type)) horizontal = boxGeometry(part || { type }).width / 2 + 35;
   if (rotation === 90 || rotation === 270) return { ref: { x: item.x + horizontal, y: item.y - 8, anchor: 'start' }, value: { x: item.x + horizontal, y: item.y + 14, anchor: 'start' } };
+  if (rotation === 0 && item.labelSide === 'right' && (type === 'npn' || type === 'pnp')) {
+    return { ref: { x: item.x + horizontal, y: item.y - 8, anchor: 'start' }, value: { x: item.x + horizontal, y: item.y + 14, anchor: 'start' } };
+  }
   let refY = -48, valueY = 52;
   if (type === 'bridge') { refY = -110; valueY = 125; }
   else if (['jfet', 'npn', 'pnp', 'nmos', 'pmos'].includes(type)) { refY = -90; valueY = 105; }

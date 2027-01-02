@@ -160,6 +160,156 @@ function signalRankedPlacements(circuit, pinPosition) {
   };
 }
 
+function horizontalRotation(part, leftNet, rightNet) {
+  const pins = part.pins || {};
+  if (pins.a === leftNet && pins.b === rightNet) return 0;
+  if (pins.a === rightNet && pins.b === leftNet) return 180;
+  return null;
+}
+
+function verticalRotation(part, topNet, bottomNet) {
+  const pins = part.pins || {};
+  if (pins.a === topNet && pins.b === bottomNet) return 90;
+  if (pins.a === bottomNet && pins.b === topNet) return 270;
+  return null;
+}
+
+// A role-based common-emitter arrangement: sources and shunt resistors are
+// vertical, coupling capacitors are horizontal, and supply/ground buses are
+// explicit routing guides. These are spacing guides, not reference-designator
+// or circuit-specific placements. Unsupported topologies return null and use
+// the ordinary grid/A* candidates instead.
+function signalRailPlacements(circuit, pinPosition) {
+  const parts = circuit.parts;
+  if (!Array.isArray(parts) || parts.length === 0 || parts.length > MAX_PARTS) return null;
+  const allowed = new Set(['dc_source', 'ac_source', 'npn', 'resistor', 'capacitor']);
+  if (parts.some((part) => !allowed.has(part.type))) return null;
+  const transistors = parts.filter((part) => part.type === 'npn');
+  const dcSources = parts.filter((part) => part.type === 'dc_source');
+  const acSources = parts.filter((part) => part.type === 'ac_source');
+  if (transistors.length !== 1 || dcSources.length !== 1 || acSources.length !== 1) return null;
+  const transistor = transistors[0], dc = dcSources[0], ac = acSources[0];
+  const transistorPins = transistor.pins || {};
+  const baseNet = transistorPins.B, collectorNet = transistorPins.C, emitterNet = transistorPins.E;
+  if (![baseNet, collectorNet, emitterNet].every((net) => typeof net === 'string') || new Set([baseNet, collectorNet, emitterNet]).size !== 3) return null;
+  const dcPins = dc.pins || {}, acPins = ac.pins || {};
+  if (dcPins.n !== circuit.ground || acPins.n !== circuit.ground) return null;
+  const supplyNet = dcPins.p, inputNet = acPins.p;
+  if (typeof supplyNet !== 'string' || typeof inputNet !== 'string' || supplyNet === circuit.ground || inputNet === circuit.ground || supplyNet === inputNet) return null;
+  if ([supplyNet, inputNet].some((net) => [baseNet, collectorNet, emitterNet].includes(net))) return null;
+
+  const pair = (part, first, second) => {
+    const pins = part.pins || {};
+    return (pins.a === first && pins.b === second) || (pins.a === second && pins.b === first);
+  };
+  const resistors = parts.filter((part) => part.type === 'resistor');
+  const capacitors = parts.filter((part) => part.type === 'capacitor');
+  for (const part of [...resistors, ...capacitors]) {
+    const pins = part.pins || {};
+    if (typeof pins.a !== 'string' || typeof pins.b !== 'string' || pins.a === pins.b) return null;
+  }
+
+  let inputCapacitor = null, outputCapacitor = null, bypassCapacitor = null, outputNet = null;
+  for (const capacitor of capacitors) {
+    if (pair(capacitor, inputNet, baseNet)) {
+      if (inputCapacitor) return null;
+      inputCapacitor = capacitor;
+      continue;
+    }
+    const pins = capacitor.pins || {};
+    const other = pins.a === collectorNet ? pins.b : pins.b === collectorNet ? pins.a : null;
+    if (other) {
+      if (outputCapacitor || [circuit.ground, supplyNet, inputNet, baseNet, emitterNet].includes(other)) return null;
+      outputCapacitor = capacitor;
+      outputNet = other;
+      continue;
+    }
+    if (pair(capacitor, emitterNet, circuit.ground)) {
+      if (bypassCapacitor) return null;
+      bypassCapacitor = capacitor;
+      continue;
+    }
+    return null;
+  }
+  if (!inputCapacitor || !outputCapacitor || !outputNet) return null;
+
+  const roles = new Map();
+  for (const resistor of resistors) {
+    let role = null;
+    if (pair(resistor, supplyNet, baseNet)) role = 'supply-base';
+    else if (pair(resistor, supplyNet, collectorNet)) role = 'supply-collector';
+    else if (pair(resistor, baseNet, circuit.ground)) role = 'base-ground';
+    else if (pair(resistor, emitterNet, circuit.ground)) role = 'emitter-ground';
+    else if (pair(resistor, outputNet, circuit.ground)) role = 'output-ground';
+    if (!role || roles.has(role)) return null;
+    roles.set(role, resistor);
+  }
+  for (const role of ['supply-base', 'supply-collector', 'emitter-ground', 'output-ground']) {
+    if (!roles.has(role)) return null;
+  }
+
+  // Spacing is expressed in the same 5 px coordinate system as the router.
+  const dcX = 80, acX = 230, inputCapX = 400, biasX = 540;
+  const transistorX = 710, baseY = 345, outputCapX = 1020, loadX = 1150;
+  const collectorX = transistorX + 45, collectorY = baseY - 60;
+  const emitterX = collectorX, emitterY = baseY + 60;
+  const sourceY = baseY + 55, emitterBusY = emitterY + 10;
+  const positions = new Map();
+  const place = (part, x, y, rotation = 0) => positions.set(part.ref, { ref: part.ref, type: part.type, x, y, rotation, part });
+  place(dc, dcX, sourceY, 90);
+  place(ac, acX, sourceY, 90);
+  place(transistor, transistorX, baseY);
+  positions.get(transistor.ref).labelSide = 'right';
+  const inputRotation = horizontalRotation(inputCapacitor, inputNet, baseNet);
+  const outputRotation = horizontalRotation(outputCapacitor, collectorNet, outputNet);
+  if (inputRotation === null || outputRotation === null) return null;
+  place(inputCapacitor, inputCapX, baseY, inputRotation);
+  place(outputCapacitor, outputCapX, collectorY, outputRotation);
+
+  const placeVertical = (part, x, signalY, topNet, bottomNet, direction) => {
+    const rotation = verticalRotation(part, topNet, bottomNet);
+    if (rotation === null) return false;
+    const y = direction === 'above' ? signalY - 70 : signalY + 70;
+    place(part, x, y, rotation);
+    return true;
+  };
+  if (!placeVertical(roles.get('supply-base'), biasX, baseY, supplyNet, baseNet, 'above')) return null;
+  if (!placeVertical(roles.get('supply-collector'), collectorX, collectorY, supplyNet, collectorNet, 'above')) return null;
+  if (!placeVertical(roles.get('emitter-ground'), emitterX, emitterY, emitterNet, circuit.ground, 'below')) return null;
+  if (!placeVertical(roles.get('output-ground'), loadX, collectorY, outputNet, circuit.ground, 'below')) return null;
+  if (roles.has('base-ground') && !placeVertical(roles.get('base-ground'), biasX, baseY, baseNet, circuit.ground, 'below')) return null;
+  if (bypassCapacitor && !placeVertical(bypassCapacitor, 1025, emitterY, emitterNet, circuit.ground, 'below')) return null;
+
+  const placements = parts.map((part) => positions.get(part.ref));
+  if (placements.some((item) => !item)) return null;
+  const pinPoints = [];
+  for (const item of placements) for (const pin of partPinNames(item.part)) {
+    const point = pinPosition(item, pin);
+    if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) return null;
+    pinPoints.push({ item, pin, net: item.part.pins?.[pin], point });
+  }
+  const supplyPins = pinPoints.filter((pin) => pin.net === supplyNet);
+  const groundPins = pinPoints.filter((pin) => pin.net === circuit.ground);
+  if (!supplyPins.length || !groundPins.length) return null;
+  const supplyRailY = floorGrid(Math.min(...supplyPins.map((pin) => pin.point.y)) - 40);
+  const groundRailY = ceilGrid(Math.max(...groundPins.map((pin) => pin.point.y)) + 40);
+  const waypoints = [];
+  const guide = (net, x, y) => waypoints.push({ net, point: { x, y } });
+  guide(supplyNet, dcX, supplyRailY);
+  for (const pin of supplyPins) guide(supplyNet, pin.point.x, supplyRailY);
+  guide(inputNet, acX, baseY);
+  guide(baseNet, biasX, baseY);
+  guide(collectorNet, collectorX, collectorY);
+  guide(emitterNet, emitterX, emitterBusY);
+  guide(outputNet, loadX, collectorY);
+  guide(circuit.ground, dcX, groundRailY);
+  for (const pin of groundPins) guide(circuit.ground, pin.point.x, groundRailY);
+  return {
+    placements, waypoints, routeGround: true, preferred: true,
+    groundSymbol: { x: dcX, y: groundRailY },
+  };
+}
+
 function makeGrid(circuit, placements, pinPosition) {
   const pins = [];
   const pinNodes = new Map(), pinNets = new Map();
@@ -351,14 +501,14 @@ function netOrderings(groups) {
     .filter((order, index, all) => all.findIndex((candidate) => candidate.join('\u0000') === order.join('\u0000')) === index);
 }
 
-function buildCandidate(circuit, grid, order) {
+function buildCandidate(circuit, grid, order, { routeGround = false } = {}) {
   const groups = new Map();
   for (const pin of grid.pins) {
-    if (pin.net === undefined || pin.net === circuit.ground) continue;
+    if (pin.net === undefined || (!routeGround && pin.net === circuit.ground)) continue;
     if (!groups.has(pin.net)) groups.set(pin.net, []);
     groups.get(pin.net).push(pin);
   }
-  for (const endpoints of groups.values()) endpoints.sort((a, b) => compareText(a.endpoint, b.endpoint));
+  for (const endpoints of groups.values()) endpoints.sort((a, b) => Number(Boolean(b.virtual)) - Number(Boolean(a.virtual)) || compareText(a.endpoint, b.endpoint));
   const orderedNames = order.filter((name) => groups.has(name));
   if (orderedNames.length !== groups.size || [...groups.values()].some((endpoints) => endpoints.length < 2)) return null;
 
@@ -392,8 +542,12 @@ function buildCandidate(circuit, grid, order) {
     }
   }
 
-  const grounds = grid.pins.filter((pin) => pin.net === circuit.ground).map((pin) => ({
-    net: circuit.ground, ref: pin.ref, pin: pin.pin, x: pin.point.x, y: pin.point.y,
+  const groundPins = grid.pins.filter((pin) => !pin.virtual && pin.net === circuit.ground);
+  if (routeGround && !groundPins.length) return null;
+  const grounds = (routeGround ? groundPins.slice(0, 1) : groundPins).map((pin) => ({
+    net: circuit.ground, ref: pin.ref, pin: pin.pin,
+    x: routeGround && grid.groundSymbol ? grid.groundSymbol.x : pin.point.x,
+    y: routeGround && grid.groundSymbol ? grid.groundSymbol.y : pin.point.y,
   }));
   return {
     mode: 'wired',
@@ -406,18 +560,52 @@ function buildCandidate(circuit, grid, order) {
   };
 }
 
+// Waypoints are routing guides, not electrical parts. They let a layout express
+// a supply rail or a ground bus without changing the circuit or its pin table.
+function addWaypoints(grid, waypoints) {
+  const seen = new Set();
+  for (const [index, waypoint] of waypoints.entries()) {
+    const point = waypoint && waypoint.point ? waypoint.point : waypoint;
+    const net = waypoint?.net;
+    if (!point || typeof net !== 'string' || !Number.isFinite(point.x) || !Number.isFinite(point.y)) return false;
+    const column = (point.x - grid.left) / GRID, row = (point.y - grid.top) / GRID;
+    if (Math.abs(column - Math.round(column)) > 1e-6 || Math.abs(row - Math.round(row)) > 1e-6 || column < 0 || row < 0 || column >= grid.columns || row >= grid.rows) return false;
+    const node = grid.nodeAt(point), key = `${node}:${net}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const existing = grid.pinNodes.get(node);
+    if (existing !== undefined) {
+      // An actual pin at the guide already provides the required endpoint.
+      if (grid.pinNets.get(node)?.has(net) && !grid.pinNodes.get(node).startsWith('__waypoint_')) continue;
+      return false;
+    }
+    const endpoint = `__waypoint_${index}__`;
+    const pin = { endpoint, ref: '', pin: '', net, point, endpointNode: node, virtual: true };
+    grid.pins.push(pin);
+    grid.pinNodes.set(node, endpoint);
+    if (!grid.pinNets.has(node)) grid.pinNets.set(node, new Set());
+    grid.pinNets.get(node).add(net);
+  }
+  return true;
+}
+
 function firstRoutedCandidate(circuit, placed, pinPosition, validate) {
   const grid = makeGrid(circuit, placed.placements, pinPosition);
   if (!grid) return null;
+  if (placed.waypoints?.length && !addWaypoints(grid, placed.waypoints)) return null;
   grid.placements = placed.placements;
+  grid.groundSymbol = placed.groundSymbol;
   const groups = new Map();
   for (const pin of grid.pins) {
-    if (pin.net === undefined || pin.net === circuit.ground) continue;
+    if (pin.net === undefined || (!placed.routeGround && pin.net === circuit.ground)) continue;
     if (!groups.has(pin.net)) groups.set(pin.net, []);
     groups.get(pin.net).push(pin);
   }
   for (const order of netOrderings(groups)) {
-    const candidate = buildCandidate(circuit, grid, order);
+    const routedOrder = placed.routeGround
+      ? [...order.filter((name) => name !== circuit.ground), circuit.ground]
+      : order;
+    const candidate = buildCandidate(circuit, grid, routedOrder, { routeGround: Boolean(placed.routeGround) });
     if (candidate && validate(candidate).length === 0) return candidate;
   }
   return null;
@@ -447,6 +635,11 @@ export function generalLayout(circuit, pinPosition, validate) {
   if (typeof pinPosition !== 'function' || typeof validate !== 'function') return null;
   const placed = makePlacements(circuit, pinPosition);
   if (!placed) return null;
+  const railPlaced = signalRailPlacements(circuit, pinPosition);
+  if (railPlaced?.preferred) {
+    const rail = firstRoutedCandidate(circuit, railPlaced, pinPosition, validate);
+    if (rail) return rail;
+  }
   const original = firstRoutedCandidate(circuit, placed, pinPosition, validate);
   const rankedPlaced = signalRankedPlacements(circuit, pinPosition);
   const ranked = rankedPlaced ? firstRoutedCandidate(circuit, rankedPlaced, pinPosition, validate) : null;

@@ -179,3 +179,24 @@ test('[W3] general placement follows amplifier signal flow and reduces wire leng
   }, 0), 0);
   assert.ok(length < 6000, `amplifier routing should be shorter than the grid baseline; got ${length}`);
 });
+
+test('[W3] rail-style placement uses vertical roles and shared supply and ground buses', () => {
+  const input = amplifierCircuit(), { layout } = verify(input, 'wired');
+  const at = (ref) => layout.placements.find((item) => item.ref === ref);
+  for (const ref of ['V1', 'V2', 'R1', 'R2', 'R3', 'R4']) {
+    assert.equal(at(ref).rotation, 90, `${ref} should use the reference-style vertical orientation`);
+  }
+  for (const ref of ['C1', 'C2']) assert.equal(at(ref).rotation, 0, `${ref} should remain horizontal`);
+  assert.ok(at('R1').y < at('Q1').y && at('R2').y < at('Q1').y, 'supply resistors belong above the signal nodes');
+  assert.ok(at('R3').y > at('Q1').y && at('R4').x > at('C2').x, 'emitter and load resistors belong below the signal path');
+  assert.equal(layout.grounds.length, 1, 'the rail candidate uses one ground terminal and a wired ground bus');
+
+  const ground = input.ground, supply = input.parts.find((part) => part.type === 'dc_source').pins.p;
+  const horizontalAt = (net, y) => layout.wires.filter((wire) => wire.net === net).flatMap((wire) =>
+    wire.points.slice(1).map((point, index) => [wire.points[index], point]))
+    .filter(([a, b]) => a.y === y && b.y === y);
+  const groundY = layout.grounds[0].y;
+  assert.ok(horizontalAt(ground, groundY).some(([a, b]) => Math.abs(a.x - b.x) > 300), 'ground pins must share a horizontal bus');
+  const supplyY = Math.min(...layout.wires.filter((wire) => wire.net === supply).flatMap((wire) => wire.points.map((point) => point.y)));
+  assert.ok(horizontalAt(supply, supplyY).some(([a, b]) => Math.abs(a.x - b.x) > 300), 'supply pins must share a horizontal bus');
+});
