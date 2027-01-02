@@ -145,3 +145,13 @@ test('[W1] ground, supply-label, and no-connect markers are rendered', () => {
   assert.match(svg, /class="no-connect"/);
   assert.match(svg, /data-ref="R2" data-pin="b"/);
 });
+
+test('[W1] leads and wires share a stroke width for seamless zoomed joins', () => {
+  const report = validateCircuit(structuredClone(getExample('divider').circuit));
+  assert.equal(report.ok, true, JSON.stringify(report.errors));
+  const svg = renderSchematic(report.circuit, makeLayout(report.circuit), { hash: report.hash });
+  const strokeWidth = (className) => svg.match(new RegExp(`\\.${className}\\{[^}]*stroke-width:([0-9.]+)`))?.[1];
+  assert.ok(strokeWidth('wire'), 'wire stroke width must be present');
+  assert.ok(strokeWidth('lead'), 'lead stroke width must be present');
+  assert.equal(strokeWidth('lead'), strokeWidth('wire'));
+});
