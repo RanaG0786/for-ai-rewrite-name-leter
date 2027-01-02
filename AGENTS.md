@@ -1,5 +1,8 @@
 # Persistent Project Instructions
 
+**Working on the web app (`t2m/`)? Read [HANDOFF.md](HANDOFF.md) first. It replaces the notes below for the app;
+the notes below are about the earlier Schemdraw work.**
+
 **First and last step of every turn: read [TASKS.md](TASKS.md), the owner's open requests.**
 
 This project generates electrical schematics with Schemdraw. These instructions
