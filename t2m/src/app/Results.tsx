@@ -6,6 +6,10 @@ import type { Built } from "../core/project.ts";
 import { toText } from "../core/units.ts";
 import { Viewer, type Drag, type Selection } from "./Viewer.tsx";
 import { targetOf, type Target } from "./pick.ts";
+import { ENGINES, type Engine } from "./engines.ts";
+import { OtherDrawing } from "./OtherDrawing.tsx";
+
+let chosen: Engine = "ours"; // kept while the page is open, so redrawing does not switch back
 
 export interface Answer {
   findings: Finding[]; built: Built | null; crash?: string; blocked?: string[];
@@ -53,10 +57,20 @@ function Circuit({ built, selection, onSelect, show, drag }: {
   const drawing = useFile(built.drawing.svg, "image/svg+xml");
   const manual = useFile(built.manual, "text/html");
   const spice = useFile(built.spice, "text/plain");
+  const [engine, setEngine] = useState(chosen);
   return (
     <>
       <h2>Drawing</h2>
-      <Viewer url={drawing} built={built} selection={selection} onSelect={onSelect} drag={drag} />
+      <p>
+        <label>Drawing engine:{" "}
+          <select id="engine" value={engine} onChange={(e) => setEngine((chosen = e.target.value as Engine))}>
+            {Object.entries(ENGINES).map(([id, name]) => <option key={id} value={id}>{id === "ours" ? `${name} (checked)` : `${name} (experiment)`}</option>)}
+          </select>
+        </label>
+      </p>
+      {engine === "ours"
+        ? <Viewer url={drawing} built={built} selection={selection} onSelect={onSelect} drag={drag} />
+        : <OtherDrawing engine={engine} circuit={built.circuit} />}
       <h2>Simulation</h2>
       {built.sim.generic.length > 0 && (
         <p className="error">Textbook (generic) models were used for {built.sim.generic.join(", ")}. Real parts will give different numbers.</p>

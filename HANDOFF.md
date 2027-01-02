@@ -93,6 +93,11 @@ Do the first unfinished step only.
 Ideas from other projects: `t2m/RESEARCH.md` and `docs/BLUEPRINT_other_AI.md` (advice only; it asks for
 much that exists, and parts of it such as "via minimization" do not apply to schematics).
 
+**Done out of order (owner asked, 24 Dec 2026): drawing engine menu.** Ours (default), NetlistDraw and
+netlistsvg, in `t2m/src/app/engines.ts` and `OtherDrawing.tsx`; tests `tests/engines.test.ts`,
+`e2e/engines.spec.ts`. The other two are experiments: only a check that every part name appears, no
+read-back of wiring, no tap or move, and downloads stay Ours. The differential pair in Ours is not improved yet.
+
 ## 5. Known problems
 
 - Turning or moving some parts is refused ("move the parts further apart"): e.g. Q1 on the amplifier,

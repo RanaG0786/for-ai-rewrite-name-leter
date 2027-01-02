@@ -12,6 +12,14 @@ export default defineConfig({
   base: "./",
   test: { include: ["tests/**/*.test.ts"] },
   plugins: [react(), {
+    // netlistsvg's old elkjs entry is made for Node; the browser needs the bundled one.
+    name: "netlistsvg-elk",
+    enforce: "pre",
+    resolveId(source, importer) {
+      if (source !== "elkjs" || !importer?.includes("node_modules/netlistsvg/")) return null;
+      return this.resolve("elkjs/lib/elk.bundled.js", importer, { skipSelf: true });
+    },
+  }, {
     // The page fetches this to learn whether a newer build has been published.
     name: "version-file",
     generateBundle() { this.emitFile({ type: "asset", fileName: "version.json", source: JSON.stringify({ commit, built }) }); },
