@@ -114,3 +114,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+[tscircuit](https://github.com/tscircuit/tscircuit) (MIT) and the packages bundled with it are used as an optional
+drawing engine. All their notices are published with the site as `tscircuit-licenses.txt` (made by
+`vendor/tscircuit/build.js`).

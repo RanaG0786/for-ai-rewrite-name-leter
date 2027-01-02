@@ -6,9 +6,12 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "predev": "node scripts/vendor.js",
     "dev": "vite --host 0.0.0.0",
+    "prebuild": "node scripts/vendor.js",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
+    "pretest": "node scripts/vendor.js",
     "test": "vitest run",
     "trace": "node scripts/trace.ts",
     "t2m": "node cli/t2m.ts",

@@ -95,7 +95,9 @@ much that exists, and parts of it such as "via minimization" do not apply to sch
 
 **Done out of order (owner asked, 24 Dec 2026): drawing engine menu.** Ours (default), NetlistDraw and
 netlistsvg, in `t2m/src/app/engines.ts` and `OtherDrawing.tsx`; tests `tests/engines.test.ts`,
-`e2e/engines.spec.ts`. The other two are experiments: only a check that every part name appears, no
+`e2e/engines.spec.ts`. **tscircuit** was added too (24 Dec): own folder `t2m/vendor/tscircuit` with its own lock file, built by
+`t2m/scripts/vendor.js` before dev, test and build; PCB/3D code is left out; ~2.8 MB compressed, loaded only
+when picked. It draws net labels instead of long wires. The other engines are experiments: only a check that every part name appears, no
 read-back of wiring, no tap or move, and downloads stay Ours. The differential pair in Ours is not improved yet.
 
 ## 5. Known problems

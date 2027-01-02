@@ -45,3 +45,7 @@ Taken as ideas; no code copied. Cutting the circuit into rows for narrow screens
   35-part circuit our drawing read better (`screenshots/other-tools-ca869k.png`). On a differential pair
   (`problem/diffpair.json`) NetlistDraw was clearly better: pair mirrored, loads above, tail below
   (`screenshots/other-tools-diffpair.png`). NetlistDraw drops a chip unless the netlist declares a `.subckt`.
+- tscircuit (MIT) is in the engine menu: drew every part of our circuits in under 2 s in Node, using net
+  labels. Not added: d3-hwschematic (digital-hardware boxes, EPL), @rich-netlist/runtime (draws netlists
+  that already carry positions), @vessel-dsp/core (no automatic placement found in its readme), ALIGN (chip
+  layout, not schematics), auto-canvas (placement not written yet). Those were judged from readmes only.

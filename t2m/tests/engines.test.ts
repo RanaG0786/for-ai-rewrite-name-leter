@@ -4,10 +4,10 @@ import { drawWith } from "../src/app/engines.ts";
 import { load } from "../src/core/project.ts";
 
 const skin = readFileSync("node_modules/netlistsvg/lib/analog.svg", "utf8");
-const files = [...readdirSync("examples").map((f) => `examples/${f}`), "problem/ca869k.json", "problem/diffpair.json", "tests/chips/boost.json", "tests/chips/buck.json"]
+const files = [...readdirSync("examples").map((f) => `examples/${f}`), "problem/ca869k.json", "problem/diffpair.json", "problem/vshunt-circuit.json", "tests/chips/boost.json", "tests/chips/buck.json"]
   .filter((f) => f.endsWith(".json"));
 
-describe.each(["netlistdraw", "netlistsvg"] as const)("%s engine", (engine) => {
+describe.each(["netlistdraw", "netlistsvg", "tscircuit"] as const)("%s engine", (engine) => {
   it.each(files)("draws every part of %s", async (file) => {
     const circuit = load(readFileSync(file, "utf8")).circuit!;
     const drawing = await drawWith(engine, circuit, skin);

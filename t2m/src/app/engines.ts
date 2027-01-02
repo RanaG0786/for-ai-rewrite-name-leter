@@ -1,9 +1,9 @@
-// Two drawing engines from other projects (both MIT), offered so they can be compared with ours.
+// Drawing engines from other projects (all MIT), offered so they can be compared with ours.
 // They only get the parts and nets. Their drawings are not read back and checked like ours.
 import { isGround, pinsOf, PART_TYPES, type Circuit, type Part } from "../core/model.ts";
 import { toSpice, toText } from "../core/units.ts";
 
-export const ENGINES = { ours: "Ours", netlistdraw: "NetlistDraw", netlistsvg: "netlistsvg" } as const;
+export const ENGINES = { ours: "Ours", netlistdraw: "NetlistDraw", netlistsvg: "netlistsvg", tscircuit: "tscircuit" } as const;
 export type Engine = keyof typeof ENGINES;
 export type OtherEngine = Exclude<Engine, "ours">;
 
@@ -94,6 +94,49 @@ export function yosysFor(c: Circuit): { modules: { top: { ports: object; cells: 
   return { modules: { top: { ports: {}, cells } } };
 }
 
+type Element = [tag: string, props: Record<string, unknown>];
+
+// tscircuit takes parts and traces. Its net names allow only letters, digits and _, so "names" maps them back.
+export function tscircuitFor(c: Circuit): { elements: Element[]; names: Map<string, string> } {
+  const net = netsOf(c), ids = new Map<string, string>(), names = new Map<string, string>();
+  const idOf = (name: string) => {
+    let id = ids.get(name);
+    if (!id) {
+      id = name === "0" ? "GND" : word(name.replace(/^\+/, "P").replace(/^-/, "M")).replace(/[+-]/g, "_");
+      if (!/^[A-Za-z]/.test(id)) id = `N_${id}`;
+      while (names.has(id)) id += "_";
+      ids.set(name, id);
+      names.set(id, name === "0" ? "GND" : name);
+    }
+    return id;
+  };
+  const elements: Element[] = [], wired = new Set(c.nets.flatMap((n) => n.pins.map((pin) => `${n.board}/${pin}`)));
+  for (const p of c.parts) {
+    const pins = pinsOf(p), value = p.value ?? 1;
+    let tag = "chip", props: Record<string, unknown> = {}, port = (pin: string) => `pin${pins.indexOf(pin) + 1}`;
+    if (p.type === "resistor") (tag = "resistor"), (props = { resistance: value });
+    else if (p.type === "capacitor") (tag = "capacitor"), (props = { capacitance: value });
+    else if (p.type === "inductor") (tag = "inductor"), (props = { inductance: value });
+    else if (p.type === "diode" || p.type === "zener" || p.type === "led") (tag = p.type === "led" ? "led" : "diode"), (port = (pin) => (pin === "A" ? "anode" : "cathode"));
+    else if (p.type === "npn" || p.type === "pnp") (tag = "transistor"), (props = { type: p.type }), (port = (pin) => ({ B: "base", C: "collector", E: "emitter" })[pin]!);
+    else if (p.type === "nmos" || p.type === "pmos") (tag = "mosfet"), (props = { channelType: p.type[0], mosfetMode: "enhancement" }), (port = (pin) => ({ G: "gate", D: "drain", S: "source" })[pin]!);
+    else if (p.type === "vsource") (tag = "voltagesource"), (props = { voltage: value });
+    else { // a box with named pins
+      const taken = new Set<string>();
+      const label = (pin: string) => {
+        let l = (p.pinTable?.[pin] ?? (p.type === "opamp" ? pin.replace("+", "P").replace("-", "N").toUpperCase() : `P${pin}`)).replace(/\W/g, "_");
+        while (taken.has(l)) l += "_";
+        taken.add(l);
+        return l;
+      };
+      props = { pinLabels: Object.fromEntries(pins.map((pin, i) => [`pin${i + 1}`, label(pin)])), manufacturerPartNumber: valueOf(p, (v) => toText(v, PART_TYPES[p.type].base!)) || undefined };
+    }
+    elements.push([tag, { name: p.ref, ...props }]);
+    for (const pin of pins) if (wired.has(`${p.board}/${p.ref}.${pin}`)) elements.push(["trace", { from: `.${p.ref} > .${port(pin)}`, to: `net.${idOf(net(p, pin))}` }]);
+  }
+  return { elements: [...[...ids.values()].map((id): Element => ["net", { name: id }]), ...elements], names };
+}
+
 // netlistsvg sizes its page without the labels, which cuts off the ones at the right edge. It also has no background.
 const roomy = (svg: string): string => svg.replace(/<svg([^>]*?)\swidth="([\d.]+)"([^>]*?)\sheight="([\d.]+)"([^>]*)>/, (_, a, w, b, h, d) => {
   const width = Number(w) + 80, height = Number(h) + 20;
@@ -108,6 +151,10 @@ export async function drawWith(engine: OtherEngine, c: Circuit, skin: string): P
     const { text, labels } = spiceFor(c);
     const result = await generateSchematic(text, { layout: { engine: "auto", rails: "auto" }, output: { format: "svg" } });
     svg = result.svg!.replace(/>([^<>]+)<\/text>/g, (all, said: string) => (labels.has(said) ? `>${labels.get(said)}</text>` : all));
+  } else if (engine === "tscircuit") {
+    const { draw } = await import("tscircuit-bundle");
+    const { elements, names } = tscircuitFor(c);
+    svg = (await draw(elements)).replace(/>([^<>]+)<\/text>/g, (all, said: string) => (names.has(said.trim()) ? `>${names.get(said.trim())}</text>` : all));
   } else {
     const netlistsvg = (await import("netlistsvg/built/index.js")).default;
     svg = roomy(await netlistsvg.render(skin, yosysFor(c)));
